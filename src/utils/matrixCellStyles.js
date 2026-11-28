@@ -13,6 +13,12 @@ const MATRIX_CELL_STYLES = Object.freeze({
   dependency: { fill: '#e9d5ff', textColor: '#6b21a8' },
   // Cells of the answer (DP backtrack / result).
   path: { fill: '#fde68a', textColor: '#92400e' },
+  // Plain text in the grid (index rows of a wrapped DP table).
+  label: {
+    fill: 'transparent',
+    stroke: 'transparent',
+    textColor: 'var(--color-text-secondary)',
+  },
 });
 
 export function getMatrixCellStyle(state) {

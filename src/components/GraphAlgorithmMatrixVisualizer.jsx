@@ -27,6 +27,7 @@ function GraphAlgorithmMatrixVisualizer({
   cornerLabel,
   ariaLabel,
   legendItems = null,
+  viewport = INTERACTIVE_MATRIX_VIEWPORT,
 }) {
   const { t } = useTranslation();
   const [showComplexityPanel, setShowComplexityPanel] = useState(false);
@@ -68,8 +69,8 @@ function GraphAlgorithmMatrixVisualizer({
   const layout = getGraphMatrixLayout({
     rowCount,
     columnCount,
-    viewportWidth: INTERACTIVE_MATRIX_VIEWPORT.width,
-    viewportHeight: INTERACTIVE_MATRIX_VIEWPORT.height,
+    viewportWidth: viewport.width,
+    viewportHeight: viewport.height,
     sidePadding: 40,
     topSafeArea: 28,
     bottomSafeArea: 24,
@@ -186,7 +187,9 @@ function GraphAlgorithmMatrixVisualizer({
                           height={layout.drawCellSize}
                           rx={layout.cellRadius}
                           fill={cellStyle.fill}
-                          stroke="var(--color-border-strong)"
+                          stroke={
+                            cellStyle.stroke ?? 'var(--color-border-strong)'
+                          }
                           strokeWidth="2.5"
                         />
                         <text
