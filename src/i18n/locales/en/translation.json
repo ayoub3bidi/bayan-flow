@@ -1895,8 +1895,10 @@
     "BF_ARR_MAX": "max(arr)",
     "BF_ARR_MIN": "min(arr)",
     "BF_MIN": "min( %1 , %2 )",
+    "BF_MAX": "max( %1 , %2 )",
     "BF_SQRT": "int( %1 ** 0.5 )",
     "BF_ZEROS": "[0] * %1",
+    "BF_FILL": "[ %1 ] * %2",
     "BF_BUCKETS": "[[] for _ in range( %1 )]",
     "BF_SLICE": "arr[ %1 : %2 ]",
     "BF_LIST_GET": "%1 [ %2 ]",
@@ -1917,8 +1919,10 @@
     "BF_ARR_MAX_TOOLTIP": "The largest value in the array.",
     "BF_ARR_MIN_TOOLTIP": "The smallest value in the array.",
     "BF_MIN_TOOLTIP": "The smaller of two numbers.",
+    "BF_MAX_TOOLTIP": "The larger of two numbers.",
     "BF_SQRT_TOOLTIP": "The square root, rounded down to a whole number.",
     "BF_ZEROS_TOOLTIP": "A new list holding this many zeros.",
+    "BF_FILL_TOOLTIP": "A new list holding this many copies of one value.",
     "BF_BUCKETS_TOOLTIP": "A list of this many empty lists (buckets).",
     "BF_SLICE_TOOLTIP": "A copy of the array from the first index up to (not including) the second.",
     "BF_LIST_GET_TOOLTIP": "Read one element of a helper list.",
@@ -2022,10 +2026,10 @@
     "BF_MATRIX": "n × n matrix of infinity, n = %1",
     "BF_MATRIX_TOOLTIP": "A square table of distances, every one infinity (no path known yet).",
     "BF_CELL_GET": "%1 [ %2 ][ %3 ]",
-    "BF_CELL_GET_TOOLTIP": "Read one distance from the matrix. The cell lights up in the table.",
+    "BF_CELL_GET_TOOLTIP": "Read one cell of a table (a distance, or a dp value). The cell lights up in the table.",
     "BF_CELL_SET": "%1 [ %2 ][ %3 ] = %4",
-    "BF_CELL_SET_TOOLTIP": "Write one distance into the matrix. The cell is updated in the table.",
+    "BF_CELL_SET_TOOLTIP": "Write one cell of a table (a distance, or a dp value). The cell is updated in the table.",
     "BF_DEFINE_DP": "define %1",
-    "BF_DEFINE_DP_TOOLTIP": "Your dynamic programming function. Fill the list dp cell by cell and return it; reads and writes of dp[i] show in the table."
+    "BF_DEFINE_DP_TOOLTIP": "Your dynamic programming function. Fill the table dp cell by cell and return the answer; reads and writes of dp[i] or dp[i][j] show in the table."
   }
 }

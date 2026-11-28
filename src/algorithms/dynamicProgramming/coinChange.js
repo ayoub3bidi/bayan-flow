@@ -53,7 +53,8 @@ export function createCoinChangeInput(preset, rng = Math.random) {
 
 const show = value => (Number.isFinite(value) ? String(value) : '∞');
 
-function makeCoinChangeStep({
+/** One Coin Change table step (also drawn by Blocks programs). */
+export function makeCoinChangeStep({
   coins,
   amount,
   values,

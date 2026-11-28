@@ -1968,8 +1968,10 @@
     "BF_ARR_MAX": "max(arr)",
     "BF_ARR_MIN": "min(arr)",
     "BF_MIN": "min( %1 , %2 )",
+    "BF_MAX": "max( %1 , %2 )",
     "BF_SQRT": "int( %1 ** 0.5 )",
     "BF_ZEROS": "[0] * %1",
+    "BF_FILL": "[ %1 ] * %2",
     "BF_BUCKETS": "[[] for _ in range( %1 )]",
     "BF_SLICE": "arr[ %1 : %2 ]",
     "BF_LIST_GET": "%1 [ %2 ]",
@@ -1990,8 +1992,10 @@
     "BF_ARR_MAX_TOOLTIP": "La plus grande valeur du tableau.",
     "BF_ARR_MIN_TOOLTIP": "La plus petite valeur du tableau.",
     "BF_MIN_TOOLTIP": "Le plus petit de deux nombres.",
+    "BF_MAX_TOOLTIP": "Le plus grand de deux nombres.",
     "BF_SQRT_TOOLTIP": "La racine carrée, arrondie à l’entier inférieur.",
     "BF_ZEROS_TOOLTIP": "Une nouvelle liste contenant autant de zéros.",
+    "BF_FILL_TOOLTIP": "Une nouvelle liste contenant autant de copies d’une même valeur.",
     "BF_BUCKETS_TOOLTIP": "Une liste d’autant de listes vides (seaux).",
     "BF_SLICE_TOOLTIP": "Une copie du tableau du premier indice jusqu’au second (exclu).",
     "BF_LIST_GET_TOOLTIP": "Lit un élément d’une liste auxiliaire.",
@@ -2095,10 +2099,10 @@
     "BF_MATRIX": "matrice n × n remplie d’infini, n = %1",
     "BF_MATRIX_TOOLTIP": "Un tableau carré de distances, toutes infinies (aucun chemin connu pour l’instant).",
     "BF_CELL_GET": "%1 [ %2 ][ %3 ]",
-    "BF_CELL_GET_TOOLTIP": "Lire une distance dans la matrice. La case s’allume dans le tableau.",
+    "BF_CELL_GET_TOOLTIP": "Lire une case d’une table (une distance ou une valeur dp). La case s’allume dans le tableau.",
     "BF_CELL_SET": "%1 [ %2 ][ %3 ] = %4",
-    "BF_CELL_SET_TOOLTIP": "Écrire une distance dans la matrice. La case est mise à jour dans le tableau.",
+    "BF_CELL_SET_TOOLTIP": "Écrire une case d’une table (une distance ou une valeur dp). La case est mise à jour dans le tableau.",
     "BF_DEFINE_DP": "définir %1",
-    "BF_DEFINE_DP_TOOLTIP": "Votre fonction de programmation dynamique. Remplissez la liste dp case par case puis renvoyez-la ; les lectures et écritures de dp[i] s’affichent dans la table."
+    "BF_DEFINE_DP_TOOLTIP": "Votre fonction de programmation dynamique. Remplissez la table dp case par case puis renvoyez la réponse ; les lectures et écritures de dp[i] ou dp[i][j] s’affichent dans la table."
   }
 }

@@ -14,6 +14,7 @@ import {
   buildGraphProgramSteps,
   buildMatrixProgramSteps,
   buildDpProgramSteps,
+  dpProgramArgs,
   graphNodeNames,
   graphToArgs,
   isValidGridPath,
@@ -956,7 +957,12 @@ describe('buildDpProgramSteps', () => {
       read(0, [0, 1, 0]),
       write(2, [0, 1, 1]),
     ];
-    const { steps, solved } = buildDpProgramSteps(events, 2, [0, 1, 1]);
+    const { steps, solved } = buildDpProgramSteps(
+      events,
+      'fibonacci',
+      { n: 2 },
+      [0, 1, 1]
+    );
 
     expect(solved).toBe(true);
     expect(steps).toHaveLength(7);
@@ -973,7 +979,8 @@ describe('buildDpProgramSteps', () => {
   it('fails a wrong table and shows both answers', () => {
     const { solved, got, expected, steps } = buildDpProgramSteps(
       [write(5, [0, 0, 0, 0, 0, 9])],
-      3,
+      'fibonacci',
+      { n: 3 },
       [0, 1, 2, 3]
     );
     expect(solved).toBe(false);
@@ -982,5 +989,136 @@ describe('buildDpProgramSteps', () => {
     // Out-of-table writes are skipped: only the start and verdict steps.
     expect(steps).toHaveLength(2);
     expect(stepText(steps.at(-1).description)).toContain('[0, 1, 1, 2]');
+  });
+
+  it('passes the program arguments each DP problem takes', () => {
+    expect(dpProgramArgs('fibonacci', { n: 6 })).toEqual([6]);
+    expect(dpProgramArgs('coinChange', { coins: [1, 3], amount: 4 })).toEqual([
+      [1, 3],
+      4,
+    ]);
+    expect(dpProgramArgs('lcs', { a: 'AB', b: 'BA' })).toEqual(['AB', 'BA']);
+  });
+
+  describe('coinChange', () => {
+    const input = { coins: [2, 3], amount: 4 };
+
+    it('draws ∞ cells and accepts the fewest coins', () => {
+      const events = [
+        write(0, [0, null, null, null, null]),
+        write(1, [0, null, null, null, null]),
+        read(0, [0, null, null, null, null]),
+        write(2, [0, null, 1, null, null]),
+      ];
+      const { steps, solved } = buildDpProgramSteps(
+        events,
+        'coinChange',
+        input,
+        2
+      );
+      expect(solved).toBe(true);
+      // A traced ∞ (null) shows as ∞; unwritten cells stay blank.
+      expect(steps[2].matrix.cells[0]).toEqual(['0', '∞', '', '', '']);
+      expect(steps[4].matrix.cellStates[0].slice(0, 3)).toEqual([
+        'dependency',
+        'default',
+        'updated',
+      ]);
+      const last = steps.at(-1);
+      expect(last.matrix.cellStates[0][4]).toBe('path');
+      expect(last.graphArtifacts.badges.at(-1).text).toBe('dp[4] = 2');
+    });
+
+    it('expects -1 when the amount cannot be made', () => {
+      const impossible = { coins: [2], amount: 3 };
+      expect(buildDpProgramSteps([], 'coinChange', impossible, -1).solved).toBe(
+        true
+      );
+      const wrong = buildDpProgramSteps([], 'coinChange', impossible, null);
+      expect(wrong.solved).toBe(false);
+      expect(wrong.got).toBe('None');
+      expect(wrong.expected).toBe('-1');
+    });
+
+    it('fails a wrong count', () => {
+      const { solved, got, expected } = buildDpProgramSteps(
+        [],
+        'coinChange',
+        input,
+        4
+      );
+      expect([solved, got, expected]).toEqual([false, '4', '2']);
+    });
+  });
+
+  describe('lcs', () => {
+    const input = { a: 'ABCBDAB', b: 'BDCABA' };
+    const cellWrite = (i, j, value) => ({
+      kind: 'write',
+      i,
+      j,
+      value,
+      blockId: `w${i}${j}`,
+    });
+    const cellRead = (i, j, value) => ({
+      kind: 'read',
+      i,
+      j,
+      value,
+      blockId: `r${i}${j}`,
+    });
+
+    it('draws dp[i][j] reads and writes on the 2D table', () => {
+      const { steps } = buildDpProgramSteps(
+        [cellRead(0, 0, 0), cellWrite(1, 1, 0), cellRead(9, 9, 1)],
+        'lcs',
+        input,
+        'BCBA'
+      );
+      // Start, read, write, verdict: the out-of-table read is skipped.
+      expect(steps).toHaveLength(4);
+      expect(steps[0].matrix.cornerLabel).toBe('a \\ b');
+      expect(steps[2].matrix.cellStates[0][0]).toBe('dependency');
+      expect(steps[2].matrix.cellStates[1][1]).toBe('updated');
+      expect(steps[2].matrix.cells[1][1]).toBe('0');
+      expect(stepText(steps[1].description)).toContain('dp[0][0]');
+      // dp[0][0] was never written, but the read shows its 0.
+      expect(steps[1].matrix.cells[0][0]).toBe('0');
+    });
+
+    it('ends a right answer on the full table it was judged against', () => {
+      const last = buildDpProgramSteps([], 'lcs', input, 'BDAB').steps.at(-1);
+      expect(last.matrix.cells[0].every(cell => cell === '0')).toBe(true);
+      expect(last.matrix.cells[7][6]).toBe('4');
+      const wrong = buildDpProgramSteps([], 'lcs', input, 'X').steps.at(-1);
+      expect(wrong.matrix.cells[7][6]).toBe('');
+    });
+
+    it('accepts any longest common subsequence', () => {
+      for (const answer of ['BCBA', 'BDAB', 'BCAB']) {
+        const { solved, steps } = buildDpProgramSteps([], 'lcs', input, answer);
+        expect(solved).toBe(true);
+        expect(steps.at(-1).matrix.cellStates[7][6]).toBe('path');
+        expect(steps.at(-1).graphArtifacts.badges.at(-1).text).toBe(
+          `LCS = "${answer}" (length 4)`
+        );
+      }
+    });
+
+    it('fails a string that is too short or not a common subsequence', () => {
+      for (const answer of ['BCB', 'ABCD', 'AAAA', 4]) {
+        const { solved, expected } = buildDpProgramSteps(
+          [],
+          'lcs',
+          input,
+          answer
+        );
+        expect(solved).toBe(false);
+        expect(expected).toBe('"BCBA"');
+      }
+      expect(
+        buildDpProgramSteps([], 'lcs', { a: 'ABC', b: 'DEF' }, '').solved
+      ).toBe(true);
+    });
   });
 });

@@ -24,6 +24,8 @@ import { PATHFINDING_STARTERS } from './starters/pathfinding.js';
 import { TREE_STARTERS } from './starters/tree.js';
 import { GRAPH_STARTERS } from './starters/graph.js';
 import { DYNAMIC_PROGRAMMING_STARTERS } from './starters/dynamicProgramming.js';
+import { createDynamicProgrammingInput } from '../algorithms/dynamicProgramming/index.js';
+import { DP_SIZES } from '../constants/index.js';
 import {
   buildProgramSteps,
   buildSearchProgramSteps,
@@ -32,6 +34,7 @@ import {
   buildGraphProgramSteps,
   buildMatrixProgramSteps,
   buildDpProgramSteps,
+  dpProgramArgs,
   treeToDict,
   graphToArgs,
 } from './programSteps.js';
@@ -154,9 +157,31 @@ function starterCases() {
     }
   }
 
-  for (const key of Object.keys(DYNAMIC_PROGRAMMING_STARTERS)) {
-    for (const n of [0, 1, 12]) cases.push({ key, n, judge: 'dp' });
+  for (const n of [0, 1, 12]) {
+    cases.push({ key: 'fibonacci', input: { n }, judge: 'dp' });
   }
+  for (const preset of Object.values(DP_SIZES)) {
+    for (let k = 0; k < 4; k += 1) {
+      cases.push({
+        key: 'coinChange',
+        input: createDynamicProgrammingInput('coinChange', preset, rng),
+        judge: 'dp',
+      });
+      cases.push({
+        key: 'lcs',
+        input: createDynamicProgrammingInput('lcs', preset, rng),
+        judge: 'dp',
+      });
+    }
+  }
+  // Edge cases: no way to make the amount, no shared letter, an empty string.
+  cases.push(
+    { key: 'coinChange', input: { coins: [2], amount: 3 }, judge: 'dp' },
+    { key: 'coinChange', input: { coins: [5], amount: 0 }, judge: 'dp' },
+    { key: 'lcs', input: { a: 'ABC', b: 'DEF' }, judge: 'dp' },
+    { key: 'lcs', input: { a: '', b: 'ABC' }, judge: 'dp' },
+    { key: 'lcs', input: { a: 'ABCBDAB', b: 'BDCABA' }, judge: 'dp' }
+  );
   return cases;
 }
 
@@ -171,7 +196,7 @@ function argsFor(testCase) {
     case 'graph':
       return graphToArgs(testCase.graph, testCase.key);
     case 'dp':
-      return [testCase.n];
+      return dpProgramArgs(testCase.key, testCase.input);
     default:
       return [[...testCase.array]];
   }
@@ -217,8 +242,9 @@ function judge(testCase, program, result) {
     case 'dp':
       return buildDpProgramSteps(
         result.events,
-        testCase.n,
-        result.finalArray,
+        key,
+        testCase.input,
+        result.finalArray ?? result.result ?? result.text ?? null,
         fn
       ).solved;
     default:
@@ -278,8 +304,8 @@ describe.skipIf(!hasPython3)('Blocks tracer under python3', () => {
       .filter(Boolean);
 
     expect(failures).toEqual([]);
-    // All 46 algorithms (more cases: one per graph scenario).
-    expect(new Set(cases.map(c => c.key)).size).toBe(46);
+    // All 48 algorithms (more cases: one per graph scenario).
+    expect(new Set(cases.map(c => c.key)).size).toBe(48);
   });
 
   it('reports runaway loops, recursion and the event cap', () => {
@@ -370,7 +396,13 @@ describe.skipIf(!hasPython3)('Blocks tracer under python3', () => {
     ]);
     expect(array.events[0]).toMatchObject({ kind: 'read', i: 1 });
     expect(array.events[1]).toMatchObject({ kind: 'swap', i: 0, j: 1 });
-    expect(matrix.events[0]).toMatchObject({ kind: 'read', i: 0, j: 2 });
+    // A read carries the value it returned (m[0][-1] is 2).
+    expect(matrix.events[0]).toMatchObject({
+      kind: 'read',
+      i: 0,
+      j: 2,
+      value: 2,
+    });
     expect(matrix.events[1]).toMatchObject({ kind: 'write', i: 2, j: 1 });
     expect(minusInf.errorKind).toBe('runtime');
     expect(scalar).toMatchObject({ returnedNone: false, noReturn: false });

@@ -576,3 +576,33 @@ def inorder_traversal(root):
     });
   });
 });
+
+describe('dp programs', () => {
+  const generate = key =>
+    generateProgram(load(getBlocksStarter(key).workspace));
+
+  it('fills Coin Change with [∞] * n and traces dp[i]', () => {
+    const program = generate('coinChange');
+    expect(program.kind).toBe('dp');
+    expect(program.functionName).toBe('coin_change');
+    expect(program.displayCode).toContain("dp = [float('inf')] * (amount + 1)");
+    expect(program.displayCode).toContain('return -1');
+    expect(program.execCode).toMatch(/__bf\.set\(dp, 0, 0, '[^']+'\)/);
+    expect(program.execCode).toMatch(/__bf\.get\(dp, a - c, '[^']+'\)/);
+  });
+
+  it('builds the LCS table with max and traces dp[i][j]', () => {
+    const program = generate('lcs');
+    expect(program.functionName).toBe('longest_common_subsequence');
+    expect(program.displayCode).toContain('dp.append([0] * (n + 1))');
+    expect(program.displayCode).toContain(
+      'dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])'
+    );
+    expect(program.displayCode).toContain("result = ''");
+    expect(program.displayCode).toContain('result = a[i - 1] + result');
+    expect(program.execCode).toMatch(/__bf\.cell_set\(dp, i, j, /);
+    expect(program.execCode).toMatch(/__bf\.cell_get\(dp, i - 1, j, '[^']+'\)/);
+    // The strings themselves are not traced.
+    expect(program.execCode).not.toMatch(/__bf\.get\(a,/);
+  });
+});

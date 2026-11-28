@@ -45,7 +45,7 @@ class _BF:
         if len(self.events) >= self.max_events:
             raise BFLimit()
         # Record the position Python resolved (arr[-1] is the last element).
-        self.events.append({"kind": kind, "i": _bf_index(arr, i), "j": _bf_index(arr, j), "array": list(arr), "blockId": block_id})
+        self.events.append({"kind": kind, "i": _bf_index(arr, i), "j": _bf_index(arr, j), "array": _bf_json(list(arr)), "blockId": block_id})
 
     def _compare(self, arr, i, j, block_id, result):
         self._record("compare", arr, i, j, block_id)
@@ -199,7 +199,7 @@ class _BF:
 
     def cell_get(self, m, i, j, block_id):
         value = m[i][j]
-        self._record_matrix("read", _bf_index(m, i), _bf_index(m[i], j), None, block_id)
+        self._record_matrix("read", _bf_index(m, i), _bf_index(m[i], j), value, block_id)
         return value
 
     def cell_set(self, m, i, j, value, block_id):
@@ -247,6 +247,8 @@ def __bf_run(code, fn_name, args_json, kind, max_events, max_ticks):
             # A path's (row, col) tuples serialize as [row, col] lists.
             "finalArray": _bf_json(returned) if isinstance(returned, list) else None,
             "result": returned if is_index else None,
+            # A DP program may return a string (the LCS).
+            "text": returned if isinstance(returned, str) else None,
             "noReturn": no_return,
             "returnedNone": returned_none,
         }

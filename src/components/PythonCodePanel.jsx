@@ -40,6 +40,7 @@ import {
   buildGraphProgramSteps,
   buildMatrixProgramSteps,
   buildDpProgramSteps,
+  dpProgramArgs,
   graphToArgs,
 } from '../blocks/programSteps';
 import {
@@ -139,7 +140,8 @@ function isSameRunInput(run, current) {
     case 'graph':
       return run.graph === current.graph;
     case 'dp':
-      return run.dp?.n === current.dp?.n;
+      // dpContext is memoized: a new input is a new object.
+      return run.dp === current.dp;
     default: {
       const now = current.array ?? [];
       return (
@@ -179,7 +181,7 @@ function isInOtherDialog(event, panel) {
  *   (`generateTreeForTraversal()` output)
  * @param {object|null} [props.currentGraph] - Graph a block graph program runs
  *   on (the graph or graph-search hook's `graphContext`)
- * @param {{ n: number }|null} [props.currentDp] - Input a block DP program runs on
+ * @param {object|null} [props.currentDp] - Input a block DP program runs on (the DP hook's `dpContext`)
  * @param {string|null} [props.activeBlockId] - Block behind the playing step
  * @param {(steps: object[]) => void} [props.onProgramSteps] - Play a block program's steps
  * @param {(width: string|null) => void} [props.onDockChange] - Docked drawer width, or null
@@ -569,13 +571,14 @@ function PythonCodePanel({
     if (kind === 'path' && !currentGrid?.start) return;
     if (kind === 'tree' && currentTree?.rootId == null) return;
     if (kind === 'graph' && !currentGraph?.nodes?.length) return;
-    if (kind === 'dp' && currentDp?.n == null) return;
+    if (kind === 'dp' && !currentDp) return;
     const array = [...(currentArray ?? [])];
     const target = kind === 'search' ? currentTarget : null;
     runInputRef.current = {
       visit: blocksVisitRef.current,
       kind,
       functionName: program.functionName,
+      algorithm,
       array,
       target,
       // A snapshot: compared cell by cell when the result arrives.
@@ -595,7 +598,7 @@ function PythonCodePanel({
     }
     if (kind === 'tree') args = [treeToDict(currentTree)];
     if (kind === 'graph') args = graphToArgs(currentGraph, algorithm);
-    if (kind === 'dp') args = [currentDp.n];
+    if (kind === 'dp') args = dpProgramArgs(algorithm, currentDp);
     setBlocksRun(null);
     runVisualization(program.execCode, args, {
       functionName: program.functionName,
@@ -695,8 +698,10 @@ function PythonCodePanel({
     } else if (run.kind === 'dp') {
       built = buildDpProgramSteps(
         events,
-        run.dp.n,
-        vizResult.finalArray,
+        run.algorithm,
+        run.dp,
+        // A list (Fibonacci), a number (Coin Change) or a string (LCS).
+        vizResult.finalArray ?? vizResult.result ?? vizResult.text ?? null,
         run.functionName
       );
     } else if (run.kind === 'tree') {

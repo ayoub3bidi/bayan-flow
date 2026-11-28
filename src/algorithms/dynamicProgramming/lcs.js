@@ -86,6 +86,38 @@ export function createLcsInput(preset, rng = Math.random) {
 }
 
 /**
+ * One LCS table step: the strings on the axes, `values` as cell text ('' = not
+ * filled yet). Also drawn by Blocks programs.
+ * @param {{ a: string, b: string, values: string[][], cellStates: string[][],
+ *   description: object, result?: string|null }} args
+ */
+export function makeLcsStep({
+  a,
+  b,
+  values,
+  cellStates,
+  description,
+  result = null,
+}) {
+  const badges = [
+    { id: 'a', text: `a = "${a}"` },
+    { id: 'b', text: `b = "${b}"` },
+  ];
+  if (result != null) badges.push({ id: 'result', text: result });
+  return {
+    matrix: {
+      rowLabels: ['ε', ...a],
+      columnLabels: ['ε', ...b],
+      cornerLabel: 'a \\ b',
+      cells: values.map(row => [...row]),
+      cellStates,
+    },
+    description,
+    graphArtifacts: { badges },
+  };
+}
+
+/**
  * Bottom-up LCS: each cell reads its diagonal on a match, or its top and left
  * neighbours otherwise; then a backtrack from (m, n) spells the subsequence.
  * @param {{ a: string, b: string }} input
@@ -99,24 +131,8 @@ export function lcs({ a, b }) {
   const blank = () =>
     Array.from({ length: m + 1 }, () => Array(n + 1).fill('default'));
   const steps = [];
-  const push = (cellStates, description, result = null) => {
-    const badges = [
-      { id: 'a', text: `a = "${a}"` },
-      { id: 'b', text: `b = "${b}"` },
-    ];
-    if (result != null) badges.push({ id: 'result', text: result });
-    steps.push({
-      matrix: {
-        rowLabels: ['ε', ...a],
-        columnLabels: ['ε', ...b],
-        cornerLabel: 'a \\ b',
-        cells: values.map(row => [...row]),
-        cellStates,
-      },
-      description,
-      graphArtifacts: { badges },
-    });
-  };
+  const push = (cellStates, description, result = null) =>
+    steps.push(makeLcsStep({ a, b, values, cellStates, description, result }));
 
   push(blank(), getAlgorithmDescription(ALGORITHM_STEPS.LCS_START, { a, b }));
 

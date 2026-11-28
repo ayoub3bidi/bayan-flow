@@ -3,21 +3,34 @@
  * Licensed under Elastic License 2.0 OR Commercial
  * See LICENSE for details.
  *
- * Dynamic programming starters: the table is a list named `dp`, whose reads
- * and writes show in the DP table.
+ * Dynamic programming starters: the table is named `dp`. Reads and writes of
+ * `dp[i]` (a list) or `dp[i][j]` (the cell blocks) show in the DP table.
  */
 
 import {
+  and,
+  append,
   at,
+  cellGet,
+  cellSet,
+  cmp,
+  fill,
+  forEach,
   forRange,
   ifThen,
+  infinity,
+  list,
+  listLen,
   listSet,
+  max,
+  num,
   op,
   program,
   ret,
   set,
+  text,
+  whileLoop,
   zeros,
-  cmp,
 } from './builders.js';
 
 const fibonacci = program({
@@ -39,6 +52,98 @@ const fibonacci = program({
   ],
 });
 
+const coinChange = program({
+  variables: ['coins', 'amount', 'dp', 'a', 'c'],
+  kind: 'dp',
+  signature: 'coin_change(coins, amount)',
+  main: [
+    set('dp', fill(infinity(), op('amount', '+', 1))),
+    listSet('dp', 0, 0),
+    forRange('a', 1, op('amount', '+', 1), [
+      forEach('c', 'coins', [
+        ifThen(
+          and(
+            cmp('c', '<=', 'a'),
+            cmp(op(at('dp', op('a', '-', 'c')), '+', 1), '<', at('dp', 'a'))
+          ),
+          [listSet('dp', 'a', op(at('dp', op('a', '-', 'c')), '+', 1))]
+        ),
+      ]),
+    ]),
+    ifThen(cmp(at('dp', 'amount'), '==', infinity()), [ret(num(-1))]),
+    ret(at('dp', 'amount')),
+  ],
+});
+
+// a[i - 1] and b[j - 1]: the letters behind table row i and column j.
+const letterA = () => at('a', op('i', '-', 1));
+const letterB = () => at('b', op('j', '-', 1));
+
+const lcs = program({
+  variables: ['a', 'b', 'm', 'n', 'dp', 'i', 'j', 'result'],
+  kind: 'dp',
+  signature: 'longest_common_subsequence(a, b)',
+  main: [
+    set('m', listLen('a')),
+    set('n', listLen('b')),
+    set('dp', list()),
+    forRange('i', 0, op('m', '+', 1), [append('dp', zeros(op('n', '+', 1)))]),
+    forRange('i', 1, op('m', '+', 1), [
+      forRange('j', 1, op('n', '+', 1), [
+        ifThen(
+          cmp(letterA(), '==', letterB()),
+          [
+            cellSet(
+              'dp',
+              'i',
+              'j',
+              op(cellGet('dp', op('i', '-', 1), op('j', '-', 1)), '+', 1)
+            ),
+          ],
+          [
+            cellSet(
+              'dp',
+              'i',
+              'j',
+              max(
+                cellGet('dp', op('i', '-', 1), 'j'),
+                cellGet('dp', 'i', op('j', '-', 1))
+              )
+            ),
+          ]
+        ),
+      ]),
+    ]),
+    set('result', text('')),
+    set('i', 'm'),
+    set('j', 'n'),
+    whileLoop(and(cmp('i', '>', 0), cmp('j', '>', 0)), [
+      ifThen(
+        cmp(letterA(), '==', letterB()),
+        [
+          set('result', op(letterA(), '+', 'result')),
+          set('i', op('i', '-', 1)),
+          set('j', op('j', '-', 1)),
+        ],
+        [
+          ifThen(
+            cmp(
+              cellGet('dp', op('i', '-', 1), 'j'),
+              '>=',
+              cellGet('dp', 'i', op('j', '-', 1))
+            ),
+            [set('i', op('i', '-', 1))],
+            [set('j', op('j', '-', 1))]
+          ),
+        ]
+      ),
+    ]),
+    ret('result'),
+  ],
+});
+
 export const DYNAMIC_PROGRAMMING_STARTERS = {
   fibonacci,
+  coinChange,
+  lcs,
 };

@@ -69,12 +69,20 @@ class BayanPythonGenerator extends PythonGenerator {
       const [a, b] = indexes(block, generator);
       return [`min(${a}, ${b})`, Order.FUNCTION_CALL];
     };
+    this.forBlock[BLOCK_TYPES.MAX] = (block, generator) => {
+      const [a, b] = indexes(block, generator);
+      return [`max(${a}, ${b})`, Order.FUNCTION_CALL];
+    };
     this.forBlock[BLOCK_TYPES.SQRT] = (block, generator) => [
       `int(${generator.valueToCode(block, 'A', Order.EXPONENTIATION) || '0'} ** 0.5)`,
       Order.FUNCTION_CALL,
     ];
     this.forBlock[BLOCK_TYPES.ZEROS] = (block, generator) => [
       `[0] * ${generator.valueToCode(block, 'SIZE', Order.MULTIPLICATIVE) || '0'}`,
+      Order.MULTIPLICATIVE,
+    ];
+    this.forBlock[BLOCK_TYPES.FILL] = (block, generator) => [
+      `[${generator.valueToCode(block, 'VALUE', Order.NONE) || 'None'}] * ${generator.valueToCode(block, 'SIZE', Order.MULTIPLICATIVE) || '0'}`,
       Order.MULTIPLICATIVE,
     ];
     this.forBlock[BLOCK_TYPES.BUCKETS] = (block, generator) => [
