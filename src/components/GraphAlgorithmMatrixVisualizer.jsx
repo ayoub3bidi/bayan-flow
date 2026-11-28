@@ -8,37 +8,14 @@ import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import ComplexityPanel from './ComplexityPanel';
+import AutoHidingLegend from './AutoHidingLegend';
 import { getGraphMatrixLayout } from '../utils/graphMatrixLayout.js';
+import { getMatrixCellStyle } from '../utils/matrixCellStyles.js';
 
 const INTERACTIVE_MATRIX_VIEWPORT = Object.freeze({
   width: 960,
   height: 520,
 });
-
-function getMatrixCellStyle(state) {
-  if (state === 'current') {
-    return {
-      fill: '#fed7aa',
-      textColor: '#9a3412',
-    };
-  }
-  if (state === 'updated') {
-    return {
-      fill: '#bbf7d0',
-      textColor: '#166534',
-    };
-  }
-  if (state === 'considering') {
-    return {
-      fill: '#bfdbfe',
-      textColor: '#1d4ed8',
-    };
-  }
-  return {
-    fill: 'var(--color-bg)',
-    textColor: 'var(--color-text-primary)',
-  };
-}
 
 function GraphAlgorithmMatrixVisualizer({
   matrix = null,
@@ -47,6 +24,9 @@ function GraphAlgorithmMatrixVisualizer({
   isComplete,
   algorithm,
   complexityDataset = 'graphAlgorithm',
+  cornerLabel,
+  ariaLabel,
+  legendItems = null,
 }) {
   const { t } = useTranslation();
   const [showComplexityPanel, setShowComplexityPanel] = useState(false);
@@ -105,6 +85,15 @@ function GraphAlgorithmMatrixVisualizer({
 
   return (
     <div className="w-full h-full rounded-xl shadow-2xl overflow-hidden relative bg-surface flex flex-col px-3 pb-24 pt-4 sm:px-5 sm:pb-28 sm:pt-6">
+      {legendItems ? (
+        <AutoHidingLegend
+          legendItems={legendItems.map(item => ({
+            ...item,
+            color: getMatrixCellStyle(item.state).fill,
+          }))}
+          isComplete={isComplete}
+        />
+      ) : null}
       <div className="mb-3 flex min-h-14 shrink-0 flex-wrap content-start justify-center gap-2 sm:mb-4 sm:min-h-16">
         {badgeItems.length > 0 &&
           badgeItems.map(badge => (
@@ -121,6 +110,7 @@ function GraphAlgorithmMatrixVisualizer({
           <div
             data-testid="graph-matrix-frame"
             data-density={layout.density}
+            dir="ltr"
             className="flex-1 min-h-0 w-full overflow-hidden rounded-xl border border-[var(--color-border-strong)] bg-surface-elevated px-2 py-3 sm:px-4 sm:py-5"
           >
             <svg
@@ -128,7 +118,7 @@ function GraphAlgorithmMatrixVisualizer({
               preserveAspectRatio="xMidYMid meet"
               className="h-full w-full"
               role="img"
-              aria-label={t('visualization.graphMatrix')}
+              aria-label={ariaLabel ?? t('visualization.graphMatrix')}
             >
               <text
                 x={layout.startX + layout.labelColumnWidth / 2}
@@ -138,7 +128,7 @@ function GraphAlgorithmMatrixVisualizer({
                 fontWeight="700"
                 textAnchor="middle"
               >
-                {t('visualization.matrixCorner')}
+                {cornerLabel ?? t('visualization.matrixCorner')}
               </text>
               {columnLabels.map((label, columnIndex) => (
                 <text

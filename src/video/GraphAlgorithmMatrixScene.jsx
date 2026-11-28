@@ -13,6 +13,7 @@ function GraphAlgorithmMatrixSceneInner({
   steps,
   framesPerStep,
   exportTheme = 'dark',
+  cornerLabel = 'i \\ j',
 }) {
   const frame = useCurrentFrame();
   const vTheme = getVideoExportTheme(exportTheme);
@@ -32,7 +33,7 @@ function GraphAlgorithmMatrixSceneInner({
   const cells = matrix.cells ?? [];
   const cellStates = matrix.cellStates ?? [];
   const prevCellStates = prevStep?.matrix?.cellStates ?? cellStates;
-  const columnCount = Math.max(1, columnLabels.length);
+  const columnCount = Math.max(1, columnLabels.length, cells[0]?.length ?? 0);
   const rowCount = Math.max(1, cells.length);
   const layout = getGraphMatrixLayout({
     rowCount,
@@ -56,6 +57,8 @@ function GraphAlgorithmMatrixSceneInner({
     if (state === 'current') return '#fdba74';
     if (state === 'updated') return '#86efac';
     if (state === 'considering') return '#93c5fd';
+    if (state === 'dependency') return '#d8b4fe';
+    if (state === 'path') return '#fcd34d';
     return vTheme.complexity.chartBg;
   };
 
@@ -123,7 +126,7 @@ function GraphAlgorithmMatrixSceneInner({
           fontWeight="700"
           textAnchor="middle"
         >
-          i \ j
+          {cornerLabel}
         </text>
         {columnLabels.map((label, columnIndex) => (
           <text
