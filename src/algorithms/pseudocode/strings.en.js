@@ -734,4 +734,31 @@ Uses only O(1) extra space; restores original tree links after the walk.`,
   IF dp[amount] = ∞:
     RETURN -1
   RETURN dp[amount]`,
+
+  lcs: `FUNCTION LongestCommonSubsequence(a, b):
+  m ← length of string a
+  n ← length of string b
+  dp ← (m + 1) × (n + 1) table filled with 0
+
+  FOR i FROM 1 TO m:
+    FOR j FROM 1 TO n:
+      IF a[i] = b[j]:
+        dp[i][j] ← dp[i - 1][j - 1] + 1
+      ELSE:
+        dp[i][j] ← max(dp[i - 1][j], dp[i][j - 1])
+
+  result ← empty string
+  i ← m
+  j ← n
+  WHILE i > 0 AND j > 0:
+    IF a[i] = b[j]:
+      prepend a[i] to result
+      i ← i - 1
+      j ← j - 1
+    ELSE IF dp[i - 1][j] ≥ dp[i][j - 1]:
+      i ← i - 1
+    ELSE:
+      j ← j - 1
+
+  RETURN result`,
 };

@@ -306,11 +306,13 @@
       "kosarajuAlgorithm": "Starting Kosaraju's strongly connected components algorithm",
       "floydWarshallAlgorithm": "Starting Floyd-Warshall all-pairs shortest paths",
       "fibonacci": "Starting Fibonacci tabulation",
-      "coinChange": "Starting coin change (minimum coins)"
+      "coinChange": "Starting coin change (minimum coins)",
+      "lcs": "Starting longest common subsequence"
     },
     "dynamicProgramming": {
       "fibonacci": "Fibonacci (Tabulation)",
-      "coinChange": "Coin Change (Minimum Coins)"
+      "coinChange": "Coin Change (Minimum Coins)",
+      "lcs": "Longest Common Subsequence"
     }
   },
   "complexity": {
@@ -360,7 +362,8 @@
     "kosarajuAlgorithm": "O(V + E)",
     "floydWarshallAlgorithm": "O(V³)",
     "fibonacci": "O(n)",
-    "coinChange": "O(n · amount)"
+    "coinChange": "O(n · amount)",
+    "lcs": "O(mn)"
   },
   "gridSizes": {
     "small": "Small (15×15)",
@@ -1105,6 +1108,18 @@
         "facts_1": "For coin systems like 1, 5, 10 and 25 cents, the greedy rule happens to be optimal.",
         "facts_2": "O(n · amount) is pseudo-polynomial: it grows with the value of the amount, not with the number of digits needed to write it.",
         "facts_3": "Replacing min with a sum turns the same table into the count of ways to make the amount."
+      },
+      "lcs": {
+        "history": "The longest common subsequence problem was solved with a table independently by several researchers around 1970. Needleman and Wunsch used the idea to align protein sequences in 1970, and Robert Wagner and Michael Fischer published the general string-to-string correction method in 1974, with LCS as a special case. In 1975 Dan Hirschberg showed how to find the subsequence itself in only linear space.",
+        "intuition": "Compare the last letters of the two prefixes. If they match, that letter ends a longest common subsequence, so the answer is the diagonal cell + 1. If not, one of the two letters is left out, so take the better of dropping a's letter (the cell above) or b's letter (the cell to the left). Walking back from the bottom-right corner along those choices spells the subsequence.",
+        "realWorldUses_0": "Diff tools such as Unix diff and git compare files line by line with LCS-style algorithms",
+        "realWorldUses_1": "Bioinformatics compares DNA and protein sequences to measure how related they are",
+        "realWorldUses_2": "Plagiarism and near-duplicate detection score how much two texts share",
+        "realWorldUses_3": "Version control merges use common subsequences to line up changes from two branches",
+        "facts_0": "A subsequence keeps the order of letters but may skip some: \"ACE\" is a subsequence of \"ABCDE\", but not a substring.",
+        "facts_1": "The LCS is not always unique: \"ABCBDAB\" and \"BDCABA\" have several common subsequences of length 4, such as \"BCBA\" and \"BDAB\".",
+        "facts_2": "Hirschberg's 1975 method finds the subsequence in O(min(m, n)) space by splitting the problem in half.",
+        "facts_3": "Edit distance uses the same two-string table with different costs: insert, delete and replace."
       }
     }
   },
@@ -1496,6 +1511,14 @@
     "coinChangeUnreachable": "No coin fits or every option is ∞, so dp[{{a}}] = ∞: amount {{a}} cannot be made.",
     "coinChangeDone": "Done: amount {{amount}} needs at least {{value}} coins. Each cell tried every coin once, so the work is O(n · amount).",
     "coinChangeImpossible": "Done: dp[{{amount}}] = ∞, so amount {{amount}} cannot be made from these coins.",
+    "lcsStart": "LCS: find the longest sequence of letters that appears, in order, in both a = \"{{a}}\" and b = \"{{b}}\".",
+    "lcsBase": "Base case: row 0 and column 0 are 0, since an empty prefix shares nothing with anything.",
+    "lcsReadMatch": "a[{{i}}] = b[{{j}}] = '{{letter}}': the letters match, so read the diagonal cell dp[{{i}} − 1][{{j}} − 1] = {{value}}.",
+    "lcsReadSkip": "'{{x}}' ≠ '{{y}}': drop one letter. Read the cell above, {{up}}, and the cell to the left, {{left}}.",
+    "lcsWrite": "dp[{{i}}][{{j}}] = {{formula}} = {{value}}.",
+    "lcsBacktrackMatch": "Backtrack at ({{i}}, {{j}}): the letters match, so '{{letter}}' is in the LCS. Move diagonally.",
+    "lcsBacktrackMove": "Backtrack at ({{i}}, {{j}}): no match, so follow the larger neighbor {{direction}}.",
+    "lcsDone": "Done: LCS = \"{{value}}\", length {{length}}. Every cell was filled once, so the work is O(mn).",
     "blocksDpRead": "Reading dp[{{index}}] = {{value}}",
     "blocksDpWrite": "Writing {{value}} into dp[{{index}}]"
   },
@@ -1560,7 +1583,7 @@
       "dynamicProgramming": {
         "title": "Dynamic Programming",
         "description": "Watch a DP table fill cell by cell and see which earlier cells each new value is built from.",
-        "algorithms": "Fibonacci, Coin Change"
+        "algorithms": "Fibonacci, Coin Change, Longest Common Subsequence"
       }
     },
     "features": {
@@ -1697,7 +1720,8 @@
     "minimumSpanningTree": "Minimum spanning tree",
     "stronglyConnectedComponents": "Strongly connected components",
     "allPairsShortestPath": "All-pairs shortest path",
-    "oneDimensionalDp": "1D tables"
+    "oneDimensionalDp": "1D tables",
+    "twoDimensionalDp": "2D tables"
   },
   "roadmap": {
     "hero": {
@@ -1780,7 +1804,8 @@
     "topologicalSort": "Orders build steps and course prerequisites, making dependency resolution clear.",
     "zigzagLevelOrderTraversal": "The spiral variant that keeps BFS guarantees, often seen in LeetCode problems.",
     "fibonacci": "The first dynamic programming problem: turn a recurrence into a table that is filled once, left to right.",
-    "coinChange": "Fewest coins for an amount: each cell picks the best of several earlier cells, one per coin."
+    "coinChange": "Fewest coins for an amount: each cell picks the best of several earlier cells, one per coin.",
+    "lcs": "Two strings on the axes of a 2D table, filled cell by cell, then walked back from the corner to spell the shared letters."
   },
   "algorithmTips": {
     "aStar": "A go-to answer for pathfinding interview questions. Mention it to show you know more than BFS.",
@@ -1829,7 +1854,8 @@
     "topologicalSort": "Course scheduling and dependency problems are common interview questions.",
     "zigzagLevelOrderTraversal": "The spiral variant is a LeetCode favorite that tests BFS with direction control.",
     "fibonacci": "Fibonacci. Interviewers expect you to go from O(2^n) recursion to an O(n) table, then to two variables.",
-    "coinChange": "Coin Change. Show why greedy fails (coins 1, 3, 4 and amount 6), then write the O(n · amount) table."
+    "coinChange": "Coin Change. Show why greedy fails (coins 1, 3, 4 and amount 6), then write the O(n · amount) table.",
+    "lcs": "LCS. Draw the 2D table, explain the match and mismatch cases, then backtrack from the corner to recover the string."
   },
   "a11y": {
     "loadingPage": "Loading page",

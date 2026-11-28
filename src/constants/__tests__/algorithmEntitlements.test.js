@@ -19,18 +19,19 @@ describe('algorithmEntitlements', () => {
   });
 
   describe('ANONYMOUS_TIER_ALGORITHMS', () => {
-    it('should have exactly 19 algorithms across 6 categories', () => {
+    it('should have exactly 20 algorithms across 6 categories', () => {
       const totalCount = Object.values(ANONYMOUS_TIER_ALGORITHMS).reduce(
         (sum, set) => sum + set.size,
         0
       );
-      expect(totalCount).toBe(19);
+      expect(totalCount).toBe(20);
       expect(Object.keys(ANONYMOUS_TIER_ALGORITHMS)).toHaveLength(6);
     });
 
-    it('should open Fibonacci as the dynamic programming starter', () => {
+    it('should open Fibonacci and LCS as the dynamic programming starters', () => {
       expect([...ANONYMOUS_TIER_ALGORITHMS.dynamicProgramming]).toEqual([
         'fibonacci',
+        'lcs',
       ]);
     });
 

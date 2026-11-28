@@ -33,7 +33,10 @@ const PATHFINDING = Object.values(PATHFINDING_ALGORITHMS);
 const TREE = Object.values(TREE_TRAVERSAL_ALGORITHMS);
 const GRAPH = [...NODE_LINK_SEARCHES, ...Object.values(GRAPH_ALGORITHMS)];
 // DP problems whose Blocks program is still to come (their tab shows "coming soon").
-const BLOCKS_PENDING = new Set([DYNAMIC_PROGRAMMING_ALGORITHMS.COIN_CHANGE]);
+const BLOCKS_PENDING = new Set([
+  DYNAMIC_PROGRAMMING_ALGORITHMS.COIN_CHANGE,
+  DYNAMIC_PROGRAMMING_ALGORITHMS.LCS,
+]);
 const DP = Object.values(DYNAMIC_PROGRAMMING_ALGORITHMS).filter(
   key => !BLOCKS_PENDING.has(key)
 );

@@ -245,6 +245,14 @@ export const ALGORITHM_STEPS = {
   COIN_CHANGE_UNREACHABLE: 'coinChangeUnreachable',
   COIN_CHANGE_DONE: 'coinChangeDone',
   COIN_CHANGE_IMPOSSIBLE: 'coinChangeImpossible',
+  LCS_START: 'lcsStart',
+  LCS_BASE: 'lcsBase',
+  LCS_READ_MATCH: 'lcsReadMatch',
+  LCS_READ_SKIP: 'lcsReadSkip',
+  LCS_WRITE: 'lcsWrite',
+  LCS_BACKTRACK_MATCH: 'lcsBacktrackMatch',
+  LCS_BACKTRACK_MOVE: 'lcsBacktrackMove',
+  LCS_DONE: 'lcsDone',
 
   // Pathfinding
   EXPLORING: 'exploring',

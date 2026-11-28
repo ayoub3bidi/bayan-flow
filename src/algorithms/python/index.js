@@ -51,6 +51,7 @@ import kosarajuAlgorithmPython from './kosaraju_algorithm.py?raw';
 import floydWarshallAlgorithmPython from './floyd_warshall_algorithm.py?raw';
 import fibonacciPython from './fibonacci.py?raw';
 import coinChangePython from './coin_change.py?raw';
+import lcsPython from './lcs.py?raw';
 
 export const pythonAlgorithms = {
   bubbleSort: bubbleSortPython,
@@ -100,6 +101,7 @@ export const pythonAlgorithms = {
   floydWarshallAlgorithm: floydWarshallAlgorithmPython,
   fibonacci: fibonacciPython,
   coinChange: coinChangePython,
+  lcs: lcsPython,
 };
 
 export const algorithmDisplayNames = {
@@ -150,6 +152,7 @@ export const algorithmDisplayNames = {
   floydWarshallAlgorithm: 'Floyd-Warshall Algorithm',
   fibonacci: 'Fibonacci (Tabulation)',
   coinChange: 'Coin Change (Minimum Coins)',
+  lcs: 'Longest Common Subsequence',
 };
 
 export function getPythonCode(algorithmName) {

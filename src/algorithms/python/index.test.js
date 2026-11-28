@@ -505,6 +505,7 @@ describe('Python Algorithms Index', () => {
         ...GRAPH_ALGORITHM_KEYS,
         'fibonacci',
         'coinChange',
+        'lcs',
       ];
 
       supportedAlgorithms.forEach(algorithm => {

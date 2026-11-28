@@ -126,7 +126,7 @@ function GraphAlgorithmMatrixSceneInner({
           fontWeight="700"
           textAnchor="middle"
         >
-          {cornerLabel}
+          {matrix.cornerLabel ?? cornerLabel}
         </text>
         {columnLabels.map((label, columnIndex) => (
           <text

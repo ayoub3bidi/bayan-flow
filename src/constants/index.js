@@ -94,6 +94,7 @@ export const GRAPH_ALGORITHMS = {
 export const DYNAMIC_PROGRAMMING_ALGORITHMS = {
   FIBONACCI: 'fibonacci',
   COIN_CHANGE: 'coinChange',
+  LCS: 'lcs',
 };
 
 export const ANIMATION_SPEEDS = {
@@ -865,6 +866,23 @@ export const DYNAMIC_PROGRAMMING_COMPLEXITY = {
       'A classic interview problem (minimum coins for an amount)',
     ],
   },
+  lcs: {
+    name: 'Longest Common Subsequence',
+    timeComplexity: {
+      best: 'O(mn)',
+      average: 'O(mn)',
+      worst: 'O(mn)',
+    },
+    spaceComplexity: 'O(mn)',
+    description:
+      'Bottom-up LCS fills an (m + 1) × (n + 1) table: on a matching letter a cell is its diagonal neighbour + 1, otherwise the larger of its top and left neighbours. Every cell is filled once in O(1), and a walk back from the corner spells the subsequence in O(m + n).',
+    useCases: [
+      'Line-by-line file comparison (diff tools)',
+      'Comparing DNA and protein sequences',
+      'Plagiarism and near-duplicate detection',
+      'A classic two-string interview problem',
+    ],
+  },
 };
 
 export const COMPLEXITY_FUNCTIONS = {
@@ -890,6 +908,7 @@ export const COMPLEXITY_FUNCTIONS = {
   'O(d)': n => Math.log2(n), // Approximation: d is depth, often log(n) in balanced trees/grids
   'O(n + k)': n => n + Math.log2(n) * 10, // Approximation: n + k where k ≈ log(n) * 10
   'O(n · amount)': n => n * n, // Approximation: n coins × an amount that grows with the input
+  'O(mn)': n => n * n, // Approximation: two strings of length n
 };
 
 export const DEFAULT_ARRAY_SIZE = 20;

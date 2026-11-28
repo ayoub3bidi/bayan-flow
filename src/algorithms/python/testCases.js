@@ -692,6 +692,39 @@ const COIN_CHANGE_TEST_CASES = [
   },
 ];
 
+const LCS_TEST_CASES = [
+  {
+    id: 'lcs-classic',
+    name: 'Classic: "ABCBDAB" and "BDCABA"',
+    input: '("ABCBDAB", "BDCABA")',
+    expected: "'BCBA'",
+  },
+  {
+    id: 'lcs-disjoint',
+    name: 'No shared letter: "ABC" and "DEF"',
+    input: '("ABC", "DEF")',
+    expected: "''",
+  },
+  {
+    id: 'lcs-empty',
+    name: 'Empty first string',
+    input: '("", "ABC")',
+    expected: "''",
+  },
+  {
+    id: 'lcs-identical',
+    name: 'Identical strings',
+    input: '("ABCD", "ABCD")',
+    expected: "'ABCD'",
+  },
+  {
+    id: 'lcs-gaps',
+    name: 'Letters with gaps: "AGGTAB" and "GXTXAYB"',
+    input: '("AGGTAB", "GXTXAYB")',
+    expected: "'GTAB'",
+  },
+];
+
 const FIBONACCI_TEST_CASES = [
   {
     id: 'fib-zero',
@@ -974,6 +1007,10 @@ export const algorithmTestCases = {
   coinChange: {
     functionName: 'coin_change',
     testCases: COIN_CHANGE_TEST_CASES,
+  },
+  lcs: {
+    functionName: 'longest_common_subsequence',
+    testCases: LCS_TEST_CASES,
   },
   levelOrderTraversal: {
     functionName: 'level_order_traversal',

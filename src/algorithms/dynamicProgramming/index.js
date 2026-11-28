@@ -11,22 +11,26 @@ import {
   coinChangePure,
   createCoinChangeInput,
 } from './coinChange.js';
+import { lcs, lcsPure, createLcsInput } from './lcs.js';
 
-export { fibonacci, fibonacciPure, coinChange, coinChangePure };
+export { fibonacci, fibonacciPure, coinChange, coinChangePure, lcs, lcsPure };
 
 export const dynamicProgrammingAlgorithms = {
   fibonacci,
   coinChange,
+  lcs,
 };
 
 export const pureDynamicProgrammingAlgorithms = {
   fibonacci: fibonacciPure,
   coinChange: coinChangePure,
+  lcs: lcsPure,
 };
 
 const INPUT_BUILDERS = {
   fibonacci: preset => ({ n: FIBONACCI_N_BY_SIZE[preset] }),
   coinChange: createCoinChangeInput,
+  lcs: createLcsInput,
 };
 
 /** Algorithms whose input is fixed per preset ("Generate New Input" would change nothing). */

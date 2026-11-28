@@ -46,4 +46,14 @@ describe('useDynamicProgrammingVisualization', () => {
     expect(result.current.dpContext.amount).toBe(8);
     expect(result.current.matrix.columnLabels).toHaveLength(9);
   });
+
+  it('builds a 2D table for LCS sized by the preset', () => {
+    const { result } = renderHook(() =>
+      useDynamicProgrammingVisualization('lcs', 1000, 'manual', 'small')
+    );
+    expect(result.current.dpContext.a).toHaveLength(4);
+    expect(result.current.dpContext.b).toHaveLength(5);
+    expect(result.current.matrix.cells).toHaveLength(5);
+    expect(result.current.matrix.columnLabels).toHaveLength(6);
+  });
 });

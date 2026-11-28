@@ -147,6 +147,18 @@ describe('ControlPanel', () => {
       <ControlPanel
         {...getBaseProps({
           algorithmType: ALGORITHM_TYPES.DYNAMIC_PROGRAMMING,
+          algorithmKey: 'lcs',
+        })}
+      />
+    );
+    expect(
+      screen.getByRole('button', { name: refreshLabel() })
+    ).toBeInTheDocument();
+
+    rerender(
+      <ControlPanel
+        {...getBaseProps({
+          algorithmType: ALGORITHM_TYPES.DYNAMIC_PROGRAMMING,
           algorithmKey: 'fibonacci',
         })}
       />

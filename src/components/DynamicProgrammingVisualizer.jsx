@@ -24,9 +24,14 @@ function DynamicProgrammingVisualizer({ matrix, ...props }) {
     <GraphAlgorithmMatrixVisualizer
       {...props}
       matrix={wrap ? wrapTableRow(matrix) : matrix}
-      viewport={wrap ? NARROW_VIEWPORT : undefined}
+      // 2D tables (LCS) on phones: the default landscape viewBox shrinks the text to ~5px.
+      viewport={
+        wrap || (isNarrow && matrix?.cells?.length > 1)
+          ? NARROW_VIEWPORT
+          : undefined
+      }
       complexityDataset="dynamicProgramming"
-      cornerLabel={wrap ? '' : 'i'}
+      cornerLabel={wrap ? '' : (matrix?.cornerLabel ?? 'i')}
       ariaLabel={t('visualization.dpTable')}
       legendItems={LEGEND_STATES.map(state => ({
         state,

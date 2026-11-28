@@ -306,11 +306,13 @@
       "floydWarshallAlgorithm": "Démarrage du plus court chemin tous couples de Floyd-Warshall",
       "idaStar": "Recherche IDA*",
       "fibonacci": "Démarrage de la tabulation de Fibonacci",
-      "coinChange": "Démarrage du rendu de monnaie (nombre minimal de pièces)"
+      "coinChange": "Démarrage du rendu de monnaie (nombre minimal de pièces)",
+      "lcs": "Démarrage de la plus longue sous-séquence commune"
     },
     "dynamicProgramming": {
       "fibonacci": "Fibonacci (tabulation)",
-      "coinChange": "Rendu de monnaie (pièces minimales)"
+      "coinChange": "Rendu de monnaie (pièces minimales)",
+      "lcs": "Plus longue sous-séquence commune"
     }
   },
   "complexity": {
@@ -360,7 +362,8 @@
     "kosarajuAlgorithm": "O(V + E)",
     "floydWarshallAlgorithm": "O(V³)",
     "fibonacci": "O(n)",
-    "coinChange": "O(n · amount)"
+    "coinChange": "O(n · amount)",
+    "lcs": "O(mn)"
   },
   "gridSizes": {
     "small": "Petit (15×15)",
@@ -1105,6 +1108,18 @@
         "facts_1": "Pour des systèmes comme 1, 2, 5, 10, 20 et 50 centimes, la règle gloutonne se trouve être optimale.",
         "facts_2": "O(n · amount) est pseudo-polynomial : il croît avec la valeur du montant, pas avec le nombre de chiffres nécessaires pour l’écrire.",
         "facts_3": "Remplacer le minimum par une somme transforme la même table en nombre de façons de former le montant."
+      },
+      "lcs": {
+        "history": "Le problème de la plus longue sous-séquence commune a été résolu par une table par plusieurs chercheurs, indépendamment, vers 1970. Needleman et Wunsch ont utilisé l’idée pour aligner des séquences de protéines en 1970, puis Robert Wagner et Michael Fischer ont publié en 1974 la méthode générale de correction d’une chaîne en une autre, dont la LCS est un cas particulier. En 1975, Dan Hirschberg a montré comment retrouver la sous-séquence avec un espace seulement linéaire.",
+        "intuition": "Comparez les dernières lettres des deux préfixes. Si elles sont égales, cette lettre termine une plus longue sous-séquence commune : la réponse est la case diagonale + 1. Sinon, l’une des deux lettres est écartée : on prend le meilleur entre retirer la lettre de a (case du dessus) et retirer celle de b (case de gauche). En remontant depuis le coin inférieur droit selon ces choix, on lit la sous-séquence.",
+        "realWorldUses_0": "Les outils de diff comme diff sous Unix et git comparent les fichiers ligne par ligne avec des algorithmes de type LCS",
+        "realWorldUses_1": "La bio-informatique compare des séquences d’ADN et de protéines pour mesurer leur parenté",
+        "realWorldUses_2": "La détection de plagiat et de quasi-doublons mesure ce que deux textes ont en commun",
+        "realWorldUses_3": "Les fusions en gestion de versions alignent les changements de deux branches grâce aux sous-séquences communes",
+        "facts_0": "Une sous-séquence garde l’ordre des lettres mais peut en sauter : « ACE » est une sous-séquence de « ABCDE », mais pas une sous-chaîne.",
+        "facts_1": "La LCS n’est pas toujours unique : « ABCBDAB » et « BDCABA » ont plusieurs sous-séquences communes de longueur 4, comme « BCBA » et « BDAB ».",
+        "facts_2": "La méthode de Hirschberg (1975) trouve la sous-séquence en espace O(min(m, n)) en coupant le problème en deux.",
+        "facts_3": "La distance d’édition utilise la même table à deux chaînes avec d’autres coûts : insertion, suppression et remplacement."
       }
     }
   },
@@ -1497,6 +1512,14 @@
     "coinChangeUnreachable": "Aucune pièce ne convient ou toutes les options valent ∞, donc dp[{{a}}] = ∞ : le montant {{a}} est impossible.",
     "coinChangeDone": "Terminé : le montant {{amount}} demande au moins {{value}} pièces. Chaque case a essayé chaque pièce une fois, le travail est donc en O(n · amount).",
     "coinChangeImpossible": "Terminé : dp[{{amount}}] = ∞, le montant {{amount}} ne peut pas être formé avec ces pièces.",
+    "lcsStart": "LCS : trouver la plus longue suite de lettres présente, dans l’ordre, dans a = « {{a}} » et b = « {{b}} ».",
+    "lcsBase": "Cas de base : la ligne 0 et la colonne 0 valent 0, un préfixe vide n’a rien en commun.",
+    "lcsReadMatch": "a[{{i}}] = b[{{j}}] = '{{letter}}' : les lettres sont égales, lire la case diagonale dp[{{i}} − 1][{{j}} − 1] = {{value}}.",
+    "lcsReadSkip": "'{{x}}' ≠ '{{y}}' : on écarte une lettre. Lire la case du dessus, {{up}}, et celle de gauche, {{left}}.",
+    "lcsWrite": "dp[{{i}}][{{j}}] = {{formula}} = {{value}}.",
+    "lcsBacktrackMatch": "Remontée en ({{i}}, {{j}}) : les lettres sont égales, '{{letter}}' fait partie de la LCS. Déplacement en diagonale.",
+    "lcsBacktrackMove": "Remontée en ({{i}}, {{j}}) : pas d’égalité, suivre le plus grand voisin {{direction}}.",
+    "lcsDone": "Terminé : LCS = « {{value}} », longueur {{length}}. Chaque case a été remplie une fois, le travail est donc en O(mn).",
     "blocksDpRead": "Lecture de dp[{{index}}] = {{value}}",
     "blocksDpWrite": "Écriture de {{value}} dans dp[{{index}}]"
   },
@@ -1561,7 +1584,7 @@
       "dynamicProgramming": {
         "title": "Programmation dynamique",
         "description": "Regardez une table de programmation dynamique se remplir case par case et voyez de quelles cases précédentes chaque nouvelle valeur est construite.",
-        "algorithms": "Fibonacci, rendu de monnaie"
+        "algorithms": "Fibonacci, rendu de monnaie, plus longue sous-séquence commune"
       }
     },
     "features": {
@@ -1698,7 +1721,8 @@
     "minimumSpanningTree": "Arbre couvrant minimal",
     "stronglyConnectedComponents": "Composantes fortement connexes",
     "allPairsShortestPath": "Plus court chemin tous couples",
-    "oneDimensionalDp": "Tables à une dimension"
+    "oneDimensionalDp": "Tables à une dimension",
+    "twoDimensionalDp": "Tables à deux dimensions"
   },
   "roadmap": {
     "hero": {
@@ -1853,7 +1877,8 @@
     "topologicalSort": "Ordonne les étapes de build et les prérequis de cours, rendant la résolution des dépendances claire.",
     "zigzagLevelOrderTraversal": "La variante en spirale qui conserve les garanties du BFS, souvent vue dans les problèmes LeetCode.",
     "fibonacci": "Le premier problème de programmation dynamique : transformer une récurrence en une table remplie une seule fois, de gauche à droite.",
-    "coinChange": "Le moins de pièces pour un montant : chaque case prend la meilleure de plusieurs cases précédentes, une par pièce."
+    "coinChange": "Le moins de pièces pour un montant : chaque case prend la meilleure de plusieurs cases précédentes, une par pièce.",
+    "lcs": "Deux chaînes sur les axes d’une table 2D, remplie case par case, puis parcourue depuis le coin pour lire les lettres communes."
   },
   "algorithmTips": {
     "aStar": "La réponse à donner pour les questions de recherche de chemin en entretien. La citer montre que vous connaissez plus que le BFS.",
@@ -1902,7 +1927,8 @@
     "topologicalSort": "Les problèmes de planification de cours et de dépendances sont des questions d'entretien courantes.",
     "zigzagLevelOrderTraversal": "La variante en spirale est un favori de LeetCode qui teste le BFS avec gestion de direction.",
     "fibonacci": "Fibonacci. On attend de vous que vous passiez d’une récursion en O(2^n) à une table en O(n), puis à deux variables.",
-    "coinChange": "Rendu de monnaie. Montrez pourquoi l’algorithme glouton échoue (pièces 1, 3, 4 et montant 6), puis écrivez la table en O(n · amount)."
+    "coinChange": "Rendu de monnaie. Montrez pourquoi l’algorithme glouton échoue (pièces 1, 3, 4 et montant 6), puis écrivez la table en O(n · amount).",
+    "lcs": "LCS. Dessinez la table 2D, expliquez les cas égal et différent, puis remontez depuis le coin pour retrouver la chaîne."
   },
   "a11y": {
     "loadingPage": "Chargement de la page",

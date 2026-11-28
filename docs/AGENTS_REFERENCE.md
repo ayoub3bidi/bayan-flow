@@ -382,11 +382,11 @@ Migrations: `20260710140000_pro_waitlist.sql`, `20260710150000_pro_waitlist_attr
 ### Dynamic Programming Contract
 
 - Algorithms live in `src/algorithms/dynamicProgramming/` (steps fn + `*Pure`); `createDynamicProgrammingInput(key, size)` maps the size preset to the algorithm's input.
-- `sizeBinding: 'dp'` with `dpSize` in `VisualizerApp`: named presets `DP_SIZES` (`small` / `medium` / `large`, default `medium`), rendered as labelled buttons (`sizeControl.optionLabelPrefix`). Each algorithm maps presets to its readable limit (Fibonacci n = 6 / 9 / 12).
+- `sizeBinding: 'dp'` with `dpSize` in `VisualizerApp`: named presets `DP_SIZES` (`small` / `medium` / `large`, default `medium`), rendered as labelled buttons (`sizeControl.optionLabelPrefix`). Each algorithm maps presets to its readable limit (Fibonacci n = 6 / 9 / 12; Coin Change amount 8 / 14 / 20; LCS strings 4×5 / 6×6 / 8×8 over `ABCD`).
 - Step shape: `{ matrix: { rowLabels, columnLabels, cells, cellStates }, description, graphArtifacts: { badges } }`, the same `matrix` shape as Floyd-Warshall. Cell states: `default`, `current` (cell being written), `dependency` (cells it reads), `updated` (just written), `path` (answer / backtrack).
-- Interactive: `DynamicProgrammingVisualizer` → `GraphAlgorithmMatrixVisualizer` (corner `i`, legend). Export: `GraphAlgorithmMatrixScene` with `cornerLabel="i"`. The table frame is `dir="ltr"` in Arabic.
+- Interactive: `DynamicProgrammingVisualizer` → `GraphAlgorithmMatrixVisualizer` (corner `matrix.cornerLabel ?? 'i'`, legend). Export: `GraphAlgorithmMatrixScene` (prefers `matrix.cornerLabel` over its `cornerLabel` prop). 2D tables (LCS) put the strings on the axes with `cornerLabel: 'a \\ b'` and backtrack with `path` cells; backtrack steps carry no `updated` cell so they play `matrixConsider`. The table frame is `dir="ltr"` in Arabic.
 - Sound: `dependency` / `current` → `matrixConsider`, `updated` → `matrixUpdate`, final `path` step → `complete` (no new WAVs).
-- `hasDataRefresh: false` while every DP input is fixed per preset.
+- `hasDataRefresh` is a function of the key: false only for `FIXED_INPUT_DP_ALGORITHMS` (Fibonacci); Coin Change and LCS draw a new random input.
 
 ### Pathfinding Contract
 

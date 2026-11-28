@@ -95,6 +95,7 @@ const constantsMockValue = {
   DYNAMIC_PROGRAMMING_ALGORITHMS: {
     FIBONACCI: 'fibonacci',
     COIN_CHANGE: 'coinChange',
+    LCS: 'lcs',
   },
   DP_SIZES: { SMALL: 'small', MEDIUM: 'medium', LARGE: 'large' },
   DEFAULT_DP_SIZE: 'medium',
@@ -234,6 +235,11 @@ const constantsMockValue = {
         worst: 'O(n · amount)',
       },
       spaceComplexity: 'O(amount)',
+    },
+    lcs: {
+      name: 'Longest Common Subsequence',
+      timeComplexity: { best: 'O(mn)', average: 'O(mn)', worst: 'O(mn)' },
+      spaceComplexity: 'O(mn)',
     },
   },
   COMPLEXITY_FUNCTIONS: {},
