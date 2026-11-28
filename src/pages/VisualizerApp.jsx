@@ -607,7 +607,7 @@ function App() {
     ) {
       searchingVisualization.regenerateGraphStructure();
     } else if (algorithmType === ALGORITHM_TYPES.DYNAMIC_PROGRAMMING) {
-      dynamicProgrammingVisualization.reloadSteps();
+      dynamicProgrammingVisualization.regenerateInput();
     } else if (cfg.sizeBinding === 'array') {
       const raw = cfg.generateData(arraySize);
       setArray(
@@ -906,6 +906,7 @@ function App() {
     totalSteps: visualization.totalSteps,
     onGenerateInput: handleGenerateInput,
     algorithmType,
+    algorithmKey: activeAlgorithmKey,
     sortOrder,
     onSortOrderChange: setSortOrder,
     arrayView,

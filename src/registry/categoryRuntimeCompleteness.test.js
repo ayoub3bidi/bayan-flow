@@ -43,7 +43,9 @@ describe('CATEGORY_CONFIG runtime completeness', () => {
         expect(config.groupDefs.length).toBeGreaterThan(0);
         expect(typeof config.i18nTabKey).toBe('string');
         expect(config.i18nTabKey.length).toBeGreaterThan(0);
-        expect(typeof config.features?.hasDataRefresh).toBe('boolean');
+        expect(['boolean', 'function']).toContain(
+          typeof config.features?.hasDataRefresh
+        );
       });
 
       it('has a valid sizeControl descriptor', () => {

@@ -32,4 +32,18 @@ describe('useDynamicProgrammingVisualization', () => {
     rerender({ size: 'large' });
     expect(result.current.totalSteps).toBe(26);
   });
+
+  it('draws a new Coin Change input on regenerateInput', () => {
+    const { result } = renderHook(() =>
+      useDynamicProgrammingVisualization('coinChange', 1000, 'manual', 'small')
+    );
+    expect(result.current.dpContext.amount).toBe(8);
+    expect(result.current.matrix.columnLabels).toHaveLength(9);
+
+    const first = result.current.dpContext;
+    act(() => result.current.regenerateInput());
+    expect(result.current.dpContext).not.toBe(first);
+    expect(result.current.dpContext.amount).toBe(8);
+    expect(result.current.matrix.columnLabels).toHaveLength(9);
+  });
 });

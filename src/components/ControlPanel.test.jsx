@@ -130,6 +130,32 @@ describe('ControlPanel', () => {
     ).toBeInTheDocument();
   });
 
+  it('shows data refresh only for DP algorithms with a random input', () => {
+    const { rerender } = renderWithI18n(
+      <ControlPanel
+        {...getBaseProps({
+          algorithmType: ALGORITHM_TYPES.DYNAMIC_PROGRAMMING,
+          algorithmKey: 'coinChange',
+        })}
+      />
+    );
+    expect(
+      screen.getByRole('button', { name: refreshLabel() })
+    ).toBeInTheDocument();
+
+    rerender(
+      <ControlPanel
+        {...getBaseProps({
+          algorithmType: ALGORITHM_TYPES.DYNAMIC_PROGRAMMING,
+          algorithmKey: 'fibonacci',
+        })}
+      />
+    );
+    expect(
+      screen.queryByRole('button', { name: refreshLabel() })
+    ).not.toBeInTheDocument();
+  });
+
   it('disables shuffle when isPlaying', () => {
     renderWithI18n(
       <ControlPanel

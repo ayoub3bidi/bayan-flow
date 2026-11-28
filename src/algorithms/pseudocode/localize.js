@@ -45,6 +45,11 @@ const FR_PAIRS = [
   ],
   ['length of sortedArray', 'longueur de sortedArray'],
   ['array of size n + 1', 'tableau de taille n + 1'],
+  [
+    'array of size amount + 1 filled with ∞',
+    'tableau de taille amount + 1 rempli de ∞',
+  ],
+  ['each coin c in coins', 'chaque pièce c de coins'],
   ['length of array', 'longueur du tableau'],
   [
     'FOR each neighbor of current that is inside grid and walkable and not visited',
@@ -614,6 +619,11 @@ const AR_PAIRS = [
   ['matrix filled with ∞', 'مصفوفة معبأة بـ ∞'],
   ['matrix filled with null', 'مصفوفة معبأة بـ null'],
   ['array of size n + 1', 'مصفوفة بحجم n + 1'],
+  [
+    'array of size amount + 1 filled with ∞',
+    'مصفوفة بحجم amount + 1 معبأة بـ ∞',
+  ],
+  ['each coin c in coins', 'كل قطعة c في coins'],
   ['each vertex i', 'كل رأس i'],
   ['each directed edge (u, v, w)', 'كل حافة موجهة (u, v, w)'],
   ['each intermediate vertex k', 'كل رأس وسيط k'],

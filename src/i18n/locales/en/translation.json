@@ -305,10 +305,12 @@
       "tarjanAlgorithm": "Starting Tarjan's strongly connected components algorithm",
       "kosarajuAlgorithm": "Starting Kosaraju's strongly connected components algorithm",
       "floydWarshallAlgorithm": "Starting Floyd-Warshall all-pairs shortest paths",
-      "fibonacci": "Starting Fibonacci tabulation"
+      "fibonacci": "Starting Fibonacci tabulation",
+      "coinChange": "Starting coin change (minimum coins)"
     },
     "dynamicProgramming": {
-      "fibonacci": "Fibonacci (Tabulation)"
+      "fibonacci": "Fibonacci (Tabulation)",
+      "coinChange": "Coin Change (Minimum Coins)"
     }
   },
   "complexity": {
@@ -357,7 +359,8 @@
     "tarjanAlgorithm": "O(V + E)",
     "kosarajuAlgorithm": "O(V + E)",
     "floydWarshallAlgorithm": "O(V³)",
-    "fibonacci": "O(n)"
+    "fibonacci": "O(n)",
+    "coinChange": "O(n · amount)"
   },
   "gridSizes": {
     "small": "Small (15×15)",
@@ -1090,6 +1093,18 @@
         "facts_1": "Only the last two cells are ever read, so the table can shrink to two variables and O(1) space.",
         "facts_2": "F(n) grows like φⁿ/√5, where φ ≈ 1.618 is the golden ratio.",
         "facts_3": "Matrix exponentiation or fast doubling computes F(n) with only O(log n) arithmetic operations."
+      },
+      "coinChange": {
+        "history": "Making change is a special case of the unbounded knapsack problem, where each coin can be used any number of times. Richard Bellman, who introduced dynamic programming in the 1950s and published the book Dynamic Programming in 1957, gave the method that solves it with a table: the answer for an amount is built from the answers for smaller amounts.",
+        "intuition": "If the last coin used for amount a is c, the rest is an optimal way to make a − c. So dp[a] is 1 plus the smallest dp[a − c] over all coins that fit. Fill the table from 0 upward and every value you need is already there.",
+        "realWorldUses_0": "Cash registers and vending machines giving change with as few coins as possible",
+        "realWorldUses_1": "Checking whether a currency system is \"canonical\", meaning greedy change is always optimal",
+        "realWorldUses_2": "Allocating resources that come in fixed unit sizes, such as packaging or batch sizes",
+        "realWorldUses_3": "A classic interview problem for moving from greedy thinking to dynamic programming",
+        "facts_0": "Greedy fails for coins {1, 3, 4} and amount 6: it picks 4 + 1 + 1 (three coins), while 3 + 3 uses two.",
+        "facts_1": "For coin systems like 1, 5, 10 and 25 cents, the greedy rule happens to be optimal.",
+        "facts_2": "O(n · amount) is pseudo-polynomial: it grows with the value of the amount, not with the number of digits needed to write it.",
+        "facts_3": "Replacing min with a sum turns the same table into the count of ways to make the amount."
       }
     }
   },
@@ -1474,6 +1489,13 @@
     "fibonacciRead": "To fill F({{i}}), read the two cells it depends on: F({{a}}) = {{va}} and F({{b}}) = {{vb}}.",
     "fibonacciWrite": "F({{i}}) = F({{a}}) + F({{b}}) = {{va}} + {{vb}} = {{value}}.",
     "fibonacciDone": "Done: F({{n}}) = {{value}}. Each cell was computed exactly once, so the work is O(n).",
+    "coinChangeStart": "Coin change: find the fewest coins from {{coins}} that sum to every amount from 0 to {{amount}}.",
+    "coinChangeBase": "Base case: dp[0] = 0, since no coins make the amount 0.",
+    "coinChangeRead": "To fill dp[{{a}}], read dp[{{a}} − c] for every coin c that fits: {{options}}.",
+    "coinChangeWrite": "dp[{{a}}] = dp[{{from}}] + 1 = {{value}} (last coin: {{coin}}).",
+    "coinChangeUnreachable": "No coin fits or every option is ∞, so dp[{{a}}] = ∞: amount {{a}} cannot be made.",
+    "coinChangeDone": "Done: amount {{amount}} needs at least {{value}} coins. Each cell tried every coin once, so the work is O(n · amount).",
+    "coinChangeImpossible": "Done: dp[{{amount}}] = ∞, so amount {{amount}} cannot be made from these coins.",
     "blocksDpRead": "Reading dp[{{index}}] = {{value}}",
     "blocksDpWrite": "Writing {{value}} into dp[{{index}}]"
   },
@@ -1538,7 +1560,7 @@
       "dynamicProgramming": {
         "title": "Dynamic Programming",
         "description": "Watch a DP table fill cell by cell and see which earlier cells each new value is built from.",
-        "algorithms": "Fibonacci"
+        "algorithms": "Fibonacci, Coin Change"
       }
     },
     "features": {
@@ -1757,7 +1779,8 @@
     "timSort": "Python and Java's built-in sort, the standard for real-world data with ordered runs.",
     "topologicalSort": "Orders build steps and course prerequisites, making dependency resolution clear.",
     "zigzagLevelOrderTraversal": "The spiral variant that keeps BFS guarantees, often seen in LeetCode problems.",
-    "fibonacci": "The first dynamic programming problem: turn a recurrence into a table that is filled once, left to right."
+    "fibonacci": "The first dynamic programming problem: turn a recurrence into a table that is filled once, left to right.",
+    "coinChange": "Fewest coins for an amount: each cell picks the best of several earlier cells, one per coin."
   },
   "algorithmTips": {
     "aStar": "A go-to answer for pathfinding interview questions. Mention it to show you know more than BFS.",
@@ -1805,7 +1828,8 @@
     "timSort": "The sort behind Python and Java. Mention it to show you know what powers real codebases.",
     "topologicalSort": "Course scheduling and dependency problems are common interview questions.",
     "zigzagLevelOrderTraversal": "The spiral variant is a LeetCode favorite that tests BFS with direction control.",
-    "fibonacci": "Fibonacci. Interviewers expect you to go from O(2^n) recursion to an O(n) table, then to two variables."
+    "fibonacci": "Fibonacci. Interviewers expect you to go from O(2^n) recursion to an O(n) table, then to two variables.",
+    "coinChange": "Coin Change. Show why greedy fails (coins 1, 3, 4 and amount 6), then write the O(n · amount) table."
   },
   "a11y": {
     "loadingPage": "Loading page",

@@ -659,6 +659,39 @@ const KOSARAJU_ALGORITHM_TEST_CASES = [
   },
 ];
 
+const COIN_CHANGE_TEST_CASES = [
+  {
+    id: 'coin-greedy-fails',
+    name: 'Greedy fails: coins [1, 3, 4], amount 6',
+    input: '([1, 3, 4], 6)',
+    expected: '2',
+  },
+  {
+    id: 'coin-classic',
+    name: 'Coins [1, 2, 5], amount 11',
+    input: '([1, 2, 5], 11)',
+    expected: '3',
+  },
+  {
+    id: 'coin-impossible',
+    name: 'Impossible: coins [2], amount 3',
+    input: '([2], 3)',
+    expected: '-1',
+  },
+  {
+    id: 'coin-zero',
+    name: 'Amount 0 needs no coins',
+    input: '([5], 0)',
+    expected: '0',
+  },
+  {
+    id: 'coin-no-one',
+    name: 'No coin 1: coins [3, 7], amount 20',
+    input: '([3, 7], 20)',
+    expected: '4',
+  },
+];
+
 const FIBONACCI_TEST_CASES = [
   {
     id: 'fib-zero',
@@ -937,6 +970,10 @@ export const algorithmTestCases = {
   fibonacci: {
     functionName: 'fibonacci',
     testCases: FIBONACCI_TEST_CASES,
+  },
+  coinChange: {
+    functionName: 'coin_change',
+    testCases: COIN_CHANGE_TEST_CASES,
   },
   levelOrderTraversal: {
     functionName: 'level_order_traversal',

@@ -19,6 +19,7 @@ import { graphAlgorithms } from '../algorithms/graphAlgorithm';
 import {
   createDynamicProgrammingInput,
   dynamicProgrammingAlgorithms,
+  FIXED_INPUT_DP_ALGORITHMS,
 } from '../algorithms/dynamicProgramming';
 import {
   generateRandomArray,
@@ -57,7 +58,8 @@ import {
  *                       Pathfinding: empty grid template only; random start/end live in
  *                       usePathfindingVisualization.generateNewGrid / regenerateGrid.
  *   features          — per-category UI feature flags.
- *     hasDataRefresh  — whether the "shuffle / new data" button is shown in ControlPanel.
+ *     hasDataRefresh  — whether the "shuffle / new data" button is shown in ControlPanel
+ *                       (a boolean, or a function of the algorithm key).
  *   complexityDataset — 'sorting' | 'pathfinding': which static complexity map Remotion uses
  *                       (see complexityDatasetRegistry.js).
  *   sizeBinding       — 'array' | 'grid': which parent state SettingsPanel reads/writes
@@ -333,11 +335,10 @@ export const CATEGORY_CONFIG = {
     icon: Table,
     sizeBinding: 'dp',
     getAlgorithmFn: key => dynamicProgrammingAlgorithms[key],
-    generateData: (size = DEFAULT_DP_SIZE) =>
-      createDynamicProgrammingInput('fibonacci', size),
+    generateData: (size = DEFAULT_DP_SIZE, key = 'fibonacci') =>
+      createDynamicProgrammingInput(key, size),
     features: {
-      // Fibonacci's input is fixed per size preset; nothing to regenerate.
-      hasDataRefresh: false,
+      hasDataRefresh: key => !FIXED_INPUT_DP_ALGORITHMS.has(key),
     },
     complexityDataset: 'dynamicProgramming',
     sizeControl: {
@@ -346,11 +347,11 @@ export const CATEGORY_CONFIG = {
       optionLabelPrefix: 'settings.sizePresets',
       options: [DP_SIZES.SMALL, DP_SIZES.MEDIUM, DP_SIZES.LARGE],
     },
-    algorithmKeys: ['fibonacci'],
+    algorithmKeys: ['fibonacci', 'coinChange'],
     groupDefs: [
       {
         labelKey: 'algorithmGroups.oneDimensionalDp',
-        algorithms: ['fibonacci'],
+        algorithms: ['fibonacci', 'coinChange'],
       },
     ],
   },

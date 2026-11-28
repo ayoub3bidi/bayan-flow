@@ -92,7 +92,10 @@ const constantsMockValue = {
     'graphAlgorithm',
     'dynamicProgramming',
   ],
-  DYNAMIC_PROGRAMMING_ALGORITHMS: { FIBONACCI: 'fibonacci' },
+  DYNAMIC_PROGRAMMING_ALGORITHMS: {
+    FIBONACCI: 'fibonacci',
+    COIN_CHANGE: 'coinChange',
+  },
   DP_SIZES: { SMALL: 'small', MEDIUM: 'medium', LARGE: 'large' },
   DEFAULT_DP_SIZE: 'medium',
   SORT_ORDERS: {
@@ -222,6 +225,15 @@ const constantsMockValue = {
       name: 'Fibonacci (Tabulation)',
       timeComplexity: { best: 'O(n)', average: 'O(n)', worst: 'O(n)' },
       spaceComplexity: 'O(n)',
+    },
+    coinChange: {
+      name: 'Coin Change (Minimum Coins)',
+      timeComplexity: {
+        best: 'O(n · amount)',
+        average: 'O(n · amount)',
+        worst: 'O(n · amount)',
+      },
+      spaceComplexity: 'O(amount)',
     },
   },
   COMPLEXITY_FUNCTIONS: {},

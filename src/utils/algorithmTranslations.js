@@ -238,6 +238,13 @@ export const ALGORITHM_STEPS = {
   FIBONACCI_READ: 'fibonacciRead',
   FIBONACCI_WRITE: 'fibonacciWrite',
   FIBONACCI_DONE: 'fibonacciDone',
+  COIN_CHANGE_START: 'coinChangeStart',
+  COIN_CHANGE_BASE: 'coinChangeBase',
+  COIN_CHANGE_READ: 'coinChangeRead',
+  COIN_CHANGE_WRITE: 'coinChangeWrite',
+  COIN_CHANGE_UNREACHABLE: 'coinChangeUnreachable',
+  COIN_CHANGE_DONE: 'coinChangeDone',
+  COIN_CHANGE_IMPOSSIBLE: 'coinChangeImpossible',
 
   // Pathfinding
   EXPLORING: 'exploring',

@@ -93,6 +93,7 @@ export const GRAPH_ALGORITHMS = {
 
 export const DYNAMIC_PROGRAMMING_ALGORITHMS = {
   FIBONACCI: 'fibonacci',
+  COIN_CHANGE: 'coinChange',
 };
 
 export const ANIMATION_SPEEDS = {
@@ -847,6 +848,23 @@ export const DYNAMIC_PROGRAMMING_COMPLEXITY = {
       'Reducing the table to two variables for O(1) space',
     ],
   },
+  coinChange: {
+    name: 'Coin Change (Minimum Coins)',
+    timeComplexity: {
+      best: 'O(n · amount)',
+      average: 'O(n · amount)',
+      worst: 'O(n · amount)',
+    },
+    spaceComplexity: 'O(amount)',
+    description:
+      'Bottom-up coin change fills dp[0..amount]: dp[a] is one more than the smallest dp[a − c] over every coin c that fits. Each of the amount cells tries all n coins, so the work is O(n · amount), pseudo-polynomial in the amount.',
+    useCases: [
+      'Making change with the fewest coins or notes',
+      'Seeing where the greedy "largest coin first" rule fails',
+      'Unbounded knapsack-style problems with unlimited copies of each item',
+      'A classic interview problem (minimum coins for an amount)',
+    ],
+  },
 };
 
 export const COMPLEXITY_FUNCTIONS = {
@@ -871,6 +889,7 @@ export const COMPLEXITY_FUNCTIONS = {
   'O(nk)': n => n * Math.log10(n), // Approximation: k ≈ log10(n) for distinct numbers
   'O(d)': n => Math.log2(n), // Approximation: d is depth, often log(n) in balanced trees/grids
   'O(n + k)': n => n + Math.log2(n) * 10, // Approximation: n + k where k ≈ log(n) * 10
+  'O(n · amount)': n => n * n, // Approximation: n coins × an amount that grows with the input
 };
 
 export const DEFAULT_ARRAY_SIZE = 20;

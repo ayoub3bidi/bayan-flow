@@ -32,7 +32,11 @@ const NODE_LINK_SEARCHES = new Set([
 const PATHFINDING = Object.values(PATHFINDING_ALGORITHMS);
 const TREE = Object.values(TREE_TRAVERSAL_ALGORITHMS);
 const GRAPH = [...NODE_LINK_SEARCHES, ...Object.values(GRAPH_ALGORITHMS)];
-const DP = Object.values(DYNAMIC_PROGRAMMING_ALGORITHMS);
+// DP problems whose Blocks program is still to come (their tab shows "coming soon").
+const BLOCKS_PENDING = new Set([DYNAMIC_PROGRAMMING_ALGORITHMS.COIN_CHANGE]);
+const DP = Object.values(DYNAMIC_PROGRAMMING_ALGORITHMS).filter(
+  key => !BLOCKS_PENDING.has(key)
+);
 const SUPPORTED = [
   ...Object.values(SORTING_ALGORITHMS),
   ...Object.values(SEARCHING_ALGORITHMS).filter(
@@ -60,6 +64,7 @@ describe('blocks starters', () => {
   it('covers every algorithm, and nothing else', () => {
     expect(new Set(SUPPORTED).size).toBe(46);
     for (const key of SUPPORTED) expect(getBlocksStarter(key)).not.toBeNull();
+    for (const key of BLOCKS_PENDING) expect(getBlocksStarter(key)).toBeNull();
     expect(getBlocksStarter('futureAlgorithm')).toBeNull();
     expect(getBlocksStarter('constructor')).toBeNull();
     // bf_compare has no equality: a starter can't ask for one.

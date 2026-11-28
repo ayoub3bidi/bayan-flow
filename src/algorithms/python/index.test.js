@@ -504,6 +504,7 @@ describe('Python Algorithms Index', () => {
         'morrisTraversal',
         ...GRAPH_ALGORITHM_KEYS,
         'fibonacci',
+        'coinChange',
       ];
 
       supportedAlgorithms.forEach(algorithm => {

@@ -6,29 +6,46 @@
 
 import { DP_SIZES, DEFAULT_DP_SIZE } from '../../constants/index.js';
 import { FIBONACCI_N_BY_SIZE, fibonacci, fibonacciPure } from './fibonacci.js';
+import {
+  coinChange,
+  coinChangePure,
+  createCoinChangeInput,
+} from './coinChange.js';
 
-export { fibonacci, fibonacciPure };
+export { fibonacci, fibonacciPure, coinChange, coinChangePure };
 
 export const dynamicProgrammingAlgorithms = {
   fibonacci,
+  coinChange,
 };
 
 export const pureDynamicProgrammingAlgorithms = {
   fibonacci: fibonacciPure,
+  coinChange: coinChangePure,
 };
+
+const INPUT_BUILDERS = {
+  fibonacci: preset => ({ n: FIBONACCI_N_BY_SIZE[preset] }),
+  coinChange: createCoinChangeInput,
+};
+
+/** Algorithms whose input is fixed per preset ("Generate New Input" would change nothing). */
+export const FIXED_INPUT_DP_ALGORITHMS = new Set(['fibonacci']);
 
 /**
  * Builds an algorithm's input for a size preset.
- * shortcut: only Fibonacci exists, so the key is ignored; branch on it (with an rng) when Knapsack lands.
- * @param {string} _algorithmKey
+ * @param {string} algorithmKey
  * @param {string} [size]
+ * @param {() => number} [rng]
  */
 export function createDynamicProgrammingInput(
-  _algorithmKey,
-  size = DEFAULT_DP_SIZE
+  algorithmKey,
+  size = DEFAULT_DP_SIZE,
+  rng = Math.random
 ) {
   const preset = Object.values(DP_SIZES).includes(size)
     ? size
     : DEFAULT_DP_SIZE;
-  return { n: FIBONACCI_N_BY_SIZE[preset] };
+  const build = INPUT_BUILDERS[algorithmKey] ?? INPUT_BUILDERS.fibonacci;
+  return build(preset, rng);
 }

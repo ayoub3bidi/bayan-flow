@@ -721,4 +721,17 @@ Uses only O(1) extra space; restores original tree links after the walk.`,
     dp[i] ← dp[i - 1] + dp[i - 2]
 
   RETURN dp`,
+
+  coinChange: `FUNCTION CoinChange(coins, amount):
+  dp ← array of size amount + 1 filled with ∞
+  dp[0] ← 0
+
+  FOR a FROM 1 TO amount:
+    FOR each coin c in coins:
+      IF c ≤ a AND dp[a - c] + 1 < dp[a]:
+        dp[a] ← dp[a - c] + 1
+
+  IF dp[amount] = ∞:
+    RETURN -1
+  RETURN dp[amount]`,
 };

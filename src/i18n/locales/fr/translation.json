@@ -305,10 +305,12 @@
       "kosarajuAlgorithm": "Démarrage de l'algorithme des composantes fortement connexes de Kosaraju",
       "floydWarshallAlgorithm": "Démarrage du plus court chemin tous couples de Floyd-Warshall",
       "idaStar": "Recherche IDA*",
-      "fibonacci": "Démarrage de la tabulation de Fibonacci"
+      "fibonacci": "Démarrage de la tabulation de Fibonacci",
+      "coinChange": "Démarrage du rendu de monnaie (nombre minimal de pièces)"
     },
     "dynamicProgramming": {
-      "fibonacci": "Fibonacci (tabulation)"
+      "fibonacci": "Fibonacci (tabulation)",
+      "coinChange": "Rendu de monnaie (pièces minimales)"
     }
   },
   "complexity": {
@@ -357,7 +359,8 @@
     "tarjanAlgorithm": "O(V + E)",
     "kosarajuAlgorithm": "O(V + E)",
     "floydWarshallAlgorithm": "O(V³)",
-    "fibonacci": "O(n)"
+    "fibonacci": "O(n)",
+    "coinChange": "O(n · amount)"
   },
   "gridSizes": {
     "small": "Petit (15×15)",
@@ -1090,6 +1093,18 @@
         "facts_1": "Seules les deux dernières cases sont lues, la table peut donc se réduire à deux variables et un espace en O(1).",
         "facts_2": "F(n) croît comme φⁿ/√5, où φ ≈ 1,618 est le nombre d’or.",
         "facts_3": "L’exponentiation de matrice ou le « fast doubling » calcule F(n) avec seulement O(log n) opérations arithmétiques."
+      },
+      "coinChange": {
+        "history": "Le rendu de monnaie est un cas particulier du problème du sac à dos non borné, où chaque pièce peut servir autant de fois qu’on veut. Richard Bellman, qui a introduit la programmation dynamique dans les années 1950 et publié le livre Dynamic Programming en 1957, a donné la méthode qui le résout avec une table : la réponse pour un montant se construit à partir des réponses pour des montants plus petits.",
+        "intuition": "Si la dernière pièce utilisée pour le montant a est c, le reste est une façon optimale de former a − c. Donc dp[a] vaut 1 plus le plus petit dp[a − c] parmi les pièces qui conviennent. En remplissant la table à partir de 0, chaque valeur nécessaire est déjà calculée.",
+        "realWorldUses_0": "Caisses enregistreuses et distributeurs qui rendent la monnaie avec le moins de pièces possible",
+        "realWorldUses_1": "Vérifier si un système monétaire est « canonique », c’est-à-dire si le rendu glouton est toujours optimal",
+        "realWorldUses_2": "Répartir des ressources qui existent en tailles fixes, comme des emballages ou des lots",
+        "realWorldUses_3": "Un problème d’entretien classique pour passer de la pensée gloutonne à la programmation dynamique",
+        "facts_0": "L’algorithme glouton échoue pour les pièces {1, 3, 4} et le montant 6 : il choisit 4 + 1 + 1 (trois pièces), alors que 3 + 3 en utilise deux.",
+        "facts_1": "Pour des systèmes comme 1, 2, 5, 10, 20 et 50 centimes, la règle gloutonne se trouve être optimale.",
+        "facts_2": "O(n · amount) est pseudo-polynomial : il croît avec la valeur du montant, pas avec le nombre de chiffres nécessaires pour l’écrire.",
+        "facts_3": "Remplacer le minimum par une somme transforme la même table en nombre de façons de former le montant."
       }
     }
   },
@@ -1475,6 +1490,13 @@
     "fibonacciRead": "Pour remplir F({{i}}), lire les deux cases dont elle dépend : F({{a}}) = {{va}} et F({{b}}) = {{vb}}.",
     "fibonacciWrite": "F({{i}}) = F({{a}}) + F({{b}}) = {{va}} + {{vb}} = {{value}}.",
     "fibonacciDone": "Terminé : F({{n}}) = {{value}}. Chaque case a été calculée une seule fois, le travail est donc en O(n).",
+    "coinChangeStart": "Rendu de monnaie : trouver le plus petit nombre de pièces parmi {{coins}} pour chaque montant de 0 à {{amount}}.",
+    "coinChangeBase": "Cas de base : dp[0] = 0, aucune pièce ne forme le montant 0.",
+    "coinChangeRead": "Pour remplir dp[{{a}}], lire dp[{{a}} − c] pour chaque pièce c qui convient : {{options}}.",
+    "coinChangeWrite": "dp[{{a}}] = dp[{{from}}] + 1 = {{value}} (dernière pièce : {{coin}}).",
+    "coinChangeUnreachable": "Aucune pièce ne convient ou toutes les options valent ∞, donc dp[{{a}}] = ∞ : le montant {{a}} est impossible.",
+    "coinChangeDone": "Terminé : le montant {{amount}} demande au moins {{value}} pièces. Chaque case a essayé chaque pièce une fois, le travail est donc en O(n · amount).",
+    "coinChangeImpossible": "Terminé : dp[{{amount}}] = ∞, le montant {{amount}} ne peut pas être formé avec ces pièces.",
     "blocksDpRead": "Lecture de dp[{{index}}] = {{value}}",
     "blocksDpWrite": "Écriture de {{value}} dans dp[{{index}}]"
   },
@@ -1539,7 +1561,7 @@
       "dynamicProgramming": {
         "title": "Programmation dynamique",
         "description": "Regardez une table de programmation dynamique se remplir case par case et voyez de quelles cases précédentes chaque nouvelle valeur est construite.",
-        "algorithms": "Fibonacci"
+        "algorithms": "Fibonacci, rendu de monnaie"
       }
     },
     "features": {
@@ -1830,7 +1852,8 @@
     "timSort": "Le tri intégré de Python et Java, la référence pour les données réelles comportant des séquences ordonnées.",
     "topologicalSort": "Ordonne les étapes de build et les prérequis de cours, rendant la résolution des dépendances claire.",
     "zigzagLevelOrderTraversal": "La variante en spirale qui conserve les garanties du BFS, souvent vue dans les problèmes LeetCode.",
-    "fibonacci": "Le premier problème de programmation dynamique : transformer une récurrence en une table remplie une seule fois, de gauche à droite."
+    "fibonacci": "Le premier problème de programmation dynamique : transformer une récurrence en une table remplie une seule fois, de gauche à droite.",
+    "coinChange": "Le moins de pièces pour un montant : chaque case prend la meilleure de plusieurs cases précédentes, une par pièce."
   },
   "algorithmTips": {
     "aStar": "La réponse à donner pour les questions de recherche de chemin en entretien. La citer montre que vous connaissez plus que le BFS.",
@@ -1878,7 +1901,8 @@
     "timSort": "Le tri derrière Python et Java. Mentionnez-le pour montrer que vous savez ce qui alimente de vraies bases de code.",
     "topologicalSort": "Les problèmes de planification de cours et de dépendances sont des questions d'entretien courantes.",
     "zigzagLevelOrderTraversal": "La variante en spirale est un favori de LeetCode qui teste le BFS avec gestion de direction.",
-    "fibonacci": "Fibonacci. On attend de vous que vous passiez d’une récursion en O(2^n) à une table en O(n), puis à deux variables."
+    "fibonacci": "Fibonacci. On attend de vous que vous passiez d’une récursion en O(2^n) à une table en O(n), puis à deux variables.",
+    "coinChange": "Rendu de monnaie. Montrez pourquoi l’algorithme glouton échoue (pièces 1, 3, 4 et montant 6), puis écrivez la table en O(n · amount)."
   },
   "a11y": {
     "loadingPage": "Chargement de la page",

@@ -45,9 +45,12 @@ export function useDynamicProgrammingVisualization(
   );
   const engine = useVisualization({ executeStep, speed, mode, soundContext });
 
+  // Bumped by "Generate New Input" to draw a fresh random input.
+  const [inputVersion, setInputVersion] = useState(0);
   const dpContext = useMemo(
     () => createDynamicProgrammingInput(algorithmKey, dpSize),
-    [algorithmKey, dpSize]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [algorithmKey, dpSize, inputVersion]
   );
 
   const loadStepsForCurrentAlgorithm = useCallback(() => {
@@ -59,6 +62,8 @@ export function useDynamicProgrammingVisualization(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [algorithmKey, dpContext]);
 
+  const regenerateInput = useCallback(() => setInputVersion(v => v + 1), []);
+
   useEffect(() => {
     loadStepsForCurrentAlgorithm();
   }, [loadStepsForCurrentAlgorithm]);
@@ -69,6 +74,7 @@ export function useDynamicProgrammingVisualization(
     graphArtifacts,
     dpContext,
     reloadSteps: loadStepsForCurrentAlgorithm,
+    regenerateInput,
     ...engine,
   };
 }

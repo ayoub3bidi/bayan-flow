@@ -50,6 +50,7 @@ import tarjanAlgorithmPython from './tarjan_algorithm.py?raw';
 import kosarajuAlgorithmPython from './kosaraju_algorithm.py?raw';
 import floydWarshallAlgorithmPython from './floyd_warshall_algorithm.py?raw';
 import fibonacciPython from './fibonacci.py?raw';
+import coinChangePython from './coin_change.py?raw';
 
 export const pythonAlgorithms = {
   bubbleSort: bubbleSortPython,
@@ -98,6 +99,7 @@ export const pythonAlgorithms = {
   kosarajuAlgorithm: kosarajuAlgorithmPython,
   floydWarshallAlgorithm: floydWarshallAlgorithmPython,
   fibonacci: fibonacciPython,
+  coinChange: coinChangePython,
 };
 
 export const algorithmDisplayNames = {
@@ -147,6 +149,7 @@ export const algorithmDisplayNames = {
   kosarajuAlgorithm: "Kosaraju's Algorithm",
   floydWarshallAlgorithm: 'Floyd-Warshall Algorithm',
   fibonacci: 'Fibonacci (Tabulation)',
+  coinChange: 'Coin Change (Minimum Coins)',
 };
 
 export function getPythonCode(algorithmName) {
