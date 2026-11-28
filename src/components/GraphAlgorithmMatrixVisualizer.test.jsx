@@ -7,8 +7,33 @@
 import { act, renderWithProviders, screen } from '../test/testUtils';
 import { describe, expect, it, vi } from 'vitest';
 import GraphAlgorithmMatrixVisualizer from './GraphAlgorithmMatrixVisualizer.jsx';
+import { wrapTableRow } from '../utils/dpTableLayout.js';
 
 describe('GraphAlgorithmMatrixVisualizer', () => {
+  it('keys rows and columns by position, so repeated labels stay unique', () => {
+    // A wrapped DP row repeats its row labels and has blank column labels.
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const row = Array.from({ length: 13 }, (_, i) => String(i));
+    renderWithProviders(
+      <GraphAlgorithmMatrixVisualizer
+        matrix={wrapTableRow({
+          rowLabels: ['dp[a]'],
+          columnLabels: row,
+          cells: [row],
+          cellStates: [row.map(() => 'default')],
+        })}
+        description=""
+        isComplete={false}
+        algorithm="coinChange"
+      />
+    );
+    const duplicateKeys = error.mock.calls.filter(args =>
+      String(args[0]).includes('same key')
+    );
+    error.mockRestore();
+    expect(duplicateKeys).toEqual([]);
+  });
+
   it('renders matrix badges when graphArtifacts are provided', () => {
     renderWithProviders(
       <GraphAlgorithmMatrixVisualizer

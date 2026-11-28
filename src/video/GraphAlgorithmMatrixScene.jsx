@@ -130,7 +130,7 @@ function GraphAlgorithmMatrixSceneInner({
         </text>
         {columnLabels.map((label, columnIndex) => (
           <text
-            key={`col-${label}`}
+            key={`col-${columnIndex}`}
             x={
               layout.gridStartX +
               columnIndex * layout.cellSize +
@@ -146,7 +146,7 @@ function GraphAlgorithmMatrixSceneInner({
           </text>
         ))}
         {cells.map((row, rowIndex) => (
-          <g key={`row-${rowLabels[rowIndex] ?? rowIndex}`}>
+          <g key={`row-${rowIndex}`}>
             <text
               x={layout.startX + layout.labelColumnWidth / 2}
               y={
