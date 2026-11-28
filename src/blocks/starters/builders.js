@@ -410,7 +410,7 @@ export function whileLoop(cond, statements) {
  * Path, tree and graph helpers take every argument, so their calls drop the
  * implicit `arr`.
  *
- * @param {{ variables: string[], kind: 'sort'|'search'|'path'|'tree'|'graph', signature: string,
+ * @param {{ variables: string[], kind: 'sort'|'search'|'path'|'tree'|'graph'|'dp', signature: string,
  *   main: object[], helpers?: Array<{ signature: string, body: object[] }> }} spec
  */
 const HAT_BY_KIND = {
@@ -419,6 +419,7 @@ const HAT_BY_KIND = {
   path: 'bf_define_path',
   tree: 'bf_define_tree',
   graph: 'bf_define_graph',
+  dp: 'bf_define_dp',
 };
 
 /** Marks every helper call under `block` so it doesn't add `arr`. */

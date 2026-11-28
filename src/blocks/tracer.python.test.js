@@ -23,6 +23,7 @@ import { SEARCHING_STARTERS } from './starters/searching.js';
 import { PATHFINDING_STARTERS } from './starters/pathfinding.js';
 import { TREE_STARTERS } from './starters/tree.js';
 import { GRAPH_STARTERS } from './starters/graph.js';
+import { DYNAMIC_PROGRAMMING_STARTERS } from './starters/dynamicProgramming.js';
 import {
   buildProgramSteps,
   buildSearchProgramSteps,
@@ -30,6 +31,7 @@ import {
   buildTreeProgramSteps,
   buildGraphProgramSteps,
   buildMatrixProgramSteps,
+  buildDpProgramSteps,
   treeToDict,
   graphToArgs,
 } from './programSteps.js';
@@ -151,6 +153,10 @@ function starterCases() {
       cases.push({ key, graph, scenarioId, judge: 'graph' });
     }
   }
+
+  for (const key of Object.keys(DYNAMIC_PROGRAMMING_STARTERS)) {
+    for (const n of [0, 1, 12]) cases.push({ key, n, judge: 'dp' });
+  }
   return cases;
 }
 
@@ -164,6 +170,8 @@ function argsFor(testCase) {
       return [treeToDict(testCase.tree)];
     case 'graph':
       return graphToArgs(testCase.graph, testCase.key);
+    case 'dp':
+      return [testCase.n];
     default:
       return [[...testCase.array]];
   }
@@ -203,6 +211,13 @@ function judge(testCase, program, result) {
         result.events,
         testCase.tree,
         key,
+        result.finalArray,
+        fn
+      ).solved;
+    case 'dp':
+      return buildDpProgramSteps(
+        result.events,
+        testCase.n,
         result.finalArray,
         fn
       ).solved;
@@ -263,8 +278,8 @@ describe.skipIf(!hasPython3)('Blocks tracer under python3', () => {
       .filter(Boolean);
 
     expect(failures).toEqual([]);
-    // All 45 algorithms (more cases: one per graph scenario).
-    expect(new Set(cases.map(c => c.key)).size).toBe(45);
+    // All 46 algorithms (more cases: one per graph scenario).
+    expect(new Set(cases.map(c => c.key)).size).toBe(46);
   });
 
   it('reports runaway loops, recursion and the event cap', () => {

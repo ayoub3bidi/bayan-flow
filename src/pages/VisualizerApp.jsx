@@ -1178,6 +1178,7 @@ function App() {
                 ? graphAlgorithmVisualization.graphContext
                 : searchingVisualization.graphContext
             }
+            currentDp={dynamicProgrammingVisualization.dpContext}
             activeBlockId={activeBlockId}
             onProgramSteps={handleProgramSteps}
             onDockChange={setCodePanelDockWidth}

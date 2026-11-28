@@ -57,6 +57,8 @@ export const ALGORITHM_STEPS = {
   BLOCKS_GRAPH_COMPLETE: 'blocksGraphComplete',
   BLOCKS_GRAPH_NO_ORDER: 'blocksGraphNoOrder',
   BLOCKS_GRAPH_WRONG: 'blocksGraphWrong',
+  BLOCKS_DP_READ: 'blocksDpRead',
+  BLOCKS_DP_WRITE: 'blocksDpWrite',
   BLOCKS_GRAPH_NO_RETURN: 'blocksGraphNoReturn',
   BLOCKS_GRAPH_PATH_LONGER: 'blocksGraphPathLonger',
   BLOCKS_MATRIX_WRITE: 'blocksMatrixWrite',

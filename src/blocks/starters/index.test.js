@@ -14,6 +14,7 @@ import {
   PATHFINDING_ALGORITHMS,
   TREE_TRAVERSAL_ALGORITHMS,
   GRAPH_ALGORITHMS,
+  DYNAMIC_PROGRAMMING_ALGORITHMS,
 } from '../../constants/index.js';
 import { registerBlocks } from '../definitions.js';
 import { generateProgram } from '../generators.js';
@@ -31,6 +32,7 @@ const NODE_LINK_SEARCHES = new Set([
 const PATHFINDING = Object.values(PATHFINDING_ALGORITHMS);
 const TREE = Object.values(TREE_TRAVERSAL_ALGORITHMS);
 const GRAPH = [...NODE_LINK_SEARCHES, ...Object.values(GRAPH_ALGORITHMS)];
+const DP = Object.values(DYNAMIC_PROGRAMMING_ALGORITHMS);
 const SUPPORTED = [
   ...Object.values(SORTING_ALGORITHMS),
   ...Object.values(SEARCHING_ALGORITHMS).filter(
@@ -39,11 +41,13 @@ const SUPPORTED = [
   ...PATHFINDING,
   ...TREE,
   ...GRAPH,
+  ...DP,
 ];
 const kindOf = key => {
   if (PATHFINDING.includes(key)) return 'path';
   if (TREE.includes(key)) return 'tree';
   if (GRAPH.includes(key)) return 'graph';
+  if (DP.includes(key)) return 'dp';
   return Object.values(SEARCHING_ALGORITHMS).includes(key) ? 'search' : 'sort';
 };
 
@@ -54,7 +58,7 @@ describe('blocks starters', () => {
   });
 
   it('covers every algorithm, and nothing else', () => {
-    expect(new Set(SUPPORTED).size).toBe(45);
+    expect(new Set(SUPPORTED).size).toBe(46);
     for (const key of SUPPORTED) expect(getBlocksStarter(key)).not.toBeNull();
     expect(getBlocksStarter('futureAlgorithm')).toBeNull();
     expect(getBlocksStarter('constructor')).toBeNull();

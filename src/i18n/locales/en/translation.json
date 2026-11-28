@@ -532,7 +532,7 @@
       "workspaceLabel": "Blocks workspace",
       "toolbox": "Blocks",
       "coming_soon": "Blocks coming soon for this algorithm",
-      "coming_soon_desc": "Blocks are available for sorting, array searching and pathfinding algorithms. More categories are on the way.",
+      "coming_soon_desc": "Blocks are coming soon for this algorithm.",
       "soon_badge": "Soon",
       "resize_split": "Resize blocks and Python",
       "run_path_found": "✓ Your program found a path of {{length}} cells in {{count}} steps. Watch it play in the visualizer.",
@@ -1473,7 +1473,9 @@
     "fibonacciBase": "Base case: F({{i}}) = {{value}}.",
     "fibonacciRead": "To fill F({{i}}), read the two cells it depends on: F({{a}}) = {{va}} and F({{b}}) = {{vb}}.",
     "fibonacciWrite": "F({{i}}) = F({{a}}) + F({{b}}) = {{va}} + {{vb}} = {{value}}.",
-    "fibonacciDone": "Done: F({{n}}) = {{value}}. Each cell was computed exactly once, so the work is O(n)."
+    "fibonacciDone": "Done: F({{n}}) = {{value}}. Each cell was computed exactly once, so the work is O(n).",
+    "blocksDpRead": "Reading dp[{{index}}] = {{value}}",
+    "blocksDpWrite": "Writing {{value}} into dp[{{index}}]"
   },
   "landing": {
     "hero": {
@@ -1972,6 +1974,8 @@
     "BF_CELL_GET": "%1 [ %2 ][ %3 ]",
     "BF_CELL_GET_TOOLTIP": "Read one distance from the matrix. The cell lights up in the table.",
     "BF_CELL_SET": "%1 [ %2 ][ %3 ] = %4",
-    "BF_CELL_SET_TOOLTIP": "Write one distance into the matrix. The cell is updated in the table."
+    "BF_CELL_SET_TOOLTIP": "Write one distance into the matrix. The cell is updated in the table.",
+    "BF_DEFINE_DP": "define %1",
+    "BF_DEFINE_DP_TOOLTIP": "Your dynamic programming function. Fill the list dp cell by cell and return it; reads and writes of dp[i] show in the table."
   }
 }

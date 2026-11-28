@@ -164,6 +164,9 @@ export const DEFAULT_BLOCK_MESSAGES = {
   BF_DEFINE_GRAPH: 'define %1',
   BF_DEFINE_GRAPH_TOOLTIP:
     'Your graph function. Nodes are named by their labels (A, B, …); return the answer the algorithm asks for.',
+  BF_DEFINE_DP: 'define %1',
+  BF_DEFINE_DP_TOOLTIP:
+    'Your dynamic programming function. Fill the list dp cell by cell and return it; reads and writes of dp[i] show in the table.',
   BF_GRAPH: 'graph',
   BF_GRAPH_TOOLTIP:
     'The graph as a dictionary: each node maps to the list of its neighbours.',
@@ -269,6 +272,7 @@ export const BLOCK_TYPES = {
   SET_CHILD: 'bf_set_child',
   IS: 'bf_is',
   DEFINE_GRAPH: 'bf_define_graph',
+  DEFINE_DP: 'bf_define_dp',
   GRAPH: 'bf_graph',
   NODES: 'bf_nodes',
   EDGES: 'bf_edges',
@@ -782,6 +786,21 @@ const BLOCK_DEFINITIONS = [
     args1: [{ type: 'input_statement', name: 'STACK' }],
     style: 'procedure_blocks',
     tooltip: '%{BKY_BF_DEFINE_GRAPH_TOOLTIP}',
+  },
+  {
+    type: BLOCK_TYPES.DEFINE_DP,
+    message0: '%{BKY_BF_DEFINE_DP}',
+    args0: [
+      {
+        type: 'field_label_serializable',
+        name: 'NAME',
+        text: 'fibonacci(n)',
+      },
+    ],
+    message1: '%1',
+    args1: [{ type: 'input_statement', name: 'STACK' }],
+    style: 'procedure_blocks',
+    tooltip: '%{BKY_BF_DEFINE_DP_TOOLTIP}',
   },
   simpleBlock(BLOCK_TYPES.GRAPH, 'BF_GRAPH', [], null, 'variable_blocks'),
   simpleBlock(BLOCK_TYPES.NODES, 'BF_NODES', [], 'Array', 'variable_blocks'),

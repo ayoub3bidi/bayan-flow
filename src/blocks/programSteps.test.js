@@ -13,6 +13,7 @@ import {
   treeToDict,
   buildGraphProgramSteps,
   buildMatrixProgramSteps,
+  buildDpProgramSteps,
   graphNodeNames,
   graphToArgs,
   isValidGridPath,
@@ -936,5 +937,46 @@ describe('buildMatrixProgramSteps', () => {
     );
     expect(steps[2].matrix.cellStates[1][1]).not.toBe('current');
     expect(steps[2].intermediateId ?? null).toBeNull();
+  });
+});
+
+describe('buildDpProgramSteps', () => {
+  const write = (i, array) => ({ kind: 'write', i, array, blockId: `w${i}` });
+  const read = (i, array) => ({ kind: 'read', i, array, blockId: `r${i}` });
+
+  it('shows the reads as dependencies of the cell being written', () => {
+    const events = [
+      write(0, [0, 0, 0]),
+      write(1, [0, 1, 0]),
+      read(1, [0, 1, 0]),
+      read(0, [0, 1, 0]),
+      write(2, [0, 1, 1]),
+    ];
+    const { steps, solved } = buildDpProgramSteps(events, 2, [0, 1, 1]);
+
+    expect(solved).toBe(true);
+    expect(steps).toHaveLength(7);
+    expect(steps.every(step => 'blockId' in step)).toBe(true);
+    expect(steps[5].matrix.cellStates[0]).toEqual([
+      'dependency',
+      'dependency',
+      'updated',
+    ]);
+    expect(steps[5].blockId).toBe('w2');
+    expect(steps.at(-1).matrix.cellStates[0][2]).toBe('path');
+  });
+
+  it('fails a wrong table and shows both answers', () => {
+    const { solved, got, expected, steps } = buildDpProgramSteps(
+      [write(5, [0, 0, 0, 0, 0, 9])],
+      3,
+      [0, 1, 2, 3]
+    );
+    expect(solved).toBe(false);
+    expect(got).toBe('[0, 1, 2, 3]');
+    expect(expected).toBe('[0, 1, 1, 2]');
+    // Out-of-table writes are skipped: only the start and verdict steps.
+    expect(steps).toHaveLength(2);
+    expect(steps.at(-1).description).toContain('[0, 1, 1, 2]');
   });
 });

@@ -532,7 +532,7 @@
       "workspaceLabel": "Espace de travail des blocs",
       "toolbox": "Blocs",
       "coming_soon": "Les blocs arrivent bientôt pour cet algorithme",
-      "coming_soon_desc": "Les blocs sont disponibles pour les algorithmes de tri, de recherche dans un tableau et de recherche de chemin. D’autres catégories arrivent.",
+      "coming_soon_desc": "Les blocs arrivent bientôt pour cet algorithme.",
       "soon_badge": "Bientôt",
       "resize_split": "Redimensionner les blocs et le Python",
       "run_path_found": "✓ Votre programme a trouvé un chemin de {{length}} cases en {{count}} étapes. Regardez-le dans le visualiseur.",
@@ -1474,7 +1474,9 @@
     "fibonacciBase": "Cas de base : F({{i}}) = {{value}}.",
     "fibonacciRead": "Pour remplir F({{i}}), lire les deux cases dont elle dépend : F({{a}}) = {{va}} et F({{b}}) = {{vb}}.",
     "fibonacciWrite": "F({{i}}) = F({{a}}) + F({{b}}) = {{va}} + {{vb}} = {{value}}.",
-    "fibonacciDone": "Terminé : F({{n}}) = {{value}}. Chaque case a été calculée une seule fois, le travail est donc en O(n)."
+    "fibonacciDone": "Terminé : F({{n}}) = {{value}}. Chaque case a été calculée une seule fois, le travail est donc en O(n).",
+    "blocksDpRead": "Lecture de dp[{{index}}] = {{value}}",
+    "blocksDpWrite": "Écriture de {{value}} dans dp[{{index}}]"
   },
   "landing": {
     "hero": {
@@ -2045,6 +2047,8 @@
     "BF_CELL_GET": "%1 [ %2 ][ %3 ]",
     "BF_CELL_GET_TOOLTIP": "Lire une distance dans la matrice. La case s’allume dans le tableau.",
     "BF_CELL_SET": "%1 [ %2 ][ %3 ] = %4",
-    "BF_CELL_SET_TOOLTIP": "Écrire une distance dans la matrice. La case est mise à jour dans le tableau."
+    "BF_CELL_SET_TOOLTIP": "Écrire une distance dans la matrice. La case est mise à jour dans le tableau.",
+    "BF_DEFINE_DP": "définir %1",
+    "BF_DEFINE_DP_TOOLTIP": "Votre fonction de programmation dynamique. Remplissez la liste dp case par case puis renvoyez-la ; les lectures et écritures de dp[i] s’affichent dans la table."
   }
 }

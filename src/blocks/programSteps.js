@@ -28,6 +28,10 @@ import {
   sortNodeIds,
 } from '../algorithms/graphAlgorithm/shared.js';
 import { makeFloydMatrixStep } from '../algorithms/graphAlgorithm/floydWarshallAlgorithm.js';
+import {
+  fibonacciPure,
+  makeFibonacciStep,
+} from '../algorithms/dynamicProgramming/fibonacci.js';
 import { isNodeLinkSearchingAlgorithm } from '../registry/searchingSubstrate.js';
 import {
   getAlgorithmDescription,
@@ -1440,4 +1444,96 @@ export function buildMatrixProgramSteps(
     got: Array.isArray(returned) ? show(got) : 'None',
     expected: show(pure.distances),
   };
+}
+
+/**
+ * Table steps for a Fibonacci block program from its `dp` reads and writes.
+ * Reads since the last write show as dependencies of the cell being written.
+ * @param {Array<{ kind: string, i: number, array: number[], blockId: string }>} events
+ * @param {number} n
+ * @param {unknown} returned - The program's return value
+ * @param {string} [functionName]
+ */
+export function buildDpProgramSteps(
+  events,
+  n,
+  returned,
+  functionName = 'fibonacci'
+) {
+  const size = n + 1;
+  const values = Array(size).fill(null);
+  const blank = () => Array(size).fill('default');
+  const steps = [];
+  const push = (cellStates, description, blockId = null, result = null) =>
+    steps.push({
+      ...makeFibonacciStep({ n, values, cellStates, description, result }),
+      blockId,
+    });
+
+  push(
+    blank(),
+    getAlgorithmDescription(ALGORITHM_STEPS.STARTING, {
+      algorithm: functionName,
+    })
+  );
+  let reads = [];
+  for (const { kind, i, array, blockId } of events) {
+    // Only cells of the table F(0..n) are drawn.
+    if (!Number.isInteger(i) || i < 0 || i >= size) continue;
+    const states = blank();
+    reads.forEach(r => {
+      states[r] = 'dependency';
+    });
+    if (kind === 'read') {
+      reads.push(i);
+      states[i] = 'dependency';
+      push(
+        states,
+        getAlgorithmDescription(ALGORITHM_STEPS.BLOCKS_DP_READ, {
+          index: i,
+          value: array[i],
+        }),
+        blockId
+      );
+    } else if (kind === 'write') {
+      values[i] = array[i];
+      states[i] = 'updated';
+      push(
+        states,
+        getAlgorithmDescription(ALGORITHM_STEPS.BLOCKS_DP_WRITE, {
+          index: i,
+          value: array[i],
+        }),
+        blockId
+      );
+      reads = [];
+    }
+  }
+
+  const expected = fibonacciPure(n);
+  const solved =
+    Array.isArray(returned) &&
+    returned.length === expected.length &&
+    returned.every((value, i) => value === expected[i]);
+  const got = Array.isArray(returned)
+    ? `[${returned.join(', ')}]`
+    : String(returned ?? 'None');
+  const final = blank();
+  if (solved) final[n] = 'path';
+  push(
+    final,
+    solved
+      ? getAlgorithmDescription(ALGORITHM_STEPS.FIBONACCI_DONE, {
+          n,
+          value: expected[n],
+        })
+      : getAlgorithmDescription(ALGORITHM_STEPS.BLOCKS_GRAPH_WRONG, {
+          got,
+          expected: `[${expected.join(', ')}]`,
+        }),
+    null,
+    solved ? expected[n] : null
+  );
+
+  return { steps, solved, got, expected: `[${expected.join(', ')}]` };
 }
