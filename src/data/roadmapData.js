@@ -104,7 +104,7 @@ export const roadmapData = [
     ],
     videoUrl: '',
     articleUrl: '',
-    status: 'planned',
+    status: 'in-progress',
   },
   {
     id: 7,

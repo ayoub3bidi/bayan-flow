@@ -63,7 +63,7 @@ describe('SignInPromptModal', () => {
     expect(screen.getByText('Unlock Quick Sort')).toBeInTheDocument();
     expect(
       screen.getByText(
-        'Sign in to access all 45 algorithms across 5 categories.'
+        'Sign in to access all 46 algorithms across 6 categories.'
       )
     ).toBeInTheDocument();
   });

@@ -2,7 +2,7 @@
 
 > Interactive algorithm visualizer for learning computer science through step-by-step animations with clarity. Bayan (بيان) means clarity in Arabic.
 
-Bayan Flow is a free, client-side single-page application that visualizes 45 algorithms across five categories. All computation runs in the browser — there are no server-side APIs.
+Bayan Flow is a free, client-side single-page application that visualizes 46 algorithms across six categories. All computation runs in the browser — there are no server-side APIs.
 
 ## Categories
 
@@ -33,7 +33,7 @@ Bayan Flow is a free, client-side single-page application that visualizes 45 alg
 - HD video export with optional sound
 - Multi-language support (English, French, Arabic with RTL)
 - Google sign-in for saved preferences and favorites
-- 45 algorithms, each with detailed descriptions and complexity info
+- 46 algorithms, each with detailed descriptions and complexity info
 
 ## How It Works
 

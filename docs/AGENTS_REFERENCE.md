@@ -19,10 +19,10 @@
 - Python execution: Pyodide `0.27.5` loaded client-side in a worker
 - Engines: Node `>=24.11.1`, pnpm `>=8.15.9` (CI uses pnpm 9)
 - Contribution flow: PRs target `develop`, not `main`; PRs to `main` are gated by `.github/workflows/ensure-pr-source-develop.yml`
-- Algorithm inventory: **45** algorithms across **5** categories (14 sorting, 9 pathfinding, 9 searching, 6 tree traversal, 7 graph algorithms)
-- Python parity: **45** `.py` files under `src/algorithms/python/` (one per algorithm)
+- Algorithm inventory: **46** algorithms across **6** categories (14 sorting, 9 pathfinding, 9 searching, 6 tree traversal, 7 graph algorithms, 1 dynamic programming)
+- Python parity: **46** `.py` files under `src/algorithms/python/` (one per algorithm)
 - Test surface: **191** test files (~**2,380** tests, per `pnpm vitest run`)
-- Source surface: **266** non-test `*.js` / `*.jsx` files under `src/`, **45** Python files under `src/algorithms/python/`, **1** `src/index.css`
+- Source surface: **266** non-test `*.js` / `*.jsx` files under `src/`, **46** Python files under `src/algorithms/python/`, **1** `src/index.css`
 - Path alias: `@/` → `src/` (Vite + Vitest)
 
 ## Source Of Truth
@@ -54,6 +54,7 @@
   - `searching`
   - `treeTraversal`
   - `graphAlgorithm`
+  - `dynamicProgramming`
 - Sorting algorithms (14):
   - `bubbleSort`, `quickSort`, `mergeSort`, `selectionSort`, `insertionSort`, `heapSort`, `shellSort`, `radixSort`, `countingSort`, `bucketSort`, `cycleSort`, `combSort`, `timSort`, `bogoSort`
 - Pathfinding algorithms (9):
@@ -65,6 +66,8 @@
   - `inorderTraversal`, `preorderTraversal`, `postorderTraversal`, `levelOrderTraversal`, `zigzagLevelOrderTraversal`, `morrisTraversal`
 - Graph algorithms (7):
   - `topologicalSort`, `kahnAlgorithm`, `kruskalAlgorithm`, `primAlgorithm`, `tarjanAlgorithm`, `kosarajuAlgorithm`, `floydWarshallAlgorithm`
+- Dynamic programming algorithms (1 of the 6 planned in #235):
+  - `fibonacci`
 
 ### Shared product features
 
@@ -205,6 +208,7 @@ Migrations: `20260710140000_pro_waitlist.sql`, `20260710150000_pro_waitlist_attr
 - `src/hooks/useSearchingVisualization.js`
 - `src/hooks/useTreeTraversalVisualization.js`
 - `src/hooks/useGraphAlgorithmVisualization.js`
+- `src/hooks/useDynamicProgrammingVisualization.js`
 
 ### Shared hooks
 
@@ -249,7 +253,8 @@ Migrations: `20260710140000_pro_waitlist.sql`, `20260710150000_pro_waitlist_attr
 - `src/components/GraphVisualizer.jsx`
 - `src/components/TreeVisualizer.jsx`
 - `src/components/GraphAlgorithmCategoryVisualizer.jsx`
-- `src/components/GraphAlgorithmMatrixVisualizer.jsx`
+- `src/components/GraphAlgorithmMatrixVisualizer.jsx` — shared matrix/table renderer (`cornerLabel`, optional `legendItems`; cell colours in `src/utils/matrixCellStyles.js`)
+- `src/components/DynamicProgrammingVisualizer.jsx` — DP tables through the matrix renderer
 
 ### Video export
 
@@ -373,6 +378,15 @@ Migrations: `20260710140000_pro_waitlist.sql`, `20260710150000_pro_waitlist_attr
   - `{ rowLabels, columnLabels, cells, cellStates }`
 - Floyd-Warshall is the matrix-path exception and has a smaller max node-count range (`max: 6`).
 - Preset scenarios are fixed datasets in `graphTestScenarios.js`. When a scenario is selected, UI must not imply that `graphNodeCount` still changes the active graph (`GraphScenarioDropdown`).
+
+### Dynamic Programming Contract
+
+- Algorithms live in `src/algorithms/dynamicProgramming/` (steps fn + `*Pure`); `createDynamicProgrammingInput(key, size)` maps the size preset to the algorithm's input.
+- `sizeBinding: 'dp'` with `dpSize` in `VisualizerApp`: named presets `DP_SIZES` (`small` / `medium` / `large`, default `medium`), rendered as labelled buttons (`sizeControl.optionLabelPrefix`). Each algorithm maps presets to its readable limit (Fibonacci n = 6 / 9 / 12).
+- Step shape: `{ matrix: { rowLabels, columnLabels, cells, cellStates }, description, graphArtifacts: { badges } }`, the same `matrix` shape as Floyd-Warshall. Cell states: `default`, `current` (cell being written), `dependency` (cells it reads), `updated` (just written), `path` (answer / backtrack).
+- Interactive: `DynamicProgrammingVisualizer` → `GraphAlgorithmMatrixVisualizer` (corner `i`, legend). Export: `GraphAlgorithmMatrixScene` with `cornerLabel="i"`. The table frame is `dir="ltr"` in Arabic.
+- Sound: `dependency` / `current` → `matrixConsider`, `updated` → `matrixUpdate`, final `path` step → `complete` (no new WAVs).
+- `hasDataRefresh: false` while every DP input is fixed per preset.
 
 ### Pathfinding Contract
 

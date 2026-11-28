@@ -1486,8 +1486,8 @@
       "ariaLabel": "Product highlights",
       "items": {
         "algorithms": {
-          "value": "45 algorithms",
-          "label": "Across five categories"
+          "value": "46 algorithms",
+          "label": "Across six categories"
         },
         "locales": {
           "value": "EN · FR · AR",
@@ -1553,7 +1553,7 @@
       },
       "blocks": {
         "title": "Build It With Blocks",
-        "description": "Snap blocks together to build any of the 45 algorithms, then watch your own program run in the visualizer, step by step.",
+        "description": "Snap blocks together to build any of the 46 algorithms, then watch your own program run in the visualizer, step by step.",
         "badge": "New"
       },
       "sound": {
@@ -1599,7 +1599,7 @@
         "customization": "Customizable: Adjust Array Size (5-100) or Grid Size (15×15 to 35×35)",
         "pythonCode": "Interactive Python Online Editor",
         "blocks": "Block-Based Coding",
-        "blocksFree": "Playground for All 45 Algorithms",
+        "blocksFree": "Playground for All 46 Algorithms",
         "blocksPro": "Saved & Shareable Programs, Custom Challenges",
         "sound": "Interactive Sound",
         "fullscreen": "Full Screen Mode",
@@ -1703,7 +1703,7 @@
     "sound": "Sound",
     "fullscreen": "Fullscreen Mode",
     "algorithm_lock": "Unlock {{algorithmName}}",
-    "algorithm_lock_description": "Sign in to access all 45 algorithms across 5 categories.",
+    "algorithm_lock_description": "Sign in to access all 46 algorithms across 6 categories.",
     "session_limit": "Continue Learning",
     "session_limit_description": "You've explored {{limit}} visualizations. Sign in to continue with unlimited access.",
     "favorite": "Favorite Algorithms",

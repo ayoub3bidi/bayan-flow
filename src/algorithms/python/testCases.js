@@ -659,6 +659,30 @@ const KOSARAJU_ALGORITHM_TEST_CASES = [
   },
 ];
 
+const FIBONACCI_TEST_CASES = [
+  {
+    id: 'fib-zero',
+    name: 'n = 0 (only the base case)',
+    input: '0',
+    expected: '[0]',
+  },
+  { id: 'fib-one', name: 'n = 1', input: '1', expected: '[0, 1]' },
+  { id: 'fib-two', name: 'n = 2', input: '2', expected: '[0, 1, 1]' },
+  {
+    id: 'fib-ten',
+    name: 'n = 10',
+    input: '10',
+    expected: '[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]',
+  },
+  {
+    id: 'fib-twenty-last',
+    name: 'n = 20 ends with 6765',
+    input: '20',
+    expected:
+      '[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765]',
+  },
+];
+
 const FLOYD_WARSHALL_ALGORITHM_TEST_CASES = [
   {
     id: 'floyd-positive',
@@ -909,6 +933,10 @@ export const algorithmTestCases = {
   floydWarshallAlgorithm: {
     functionName: 'floyd_warshall_algorithm',
     testCases: FLOYD_WARSHALL_ALGORITHM_TEST_CASES,
+  },
+  fibonacci: {
+    functionName: 'fibonacci',
+    testCases: FIBONACCI_TEST_CASES,
   },
   levelOrderTraversal: {
     functionName: 'level_order_traversal',

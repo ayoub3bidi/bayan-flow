@@ -1487,8 +1487,8 @@
       "ariaLabel": "Points forts du produit",
       "items": {
         "algorithms": {
-          "value": "45 algorithmes",
-          "label": "Sur cinq catégories"
+          "value": "46 algorithmes",
+          "label": "Sur six catégories"
         },
         "locales": {
           "value": "EN · FR · AR",
@@ -1554,7 +1554,7 @@
       },
       "blocks": {
         "title": "Construisez avec des blocs",
-        "description": "Assemblez des blocs pour construire n'importe lequel des 45 algorithmes, puis regardez votre propre programme s'exécuter dans le visualiseur, étape par étape.",
+        "description": "Assemblez des blocs pour construire n'importe lequel des 46 algorithmes, puis regardez votre propre programme s'exécuter dans le visualiseur, étape par étape.",
         "badge": "Nouveau"
       },
       "sound": {
@@ -1596,11 +1596,11 @@
         "proLabel": "Pro",
         "included": "Inclus",
         "notIncluded": "Non inclus",
-        "allAlgorithms": "Visualisez les 45 algorithmes",
+        "allAlgorithms": "Visualisez tous les algorithmes",
         "customization": "Personnalisable : ajustez la taille du tableau (5-100) ou de la grille (15×15 à 35×35)",
         "pythonCode": "Python Interactif",
         "blocks": "Programmation par blocs",
-        "blocksFree": "Bac à sable pour les 45 algorithmes",
+        "blocksFree": "Bac à sable pour les 46 algorithmes",
         "blocksPro": "Programmes enregistrés et partageables, défis personnalisés",
         "sound": "Son Interactif",
         "fullscreen": "Mode plein écran",
@@ -1776,7 +1776,7 @@
     "sound": "Son",
     "fullscreen": "Mode plein écran",
     "algorithm_lock": "Débloquer {{algorithmName}}",
-    "algorithm_lock_description": "Connectez-vous pour accéder aux 45 algorithmes répartis dans 5 catégories.",
+    "algorithm_lock_description": "Connectez-vous pour accéder aux 46 algorithmes répartis dans 6 catégories.",
     "session_limit": "Continuer à apprendre",
     "session_limit_description": "Vous avez exploré {{limit}} visualisations. Connectez-vous pour continuer avec un accès illimité.",
     "favorite": "Algorithmes favoris",

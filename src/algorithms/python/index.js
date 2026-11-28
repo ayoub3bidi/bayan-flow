@@ -49,6 +49,7 @@ import primAlgorithmPython from './prim_algorithm.py?raw';
 import tarjanAlgorithmPython from './tarjan_algorithm.py?raw';
 import kosarajuAlgorithmPython from './kosaraju_algorithm.py?raw';
 import floydWarshallAlgorithmPython from './floyd_warshall_algorithm.py?raw';
+import fibonacciPython from './fibonacci.py?raw';
 
 export const pythonAlgorithms = {
   bubbleSort: bubbleSortPython,
@@ -96,6 +97,7 @@ export const pythonAlgorithms = {
   tarjanAlgorithm: tarjanAlgorithmPython,
   kosarajuAlgorithm: kosarajuAlgorithmPython,
   floydWarshallAlgorithm: floydWarshallAlgorithmPython,
+  fibonacci: fibonacciPython,
 };
 
 export const algorithmDisplayNames = {
@@ -144,6 +146,7 @@ export const algorithmDisplayNames = {
   tarjanAlgorithm: "Tarjan's Algorithm",
   kosarajuAlgorithm: "Kosaraju's Algorithm",
   floydWarshallAlgorithm: 'Floyd-Warshall Algorithm',
+  fibonacci: 'Fibonacci (Tabulation)',
 };
 
 export function getPythonCode(algorithmName) {

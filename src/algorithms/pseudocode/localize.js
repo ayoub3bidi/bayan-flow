@@ -44,6 +44,7 @@ const FR_PAIRS = [
     'calculer la longueur minimale de séquence à partir de la longueur du tableau',
   ],
   ['length of sortedArray', 'longueur de sortedArray'],
+  ['array of size n + 1', 'tableau de taille n + 1'],
   ['length of array', 'longueur du tableau'],
   [
     'FOR each neighbor of current that is inside grid and walkable and not visited',
@@ -612,6 +613,7 @@ const AR_PAIRS = [
   ['each vertex in reverse(finishStack)', 'كل رأس في reverse(finishStack)'],
   ['matrix filled with ∞', 'مصفوفة معبأة بـ ∞'],
   ['matrix filled with null', 'مصفوفة معبأة بـ null'],
+  ['array of size n + 1', 'مصفوفة بحجم n + 1'],
   ['each vertex i', 'كل رأس i'],
   ['each directed edge (u, v, w)', 'كل حافة موجهة (u, v, w)'],
   ['each intermediate vertex k', 'كل رأس وسيط k'],

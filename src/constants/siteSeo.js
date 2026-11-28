@@ -13,17 +13,17 @@ export const OG_IMAGE = {
   path: '/og-image.png',
   width: 1200,
   height: 630,
-  alt: 'Bayan Flow — interactive algorithm visualizer for sorting, pathfinding, searching, trees, and graphs',
+  alt: 'Bayan Flow — interactive algorithm visualizer for sorting, pathfinding, searching, trees, graphs, and dynamic programming',
 };
 
 export const DEFAULT_SITE_TITLE =
   'Bayan Flow - Interactive Algorithm Visualizer';
 
 export const DEFAULT_SITE_DESCRIPTION =
-  'Learn 45 algorithms with interactive step-by-step visualizations — sorting, pathfinding, searching, tree traversal, and graph. Free educational app.';
+  'Learn 46 algorithms with interactive step-by-step visualizations — sorting, pathfinding, searching, tree traversal, graph, and dynamic programming. Free educational app.';
 
 export const DEFAULT_OG_DESCRIPTION =
-  'Interactive step-by-step visualizations for sorting, pathfinding, searching, tree traversal, and graph algorithms — with Python examples and complexity analysis.';
+  'Interactive step-by-step visualizations for sorting, pathfinding, searching, tree traversal, graph, and dynamic programming algorithms — with Python examples and complexity analysis.';
 
 const CATEGORY_DISPLAY_NAMES = {
   sorting: 'sorting',
@@ -31,6 +31,7 @@ const CATEGORY_DISPLAY_NAMES = {
   searching: 'searching',
   treeTraversal: 'tree traversal',
   graphAlgorithm: 'graph',
+  dynamicProgramming: 'dynamic programming',
 };
 
 /**

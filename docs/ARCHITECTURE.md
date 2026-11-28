@@ -240,7 +240,7 @@ Roadmap
 Sound toggle lives in **ControlPanel** (not SettingsPanel).
 
 #### **Config Layer** (`src/config/`)
-- **useAlgorithmConfig**: Returns algorithm lists and groups for all five categories (from `CATEGORY_CONFIG`, i18n-aware)
+- **useAlgorithmConfig**: Returns algorithm lists and groups for all six categories (from `CATEGORY_CONFIG`, i18n-aware)
 - **useSettingsConfig**: Returns `gridSizeOptions`, `speedOptions` from constants
 
 #### **PythonCodePanel** (Interactive Code & Testing)
@@ -1092,7 +1092,7 @@ Representative ideas (see `src/data/roadmapData.js` and open issues for current 
 
 Bayan Flow is built with:
 
-- **Registry-driven modularity**: Five categories wired through `CATEGORY_CONFIG`, visualizer/video/complexity registries, and unconditional category hooks
+- **Registry-driven modularity**: Six categories wired through `CATEGORY_CONFIG`, visualizer/video/complexity registries, and unconditional category hooks
 - **Shared playback**: `useVisualization` + semantic `soundEvents` keep categories consistent
 - **Maintainability**: Dual implementation (visualization steps + pure functions) for algorithms
 - **Testability**: 98 test files including registry completeness coverage

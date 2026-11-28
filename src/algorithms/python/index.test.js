@@ -503,6 +503,7 @@ describe('Python Algorithms Index', () => {
         'postorderTraversal',
         'morrisTraversal',
         ...GRAPH_ALGORITHM_KEYS,
+        'fibonacci',
       ];
 
       supportedAlgorithms.forEach(algorithm => {

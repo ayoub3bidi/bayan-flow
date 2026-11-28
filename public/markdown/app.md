@@ -1,6 +1,6 @@
 # Algorithm Visualizer
 
-> Interactive step-by-step visualization of 45 algorithms across five categories.
+> Interactive step-by-step visualization of 46 algorithms across six categories.
 
 ## How It Works
 

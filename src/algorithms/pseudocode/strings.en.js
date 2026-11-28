@@ -710,4 +710,15 @@ Uses only O(1) extra space; restores original tree links after the walk.`,
     REPORT negative cycle
 
   RETURN dist, next`,
+
+  fibonacci: `FUNCTION Fibonacci(n):
+  dp ← array of size n + 1
+  dp[0] ← 0
+  IF n ≥ 1:
+    dp[1] ← 1
+
+  FOR i FROM 2 TO n:
+    dp[i] ← dp[i - 1] + dp[i - 2]
+
+  RETURN dp`,
 };
