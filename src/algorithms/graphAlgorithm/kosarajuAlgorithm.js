@@ -5,10 +5,10 @@
  */
 
 import { GRAPH_EDGE_STATES, GRAPH_NODE_STATES } from '../../constants/index.js';
-import i18n from '../../i18n/index.js';
 import {
   ALGORITHM_STEPS,
   getAlgorithmDescription,
+  describeText,
 } from '../../utils/algorithmTranslations.js';
 import {
   buildEdgeIdByEndpoints,
@@ -71,7 +71,7 @@ function buildGraphArtifacts({
       },
       {
         id: 'finish',
-        text: i18n.t('visualization.finishStackBadge', {
+        text: describeText('visualization.finishStackBadge', {
           order: finishOrder.map(id => labels[id] ?? id).join(' → ') || '∅',
           defaultValue:
             finishOrder.map(id => labels[id] ?? id).join(' → ') || '∅',
@@ -79,14 +79,14 @@ function buildGraphArtifacts({
       },
       {
         id: 'components',
-        text: i18n.t('visualization.sccListBadge', {
+        text: describeText('visualization.sccListBadge', {
           components: formatComponents(sccs, labels),
           defaultValue: formatComponents(sccs, labels),
         }),
       },
       {
         id: 'stack',
-        text: i18n.t('visualization.sccStackBadge', {
+        text: describeText('visualization.sccStackBadge', {
           order: activeStack.map(id => labels[id] ?? id).join(' → ') || '∅',
           defaultValue:
             activeStack.map(id => labels[id] ?? id).join(' → ') || '∅',
@@ -198,11 +198,11 @@ export function kosarajuAlgorithm({ nodes = [], edges = [], adjacency = {} }) {
   ) => {
     const passLabel =
       phase === 'pass1'
-        ? i18n.t('visualization.passBadge', {
+        ? describeText('visualization.passBadge', {
             pass: '1',
             defaultValue: 'Pass 1',
           })
-        : i18n.t('visualization.passBadge', {
+        : describeText('visualization.passBadge', {
             pass: '2',
             defaultValue: 'Pass 2',
           });

@@ -15,7 +15,6 @@ import {
   GRID_ELEMENT_STATES,
   TREE_NODE_STATES,
 } from '../constants/index.js';
-import i18n from '../i18n/index.js';
 import { pureTreeTraversalAlgorithms } from '../algorithms/treeTraversal/index.js';
 import {
   isValidTopologicalOrder,
@@ -34,6 +33,7 @@ import {
 } from '../algorithms/dynamicProgramming/fibonacci.js';
 import { isNodeLinkSearchingAlgorithm } from '../registry/searchingSubstrate.js';
 import {
+  describeText,
   getAlgorithmDescription,
   ALGORITHM_STEPS,
 } from '../utils/algorithmTranslations.js';
@@ -940,7 +940,7 @@ export function buildGraphProgramSteps(
     return states;
   };
   const badgeText = (key, params) =>
-    i18n.t(`visualization.${key}`, {
+    describeText(`visualization.${key}`, {
       ...params,
       defaultValue: Object.values(params).join(' '),
     });

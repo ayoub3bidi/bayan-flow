@@ -5,10 +5,10 @@
  */
 
 import { GRAPH_EDGE_STATES, GRAPH_NODE_STATES } from '../../constants/index.js';
-import i18n from '../../i18n/index.js';
 import {
   ALGORITHM_STEPS,
   getAlgorithmDescription,
+  describeText,
 } from '../../utils/algorithmTranslations.js';
 import {
   buildEdgeIdByEndpoints,
@@ -93,14 +93,14 @@ function buildGraphArtifacts(sortedEdges, labels, edgeIndex, totalWeight) {
     badges: [
       {
         id: 'remaining',
-        text: i18n.t('visualization.edgeQueueBadge', {
+        text: describeText('visualization.edgeQueueBadge', {
           order: queueText,
           defaultValue: `Remaining edges: ${queueText}`,
         }),
       },
       {
         id: 'weight',
-        text: i18n.t('visualization.totalWeightBadge', {
+        text: describeText('visualization.totalWeightBadge', {
           weight: totalWeight,
           defaultValue: `Total weight: ${totalWeight}`,
         }),

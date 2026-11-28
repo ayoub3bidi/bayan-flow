@@ -8,6 +8,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { VISUALIZATION_MODES } from '../constants/index.js';
 import { useTreeTraversalVisualization } from './useTreeTraversalVisualization.js';
+import { stepText } from '../test/stepText.js';
 
 const { soundManager } = vi.hoisted(() => ({
   soundManager: {
@@ -44,7 +45,7 @@ describe('useTreeTraversalVisualization', () => {
     });
 
     expect(result.current.treeNodes.length).toBeGreaterThan(0);
-    expect(result.current.description.length).toBeGreaterThan(0);
+    expect(stepText(result.current.description).length).toBeGreaterThan(0);
     // Block programs run on the same tree.
     expect(result.current.treeContext.rootId).not.toBeNull();
     expect(Object.keys(result.current.treeContext.nodeValues)).toHaveLength(7);
@@ -65,7 +66,7 @@ describe('useTreeTraversalVisualization', () => {
     });
 
     expect(result.current.treeNodes.length).toBeGreaterThan(0);
-    expect(result.current.description.length).toBeGreaterThan(0);
+    expect(stepText(result.current.description).length).toBeGreaterThan(0);
   });
 
   it('loads steps for levelOrderTraversal on mount', async () => {
@@ -83,7 +84,7 @@ describe('useTreeTraversalVisualization', () => {
     });
 
     expect(result.current.treeNodes.length).toBeGreaterThan(0);
-    expect(result.current.description.length).toBeGreaterThan(0);
+    expect(stepText(result.current.description).length).toBeGreaterThan(0);
     expect(Array.isArray(result.current.queueOrder)).toBe(true);
     expect(result.current.treeLevelScanDirection).toBeNull();
   });
@@ -121,7 +122,7 @@ describe('useTreeTraversalVisualization', () => {
     });
 
     expect(result.current.treeNodes.length).toBeGreaterThan(0);
-    expect(result.current.description.length).toBeGreaterThan(0);
+    expect(stepText(result.current.description).length).toBeGreaterThan(0);
   });
 
   it('loads steps for morrisTraversal on mount', async () => {
@@ -139,7 +140,7 @@ describe('useTreeTraversalVisualization', () => {
     });
 
     expect(result.current.treeNodes.length).toBeGreaterThan(0);
-    expect(result.current.description.length).toBeGreaterThan(0);
+    expect(stepText(result.current.description).length).toBeGreaterThan(0);
   });
 
   it('regenerateTree clears and reloads steps', async () => {

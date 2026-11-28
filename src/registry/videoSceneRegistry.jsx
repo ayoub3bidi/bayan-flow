@@ -70,24 +70,28 @@ export const VIDEO_SCENE_RENDERERS = {
     framesPerStep,
     exportTheme,
     algorithmKey,
+    lng,
   }) => (
     <GraphAlgorithmVideoScene
       steps={steps}
       framesPerStep={framesPerStep}
       exportTheme={exportTheme}
       algorithmKey={algorithmKey}
+      lng={lng}
     />
   ),
   [ALGORITHM_TYPES.DYNAMIC_PROGRAMMING]: ({
     steps,
     framesPerStep,
     exportTheme,
+    lng,
   }) => (
     <GraphAlgorithmMatrixScene
       steps={steps}
       framesPerStep={framesPerStep}
       exportTheme={exportTheme}
       cornerLabel="i"
+      lng={lng}
     />
   ),
 };

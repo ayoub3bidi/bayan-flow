@@ -5,10 +5,10 @@
  */
 
 import { GRAPH_REPRESENTATIONS } from '../../registry/graphAlgorithmRegistry.js';
-import i18n from '../../i18n/index.js';
 import {
   ALGORITHM_STEPS,
   getAlgorithmDescription,
+  describeText,
 } from '../../utils/algorithmTranslations.js';
 import { labelById, sortNodeIds } from './shared.js';
 
@@ -78,7 +78,7 @@ function buildGraphArtifacts(
   if (intermediateId) {
     badges.push({
       id: 'intermediate',
-      text: i18n.t('visualization.matrixIntermediateBadge', {
+      text: describeText('visualization.matrixIntermediateBadge', {
         node: labels[intermediateId] ?? intermediateId,
         defaultValue: labels[intermediateId] ?? intermediateId,
       }),
@@ -88,7 +88,7 @@ function buildGraphArtifacts(
   if (path?.length) {
     badges.push({
       id: 'path',
-      text: i18n.t('visualization.pathUpdateBadge', {
+      text: describeText('visualization.pathUpdateBadge', {
         path: path.map(id => labels[id] ?? id).join(' → '),
         defaultValue: path.map(id => labels[id] ?? id).join(' → '),
       }),
@@ -98,7 +98,7 @@ function buildGraphArtifacts(
   if (hasNegativeCycle) {
     badges.push({
       id: 'negative-cycle',
-      text: i18n.t('visualization.negativeCycleBadge', {
+      text: describeText('visualization.negativeCycleBadge', {
         defaultValue: 'Negative cycle detected',
       }),
     });

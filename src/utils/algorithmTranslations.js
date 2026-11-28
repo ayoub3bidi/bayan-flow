@@ -4,16 +4,29 @@
  * See LICENSE for details.
  */
 
-import i18n from '../i18n';
+/**
+ * A step message: an i18n key plus its params, translated only when shown
+ * (resolveStepDescription), so the text follows the current language.
+ * @typedef {{ key: string, params: Object }} StepText
+ */
 
 /**
- * Get translated algorithm description
- * @param {string} key - Translation key
- * @param {Object} options - Interpolation options
- * @returns {string} Translated description
+ * @param {string} key - Full i18n key
+ * @param {Object} [params] - Interpolation params (may hold other StepTexts)
+ * @returns {StepText}
+ */
+export function describeText(key, params = {}) {
+  return { key, params };
+}
+
+/**
+ * Step description for an `algorithmSteps.*` key.
+ * @param {string} key - Key under algorithmSteps
+ * @param {Object} [options] - Interpolation params
+ * @returns {StepText}
  */
 export function getAlgorithmDescription(key, options = {}) {
-  return i18n.t(`algorithmSteps.${key}`, options);
+  return describeText(`algorithmSteps.${key}`, options);
 }
 
 /**

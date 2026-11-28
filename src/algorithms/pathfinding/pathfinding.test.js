@@ -17,7 +17,7 @@ function assertPathfindingStepStructure(steps) {
     expect(step).toHaveProperty('description');
     expect(Array.isArray(step.grid)).toBe(true);
     expect(Array.isArray(step.states)).toBe(true);
-    expect(typeof step.description).toBe('string');
+    expect(typeof stepText(step.description)).toBe('string');
   });
 }
 import { bfsPure } from './bfs';
@@ -38,6 +38,7 @@ import { idaStar } from './idaStar';
 import { idaStarPure } from './idaStar';
 import { dStarLite } from './dStarLite';
 import { dStarLitePure } from './dStarLite';
+import { stepText } from '../../test/stepText.js';
 
 describe('Pathfinding Algorithms - Pure Versions', () => {
   const start = { row: 0, col: 0 };
@@ -420,7 +421,7 @@ describe('Pathfinding Algorithms - Visualization Versions', () => {
     it('final step should indicate completion', () => {
       const steps = bfs(grid, start, end, rows, cols);
       const lastStep = steps[steps.length - 1];
-      expect(lastStep.description.toLowerCase()).toContain('path');
+      expect(stepText(lastStep.description).toLowerCase()).toContain('path');
     });
   });
 
@@ -453,7 +454,7 @@ describe('Pathfinding Algorithms - Visualization Versions', () => {
       const steps = aStar(grid, start, end, rows, cols);
       // At least some steps should mention g, h, or f values
       const hasHeuristicInfo = steps.some(step =>
-        step.description.match(/[ghf]=/i)
+        stepText(step.description).match(/[ghf]=/i)
       );
       expect(hasHeuristicInfo).toBe(true);
     });
@@ -483,9 +484,9 @@ describe('Pathfinding Algorithms - Visualization Versions', () => {
       // Should have forward/backward exploration indicators
       const hasBidirectionalInfo = steps.some(
         step =>
-          step.description.toLowerCase().includes('forward') ||
-          step.description.toLowerCase().includes('backward') ||
-          step.description.toLowerCase().includes('meeting')
+          stepText(step.description).toLowerCase().includes('forward') ||
+          stepText(step.description).toLowerCase().includes('backward') ||
+          stepText(step.description).toLowerCase().includes('meeting')
       );
       expect(hasBidirectionalInfo).toBe(true);
     });
@@ -494,7 +495,7 @@ describe('Pathfinding Algorithms - Visualization Versions', () => {
       const sameSteps = bidirectionalSearch(grid, start, start, rows, cols);
       expect(sameSteps.length).toBeGreaterThan(0);
       expect(
-        sameSteps[sameSteps.length - 1].description.toLowerCase()
+        stepText(sameSteps[sameSteps.length - 1].description).toLowerCase()
       ).toContain('path');
     });
   });
@@ -522,7 +523,7 @@ describe('Pathfinding Algorithms - Visualization Versions', () => {
       const steps = greedyBestFirstSearch(grid, start, end, rows, cols);
       // Should have heuristic values in descriptions
       const hasHeuristicInfo = steps.some(step =>
-        step.description.match(/h=/i)
+        stepText(step.description).match(/h=/i)
       );
       expect(hasHeuristicInfo).toBe(true);
     });
@@ -531,7 +532,7 @@ describe('Pathfinding Algorithms - Visualization Versions', () => {
       const sameSteps = greedyBestFirstSearch(grid, start, start, rows, cols);
       expect(sameSteps.length).toBeGreaterThan(0);
       expect(
-        sameSteps[sameSteps.length - 1].description.toLowerCase()
+        stepText(sameSteps[sameSteps.length - 1].description).toLowerCase()
       ).toContain('path');
     });
   });
@@ -560,9 +561,9 @@ describe('Pathfinding Algorithms - Visualization Versions', () => {
       // Should have jump point or heuristic info in descriptions
       const hasJumpInfo = steps.some(
         step =>
-          step.description.toLowerCase().includes('jump') ||
-          step.description.match(/[ghf]=/i) ||
-          step.description.toLowerCase().includes('discovered')
+          stepText(step.description).toLowerCase().includes('jump') ||
+          stepText(step.description).match(/[ghf]=/i) ||
+          stepText(step.description).toLowerCase().includes('discovered')
       );
       expect(hasJumpInfo).toBe(true);
     });
@@ -571,14 +572,14 @@ describe('Pathfinding Algorithms - Visualization Versions', () => {
       const sameSteps = jumpPointSearch(grid, start, start, rows, cols);
       expect(sameSteps.length).toBeGreaterThan(0);
       expect(
-        sameSteps[sameSteps.length - 1].description.toLowerCase()
+        stepText(sameSteps[sameSteps.length - 1].description).toLowerCase()
       ).toContain('path');
     });
 
     it('final step should indicate completion', () => {
       const steps = jumpPointSearch(grid, start, end, rows, cols);
       const lastStep = steps[steps.length - 1];
-      expect(lastStep.description.toLowerCase()).toContain('path');
+      expect(stepText(lastStep.description).toLowerCase()).toContain('path');
     });
 
     it('should find path in grid with walls (obstacles)', () => {
@@ -598,7 +599,7 @@ describe('Pathfinding Algorithms - Visualization Versions', () => {
       expect(steps).toBeTruthy();
       expect(steps.length).toBeGreaterThan(0);
       const lastStep = steps[steps.length - 1];
-      expect(lastStep.description.toLowerCase()).toContain('path');
+      expect(stepText(lastStep.description).toLowerCase()).toContain('path');
     });
 
     it('should handle no path found (blocked grid)', () => {

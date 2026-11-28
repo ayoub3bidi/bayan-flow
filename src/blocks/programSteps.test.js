@@ -20,6 +20,7 @@ import {
   shortestPathLength,
   isSortedAscending,
 } from './programSteps.js';
+import { stepText } from '../test/stepText.js';
 
 // Events a correct bubble sort records for [3, 1, 2].
 const EVENTS = [
@@ -47,7 +48,7 @@ describe('buildProgramSteps', () => {
       'default',
       'default',
     ]);
-    expect(overwritten.steps.at(-1).description).toContain(
+    expect(stepText(overwritten.steps.at(-1).description)).toContain(
       'its values changed'
     );
 
@@ -134,8 +135,7 @@ describe('buildProgramSteps: reads, writes, shuffles and checks', () => {
       'ok',
     ]);
     expect(steps[2].array).toEqual([1, 1, 2]);
-    for (const step of steps)
-      expect(step.description).toEqual(expect.any(String));
+    for (const step of steps) expect(stepText(step.description)).toBeTruthy();
   });
 
   it('ignores out-of-range indexes instead of growing the states', () => {
@@ -214,7 +214,7 @@ describe('buildSearchProgramSteps', () => {
       states: ['default', 'default', 'sorted', 'default'],
       blockId: null,
     });
-    expect(steps.at(-1).description).toContain('6');
+    expect(stepText(steps.at(-1).description)).toContain('6');
   });
 
   it.each([
@@ -311,11 +311,13 @@ describe('buildPathProgramSteps', () => {
     );
     expect(solved).toBe(true);
     expect(shortest).toBe(4);
-    expect(steps.at(-1).description).toBe(
+    expect(stepText(steps.at(-1).description)).toBe(
       'Path found: 6 cells, but the shortest path has 4. Valid, just not the shortest.'
     );
     const best = buildPathProgramSteps([], GRID, START, END, PATH);
-    expect(best.steps.at(-1).description).toBe('Path found! Length: 4 cells');
+    expect(stepText(best.steps.at(-1).description)).toBe(
+      'Path found! Length: 4 cells'
+    );
   });
 
   it('measures the shortest path around walls, 0 when unreachable', () => {
@@ -423,7 +425,7 @@ describe('buildTreeProgramSteps', () => {
     expect(solved).toBe(false);
     expect(got).toBe('2, 1, 3');
     expect(expected).toBe('1, 2, 3');
-    expect(steps.at(-1).description).toContain('1, 2, 3');
+    expect(stepText(steps.at(-1).description)).toContain('1, 2, 3');
     expect(
       buildTreeProgramSteps([], TREE, 'inorderTraversal', null).solved
     ).toBe(false);
@@ -473,7 +475,7 @@ describe('buildTreeProgramSteps', () => {
       []
     );
     expect(steps[1].edges).toContainEqual({ from: '1', to: '0' });
-    expect(steps[1].description).toContain('1 → 2');
+    expect(stepText(steps[1].description)).toContain('1 → 2');
     expect(steps[2].edges).toEqual(TREE.edges);
     expect(steps[2].blockId).toBe('un');
   });
@@ -521,7 +523,7 @@ describe('buildTreeProgramSteps', () => {
     );
     expect(solved).toBe(false);
     expect(threadsLeft).toBe(1);
-    expect(steps.at(-1).description).toContain('still in the tree');
+    expect(stepText(steps.at(-1).description)).toContain('still in the tree');
     expect(steps.at(-1).edges).toContainEqual({ from: '1', to: '0' });
   });
 });
@@ -603,17 +605,19 @@ describe('buildGraphProgramSteps', () => {
     expect(steps[2].edgeStates['0->1']).toBe('active');
     // The next event settles the lit edge.
     expect(steps[3].edgeStates['0->1']).toBe('visited');
-    expect(steps[5].graphArtifacts.badges[0].text).toContain('A → B → C');
+    expect(stepText(steps[5].graphArtifacts.badges[0].text)).toContain(
+      'A → B → C'
+    );
     expect(steps[6].nodeStates[2]).toBe('path');
     expect(steps.every(step => step.blockId !== undefined)).toBe(true);
     expect(steps.at(-1).graphArtifacts.badges.map(b => b.id)).toEqual([
       'order',
     ]);
     // Appends are the finish order; the end shows the returned order.
-    expect(steps[6].graphArtifacts.badges.at(-1).text).toContain(
+    expect(stepText(steps[6].graphArtifacts.badges.at(-1).text)).toContain(
       'Finish order: C'
     );
-    expect(steps.at(-1).graphArtifacts.badges[0].text).toContain(
+    expect(stepText(steps.at(-1).graphArtifacts.badges[0].text)).toContain(
       'Topological order: A → B → C'
     );
   });
@@ -636,7 +640,7 @@ describe('buildGraphProgramSteps', () => {
     expect(kahn.steps).toHaveLength(1 + 2 + 1);
     expect(kahn.steps[1].edgeStates['0->1']).toBe('active');
     const badgeOf = (step, id) =>
-      step.graphArtifacts.badges.find(b => b.id === id)?.text;
+      stepText(step.graphArtifacts.badges.find(b => b.id === id)?.text);
     expect(badgeOf(kahn.steps[1], 'inDegree')).toContain('A:0, B:1');
     expect(badgeOf(kahn.steps[2], 'inDegree')).toContain('A:0, B:0');
 
@@ -724,7 +728,7 @@ describe('buildGraphProgramSteps', () => {
       null
     );
     const queueOf = step =>
-      step.graphArtifacts.badges.find(b => b.id === 'stack')?.text;
+      stepText(step.graphArtifacts.badges.find(b => b.id === 'stack')?.text);
     expect(queueOf(steps[1])).toContain('C');
     // The reorder adds no step: the push before it shows the sorted queue,
     // and so does the next step.
@@ -751,7 +755,7 @@ describe('buildGraphProgramSteps', () => {
       );
       expect(solved).toBe(false);
       expect(noReturn).toBe(true);
-      expect(steps.at(-1).description).toContain(
+      expect(stepText(steps.at(-1).description)).toContain(
         'finished without returning an answer'
       );
     }
@@ -781,7 +785,7 @@ describe('buildGraphProgramSteps', () => {
       '1<->2': 'selected',
       '0<->2': 'cycle',
     });
-    expect(steps.at(-1).graphArtifacts.badges[0].text).toContain('3');
+    expect(stepText(steps.at(-1).graphArtifacts.badges[0].text)).toContain('3');
     // A malformed entry is a wrong answer, not a crash.
     expect(
       buildGraphProgramSteps([], TRIANGLE, 'kruskalAlgorithm', [null]).solved
@@ -977,6 +981,6 @@ describe('buildDpProgramSteps', () => {
     expect(expected).toBe('[0, 1, 1, 2]');
     // Out-of-table writes are skipped: only the start and verdict steps.
     expect(steps).toHaveLength(2);
-    expect(steps.at(-1).description).toContain('[0, 1, 1, 2]');
+    expect(stepText(steps.at(-1).description)).toContain('[0, 1, 1, 2]');
   });
 });

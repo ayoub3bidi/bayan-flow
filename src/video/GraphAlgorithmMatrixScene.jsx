@@ -7,12 +7,14 @@
 import { memo } from 'react';
 import { interpolateColors, useCurrentFrame } from 'remotion';
 import { getVideoExportTheme } from './videoExportTheme.js';
+import { resolveStepDescription } from '../utils/resolveStepDescription.js';
 import { getGraphMatrixLayout } from '../utils/graphMatrixLayout.js';
 
 function GraphAlgorithmMatrixSceneInner({
   steps,
   framesPerStep,
   exportTheme = 'dark',
+  lng,
   cornerLabel = 'i \\ j',
 }) {
   const frame = useCurrentFrame();
@@ -103,7 +105,7 @@ function GraphAlgorithmMatrixSceneInner({
                 whiteSpace: 'nowrap',
               }}
             >
-              {badge.text}
+              {resolveStepDescription(badge.text, lng)}
             </div>
           ))}
         </div>

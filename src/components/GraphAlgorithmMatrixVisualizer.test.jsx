@@ -8,6 +8,12 @@ import { act, renderWithProviders, screen } from '../test/testUtils';
 import { describe, expect, it, vi } from 'vitest';
 import GraphAlgorithmMatrixVisualizer from './GraphAlgorithmMatrixVisualizer.jsx';
 import { wrapTableRow } from '../utils/dpTableLayout.js';
+import i18n from '../i18n';
+import {
+  ALGORITHM_STEPS,
+  describeText,
+  getAlgorithmDescription,
+} from '../utils/algorithmTranslations.js';
 
 describe('GraphAlgorithmMatrixVisualizer', () => {
   it('keys rows and columns by position, so repeated labels stay unique', () => {
@@ -192,5 +198,39 @@ describe('GraphAlgorithmMatrixVisualizer', () => {
     expect(
       screen.getByText(/Allow .* intermediate vertex/i)
     ).toBeInTheDocument();
+  });
+
+  it('re-translates the caption and badges when the language changes', async () => {
+    await act(() => i18n.changeLanguage('en'));
+    renderWithProviders(
+      <GraphAlgorithmMatrixVisualizer
+        matrix={{
+          rowLabels: ['A'],
+          columnLabels: ['A'],
+          cells: [['0']],
+          cellStates: [['default']],
+        }}
+        graphArtifacts={{
+          badges: [
+            {
+              id: 'order',
+              text: describeText('visualization.topologicalOrderBadge', {
+                order: 'A → B',
+              }),
+            },
+          ],
+        }}
+        description={getAlgorithmDescription(ALGORITHM_STEPS.LCS_BASE)}
+        isComplete={false}
+        algorithm="lcs"
+      />
+    );
+    expect(screen.getByText(/^Base case/)).toBeInTheDocument();
+    expect(screen.getByText('Topological order: A → B')).toBeInTheDocument();
+
+    await act(() => i18n.changeLanguage('fr'));
+    expect(await screen.findByText(/^Cas de base/)).toBeInTheDocument();
+    expect(screen.getByText('Ordre topologique : A → B')).toBeInTheDocument();
+    await act(() => i18n.changeLanguage('en'));
   });
 });

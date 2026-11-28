@@ -83,7 +83,7 @@ When docs drift, trust runtime config:
 
 ## i18n / user-facing changes
 
-Audit all three locales (en/fr/ar) + pseudocode strings + export fallbacks when renaming categories or algorithms. Arabic is RTL — check app UI and Remotion export. Translation detection order: `localStorage` → `navigator` → `htmlTag`, cached in localStorage. Pseudocode is English source of truth, FR/AR generated via `localize.js`.
+Audit all three locales (en/fr/ar) + pseudocode strings + export fallbacks when renaming categories or algorithms. Arabic is RTL — check app UI and Remotion export. Translation detection order: `localStorage` → `navigator` → `htmlTag`, cached in localStorage. Pseudocode is English source of truth, FR/AR generated via `localize.js`. Step builders never call `i18n.t`: descriptions and badge texts are `{ key, params }` descriptors (`getAlgorithmDescription` / `describeText`), translated at render by `resolveStepDescription` so a language switch updates the current step.
 
 ## Design agent workflow
 

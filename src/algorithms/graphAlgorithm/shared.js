@@ -4,8 +4,8 @@
  * See LICENSE for details.
  */
 
-import i18n from '../../i18n/index.js';
 import { GRAPH_REPRESENTATIONS } from '../../registry/graphAlgorithmRegistry.js';
+import { describeText } from '../../utils/algorithmTranslations.js';
 
 export function sortNodeIds(ids) {
   return [...ids].sort((a, b) =>
@@ -80,7 +80,7 @@ export function ensureVisibleNodes(nodes, adjacency) {
 
 export function formatBadgeText(labelKey, labels, paramName = 'order') {
   const joined = labels.length > 0 ? labels.join(' → ') : '∅';
-  return i18n.t(labelKey, {
+  return describeText(labelKey, {
     [paramName]: joined,
     defaultValue: joined,
   });

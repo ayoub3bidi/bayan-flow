@@ -7,6 +7,7 @@
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { resolveStepDescription } from '../utils/resolveStepDescription.js';
 import ComplexityPanel from './ComplexityPanel';
 import AutoHidingLegend from './AutoHidingLegend';
 import { getGraphMatrixLayout } from '../utils/graphMatrixLayout.js';
@@ -30,6 +31,8 @@ function GraphAlgorithmMatrixVisualizer({
   viewport = INTERACTIVE_MATRIX_VIEWPORT,
 }) {
   const { t } = useTranslation();
+  // Resolved on each render, so a language switch re-translates the current step.
+  const descriptionText = resolveStepDescription(description);
   const [showComplexityPanel, setShowComplexityPanel] = useState(false);
 
   useEffect(() => {
@@ -103,7 +106,7 @@ function GraphAlgorithmMatrixVisualizer({
               dir="ltr"
               className="inline-flex items-center rounded-full border border-gray-300 bg-surface-elevated px-3 py-1 text-xs font-mono font-semibold text-text-primary shadow-sm"
             >
-              {badge.text}
+              {resolveStepDescription(badge.text)}
             </span>
           ))}
       </div>
@@ -224,7 +227,7 @@ function GraphAlgorithmMatrixVisualizer({
       </div>
       {description ? (
         <motion.div
-          key={description}
+          key={descriptionText}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
@@ -232,7 +235,7 @@ function GraphAlgorithmMatrixVisualizer({
         >
           <div className="rounded-full border-2 border-gray-200 bg-surface-elevated px-4 py-3 shadow-xl">
             <p className="text-center text-xs font-semibold text-text-primary sm:text-sm">
-              {t(description)}
+              {descriptionText}
             </p>
           </div>
         </motion.div>

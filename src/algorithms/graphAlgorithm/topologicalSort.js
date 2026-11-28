@@ -5,11 +5,11 @@
  */
 
 import { GRAPH_EDGE_STATES, GRAPH_NODE_STATES } from '../../constants/index.js';
-import i18n from '../../i18n/index.js';
 import { GRAPH_REPRESENTATIONS } from '../../registry/graphAlgorithmRegistry.js';
 import {
   ALGORITHM_STEPS,
   getAlgorithmDescription,
+  describeText,
 } from '../../utils/algorithmTranslations.js';
 import {
   buildEdgeIdByEndpoints,
@@ -23,7 +23,7 @@ import {
 } from './shared.js';
 
 function formatBadgeText(labelKey, labels) {
-  return i18n.t(labelKey, {
+  return describeText(labelKey, {
     order: labels.join(' → '),
     defaultValue: labels.join(' → '),
   });

@@ -485,7 +485,7 @@ Migrations: `20260710140000_pro_waitlist.sql`, `20260710150000_pro_waitlist_attr
 - Export audio is pre-mixed into one WAV before rendering (`buildExportAudioUrl()` in `src/video/audio/mixExportAudio.js`) and played by a single `@remotion/media` `<Audio>` in `AlgorithmVideo`.
 - `AlgorithmVideo` adds title, step counter, localized description, watermark, optional export audio, and final complexity scene.
 - `buildExportSoundCues()` should schedule cues from `getSoundEventsForStep()` and must not special-case translated copy.
-- Export descriptions use `resolveStepDescription()` and normalized export language (`exportLanguage.js`). Keep description keys localizable.
+- Step text is translated at render, never at step build: `getAlgorithmDescription()` / `describeText()` (`src/utils/algorithmTranslations.js`) return a `{ key, params }` descriptor (params may nest descriptors), and every caption and badge goes through `resolveStepDescription(value, lng?)`. The visualizers resolve on each render, so switching language re-translates the current step; Remotion scenes pass the normalized export language (`exportLanguage.js`). Literal strings (e.g. DP `a = "…"` badges) pass through. Tests read text with `stepText()` (`src/test/stepText.js`).
 
 ## CI, Deployment, And Build-Time Env
 
