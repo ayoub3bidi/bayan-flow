@@ -10,6 +10,7 @@ export const ALGORITHM_TYPES = {
   SEARCHING: 'searching',
   TREE_TRAVERSAL: 'treeTraversal',
   GRAPH_ALGORITHM: 'graphAlgorithm',
+  DYNAMIC_PROGRAMMING: 'dynamicProgramming',
 };
 
 // Ordered list for UI tab rendering and registry iteration.
@@ -88,6 +89,10 @@ export const GRAPH_ALGORITHMS = {
   TARJAN_ALGORITHM: 'tarjanAlgorithm',
   KOSARAJU_ALGORITHM: 'kosarajuAlgorithm',
   FLOYD_WARSHALL_ALGORITHM: 'floydWarshallAlgorithm',
+};
+
+export const DYNAMIC_PROGRAMMING_ALGORITHMS = {
+  FIBONACCI: 'fibonacci',
 };
 
 export const ANIMATION_SPEEDS = {
@@ -218,6 +223,15 @@ export const GRAPH_NODE_COUNT = {
   max: 18,
   step: 1,
 };
+
+/** Input size presets for DP tables; each algorithm maps them to its own readable limit. */
+export const DP_SIZES = {
+  SMALL: 'small',
+  MEDIUM: 'medium',
+  LARGE: 'large',
+};
+
+export const DEFAULT_DP_SIZE = DP_SIZES.MEDIUM;
 
 export const VISUALIZATION_MODES = {
   AUTOPLAY: 'autoplay',
@@ -811,6 +825,26 @@ export const GRAPH_ALGORITHM_COMPLEXITY = {
       'Teaching dynamic programming on graphs',
       'Transitive closure and reachability-style reasoning',
       'Negative-cycle detection in weighted directed networks',
+    ],
+  },
+};
+
+export const DYNAMIC_PROGRAMMING_COMPLEXITY = {
+  fibonacci: {
+    name: 'Fibonacci (Tabulation)',
+    timeComplexity: {
+      best: 'O(n)',
+      average: 'O(n)',
+      worst: 'O(n)',
+    },
+    spaceComplexity: 'O(n)',
+    description:
+      'Tabulation computes F(n) bottom-up: each cell of the table is the sum of the two cells before it, so every subproblem is solved exactly once. The naive recursion solves the same subproblems again and again and takes O(2^n) time.',
+    useCases: [
+      'Learning how a recurrence becomes a table',
+      'Comparing naive recursion with dynamic programming',
+      'Counting problems such as climbing stairs or tilings',
+      'Reducing the table to two variables for O(1) space',
     ],
   },
 };

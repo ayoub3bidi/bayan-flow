@@ -26,6 +26,7 @@ vi.mock('@phosphor-icons/react', () => ({
   MagnifyingGlass: () => <svg data-testid="search-icon" />,
   GitBranch: () => <svg data-testid="git-branch-icon" />,
   Network: () => <svg data-testid="network-icon" />,
+  Table: () => <svg data-testid="table-icon" />,
 }));
 
 const renderComponent = () => {
@@ -298,7 +299,7 @@ describe('AlgorithmTypes', () => {
       const cards = container.querySelectorAll(
         'div.group.relative.h-full.min-h-0.self-stretch'
       );
-      expect(cards.length).toBe(5);
+      expect(cards.length).toBe(6);
       const fourthCard = cards[3];
       expect(fourthCard).not.toHaveClass('lg:col-span-3');
     });

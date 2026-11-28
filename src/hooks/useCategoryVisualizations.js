@@ -22,6 +22,7 @@ export function useCategoryVisualizations({
   searchingVisualization,
   treeTraversalVisualization,
   graphAlgorithmVisualization,
+  dynamicProgrammingVisualization,
 }) {
   return useMemo(
     () => ({
@@ -30,6 +31,7 @@ export function useCategoryVisualizations({
       [ALGORITHM_TYPES.SEARCHING]: searchingVisualization,
       [ALGORITHM_TYPES.TREE_TRAVERSAL]: treeTraversalVisualization,
       [ALGORITHM_TYPES.GRAPH_ALGORITHM]: graphAlgorithmVisualization,
+      [ALGORITHM_TYPES.DYNAMIC_PROGRAMMING]: dynamicProgrammingVisualization,
     }),
     [
       sortingVisualization,
@@ -37,6 +39,7 @@ export function useCategoryVisualizations({
       searchingVisualization,
       treeTraversalVisualization,
       graphAlgorithmVisualization,
+      dynamicProgrammingVisualization,
     ]
   );
 }

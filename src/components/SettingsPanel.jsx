@@ -6,7 +6,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Play, Hand, Lightbulb, Table, TextAa } from '@phosphor-icons/react';
+import { Play, Hand, Lightbulb, TextAa } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import { getChromeTransition, ENTER_Y } from '../motion/chromeMotion';
 import {
@@ -26,10 +26,7 @@ import FavoritesDropdown from './FavoritesDropdown';
 import GraphScenarioDropdown from './GraphScenarioDropdown';
 
 // Teaser tiles for the next categories (0.6.0); not part of ALGORITHM_TYPES so registries stay untouched.
-const UPCOMING_CATEGORIES = [
-  { key: 'dynamicProgramming', icon: Table },
-  { key: 'stringAlgorithms', icon: TextAa },
-];
+const UPCOMING_CATEGORIES = [{ key: 'stringAlgorithms', icon: TextAa }];
 
 const TILE_BASE_CLASS =
   'relative flex min-h-[4.5rem] flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-center transition-all duration-200 touch-manipulation';
@@ -59,6 +56,8 @@ function SettingsPanel({
   onTreeNodeCountChange,
   graphNodeCount,
   onGraphNodeCountChange,
+  dpSize,
+  onDpSizeChange,
   selectedGraphScenario,
   onGraphScenarioChange,
   graphScenarioOptions = [],
@@ -147,7 +146,9 @@ function SettingsPanel({
           ? treeNodeCount
           : effectiveSizeBinding === 'graph'
             ? graphNodeCount
-            : gridSize;
+            : effectiveSizeBinding === 'dp'
+              ? dpSize
+              : gridSize;
   const onSizeChange =
     effectiveSizeBinding === 'array'
       ? onArraySizeChange
@@ -157,7 +158,9 @@ function SettingsPanel({
           ? onTreeNodeCountChange
           : effectiveSizeBinding === 'graph'
             ? onGraphNodeCountChange
-            : onGridSizeChange;
+            : effectiveSizeBinding === 'dp'
+              ? onDpSizeChange
+              : onGridSizeChange;
 
   const currentSpeedIndex = Math.max(
     0,
@@ -475,7 +478,9 @@ function SettingsPanel({
                     : 'bg-surface-elevated text-text-primary hover:bg-border cursor-pointer'
                 } ${isPlaying ? 'opacity-50' : ''}`}
               >
-                {optionValue}×{optionValue}
+                {sizeControl.optionLabelPrefix
+                  ? t(`${sizeControl.optionLabelPrefix}.${optionValue}`)
+                  : `${optionValue}×${optionValue}`}
               </button>
             ))}
           </div>

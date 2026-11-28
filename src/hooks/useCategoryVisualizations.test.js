@@ -16,6 +16,7 @@ describe('useCategoryVisualizations', () => {
     const searching = { id: 'search' };
     const treeTraversal = { id: 'tree' };
     const graphAlgorithm = { id: 'graph' };
+    const dynamicProgramming = { id: 'dp' };
 
     const { result } = renderHook(() =>
       useCategoryVisualizations({
@@ -24,6 +25,7 @@ describe('useCategoryVisualizations', () => {
         searchingVisualization: searching,
         treeTraversalVisualization: treeTraversal,
         graphAlgorithmVisualization: graphAlgorithm,
+        dynamicProgrammingVisualization: dynamicProgramming,
       })
     );
 
@@ -36,6 +38,9 @@ describe('useCategoryVisualizations', () => {
     expect(result.current[ALGORITHM_TYPES.TREE_TRAVERSAL]).toBe(treeTraversal);
     expect(result.current[ALGORITHM_TYPES.GRAPH_ALGORITHM]).toBe(
       graphAlgorithm
+    );
+    expect(result.current[ALGORITHM_TYPES.DYNAMIC_PROGRAMMING]).toBe(
+      dynamicProgramming
     );
   });
 });

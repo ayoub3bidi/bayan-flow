@@ -82,6 +82,7 @@ const constantsMockValue = {
     SEARCHING: 'searching',
     TREE_TRAVERSAL: 'treeTraversal',
     GRAPH_ALGORITHM: 'graphAlgorithm',
+    DYNAMIC_PROGRAMMING: 'dynamicProgramming',
   },
   ALGORITHM_TYPE_LIST: [
     'sorting',
@@ -89,7 +90,11 @@ const constantsMockValue = {
     'searching',
     'treeTraversal',
     'graphAlgorithm',
+    'dynamicProgramming',
   ],
+  DYNAMIC_PROGRAMMING_ALGORITHMS: { FIBONACCI: 'fibonacci' },
+  DP_SIZES: { SMALL: 'small', MEDIUM: 'medium', LARGE: 'large' },
+  DEFAULT_DP_SIZE: 'medium',
   SORT_ORDERS: {
     ASCENDING: 'ascending',
     DESCENDING: 'descending',
@@ -210,6 +215,13 @@ const constantsMockValue = {
         worst: 'O(V³)',
       },
       spaceComplexity: 'O(V²)',
+    },
+  },
+  DYNAMIC_PROGRAMMING_COMPLEXITY: {
+    fibonacci: {
+      name: 'Fibonacci (Tabulation)',
+      timeComplexity: { best: 'O(n)', average: 'O(n)', worst: 'O(n)' },
+      spaceComplexity: 'O(n)',
     },
   },
   COMPLEXITY_FUNCTIONS: {},

@@ -19,6 +19,7 @@ const ALGORITHM_TYPE_GRADIENTS = {
   searching: 'from-emerald-500 via-teal-500 to-emerald-600',
   treeTraversal: 'from-orange-500 via-amber-500 to-orange-600',
   graphAlgorithm: 'from-sky-500 via-indigo-500 to-slate-700',
+  dynamicProgramming: 'from-rose-500 via-fuchsia-500 to-violet-600',
 };
 
 function AlgorithmTypes() {

@@ -10,11 +10,16 @@ import {
   GridFour,
   Network,
   MagnifyingGlass,
+  Table,
 } from '@phosphor-icons/react';
 import { algorithms } from '../algorithms';
 import { pathfindingAlgorithms } from '../algorithms/pathfinding';
 import { searchingAlgorithms } from '../algorithms/searching';
 import { graphAlgorithms } from '../algorithms/graphAlgorithm';
+import {
+  createDynamicProgrammingInput,
+  dynamicProgrammingAlgorithms,
+} from '../algorithms/dynamicProgramming';
 import {
   generateRandomArray,
   generateSortedRandomArray,
@@ -23,6 +28,8 @@ import { createEmptyGrid } from '../utils/gridHelpers';
 import {
   ALGORITHM_TYPES,
   DEFAULT_ARRAY_SIZE,
+  DEFAULT_DP_SIZE,
+  DP_SIZES,
   DEFAULT_GRAPH_NODE_COUNT,
   DEFAULT_GRID_SIZE,
   DEFAULT_TREE_NODE_COUNT,
@@ -60,6 +67,7 @@ import {
  *     i18nKey         — translation key for the label.
  *     (slider) min, max, step
  *     (buttons) options — array of preset size values
+ *     (buttons) optionLabelPrefix — optional i18n prefix for option labels (default `N×N`)
  *   algorithmKeys     — ordered list of algorithm keys for the dropdown.
  *   groupDefs         — dropdown group definitions: { labelKey, algorithms[] }.
  *
@@ -316,5 +324,34 @@ export const CATEGORY_CONFIG = {
     },
     algorithmKeys: GRAPH_ALGORITHM_KEYS,
     groupDefs: GRAPH_ALGORITHM_GROUPS,
+  },
+
+  [ALGORITHM_TYPES.DYNAMIC_PROGRAMMING]: {
+    defaultAlgorithm: 'fibonacci',
+    i18nPrefix: 'algorithms.dynamicProgramming',
+    i18nTabKey: 'modes.dynamicProgramming',
+    icon: Table,
+    sizeBinding: 'dp',
+    getAlgorithmFn: key => dynamicProgrammingAlgorithms[key],
+    generateData: (size = DEFAULT_DP_SIZE) =>
+      createDynamicProgrammingInput('fibonacci', size),
+    features: {
+      // Fibonacci's input is fixed per size preset; nothing to regenerate.
+      hasDataRefresh: false,
+    },
+    complexityDataset: 'dynamicProgramming',
+    sizeControl: {
+      type: 'buttons',
+      i18nKey: 'settings.dpInputSize',
+      optionLabelPrefix: 'settings.sizePresets',
+      options: [DP_SIZES.SMALL, DP_SIZES.MEDIUM, DP_SIZES.LARGE],
+    },
+    algorithmKeys: ['fibonacci'],
+    groupDefs: [
+      {
+        labelKey: 'algorithmGroups.oneDimensionalDp',
+        algorithms: ['fibonacci'],
+      },
+    ],
   },
 };

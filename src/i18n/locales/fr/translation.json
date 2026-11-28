@@ -184,7 +184,13 @@
     "removeFavorite": "Retirer {{name}} des favoris",
     "useCases": "Cas d'usage",
     "comingSoonBadge": "Bientôt",
-    "categoryComingSoon": "{{name}} — bientôt disponible"
+    "categoryComingSoon": "{{name}} — bientôt disponible",
+    "dpInputSize": "Taille du problème",
+    "sizePresets": {
+      "small": "Petit",
+      "medium": "Moyen",
+      "large": "Grand"
+    }
   },
   "modes": {
     "sorting": "Tri",
@@ -298,7 +304,11 @@
       "tarjanAlgorithm": "Démarrage de l'algorithme des composantes fortement connexes de Tarjan",
       "kosarajuAlgorithm": "Démarrage de l'algorithme des composantes fortement connexes de Kosaraju",
       "floydWarshallAlgorithm": "Démarrage du plus court chemin tous couples de Floyd-Warshall",
-      "idaStar": "Recherche IDA*"
+      "idaStar": "Recherche IDA*",
+      "fibonacci": "Démarrage de la tabulation de Fibonacci"
+    },
+    "dynamicProgramming": {
+      "fibonacci": "Fibonacci (tabulation)"
     }
   },
   "complexity": {
@@ -346,7 +356,8 @@
     "primAlgorithm": "O((V + E) log V)",
     "tarjanAlgorithm": "O(V + E)",
     "kosarajuAlgorithm": "O(V + E)",
-    "floydWarshallAlgorithm": "O(V³)"
+    "floydWarshallAlgorithm": "O(V³)",
+    "fibonacci": "O(n)"
   },
   "gridSizes": {
     "small": "Petit (15×15)",
@@ -1067,6 +1078,18 @@
         "facts_1": "Espace auxiliaire en O(1) : pas de pile explicite ni de file.",
         "facts_2": "Les fils sont retirés avant la fin du parcours ; la forme finale de l’arbre est inchangée.",
         "facts_3": "La visualisation représente chaque fil temporaire par une arête supplémentaire sur l’étape concernée."
+      },
+      "fibonacci": {
+        "history": "Léonard de Pise, dit Fibonacci, a fait connaître la suite en Europe dans son Liber Abaci de 1202, à travers un problème de reproduction de lapins ; des savants indiens comme Pingala, Virahanka et Hemachandra l’avaient décrite des siècles plus tôt. La méthode par tabulation vient de Richard Bellman, qui a développé la programmation dynamique dans les années 1950.",
+        "intuition": "La récursion naïve F(n) = F(n-1) + F(n-2) résout les mêmes sous-problèmes encore et encore. La tabulation inverse la démarche : écrire F(0) et F(1) dans une table, puis remplir chaque case suivante à partir des deux cases précédentes. Chaque valeur est calculée une fois puis réutilisée.",
+        "realWorldUses_0": "Problèmes de dénombrement, comme monter un escalier par pas de 1 ou 2 marches",
+        "realWorldUses_1": "L’analyse de la recherche de Fibonacci et des tas de Fibonacci",
+        "realWorldUses_2": "Apprendre à passer d’une récurrence à une table, la base de tout problème de programmation dynamique",
+        "realWorldUses_3": "Modéliser des croissances, des populations de lapins aux spirales des plantes",
+        "facts_0": "La récursion naïve fait 331 160 281 appels pour calculer F(40) ; la table n’a besoin que de 41 cases.",
+        "facts_1": "Seules les deux dernières cases sont lues, la table peut donc se réduire à deux variables et un espace en O(1).",
+        "facts_2": "F(n) croît comme φⁿ/√5, où φ ≈ 1,618 est le nombre d’or.",
+        "facts_3": "L’exponentiation de matrice ou le « fast doubling » calcule F(n) avec seulement O(log n) opérations arithmétiques."
       }
     }
   },
@@ -1181,6 +1204,12 @@
       "outputOrder": "Ordre topologique",
       "result": "Résultat / ensemble sélectionné",
       "cycle": "Cycle détecté"
+    },
+    "dynamicProgramming": {
+      "current": "Case en cours",
+      "dependency": "Cases lues",
+      "updated": "Tout juste écrite",
+      "path": "Réponse"
     }
   },
   "visualization": {
@@ -1218,7 +1247,8 @@
     "passBadge": "Passage {{pass}}",
     "matrixIntermediateBadge": "Intermédiaire : {{node}}",
     "pathUpdateBadge": "Chemin mis à jour : {{path}}",
-    "negativeCycleBadge": "Cycle négatif détecté"
+    "negativeCycleBadge": "Cycle négatif détecté",
+    "dpTable": "Table de programmation dynamique"
   },
   "languages": {
     "en": "English",
@@ -1439,7 +1469,12 @@
     "blocksGraphWrong": "Votre réponse : {{got}}. Attendu : {{expected}}",
     "blocksGraphNoReturn": "Votre programme est terminé sans renvoyer de réponse. Attendu : {{expected}}",
     "blocksGraphPathLonger": "Chemin trouvé : {{length}} nœuds, mais le plus court en a {{shortest}}. Valide, mais pas le plus court.",
-    "blocksMatrixWrite": "La distance {{from}} → {{to}} passe à {{value}}"
+    "blocksMatrixWrite": "La distance {{from}} → {{to}} passe à {{value}}",
+    "fibonacciStart": "Tabulation de Fibonacci : remplir une table de {{count}} cases de gauche à droite, à partir des cas de base F(0) et F(1).",
+    "fibonacciBase": "Cas de base : F({{i}}) = {{value}}.",
+    "fibonacciRead": "Pour remplir F({{i}}), lire les deux cases dont elle dépend : F({{a}}) = {{va}} et F({{b}}) = {{vb}}.",
+    "fibonacciWrite": "F({{i}}) = F({{a}}) + F({{b}}) = {{va}} + {{vb}} = {{value}}.",
+    "fibonacciDone": "Terminé : F({{n}}) = {{value}}. Chaque case a été calculée une seule fois, le travail est donc en O(n)."
   },
   "landing": {
     "hero": {
@@ -1498,6 +1533,11 @@
         "title": "Algorithmes de graphe",
         "description": "Étudiez l'ordonnancement des dépendances, les composantes fortement connexes, les arbres couvrants minimaux et les plus courts chemins tous couples via des visualisations interactives de graphes et de matrices.",
         "algorithms": "Tri topologique, Tarjan, Kosaraju, Floyd-Warshall"
+      },
+      "dynamicProgramming": {
+        "title": "Programmation dynamique",
+        "description": "Regardez une table de programmation dynamique se remplir case par case et voyez de quelles cases précédentes chaque nouvelle valeur est construite.",
+        "algorithms": "Fibonacci"
       }
     },
     "features": {
@@ -1633,7 +1673,8 @@
     "topologicalOrdering": "Ordonnancement topologique",
     "minimumSpanningTree": "Arbre couvrant minimal",
     "stronglyConnectedComponents": "Composantes fortement connexes",
-    "allPairsShortestPath": "Plus court chemin tous couples"
+    "allPairsShortestPath": "Plus court chemin tous couples",
+    "oneDimensionalDp": "Tables à une dimension"
   },
   "roadmap": {
     "hero": {
@@ -1786,7 +1827,8 @@
     "ternarySearch": "Une question de suivi courante qui compare les sondes supplémentaires au nombre de comparaisons.",
     "timSort": "Le tri intégré de Python et Java, la référence pour les données réelles comportant des séquences ordonnées.",
     "topologicalSort": "Ordonne les étapes de build et les prérequis de cours, rendant la résolution des dépendances claire.",
-    "zigzagLevelOrderTraversal": "La variante en spirale qui conserve les garanties du BFS, souvent vue dans les problèmes LeetCode."
+    "zigzagLevelOrderTraversal": "La variante en spirale qui conserve les garanties du BFS, souvent vue dans les problèmes LeetCode.",
+    "fibonacci": "Le premier problème de programmation dynamique : transformer une récurrence en une table remplie une seule fois, de gauche à droite."
   },
   "algorithmTips": {
     "aStar": "La réponse à donner pour les questions de recherche de chemin en entretien. La citer montre que vous connaissez plus que le BFS.",
@@ -1833,7 +1875,8 @@
     "ternarySearch": "Une question de suivi classique qui vérifie que vous comprenez vraiment le binary search.",
     "timSort": "Le tri derrière Python et Java. Mentionnez-le pour montrer que vous savez ce qui alimente de vraies bases de code.",
     "topologicalSort": "Les problèmes de planification de cours et de dépendances sont des questions d'entretien courantes.",
-    "zigzagLevelOrderTraversal": "La variante en spirale est un favori de LeetCode qui teste le BFS avec gestion de direction."
+    "zigzagLevelOrderTraversal": "La variante en spirale est un favori de LeetCode qui teste le BFS avec gestion de direction.",
+    "fibonacci": "Fibonacci. On attend de vous que vous passiez d’une récursion en O(2^n) à une table en O(n), puis à deux variables."
   },
   "a11y": {
     "loadingPage": "Chargement de la page",

@@ -230,6 +230,13 @@ export const ALGORITHM_STEPS = {
   FLOYD_WARSHALL_NEGATIVE_CYCLE: 'floydWarshallNegativeCycle',
   FLOYD_WARSHALL_FINISH: 'floydWarshallFinish',
 
+  // Dynamic programming
+  FIBONACCI_START: 'fibonacciStart',
+  FIBONACCI_BASE: 'fibonacciBase',
+  FIBONACCI_READ: 'fibonacciRead',
+  FIBONACCI_WRITE: 'fibonacciWrite',
+  FIBONACCI_DONE: 'fibonacciDone',
+
   // Pathfinding
   EXPLORING: 'exploring',
   EXPLORING_FORWARD: 'exploringForward',

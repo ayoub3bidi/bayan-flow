@@ -184,7 +184,13 @@
     "removeFavorite": "Remove {{name}} from favorites",
     "useCases": "Use cases",
     "comingSoonBadge": "Soon",
-    "categoryComingSoon": "{{name}} — coming soon"
+    "categoryComingSoon": "{{name}} — coming soon",
+    "dpInputSize": "Problem size",
+    "sizePresets": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    }
   },
   "modes": {
     "sorting": "Sorting",
@@ -298,7 +304,11 @@
       "primAlgorithm": "Starting Prim's minimum spanning tree algorithm",
       "tarjanAlgorithm": "Starting Tarjan's strongly connected components algorithm",
       "kosarajuAlgorithm": "Starting Kosaraju's strongly connected components algorithm",
-      "floydWarshallAlgorithm": "Starting Floyd-Warshall all-pairs shortest paths"
+      "floydWarshallAlgorithm": "Starting Floyd-Warshall all-pairs shortest paths",
+      "fibonacci": "Starting Fibonacci tabulation"
+    },
+    "dynamicProgramming": {
+      "fibonacci": "Fibonacci (Tabulation)"
     }
   },
   "complexity": {
@@ -346,7 +356,8 @@
     "primAlgorithm": "O((V + E) log V)",
     "tarjanAlgorithm": "O(V + E)",
     "kosarajuAlgorithm": "O(V + E)",
-    "floydWarshallAlgorithm": "O(V³)"
+    "floydWarshallAlgorithm": "O(V³)",
+    "fibonacci": "O(n)"
   },
   "gridSizes": {
     "small": "Small (15×15)",
@@ -1067,6 +1078,18 @@
         "facts_1": "Extra space is only O(1) pointers: no recursion stack, no explicit stack, no queue.",
         "facts_2": "Threads are removed before the walk ends; the tree ends with the same shape it started with.",
         "facts_3": "The visualization draws each temporary thread as an extra edge for that step."
+      },
+      "fibonacci": {
+        "history": "Leonardo of Pisa, known as Fibonacci, introduced the sequence to Europe in his 1202 book Liber Abaci through a puzzle about breeding rabbits; Indian scholars such as Pingala, Virahanka and Hemachandra had described it centuries earlier. The tabulation method comes from Richard Bellman, who developed dynamic programming in the 1950s.",
+        "intuition": "The naive recursion F(n) = F(n-1) + F(n-2) solves the same subproblems over and over. Tabulation turns this around: write F(0) and F(1) into a table, then fill each next cell from the two cells before it. Every value is computed once and reused.",
+        "realWorldUses_0": "Counting problems such as climbing stairs with 1- or 2-step moves",
+        "realWorldUses_1": "The analysis of Fibonacci search and Fibonacci heaps",
+        "realWorldUses_2": "Teaching the step from a recurrence to a table, used by every DP problem",
+        "realWorldUses_3": "Modeling growth patterns, from rabbit populations to the spirals of plants",
+        "facts_0": "Naive recursion makes 331,160,281 calls to compute F(40); the table needs 41 cells.",
+        "facts_1": "Only the last two cells are ever read, so the table can shrink to two variables and O(1) space.",
+        "facts_2": "F(n) grows like φⁿ/√5, where φ ≈ 1.618 is the golden ratio.",
+        "facts_3": "Matrix exponentiation or fast doubling computes F(n) with only O(log n) arithmetic operations."
       }
     }
   },
@@ -1181,6 +1204,12 @@
       "outputOrder": "Topological order",
       "result": "Result / selected set",
       "cycle": "Cycle detected"
+    },
+    "dynamicProgramming": {
+      "current": "Cell being filled",
+      "dependency": "Cells it reads",
+      "updated": "Just written",
+      "path": "Answer"
     }
   },
   "visualization": {
@@ -1218,7 +1247,8 @@
     "passBadge": "Pass {{pass}}",
     "matrixIntermediateBadge": "Intermediate: {{node}}",
     "pathUpdateBadge": "Updated path: {{path}}",
-    "negativeCycleBadge": "Negative cycle detected"
+    "negativeCycleBadge": "Negative cycle detected",
+    "dpTable": "Dynamic programming table"
   },
   "languages": {
     "en": "English",
@@ -1438,7 +1468,12 @@
     "blocksGraphWrong": "Your answer: {{got}}. Expected: {{expected}}",
     "blocksGraphNoReturn": "Your program finished without returning an answer. Expected: {{expected}}",
     "blocksGraphPathLonger": "Path found: {{length}} nodes, but the shortest path has {{shortest}}. Valid, just not the shortest.",
-    "blocksMatrixWrite": "Setting the distance {{from}} → {{to}} to {{value}}"
+    "blocksMatrixWrite": "Setting the distance {{from}} → {{to}} to {{value}}",
+    "fibonacciStart": "Fibonacci tabulation: fill a table of {{count}} cells from left to right, starting from the base cases F(0) and F(1).",
+    "fibonacciBase": "Base case: F({{i}}) = {{value}}.",
+    "fibonacciRead": "To fill F({{i}}), read the two cells it depends on: F({{a}}) = {{va}} and F({{b}}) = {{vb}}.",
+    "fibonacciWrite": "F({{i}}) = F({{a}}) + F({{b}}) = {{va}} + {{vb}} = {{value}}.",
+    "fibonacciDone": "Done: F({{n}}) = {{value}}. Each cell was computed exactly once, so the work is O(n)."
   },
   "landing": {
     "hero": {
@@ -1497,6 +1532,11 @@
         "title": "Graph Algorithms",
         "description": "Study dependency ordering, strongly connected components, minimum spanning trees, and all-pairs shortest paths through interactive graph and matrix visualizations.",
         "algorithms": "Topological Sort, Tarjan, Kosaraju, Floyd-Warshall"
+      },
+      "dynamicProgramming": {
+        "title": "Dynamic Programming",
+        "description": "Watch a DP table fill cell by cell and see which earlier cells each new value is built from.",
+        "algorithms": "Fibonacci"
       }
     },
     "features": {
@@ -1632,7 +1672,8 @@
     "topologicalOrdering": "Topological ordering",
     "minimumSpanningTree": "Minimum spanning tree",
     "stronglyConnectedComponents": "Strongly connected components",
-    "allPairsShortestPath": "All-pairs shortest path"
+    "allPairsShortestPath": "All-pairs shortest path",
+    "oneDimensionalDp": "1D tables"
   },
   "roadmap": {
     "hero": {
@@ -1713,7 +1754,8 @@
     "ternarySearch": "A common follow-up question that compares extra probes against comparison count.",
     "timSort": "Python and Java's built-in sort, the standard for real-world data with ordered runs.",
     "topologicalSort": "Orders build steps and course prerequisites, making dependency resolution clear.",
-    "zigzagLevelOrderTraversal": "The spiral variant that keeps BFS guarantees, often seen in LeetCode problems."
+    "zigzagLevelOrderTraversal": "The spiral variant that keeps BFS guarantees, often seen in LeetCode problems.",
+    "fibonacci": "The first dynamic programming problem: turn a recurrence into a table that is filled once, left to right."
   },
   "algorithmTips": {
     "aStar": "A go-to answer for pathfinding interview questions. Mention it to show you know more than BFS.",
@@ -1760,7 +1802,8 @@
     "ternarySearch": "A classic follow-up that tests whether you really understand binary search.",
     "timSort": "The sort behind Python and Java. Mention it to show you know what powers real codebases.",
     "topologicalSort": "Course scheduling and dependency problems are common interview questions.",
-    "zigzagLevelOrderTraversal": "The spiral variant is a LeetCode favorite that tests BFS with direction control."
+    "zigzagLevelOrderTraversal": "The spiral variant is a LeetCode favorite that tests BFS with direction control.",
+    "fibonacci": "Fibonacci. Interviewers expect you to go from O(2^n) recursion to an O(n) table, then to two variables."
   },
   "a11y": {
     "loadingPage": "Loading page",

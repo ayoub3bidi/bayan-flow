@@ -19,8 +19,8 @@ export const PLAN_TIERS = {
 };
 
 /**
- * Anonymous tier algorithm allowlist — 18 of 45 algorithms.
- * Curated starter set across all 5 categories.
+ * Anonymous tier algorithm allowlist — 19 of 46 algorithms.
+ * Curated starter set across all 6 categories.
  * Keys match runtime `ALGORITHM_TYPES` values (camelCase).
  *
  * @type {Record<string, Set<string>>}
@@ -50,6 +50,7 @@ export const ANONYMOUS_TIER_ALGORITHMS = {
     'kahnAlgorithm',
     'kruskalAlgorithm',
   ]),
+  dynamicProgramming: new Set(['fibonacci']),
 };
 
 /**

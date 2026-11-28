@@ -294,6 +294,24 @@ function buildGraphAlgorithmEvents(step, algorithmKey) {
   return [];
 }
 
+function buildDynamicProgrammingEvents(step, stepIndex, totalSteps) {
+  const explicitEvents = explicitSoundEvents(step);
+  if (explicitEvents) return explicitEvents;
+  if (hasMatrixCellState(step, 'path') && isFinalStep(stepIndex, totalSteps)) {
+    return [{ kind: SOUND_EVENT_KINDS.COMPLETE }];
+  }
+  if (hasMatrixCellState(step, 'updated')) {
+    return [{ kind: SOUND_EVENT_KINDS.MATRIX_UPDATE }];
+  }
+  if (
+    hasMatrixCellState(step, 'dependency') ||
+    hasMatrixCellState(step, 'current')
+  ) {
+    return [{ kind: SOUND_EVENT_KINDS.MATRIX_CONSIDER }];
+  }
+  return [];
+}
+
 export function getSoundEventsForStep({
   algorithmType,
   algorithmKey = '',
@@ -318,6 +336,9 @@ export function getSoundEventsForStep({
   }
   if (algorithmType === ALGORITHM_TYPES.GRAPH_ALGORITHM) {
     return buildGraphAlgorithmEvents(step, algorithmKey);
+  }
+  if (algorithmType === ALGORITHM_TYPES.DYNAMIC_PROGRAMMING) {
+    return buildDynamicProgrammingEvents(step, stepIndex, totalSteps);
   }
 
   return [];
