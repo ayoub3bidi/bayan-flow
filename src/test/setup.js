@@ -96,6 +96,7 @@ const constantsMockValue = {
     FIBONACCI: 'fibonacci',
     COIN_CHANGE: 'coinChange',
     LCS: 'lcs',
+    EDIT_DISTANCE: 'editDistance',
   },
   DP_SIZES: { SMALL: 'small', MEDIUM: 'medium', LARGE: 'large' },
   DEFAULT_DP_SIZE: 'medium',
@@ -238,6 +239,11 @@ const constantsMockValue = {
     },
     lcs: {
       name: 'Longest Common Subsequence',
+      timeComplexity: { best: 'O(mn)', average: 'O(mn)', worst: 'O(mn)' },
+      spaceComplexity: 'O(mn)',
+    },
+    editDistance: {
+      name: 'Edit Distance (Levenshtein)',
       timeComplexity: { best: 'O(mn)', average: 'O(mn)', worst: 'O(mn)' },
       spaceComplexity: 'O(mn)',
     },

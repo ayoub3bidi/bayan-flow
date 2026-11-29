@@ -266,6 +266,16 @@ export const ALGORITHM_STEPS = {
   LCS_BACKTRACK_MATCH: 'lcsBacktrackMatch',
   LCS_BACKTRACK_MOVE: 'lcsBacktrackMove',
   LCS_DONE: 'lcsDone',
+  EDIT_DISTANCE_START: 'editDistanceStart',
+  EDIT_DISTANCE_BASE: 'editDistanceBase',
+  EDIT_DISTANCE_READ_MATCH: 'editDistanceReadMatch',
+  EDIT_DISTANCE_READ_EDIT: 'editDistanceReadEdit',
+  EDIT_DISTANCE_WRITE: 'editDistanceWrite',
+  EDIT_DISTANCE_BACKTRACK_KEEP: 'editDistanceBacktrackKeep',
+  EDIT_DISTANCE_BACKTRACK_SUB: 'editDistanceBacktrackSub',
+  EDIT_DISTANCE_BACKTRACK_DELETE: 'editDistanceBacktrackDelete',
+  EDIT_DISTANCE_BACKTRACK_INSERT: 'editDistanceBacktrackInsert',
+  EDIT_DISTANCE_DONE: 'editDistanceDone',
 
   // Pathfinding
   EXPLORING: 'exploring',

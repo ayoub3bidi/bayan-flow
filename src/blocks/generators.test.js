@@ -605,4 +605,15 @@ describe('dp programs', () => {
     // The strings themselves are not traced.
     expect(program.execCode).not.toMatch(/__bf\.get\(a,/);
   });
+
+  it('seeds the edit distance base row and column and takes a nested min', () => {
+    const program = generate('editDistance');
+    expect(program.functionName).toBe('edit_distance');
+    expect(program.displayCode).toContain('dp[i][0] = i');
+    expect(program.displayCode).toContain('dp[0][j] = j');
+    expect(program.displayCode).toContain(
+      'dp[i][j] = 1 + min(dp[i - 1][j - 1], min(dp[i - 1][j], dp[i][j - 1]))'
+    );
+    expect(program.displayCode).toContain('return dp[m][n]');
+  });
 });

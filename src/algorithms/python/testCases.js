@@ -725,6 +725,39 @@ const LCS_TEST_CASES = [
   },
 ];
 
+const EDIT_DISTANCE_TEST_CASES = [
+  {
+    id: 'edit-distance-classic',
+    name: 'Classic: "kitten" to "sitting"',
+    input: '("kitten", "sitting")',
+    expected: '3',
+  },
+  {
+    id: 'edit-distance-empty',
+    name: 'Empty source string',
+    input: '("", "abc")',
+    expected: '3',
+  },
+  {
+    id: 'edit-distance-identical',
+    name: 'Identical strings',
+    input: '("ABCD", "ABCD")',
+    expected: '0',
+  },
+  {
+    id: 'edit-distance-shift',
+    name: 'Shifted letters: "flaw" to "lawn"',
+    input: '("flaw", "lawn")',
+    expected: '2',
+  },
+  {
+    id: 'edit-distance-long',
+    name: 'Longer words: "intention" to "execution"',
+    input: '("intention", "execution")',
+    expected: '5',
+  },
+];
+
 const FIBONACCI_TEST_CASES = [
   {
     id: 'fib-zero',
@@ -1011,6 +1044,10 @@ export const algorithmTestCases = {
   lcs: {
     functionName: 'longest_common_subsequence',
     testCases: LCS_TEST_CASES,
+  },
+  editDistance: {
+    functionName: 'edit_distance',
+    testCases: EDIT_DISTANCE_TEST_CASES,
   },
   levelOrderTraversal: {
     functionName: 'level_order_traversal',

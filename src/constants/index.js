@@ -95,6 +95,7 @@ export const DYNAMIC_PROGRAMMING_ALGORITHMS = {
   FIBONACCI: 'fibonacci',
   COIN_CHANGE: 'coinChange',
   LCS: 'lcs',
+  EDIT_DISTANCE: 'editDistance',
 };
 
 export const ANIMATION_SPEEDS = {
@@ -880,6 +881,23 @@ export const DYNAMIC_PROGRAMMING_COMPLEXITY = {
       'Line-by-line file comparison (diff tools)',
       'Comparing DNA and protein sequences',
       'Plagiarism and near-duplicate detection',
+      'A classic two-string interview problem',
+    ],
+  },
+  editDistance: {
+    name: 'Edit Distance (Levenshtein)',
+    timeComplexity: {
+      best: 'O(mn)',
+      average: 'O(mn)',
+      worst: 'O(mn)',
+    },
+    spaceComplexity: 'O(mn)',
+    description:
+      'The Wagner–Fischer table has (m + 1) × (n + 1) cells: on a matching letter a cell copies its diagonal neighbour, otherwise it is 1 + the smallest of substitute (diagonal), delete (above) and insert (left). Every cell is filled once in O(1), and a walk back from the corner recovers the edit script in O(m + n).',
+    useCases: [
+      'Spell checkers and autocorrect suggestions',
+      'Fuzzy search and typo-tolerant matching',
+      'Aligning DNA sequences in bioinformatics',
       'A classic two-string interview problem',
     ],
   },

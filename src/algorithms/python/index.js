@@ -52,6 +52,7 @@ import floydWarshallAlgorithmPython from './floyd_warshall_algorithm.py?raw';
 import fibonacciPython from './fibonacci.py?raw';
 import coinChangePython from './coin_change.py?raw';
 import lcsPython from './lcs.py?raw';
+import editDistancePython from './edit_distance.py?raw';
 
 export const pythonAlgorithms = {
   bubbleSort: bubbleSortPython,
@@ -102,6 +103,7 @@ export const pythonAlgorithms = {
   fibonacci: fibonacciPython,
   coinChange: coinChangePython,
   lcs: lcsPython,
+  editDistance: editDistancePython,
 };
 
 export const algorithmDisplayNames = {
@@ -153,6 +155,7 @@ export const algorithmDisplayNames = {
   fibonacci: 'Fibonacci (Tabulation)',
   coinChange: 'Coin Change (Minimum Coins)',
   lcs: 'Longest Common Subsequence',
+  editDistance: 'Edit Distance (Levenshtein)',
 };
 
 export function getPythonCode(algorithmName) {

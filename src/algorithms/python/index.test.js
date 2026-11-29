@@ -506,6 +506,7 @@ describe('Python Algorithms Index', () => {
         'fibonacci',
         'coinChange',
         'lcs',
+        'editDistance',
       ];
 
       supportedAlgorithms.forEach(algorithm => {

@@ -23,6 +23,7 @@ import {
   listLen,
   listSet,
   max,
+  min,
   num,
   op,
   program,
@@ -142,8 +143,57 @@ const lcs = program({
   ],
 });
 
+const editDistance = program({
+  variables: ['a', 'b', 'm', 'n', 'dp', 'i', 'j'],
+  kind: 'dp',
+  signature: 'edit_distance(a, b)',
+  main: [
+    set('m', listLen('a')),
+    set('n', listLen('b')),
+    set('dp', list()),
+    forRange('i', 0, op('m', '+', 1), [append('dp', zeros(op('n', '+', 1)))]),
+    forRange('i', 0, op('m', '+', 1), [cellSet('dp', 'i', 0, 'i')]),
+    forRange('j', 0, op('n', '+', 1), [cellSet('dp', 0, 'j', 'j')]),
+    forRange('i', 1, op('m', '+', 1), [
+      forRange('j', 1, op('n', '+', 1), [
+        ifThen(
+          cmp(letterA(), '==', letterB()),
+          [
+            cellSet(
+              'dp',
+              'i',
+              'j',
+              cellGet('dp', op('i', '-', 1), op('j', '-', 1))
+            ),
+          ],
+          [
+            cellSet(
+              'dp',
+              'i',
+              'j',
+              op(
+                1,
+                '+',
+                min(
+                  cellGet('dp', op('i', '-', 1), op('j', '-', 1)),
+                  min(
+                    cellGet('dp', op('i', '-', 1), 'j'),
+                    cellGet('dp', 'i', op('j', '-', 1))
+                  )
+                )
+              )
+            ),
+          ]
+        ),
+      ]),
+    ]),
+    ret(cellGet('dp', 'm', 'n')),
+  ],
+});
+
 export const DYNAMIC_PROGRAMMING_STARTERS = {
   fibonacci,
   coinChange,
   lcs,
+  editDistance,
 };

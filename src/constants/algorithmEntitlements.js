@@ -19,7 +19,7 @@ export const PLAN_TIERS = {
 };
 
 /**
- * Anonymous tier algorithm allowlist — 20 of 48 algorithms.
+ * Anonymous tier algorithm allowlist — 20 of 49 algorithms.
  * Curated starter set across all 6 categories.
  * Keys match runtime `ALGORITHM_TYPES` values (camelCase).
  *

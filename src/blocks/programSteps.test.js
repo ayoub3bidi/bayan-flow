@@ -1121,4 +1121,49 @@ describe('buildDpProgramSteps', () => {
       ).toBe(true);
     });
   });
+
+  describe('editDistance', () => {
+    const input = { a: 'kitten', b: 'sitting' };
+
+    it('passes both strings and judges the returned distance', () => {
+      expect(dpProgramArgs('editDistance', input)).toEqual([
+        'kitten',
+        'sitting',
+      ]);
+      const { solved, steps } = buildDpProgramSteps(
+        [],
+        'editDistance',
+        input,
+        3
+      );
+      expect(solved).toBe(true);
+      const last = steps.at(-1);
+      expect(last.matrix.cornerLabel).toBe('a \\ b');
+      expect(last.matrix.cells[0]).toEqual([
+        '0',
+        '1',
+        '2',
+        '3',
+        '4',
+        '5',
+        '6',
+        '7',
+      ]);
+      expect(last.matrix.cellStates[6][7]).toBe('path');
+      expect(last.graphArtifacts.badges.at(-1).text).toBe('distance = 3');
+    });
+
+    it('fails a wrong distance and shows the expected one', () => {
+      for (const answer of [2, '3', null]) {
+        const { solved, expected } = buildDpProgramSteps(
+          [],
+          'editDistance',
+          input,
+          answer
+        );
+        expect(solved).toBe(false);
+        expect(expected).toBe('3');
+      }
+    });
+  });
 });

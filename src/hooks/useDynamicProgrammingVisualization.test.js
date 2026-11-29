@@ -56,4 +56,18 @@ describe('useDynamicProgrammingVisualization', () => {
     expect(result.current.matrix.cells).toHaveLength(5);
     expect(result.current.matrix.columnLabels).toHaveLength(6);
   });
+
+  it('builds the edit distance table from the preset strings', () => {
+    const { result } = renderHook(() =>
+      useDynamicProgrammingVisualization(
+        'editDistance',
+        1000,
+        'manual',
+        'small'
+      )
+    );
+    expect(result.current.dpContext.a).toHaveLength(4);
+    expect(result.current.matrix.cells).toHaveLength(5);
+    expect(result.current.matrix.columnLabels).toHaveLength(6);
+  });
 });

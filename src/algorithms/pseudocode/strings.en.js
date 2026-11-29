@@ -761,4 +761,22 @@ Uses only O(1) extra space; restores original tree links after the walk.`,
       j ← j - 1
 
   RETURN result`,
+
+  editDistance: `FUNCTION EditDistance(a, b):
+  m ← length of string a
+  n ← length of string b
+  dp ← (m + 1) × (n + 1) table filled with 0
+  FOR i FROM 0 TO m:
+    dp[i][0] ← i
+  FOR j FROM 0 TO n:
+    dp[0][j] ← j
+
+  FOR i FROM 1 TO m:
+    FOR j FROM 1 TO n:
+      IF a[i] = b[j]:
+        dp[i][j] ← dp[i - 1][j - 1]
+      ELSE:
+        dp[i][j] ← 1 + min(dp[i - 1][j - 1], dp[i - 1][j], dp[i][j - 1])
+
+  RETURN dp[m][n]`,
 };

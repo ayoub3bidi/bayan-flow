@@ -307,12 +307,14 @@
       "floydWarshallAlgorithm": "Starting Floyd-Warshall all-pairs shortest paths",
       "fibonacci": "Starting Fibonacci tabulation",
       "coinChange": "Starting coin change (minimum coins)",
-      "lcs": "Starting longest common subsequence"
+      "lcs": "Starting longest common subsequence",
+      "editDistance": "Starting edit distance (Levenshtein)"
     },
     "dynamicProgramming": {
       "fibonacci": "Fibonacci (Tabulation)",
       "coinChange": "Coin Change (Minimum Coins)",
-      "lcs": "Longest Common Subsequence"
+      "lcs": "Longest Common Subsequence",
+      "editDistance": "Edit Distance (Levenshtein)"
     }
   },
   "complexity": {
@@ -363,7 +365,8 @@
     "floydWarshallAlgorithm": "O(V³)",
     "fibonacci": "O(n)",
     "coinChange": "O(n · amount)",
-    "lcs": "O(mn)"
+    "lcs": "O(mn)",
+    "editDistance": "O(mn)"
   },
   "gridSizes": {
     "small": "Small (15×15)",
@@ -1120,6 +1123,18 @@
         "facts_1": "The LCS is not always unique: \"ABCBDAB\" and \"BDCABA\" have several common subsequences of length 4, such as \"BCBA\" and \"BDAB\".",
         "facts_2": "Hirschberg's 1975 method finds the subsequence in O(min(m, n)) space by splitting the problem in half.",
         "facts_3": "Edit distance uses the same two-string table with different costs: insert, delete and replace."
+      },
+      "editDistance": {
+        "history": "Vladimir Levenshtein defined the distance in 1965 while studying codes that correct deleted, inserted and reversed symbols. The table method used today was published by Robert Wagner and Michael Fischer in 1974 as the string-to-string correction problem, and it was found independently by several others around the same time, including Needleman and Wunsch for protein alignment in 1970.",
+        "intuition": "Look at the last letters of the two prefixes. If they match, nothing needs to change, so copy the diagonal cell. If not, the last step was one of three edits: substitute a's letter with b's (diagonal), delete a's letter (the cell above) or insert b's letter (the cell to the left). Take the cheapest and add 1. Walking back from the bottom-right corner along those choices lists the edits.",
+        "realWorldUses_0": "Spell checkers and autocorrect suggest the dictionary words closest to a typo",
+        "realWorldUses_1": "Fuzzy search finds names and products even when the query has typos",
+        "realWorldUses_2": "Bioinformatics aligns DNA and protein sequences with weighted versions of the same table",
+        "realWorldUses_3": "Speech and handwriting recognition score results with the word error rate, an edit distance over words",
+        "facts_0": "\"kitten\" to \"sitting\" takes 3 edits: k→s, e→i and insert g.",
+        "facts_1": "The distance is a metric: it is symmetric and obeys the triangle inequality, so turning a into b costs the same as b into a.",
+        "facts_2": "Only two rows are needed for the distance alone, so the space drops to O(min(m, n)).",
+        "facts_3": "Allowing swaps of two neighbouring letters gives the Damerau-Levenshtein distance, which catches most typing mistakes."
       }
     }
   },
@@ -1519,6 +1534,16 @@
     "lcsBacktrackMatch": "Backtrack at ({{i}}, {{j}}): the letters match, so '{{letter}}' is in the LCS. Move diagonally.",
     "lcsBacktrackMove": "Backtrack at ({{i}}, {{j}}): no match, so follow the larger neighbor {{direction}}.",
     "lcsDone": "Done: LCS = \"{{value}}\", length {{length}}. Every cell was filled once, so the work is O(mn).",
+    "editDistanceStart": "Edit distance: the fewest insertions, deletions and substitutions that turn a = \"{{a}}\" into b = \"{{b}}\".",
+    "editDistanceBase": "Base case: dp[i][0] = i (delete every letter) and dp[0][j] = j (insert every letter).",
+    "editDistanceReadMatch": "a[{{i}}] = b[{{j}}] = '{{letter}}': the letters match, so no edit is needed. Read the diagonal cell dp[{{i}} − 1][{{j}} − 1] = {{value}}.",
+    "editDistanceReadEdit": "'{{x}}' ≠ '{{y}}': one edit is needed. Read substitute ↖ {{diag}}, delete ↑ {{up}} and insert ← {{left}}.",
+    "editDistanceWrite": "dp[{{i}}][{{j}}] = {{formula}} = {{value}}.",
+    "editDistanceBacktrackKeep": "Backtrack at ({{i}}, {{j}}): '{{x}}' matches, so keep it. Move diagonally.",
+    "editDistanceBacktrackSub": "Backtrack at ({{i}}, {{j}}): substitute '{{x}}' with '{{y}}'. Move diagonally.",
+    "editDistanceBacktrackDelete": "Backtrack at ({{i}}, {{j}}): delete '{{x}}' from a. Move up.",
+    "editDistanceBacktrackInsert": "Backtrack at ({{i}}, {{j}}): insert '{{y}}' from b. Move left.",
+    "editDistanceDone": "Done: the edit distance is {{value}}. Every cell was filled once, so the work is O(mn).",
     "blocksDpRead": "Reading dp[{{index}}] = {{value}}",
     "blocksDpWrite": "Writing {{value}} into dp[{{index}}]"
   },
@@ -1583,7 +1608,7 @@
       "dynamicProgramming": {
         "title": "Dynamic Programming",
         "description": "Watch a DP table fill cell by cell and see which earlier cells each new value is built from.",
-        "algorithms": "Fibonacci, Coin Change, Longest Common Subsequence"
+        "algorithms": "Fibonacci, Coin Change, Longest Common Subsequence, Edit Distance"
       }
     },
     "features": {
@@ -1805,7 +1830,8 @@
     "zigzagLevelOrderTraversal": "The spiral variant that keeps BFS guarantees, often seen in LeetCode problems.",
     "fibonacci": "The first dynamic programming problem: turn a recurrence into a table that is filled once, left to right.",
     "coinChange": "Fewest coins for an amount: each cell picks the best of several earlier cells, one per coin.",
-    "lcs": "Two strings on the axes of a 2D table, filled cell by cell, then walked back from the corner to spell the shared letters."
+    "lcs": "Two strings on the axes of a 2D table, filled cell by cell, then walked back from the corner to spell the shared letters.",
+    "editDistance": "The same two-string table as LCS, but each cell counts edits: keep, substitute, delete or insert."
   },
   "algorithmTips": {
     "aStar": "A go-to answer for pathfinding interview questions. Mention it to show you know more than BFS.",
@@ -1855,7 +1881,8 @@
     "zigzagLevelOrderTraversal": "The spiral variant is a LeetCode favorite that tests BFS with direction control.",
     "fibonacci": "Fibonacci. Interviewers expect you to go from O(2^n) recursion to an O(n) table, then to two variables.",
     "coinChange": "Coin Change. Show why greedy fails (coins 1, 3, 4 and amount 6), then write the O(n · amount) table.",
-    "lcs": "LCS. Draw the 2D table, explain the match and mismatch cases, then backtrack from the corner to recover the string."
+    "lcs": "LCS. Draw the 2D table, explain the match and mismatch cases, then backtrack from the corner to recover the string.",
+    "editDistance": "Edit Distance. Name the three operations behind the three neighbour cells, then mention the two-row O(min(m, n)) space trick."
   },
   "a11y": {
     "loadingPage": "Loading page",

@@ -36,6 +36,10 @@ import {
   makeCoinChangeStep,
 } from '../algorithms/dynamicProgramming/coinChange.js';
 import { lcsPure, makeLcsStep } from '../algorithms/dynamicProgramming/lcs.js';
+import {
+  editDistancePure,
+  makeEditDistanceStep,
+} from '../algorithms/dynamicProgramming/editDistance.js';
 import { isNodeLinkSearchingAlgorithm } from '../registry/searchingSubstrate.js';
 import {
   describeText,
@@ -1568,6 +1572,34 @@ const DP_PROGRAMS = {
         done: getAlgorithmDescription(ALGORITHM_STEPS.LCS_DONE, {
           value: returned,
           length,
+        }),
+      };
+    },
+  },
+  editDistance: {
+    args: ({ a, b }) => [a, b],
+    size: ({ a, b }) => [a.length + 1, b.length + 1],
+    draw: ({ a, b }, values, cellStates, description, result) =>
+      makeEditDistanceStep({
+        a,
+        b,
+        values: values.map(row =>
+          row.map(value => (value === undefined ? '' : String(dpCell(value))))
+        ),
+        cellStates,
+        description,
+        result,
+      }),
+    judge: ({ a, b }, returned) => {
+      const { table, distance } = editDistancePure(a, b);
+      return {
+        solved: returned === distance,
+        expected: String(distance),
+        cell: [a.length, b.length],
+        table,
+        result: `distance = ${distance}`,
+        done: getAlgorithmDescription(ALGORITHM_STEPS.EDIT_DISTANCE_DONE, {
+          value: distance,
         }),
       };
     },

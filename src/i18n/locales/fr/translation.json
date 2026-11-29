@@ -307,12 +307,14 @@
       "idaStar": "Recherche IDA*",
       "fibonacci": "Démarrage de la tabulation de Fibonacci",
       "coinChange": "Démarrage du rendu de monnaie (nombre minimal de pièces)",
-      "lcs": "Démarrage de la plus longue sous-séquence commune"
+      "lcs": "Démarrage de la plus longue sous-séquence commune",
+      "editDistance": "Démarrage de la distance d’édition (Levenshtein)"
     },
     "dynamicProgramming": {
       "fibonacci": "Fibonacci (tabulation)",
       "coinChange": "Rendu de monnaie (pièces minimales)",
-      "lcs": "Plus longue sous-séquence commune"
+      "lcs": "Plus longue sous-séquence commune",
+      "editDistance": "Distance d’édition (Levenshtein)"
     }
   },
   "complexity": {
@@ -363,7 +365,8 @@
     "floydWarshallAlgorithm": "O(V³)",
     "fibonacci": "O(n)",
     "coinChange": "O(n · amount)",
-    "lcs": "O(mn)"
+    "lcs": "O(mn)",
+    "editDistance": "O(mn)"
   },
   "gridSizes": {
     "small": "Petit (15×15)",
@@ -1120,6 +1123,18 @@
         "facts_1": "La LCS n’est pas toujours unique : « ABCBDAB » et « BDCABA » ont plusieurs sous-séquences communes de longueur 4, comme « BCBA » et « BDAB ».",
         "facts_2": "La méthode de Hirschberg (1975) trouve la sous-séquence en espace O(min(m, n)) en coupant le problème en deux.",
         "facts_3": "La distance d’édition utilise la même table à deux chaînes avec d’autres coûts : insertion, suppression et remplacement."
+      },
+      "editDistance": {
+        "history": "Vladimir Levenshtein a défini cette distance en 1965 en étudiant des codes capables de corriger des symboles supprimés, insérés ou inversés. La méthode par table utilisée aujourd’hui a été publiée par Robert Wagner et Michael Fischer en 1974 sous le nom de problème de correction d’une chaîne en une autre, et plusieurs chercheurs l’ont trouvée indépendamment à la même époque, dont Needleman et Wunsch pour l’alignement de protéines en 1970.",
+        "intuition": "Regardez les dernières lettres des deux préfixes. Si elles sont égales, rien ne change : on recopie la case diagonale. Sinon, la dernière étape est l’une de trois modifications : remplacer la lettre de a par celle de b (diagonale), supprimer la lettre de a (case du dessus) ou insérer la lettre de b (case de gauche). On prend la moins chère et on ajoute 1. En remontant depuis le coin inférieur droit selon ces choix, on obtient la liste des modifications.",
+        "realWorldUses_0": "Les correcteurs orthographiques et l’autocorrection proposent les mots du dictionnaire les plus proches d’une faute de frappe",
+        "realWorldUses_1": "La recherche approximative retrouve noms et produits même quand la requête contient des fautes",
+        "realWorldUses_2": "La bio-informatique aligne des séquences d’ADN et de protéines avec des versions pondérées de la même table",
+        "realWorldUses_3": "La reconnaissance de la parole et de l’écriture se mesure au taux d’erreur sur les mots, une distance d’édition entre mots",
+        "facts_0": "Passer de « kitten » à « sitting » demande 3 modifications : k→s, e→i et l’insertion de g.",
+        "facts_1": "C’est une distance au sens mathématique : symétrique et respectant l’inégalité triangulaire, transformer a en b coûte autant que b en a.",
+        "facts_2": "Deux lignes suffisent pour la distance seule, l’espace descend alors à O(min(m, n)).",
+        "facts_3": "Autoriser l’échange de deux lettres voisines donne la distance de Damerau-Levenshtein, qui détecte la plupart des fautes de frappe."
       }
     }
   },
@@ -1520,6 +1535,16 @@
     "lcsBacktrackMatch": "Remontée en ({{i}}, {{j}}) : les lettres sont égales, '{{letter}}' fait partie de la LCS. Déplacement en diagonale.",
     "lcsBacktrackMove": "Remontée en ({{i}}, {{j}}) : pas d’égalité, suivre le plus grand voisin {{direction}}.",
     "lcsDone": "Terminé : LCS = « {{value}} », longueur {{length}}. Chaque case a été remplie une fois, le travail est donc en O(mn).",
+    "editDistanceStart": "Distance d’édition : le plus petit nombre d’insertions, suppressions et remplacements pour transformer a = « {{a}} » en b = « {{b}} ».",
+    "editDistanceBase": "Cas de base : dp[i][0] = i (supprimer chaque lettre) et dp[0][j] = j (insérer chaque lettre).",
+    "editDistanceReadMatch": "a[{{i}}] = b[{{j}}] = '{{letter}}' : les lettres sont égales, aucune modification. Lire la case diagonale dp[{{i}} − 1][{{j}} − 1] = {{value}}.",
+    "editDistanceReadEdit": "'{{x}}' ≠ '{{y}}' : une modification est nécessaire. Lire remplacer ↖ {{diag}}, supprimer ↑ {{up}} et insérer ← {{left}}.",
+    "editDistanceWrite": "dp[{{i}}][{{j}}] = {{formula}} = {{value}}.",
+    "editDistanceBacktrackKeep": "Remontée en ({{i}}, {{j}}) : '{{x}}' est identique, on le garde. Déplacement en diagonale.",
+    "editDistanceBacktrackSub": "Remontée en ({{i}}, {{j}}) : remplacer '{{x}}' par '{{y}}'. Déplacement en diagonale.",
+    "editDistanceBacktrackDelete": "Remontée en ({{i}}, {{j}}) : supprimer '{{x}}' de a. Déplacement vers le haut.",
+    "editDistanceBacktrackInsert": "Remontée en ({{i}}, {{j}}) : insérer '{{y}}' de b. Déplacement vers la gauche.",
+    "editDistanceDone": "Terminé : la distance d’édition vaut {{value}}. Chaque case a été remplie une fois, le travail est donc en O(mn).",
     "blocksDpRead": "Lecture de dp[{{index}}] = {{value}}",
     "blocksDpWrite": "Écriture de {{value}} dans dp[{{index}}]"
   },
@@ -1584,7 +1609,7 @@
       "dynamicProgramming": {
         "title": "Programmation dynamique",
         "description": "Regardez une table de programmation dynamique se remplir case par case et voyez de quelles cases précédentes chaque nouvelle valeur est construite.",
-        "algorithms": "Fibonacci, rendu de monnaie, plus longue sous-séquence commune"
+        "algorithms": "Fibonacci, rendu de monnaie, plus longue sous-séquence commune, distance d’édition"
       }
     },
     "features": {
@@ -1878,7 +1903,8 @@
     "zigzagLevelOrderTraversal": "La variante en spirale qui conserve les garanties du BFS, souvent vue dans les problèmes LeetCode.",
     "fibonacci": "Le premier problème de programmation dynamique : transformer une récurrence en une table remplie une seule fois, de gauche à droite.",
     "coinChange": "Le moins de pièces pour un montant : chaque case prend la meilleure de plusieurs cases précédentes, une par pièce.",
-    "lcs": "Deux chaînes sur les axes d’une table 2D, remplie case par case, puis parcourue depuis le coin pour lire les lettres communes."
+    "lcs": "Deux chaînes sur les axes d’une table 2D, remplie case par case, puis parcourue depuis le coin pour lire les lettres communes.",
+    "editDistance": "La même table à deux chaînes que la LCS, mais chaque case compte des modifications : garder, remplacer, supprimer ou insérer."
   },
   "algorithmTips": {
     "aStar": "La réponse à donner pour les questions de recherche de chemin en entretien. La citer montre que vous connaissez plus que le BFS.",
@@ -1928,7 +1954,8 @@
     "zigzagLevelOrderTraversal": "La variante en spirale est un favori de LeetCode qui teste le BFS avec gestion de direction.",
     "fibonacci": "Fibonacci. On attend de vous que vous passiez d’une récursion en O(2^n) à une table en O(n), puis à deux variables.",
     "coinChange": "Rendu de monnaie. Montrez pourquoi l’algorithme glouton échoue (pièces 1, 3, 4 et montant 6), puis écrivez la table en O(n · amount).",
-    "lcs": "LCS. Dessinez la table 2D, expliquez les cas égal et différent, puis remontez depuis le coin pour retrouver la chaîne."
+    "lcs": "LCS. Dessinez la table 2D, expliquez les cas égal et différent, puis remontez depuis le coin pour retrouver la chaîne.",
+    "editDistance": "Distance d’édition. Nommez les trois opérations derrière les trois cases voisines, puis citez l’astuce des deux lignes en espace O(min(m, n))."
   },
   "a11y": {
     "loadingPage": "Chargement de la page",

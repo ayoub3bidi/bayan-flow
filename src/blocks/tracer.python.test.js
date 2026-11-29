@@ -172,6 +172,11 @@ function starterCases() {
         input: createDynamicProgrammingInput('lcs', preset, rng),
         judge: 'dp',
       });
+      cases.push({
+        key: 'editDistance',
+        input: createDynamicProgrammingInput('editDistance', preset, rng),
+        judge: 'dp',
+      });
     }
   }
   // Edge cases: no way to make the amount, no shared letter, an empty string.
@@ -180,7 +185,9 @@ function starterCases() {
     { key: 'coinChange', input: { coins: [5], amount: 0 }, judge: 'dp' },
     { key: 'lcs', input: { a: 'ABC', b: 'DEF' }, judge: 'dp' },
     { key: 'lcs', input: { a: '', b: 'ABC' }, judge: 'dp' },
-    { key: 'lcs', input: { a: 'ABCBDAB', b: 'BDCABA' }, judge: 'dp' }
+    { key: 'lcs', input: { a: 'ABCBDAB', b: 'BDCABA' }, judge: 'dp' },
+    { key: 'editDistance', input: { a: '', b: 'ABC' }, judge: 'dp' },
+    { key: 'editDistance', input: { a: 'kitten', b: 'sitting' }, judge: 'dp' }
   );
   return cases;
 }
@@ -304,8 +311,8 @@ describe.skipIf(!hasPython3)('Blocks tracer under python3', () => {
       .filter(Boolean);
 
     expect(failures).toEqual([]);
-    // All 48 algorithms (more cases: one per graph scenario).
-    expect(new Set(cases.map(c => c.key)).size).toBe(48);
+    // All 49 algorithms (more cases: one per graph scenario).
+    expect(new Set(cases.map(c => c.key)).size).toBe(49);
   });
 
   it('reports runaway loops, recursion and the event cap', () => {

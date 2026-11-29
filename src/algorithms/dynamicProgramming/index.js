@@ -12,25 +12,39 @@ import {
   createCoinChangeInput,
 } from './coinChange.js';
 import { lcs, lcsPure, createLcsInput } from './lcs.js';
+import { editDistance, editDistancePure } from './editDistance.js';
 
-export { fibonacci, fibonacciPure, coinChange, coinChangePure, lcs, lcsPure };
+export {
+  fibonacci,
+  fibonacciPure,
+  coinChange,
+  coinChangePure,
+  lcs,
+  lcsPure,
+  editDistance,
+  editDistancePure,
+};
 
 export const dynamicProgrammingAlgorithms = {
   fibonacci,
   coinChange,
   lcs,
+  editDistance,
 };
 
 export const pureDynamicProgrammingAlgorithms = {
   fibonacci: fibonacciPure,
   coinChange: coinChangePure,
   lcs: lcsPure,
+  editDistance: editDistancePure,
 };
 
 const INPUT_BUILDERS = {
   fibonacci: preset => ({ n: FIBONACCI_N_BY_SIZE[preset] }),
   coinChange: createCoinChangeInput,
   lcs: createLcsInput,
+  // Same two random strings as LCS.
+  editDistance: createLcsInput,
 };
 
 /** Algorithms whose input is fixed per preset ("Generate New Input" would change nothing). */
