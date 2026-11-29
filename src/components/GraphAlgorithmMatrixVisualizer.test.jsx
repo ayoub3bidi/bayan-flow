@@ -60,6 +60,32 @@ describe('GraphAlgorithmMatrixVisualizer', () => {
 
     expect(screen.getByText('Intermediate: A')).toBeInTheDocument();
     expect(screen.getByText('0')).toBeInTheDocument();
+    // No legend button, so the badge row keeps its full width.
+    expect(screen.getByText('Intermediate: A').parentElement).not.toHaveClass(
+      'px-12'
+    );
+  });
+
+  it('pads the badge row clear of the legend button', () => {
+    renderWithProviders(
+      <GraphAlgorithmMatrixVisualizer
+        matrix={{
+          rowLabels: ['a[i]'],
+          columnLabels: ['0'],
+          cells: [['6']],
+          cellStates: [['current']],
+        }}
+        graphArtifacts={{ badges: [{ id: 'a', text: 'a = [6, 9, 15]' }] }}
+        legendItems={[{ state: 'current', label: 'Cell being filled' }]}
+        description=""
+        isComplete={false}
+        algorithm="lis"
+      />
+    );
+
+    expect(screen.getByText('a = [6, 9, 15]').parentElement).toHaveClass(
+      'px-12'
+    );
   });
 
   it('keeps the completed matrix visible briefly before showing complexity', () => {

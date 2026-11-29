@@ -98,7 +98,10 @@ function GraphAlgorithmMatrixVisualizer({
           isComplete={isComplete}
         />
       ) : null}
-      <div className="mb-3 flex min-h-14 shrink-0 flex-wrap content-start justify-center gap-2 sm:mb-4 sm:min-h-16">
+      {/* With a legend, side padding keeps long badges clear of its top-right button. */}
+      <div
+        className={`mb-3 flex min-h-14 shrink-0 flex-wrap content-start justify-center gap-2 sm:mb-4 sm:min-h-16 ${legendItems ? 'px-12' : ''}`}
+      >
         {badgeItems.length > 0 &&
           badgeItems.map(badge => (
             <span
