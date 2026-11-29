@@ -298,6 +298,48 @@ export const ALGORITHM_KNOWLEDGE = {
     factsCount: 4,
     youtubeVideoId: null,
   },
+  fibonacci: {
+    inventor: 'Leonardo of Pisa (Fibonacci)',
+    year: 1202,
+    realWorldUsesCount: 4,
+    factsCount: 4,
+    youtubeVideoId: null,
+  },
+  coinChange: {
+    inventor: 'Richard Bellman (dynamic programming)',
+    year: 1957,
+    realWorldUsesCount: 4,
+    factsCount: 4,
+    youtubeVideoId: null,
+  },
+  lcs: {
+    inventor: 'Robert Wagner & Michael Fischer',
+    year: 1974,
+    realWorldUsesCount: 4,
+    factsCount: 4,
+    youtubeVideoId: null,
+  },
+  editDistance: {
+    inventor: 'Vladimir Levenshtein',
+    year: 1965,
+    realWorldUsesCount: 4,
+    factsCount: 4,
+    youtubeVideoId: null,
+  },
+  knapsack: {
+    inventor: 'Richard Bellman',
+    year: 1957,
+    realWorldUsesCount: 4,
+    factsCount: 4,
+    youtubeVideoId: null,
+  },
+  lis: {
+    inventor: 'Michael Fredman',
+    year: 1975,
+    realWorldUsesCount: 4,
+    factsCount: 4,
+    youtubeVideoId: null,
+  },
 
   // ── Tree traversals ───────────────────────────────────────────────────────
   inorderTraversal: {

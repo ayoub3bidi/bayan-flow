@@ -659,6 +659,195 @@ const KOSARAJU_ALGORITHM_TEST_CASES = [
   },
 ];
 
+const COIN_CHANGE_TEST_CASES = [
+  {
+    id: 'coin-greedy-fails',
+    name: 'Greedy fails: coins [1, 3, 4], amount 6',
+    input: '([1, 3, 4], 6)',
+    expected: '2',
+  },
+  {
+    id: 'coin-classic',
+    name: 'Coins [1, 2, 5], amount 11',
+    input: '([1, 2, 5], 11)',
+    expected: '3',
+  },
+  {
+    id: 'coin-impossible',
+    name: 'Impossible: coins [2], amount 3',
+    input: '([2], 3)',
+    expected: '-1',
+  },
+  {
+    id: 'coin-zero',
+    name: 'Amount 0 needs no coins',
+    input: '([5], 0)',
+    expected: '0',
+  },
+  {
+    id: 'coin-no-one',
+    name: 'No coin 1: coins [3, 7], amount 20',
+    input: '([3, 7], 20)',
+    expected: '4',
+  },
+];
+
+const LCS_TEST_CASES = [
+  {
+    id: 'lcs-classic',
+    name: 'Classic: "ABCBDAB" and "BDCABA"',
+    input: '("ABCBDAB", "BDCABA")',
+    expected: "'BCBA'",
+  },
+  {
+    id: 'lcs-disjoint',
+    name: 'No shared letter: "ABC" and "DEF"',
+    input: '("ABC", "DEF")',
+    expected: "''",
+  },
+  {
+    id: 'lcs-empty',
+    name: 'Empty first string',
+    input: '("", "ABC")',
+    expected: "''",
+  },
+  {
+    id: 'lcs-identical',
+    name: 'Identical strings',
+    input: '("ABCD", "ABCD")',
+    expected: "'ABCD'",
+  },
+  {
+    id: 'lcs-gaps',
+    name: 'Letters with gaps: "AGGTAB" and "GXTXAYB"',
+    input: '("AGGTAB", "GXTXAYB")',
+    expected: "'GTAB'",
+  },
+];
+
+const EDIT_DISTANCE_TEST_CASES = [
+  {
+    id: 'edit-distance-classic',
+    name: 'Classic: "kitten" to "sitting"',
+    input: '("kitten", "sitting")',
+    expected: '3',
+  },
+  {
+    id: 'edit-distance-empty',
+    name: 'Empty source string',
+    input: '("", "abc")',
+    expected: '3',
+  },
+  {
+    id: 'edit-distance-identical',
+    name: 'Identical strings',
+    input: '("ABCD", "ABCD")',
+    expected: '0',
+  },
+  {
+    id: 'edit-distance-shift',
+    name: 'Shifted letters: "flaw" to "lawn"',
+    input: '("flaw", "lawn")',
+    expected: '2',
+  },
+  {
+    id: 'edit-distance-long',
+    name: 'Longer words: "intention" to "execution"',
+    input: '("intention", "execution")',
+    expected: '5',
+  },
+];
+
+const KNAPSACK_TEST_CASES = [
+  {
+    id: 'knapsack-classic',
+    name: 'Classic: weights [1, 3, 4, 5], values [1, 4, 5, 7], W = 7',
+    input: '([1, 3, 4, 5], [1, 4, 5, 7], 7)',
+    expected: '9',
+  },
+  {
+    id: 'knapsack-nothing-fits',
+    name: 'Every item is heavier than the capacity',
+    input: '([6, 7, 8], [5, 6, 7], 5)',
+    expected: '0',
+  },
+  {
+    id: 'knapsack-all-fit',
+    name: 'Every item fits together',
+    input: '([1, 2, 3], [4, 5, 6], 10)',
+    expected: '15',
+  },
+  {
+    id: 'knapsack-zero-capacity',
+    name: 'Zero capacity',
+    input: '([1, 2], [3, 4], 0)',
+    expected: '0',
+  },
+  {
+    id: 'knapsack-not-greedy',
+    name: 'Best value per weight is not the best choice',
+    input: '([1, 3, 4], [15, 20, 30], 4)',
+    expected: '35',
+  },
+];
+
+const LIS_TEST_CASES = [
+  {
+    id: 'lis-classic',
+    name: 'Classic: [10, 9, 2, 5, 3, 7, 101, 18]',
+    input: '[10, 9, 2, 5, 3, 7, 101, 18]',
+    expected: '4',
+  },
+  {
+    id: 'lis-decreasing',
+    name: 'Strictly decreasing',
+    input: '[5, 4, 3, 2, 1]',
+    expected: '1',
+  },
+  {
+    id: 'lis-equal',
+    name: 'All equal (strictly increasing needs distinct steps)',
+    input: '[7, 7, 7, 7]',
+    expected: '1',
+  },
+  {
+    id: 'lis-sorted',
+    name: 'Already sorted',
+    input: '[1, 2, 3, 4, 5, 6]',
+    expected: '6',
+  },
+  {
+    id: 'lis-empty',
+    name: 'Empty array',
+    input: '[]',
+    expected: '0',
+  },
+];
+
+const FIBONACCI_TEST_CASES = [
+  {
+    id: 'fib-zero',
+    name: 'n = 0 (only the base case)',
+    input: '0',
+    expected: '[0]',
+  },
+  { id: 'fib-one', name: 'n = 1', input: '1', expected: '[0, 1]' },
+  { id: 'fib-two', name: 'n = 2', input: '2', expected: '[0, 1, 1]' },
+  {
+    id: 'fib-ten',
+    name: 'n = 10',
+    input: '10',
+    expected: '[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]',
+  },
+  {
+    id: 'fib-twenty-last',
+    name: 'n = 20 ends with 6765',
+    input: '20',
+    expected:
+      '[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765]',
+  },
+];
+
 const FLOYD_WARSHALL_ALGORITHM_TEST_CASES = [
   {
     id: 'floyd-positive',
@@ -909,6 +1098,30 @@ export const algorithmTestCases = {
   floydWarshallAlgorithm: {
     functionName: 'floyd_warshall_algorithm',
     testCases: FLOYD_WARSHALL_ALGORITHM_TEST_CASES,
+  },
+  fibonacci: {
+    functionName: 'fibonacci',
+    testCases: FIBONACCI_TEST_CASES,
+  },
+  coinChange: {
+    functionName: 'coin_change',
+    testCases: COIN_CHANGE_TEST_CASES,
+  },
+  lcs: {
+    functionName: 'longest_common_subsequence',
+    testCases: LCS_TEST_CASES,
+  },
+  editDistance: {
+    functionName: 'edit_distance',
+    testCases: EDIT_DISTANCE_TEST_CASES,
+  },
+  knapsack: {
+    functionName: 'knapsack',
+    testCases: KNAPSACK_TEST_CASES,
+  },
+  lis: {
+    functionName: 'longest_increasing_subsequence',
+    testCases: LIS_TEST_CASES,
   },
   levelOrderTraversal: {
     functionName: 'level_order_traversal',

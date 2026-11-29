@@ -99,12 +99,12 @@ export const roadmapData = [
     date: 'Q4 2026',
     title: 'Dynamic Programming & String Algorithms (0.6.0)',
     highlights: [
-      'Dynamic Programming: Fibonacci (memoization vs tabulation), 0/1 Knapsack, LCS, LIS, Edit Distance, and Coin Change',
+      'Dynamic Programming: Fibonacci, 0/1 Knapsack, LCS, LIS, Edit Distance, and Coin Change',
       'Reusable table/matrix renderer for DP visualizations',
     ],
     videoUrl: '',
     articleUrl: '',
-    status: 'planned',
+    status: 'in-progress',
   },
   {
     id: 7,

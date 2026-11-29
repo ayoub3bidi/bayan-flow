@@ -5,10 +5,10 @@
  */
 
 import { GRAPH_EDGE_STATES, GRAPH_NODE_STATES } from '../../constants/index.js';
-import i18n from '../../i18n/index.js';
 import {
   ALGORITHM_STEPS,
   getAlgorithmDescription,
+  describeText,
 } from '../../utils/algorithmTranslations.js';
 import {
   buildEdgeIdByEndpoints,
@@ -29,7 +29,7 @@ function formatLowLinkBadge(ids, labels, indexById, lowLinkById) {
     )
     .join(', ');
 
-  return i18n.t('visualization.lowLinkBadge', {
+  return describeText('visualization.lowLinkBadge', {
     pairs: pairs || '∅',
     defaultValue: pairs || '∅',
   });
@@ -41,7 +41,7 @@ function formatSccListBadge(components, labels) {
       .map(component => `{${component.map(id => labels[id] ?? id).join(', ')}}`)
       .join(' | ') || '∅';
 
-  return i18n.t('visualization.sccListBadge', {
+  return describeText('visualization.sccListBadge', {
     components: summary,
     defaultValue: summary,
   });
@@ -52,7 +52,7 @@ function buildGraphArtifacts(stack, labels, ids, indexById, lowLinkById, sccs) {
     badges: [
       {
         id: 'stack',
-        text: i18n.t('visualization.sccStackBadge', {
+        text: describeText('visualization.sccStackBadge', {
           order: stack.map(id => labels[id] ?? id).join(' → ') || '∅',
           defaultValue: stack.map(id => labels[id] ?? id).join(' → ') || '∅',
         }),

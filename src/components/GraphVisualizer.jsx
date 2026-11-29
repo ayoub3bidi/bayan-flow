@@ -7,6 +7,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { resolveStepDescription } from '../utils/resolveStepDescription.js';
 import ComplexityPanel from './ComplexityPanel';
 import SwipeTutorial from './SwipeTutorial';
 import AutoHidingLegend from './AutoHidingLegend';
@@ -82,6 +83,8 @@ function GraphVisualizer({
   graphVariant = 'searching',
 }) {
   const { t } = useTranslation();
+  // Resolved on each render, so a language switch re-translates the current step.
+  const descriptionText = resolveStepDescription(description);
   const { isDark } = useTheme();
 
   // BFS uses a queue (FIFO); DFS/topological sort use stack-like frontiers.
@@ -324,7 +327,7 @@ function GraphVisualizer({
                     className="inline-flex items-center gap-1.5 rounded-full border border-gray-300 dark:border-gray-600 bg-surface-elevated px-3 py-1 text-xs font-mono text-text-secondary shadow-sm"
                   >
                     <span className="font-semibold text-text-primary">
-                      {badge.text}
+                      {resolveStepDescription(badge.text)}
                     </span>
                   </motion.span>
                 ))
@@ -485,7 +488,7 @@ function GraphVisualizer({
             <AnimatePresence mode="wait">
               {description && (
                 <motion.div
-                  key={description}
+                  key={descriptionText}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
@@ -498,7 +501,7 @@ function GraphVisualizer({
                       role="status"
                       aria-live="polite"
                     >
-                      {t(description)}
+                      {descriptionText}
                     </p>
                   </div>
                 </motion.div>

@@ -45,6 +45,7 @@ describe('Constants', () => {
         SEARCHING: 'searching',
         TREE_TRAVERSAL: 'treeTraversal',
         GRAPH_ALGORITHM: 'graphAlgorithm',
+        DYNAMIC_PROGRAMMING: 'dynamicProgramming',
       });
     });
   });

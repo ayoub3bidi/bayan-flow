@@ -9,6 +9,7 @@ import GridVisualizer from '../components/GridVisualizer';
 import GraphAlgorithmCategoryVisualizer from '../components/GraphAlgorithmCategoryVisualizer';
 import SearchingCategoryVisualizer from '../components/SearchingCategoryVisualizer';
 import TreeVisualizer from '../components/TreeVisualizer';
+import DynamicProgrammingVisualizer from '../components/DynamicProgrammingVisualizer';
 import { ALGORITHM_TYPES } from '../constants';
 
 /**
@@ -26,4 +27,5 @@ export const VISUALIZER_REGISTRY = {
   [ALGORITHM_TYPES.SEARCHING]: SearchingCategoryVisualizer,
   [ALGORITHM_TYPES.TREE_TRAVERSAL]: TreeVisualizer,
   [ALGORITHM_TYPES.GRAPH_ALGORITHM]: GraphAlgorithmCategoryVisualizer,
+  [ALGORITHM_TYPES.DYNAMIC_PROGRAMMING]: DynamicProgrammingVisualizer,
 };

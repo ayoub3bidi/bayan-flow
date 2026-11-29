@@ -14,7 +14,7 @@ Computer science students, self-taught developers, and educators who need to *se
 
 ## Product Purpose
 
-Bayan Flow (بيان = clarity) makes 45 algorithms across sorting, pathfinding, searching, tree traversal, and graph categories understandable through synchronized visuals, complexity analysis, optional Python execution, and exportable walkthroughs. Success means a learner finishes a run understanding *what happened* and *why*, not just watching pixels move.
+Bayan Flow (بيان = clarity) makes 51 algorithms across sorting, pathfinding, searching, tree traversal, graph, and dynamic programming categories understandable through synchronized visuals, complexity analysis, optional Python execution, and exportable walkthroughs. Success means a learner finishes a run understanding *what happened* and *why*, not just watching pixels move.
 
 ## Positioning
 

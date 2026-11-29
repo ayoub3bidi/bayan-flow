@@ -20,6 +20,7 @@ import {
   normalizeAdjacency,
   sortNodeIds,
 } from './shared.js';
+import { stepText } from '../../test/stepText.js';
 
 describe('graph algorithm shared helpers', () => {
   it('sorts and normalizes node ids and adjacency deterministically', () => {
@@ -97,11 +98,13 @@ describe('graph algorithm shared helpers', () => {
     });
 
     expect(
-      formatBadgeText('visualization.topologicalOrderBadge', ['A', 'B'])
+      stepText(
+        formatBadgeText('visualization.topologicalOrderBadge', ['A', 'B'])
+      )
     ).toBe('Topological order: A → B');
-    expect(formatBadgeText('visualization.topologicalOrderBadge', [])).toBe(
-      'Topological order: ∅'
-    );
+    expect(
+      stepText(formatBadgeText('visualization.topologicalOrderBadge', []))
+    ).toBe('Topological order: ∅');
     expect(step.representation).toBe(GRAPH_REPRESENTATIONS.NODE_LINK);
     expect(step.directed).toBe(false);
     expect(step.weighted).toBe(true);

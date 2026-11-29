@@ -124,6 +124,28 @@ describe('getSoundEventsForStep', () => {
     ).toEqual([{ kind: SOUND_EVENT_KINDS.MATRIX_UPDATE }]);
   });
 
+  it('maps DP table reads, writes and the final answer to matrix cues', () => {
+    const dp = (cellStates, stepIndex = 0, totalSteps = 5) =>
+      getSoundEventsForStep({
+        algorithmType: ALGORITHM_TYPES.DYNAMIC_PROGRAMMING,
+        algorithmKey: 'fibonacci',
+        step: { matrix: { cellStates: [cellStates] } },
+        stepIndex,
+        totalSteps,
+      });
+
+    expect(dp(['dependency', 'dependency', 'current'])).toEqual([
+      { kind: SOUND_EVENT_KINDS.MATRIX_CONSIDER },
+    ]);
+    expect(dp(['dependency', 'dependency', 'updated'])).toEqual([
+      { kind: SOUND_EVENT_KINDS.MATRIX_UPDATE },
+    ]);
+    expect(dp(['default', 'path'], 4)).toEqual([
+      { kind: SOUND_EVENT_KINDS.COMPLETE },
+    ]);
+    expect(dp(['default', 'default'])).toEqual([]);
+  });
+
   it('distinguishes frequent visits from frontier expansion and no-result milestones', () => {
     expect(
       getSoundEventsForStep({

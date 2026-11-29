@@ -16,6 +16,7 @@ function GraphAlgorithmVideoScene({
   framesPerStep,
   exportTheme,
   algorithmKey,
+  lng,
 }) {
   const representation =
     steps?.[0]?.representation ?? getGraphAlgorithmRepresentation(algorithmKey);
@@ -26,6 +27,7 @@ function GraphAlgorithmVideoScene({
         steps={steps}
         framesPerStep={framesPerStep}
         exportTheme={exportTheme}
+        lng={lng}
       />
     );
   }
@@ -35,6 +37,7 @@ function GraphAlgorithmVideoScene({
       steps={steps}
       framesPerStep={framesPerStep}
       exportTheme={exportTheme}
+      lng={lng}
     />
   );
 }

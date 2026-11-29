@@ -17,6 +17,7 @@ import {
   DEFAULT_GRID_SIZE,
   DEFAULT_SEARCH_GRAPH_NODE_COUNT,
   DEFAULT_TREE_NODE_COUNT,
+  DEFAULT_DP_SIZE,
   DEFAULT_GRAPH_NODE_COUNT,
   SEARCH_GRAPH_NODE_COUNT,
 } from '../constants';
@@ -26,6 +27,7 @@ import { usePathfindingVisualization } from '../hooks/usePathfindingVisualizatio
 import { useSearchingVisualization } from '../hooks/useSearchingVisualization';
 import { useTreeTraversalVisualization } from '../hooks/useTreeTraversalVisualization';
 import { useGraphAlgorithmVisualization } from '../hooks/useGraphAlgorithmVisualization';
+import { useDynamicProgrammingVisualization } from '../hooks/useDynamicProgrammingVisualization';
 
 // Run the real generators: the global setup stubs constants and grid helpers.
 vi.mock('../constants', async importOriginal => importOriginal());
@@ -129,6 +131,11 @@ const RUNNERS = {
     defaultSize: DEFAULT_GRAPH_NODE_COUNT,
     useRun: (key, size, scenarioId = null) =>
       useGraphAlgorithmVisualization(key, SPEED, MODE, size, scenarioId),
+  },
+  [ALGORITHM_TYPES.DYNAMIC_PROGRAMMING]: {
+    defaultSize: DEFAULT_DP_SIZE,
+    useRun: (key, size) =>
+      useDynamicProgrammingVisualization(key, SPEED, MODE, size),
   },
 };
 

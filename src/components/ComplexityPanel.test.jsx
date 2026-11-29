@@ -70,6 +70,7 @@ vi.mock('../constants', () => ({
       spaceComplexity: 'O(h)',
     },
   },
+  DYNAMIC_PROGRAMMING_COMPLEXITY: {},
   GRAPH_ALGORITHM_COMPLEXITY: {
     topologicalSort: {
       name: 'Topological Sort (DFS)',

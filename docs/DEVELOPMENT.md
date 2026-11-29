@@ -291,7 +291,7 @@ src/
 ├── contexts/          # React contexts
 ├── hooks/             # Custom hooks (category hooks + useVisualization)
 ├── video/             # Remotion video export (useVideoExporter, scenes)
-├── algorithms/        # sorting/, pathfinding/, searching/, treeTraversal/, graphAlgorithm/, python/, pseudocode/
+├── algorithms/        # sorting/, pathfinding/, searching/, treeTraversal/, graphAlgorithm/, dynamicProgramming/, python/, pseudocode/
 ├── utils/             # Pure utilities and generators
 ├── data/              # Static data (roadmapData.js)
 ├── constants/         # App constants + algorithmKnowledge.js + githubRepo.js
@@ -304,8 +304,8 @@ Algorithm and settings configuration is centralized in `src/config/`:
 
 ```javascript
 // algorithmConfig.js - useAlgorithmConfig()
-// Returns (from CATEGORY_CONFIG + i18n): algorithm lists and groups for all five categories
-// sorting, pathfinding, searching, treeTraversal, graphAlgorithm
+// Returns (from CATEGORY_CONFIG + i18n): algorithm lists and groups for all six categories
+// sorting, pathfinding, searching, treeTraversal, graphAlgorithm, dynamicProgramming
 
 // settingsConfig.js - useSettingsConfig()
 // Returns: gridSizeOptions, speedOptions

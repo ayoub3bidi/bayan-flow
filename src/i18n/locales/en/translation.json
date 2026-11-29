@@ -184,7 +184,13 @@
     "removeFavorite": "Remove {{name}} from favorites",
     "useCases": "Use cases",
     "comingSoonBadge": "Soon",
-    "categoryComingSoon": "{{name}} — coming soon"
+    "categoryComingSoon": "{{name}} — coming soon",
+    "dpInputSize": "Problem size",
+    "sizePresets": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    }
   },
   "modes": {
     "sorting": "Sorting",
@@ -298,7 +304,21 @@
       "primAlgorithm": "Starting Prim's minimum spanning tree algorithm",
       "tarjanAlgorithm": "Starting Tarjan's strongly connected components algorithm",
       "kosarajuAlgorithm": "Starting Kosaraju's strongly connected components algorithm",
-      "floydWarshallAlgorithm": "Starting Floyd-Warshall all-pairs shortest paths"
+      "floydWarshallAlgorithm": "Starting Floyd-Warshall all-pairs shortest paths",
+      "fibonacci": "Starting Fibonacci tabulation",
+      "coinChange": "Starting coin change (minimum coins)",
+      "lcs": "Starting longest common subsequence",
+      "editDistance": "Starting edit distance (Levenshtein)",
+      "knapsack": "Starting 0/1 knapsack",
+      "lis": "Starting longest increasing subsequence"
+    },
+    "dynamicProgramming": {
+      "fibonacci": "Fibonacci (Tabulation)",
+      "coinChange": "Coin Change (Minimum Coins)",
+      "lcs": "Longest Common Subsequence",
+      "editDistance": "Edit Distance (Levenshtein)",
+      "knapsack": "0/1 Knapsack",
+      "lis": "Longest Increasing Subsequence"
     }
   },
   "complexity": {
@@ -346,7 +366,13 @@
     "primAlgorithm": "O((V + E) log V)",
     "tarjanAlgorithm": "O(V + E)",
     "kosarajuAlgorithm": "O(V + E)",
-    "floydWarshallAlgorithm": "O(V³)"
+    "floydWarshallAlgorithm": "O(V³)",
+    "fibonacci": "O(n)",
+    "coinChange": "O(n · amount)",
+    "lcs": "O(mn)",
+    "editDistance": "O(mn)",
+    "knapsack": "O(nW)",
+    "lis": "O(n²)"
   },
   "gridSizes": {
     "small": "Small (15×15)",
@@ -521,7 +547,7 @@
       "workspaceLabel": "Blocks workspace",
       "toolbox": "Blocks",
       "coming_soon": "Blocks coming soon for this algorithm",
-      "coming_soon_desc": "Blocks are available for sorting, array searching and pathfinding algorithms. More categories are on the way.",
+      "coming_soon_desc": "Blocks are coming soon for this algorithm.",
       "soon_badge": "Soon",
       "resize_split": "Resize blocks and Python",
       "run_path_found": "✓ Your program found a path of {{length}} cells in {{count}} steps. Watch it play in the visualizer.",
@@ -1067,6 +1093,78 @@
         "facts_1": "Extra space is only O(1) pointers: no recursion stack, no explicit stack, no queue.",
         "facts_2": "Threads are removed before the walk ends; the tree ends with the same shape it started with.",
         "facts_3": "The visualization draws each temporary thread as an extra edge for that step."
+      },
+      "fibonacci": {
+        "history": "Leonardo of Pisa, known as Fibonacci, introduced the sequence to Europe in his 1202 book Liber Abaci through a puzzle about breeding rabbits; Indian scholars such as Pingala, Virahanka and Hemachandra had described it centuries earlier. The tabulation method comes from Richard Bellman, who developed dynamic programming in the 1950s.",
+        "intuition": "The naive recursion F(n) = F(n-1) + F(n-2) solves the same subproblems over and over. Tabulation turns this around: write F(0) and F(1) into a table, then fill each next cell from the two cells before it. Every value is computed once and reused.",
+        "realWorldUses_0": "Counting problems such as climbing stairs with 1- or 2-step moves",
+        "realWorldUses_1": "The analysis of Fibonacci search and Fibonacci heaps",
+        "realWorldUses_2": "Teaching the step from a recurrence to a table, used by every DP problem",
+        "realWorldUses_3": "Modeling growth patterns, from rabbit populations to the spirals of plants",
+        "facts_0": "Naive recursion makes 331,160,281 calls to compute F(40); the table needs 41 cells.",
+        "facts_1": "Only the last two cells are ever read, so the table can shrink to two variables and O(1) space.",
+        "facts_2": "F(n) grows like φⁿ/√5, where φ ≈ 1.618 is the golden ratio.",
+        "facts_3": "Matrix exponentiation or fast doubling computes F(n) with only O(log n) arithmetic operations."
+      },
+      "coinChange": {
+        "history": "Making change is a special case of the unbounded knapsack problem, where each coin can be used any number of times. Richard Bellman, who introduced dynamic programming in the 1950s and published the book Dynamic Programming in 1957, gave the method that solves it with a table: the answer for an amount is built from the answers for smaller amounts.",
+        "intuition": "If the last coin used for amount a is c, the rest is an optimal way to make a − c. So dp[a] is 1 plus the smallest dp[a − c] over all coins that fit. Fill the table from 0 upward and every value you need is already there.",
+        "realWorldUses_0": "Cash registers and vending machines giving change with as few coins as possible",
+        "realWorldUses_1": "Checking whether a currency system is \"canonical\", meaning greedy change is always optimal",
+        "realWorldUses_2": "Allocating resources that come in fixed unit sizes, such as packaging or batch sizes",
+        "realWorldUses_3": "A classic interview problem for moving from greedy thinking to dynamic programming",
+        "facts_0": "Greedy fails for coins {1, 3, 4} and amount 6: it picks 4 + 1 + 1 (three coins), while 3 + 3 uses two.",
+        "facts_1": "For coin systems like 1, 5, 10 and 25 cents, the greedy rule happens to be optimal.",
+        "facts_2": "O(n · amount) is pseudo-polynomial: it grows with the value of the amount, not with the number of digits needed to write it.",
+        "facts_3": "Replacing min with a sum turns the same table into the count of ways to make the amount."
+      },
+      "lcs": {
+        "history": "The longest common subsequence problem was solved with a table independently by several researchers around 1970. Needleman and Wunsch used the idea to align protein sequences in 1970, and Robert Wagner and Michael Fischer published the general string-to-string correction method in 1974, with LCS as a special case. In 1975 Dan Hirschberg showed how to find the subsequence itself in only linear space.",
+        "intuition": "Compare the last letters of the two prefixes. If they match, that letter ends a longest common subsequence, so the answer is the diagonal cell + 1. If not, one of the two letters is left out, so take the better of dropping a's letter (the cell above) or b's letter (the cell to the left). Walking back from the bottom-right corner along those choices spells the subsequence.",
+        "realWorldUses_0": "Diff tools such as Unix diff and git compare files line by line with LCS-style algorithms",
+        "realWorldUses_1": "Bioinformatics compares DNA and protein sequences to measure how related they are",
+        "realWorldUses_2": "Plagiarism and near-duplicate detection score how much two texts share",
+        "realWorldUses_3": "Version control merges use common subsequences to line up changes from two branches",
+        "facts_0": "A subsequence keeps the order of letters but may skip some: \"ACE\" is a subsequence of \"ABCDE\", but not a substring.",
+        "facts_1": "The LCS is not always unique: \"ABCBDAB\" and \"BDCABA\" have several common subsequences of length 4, such as \"BCBA\" and \"BDAB\".",
+        "facts_2": "Hirschberg's 1975 method finds the subsequence in O(min(m, n)) space by splitting the problem in half.",
+        "facts_3": "Edit distance uses the same two-string table with different costs: insert, delete and replace."
+      },
+      "editDistance": {
+        "history": "Vladimir Levenshtein defined the distance in 1965 while studying codes that correct deleted, inserted and reversed symbols. The table method used today was published by Robert Wagner and Michael Fischer in 1974 as the string-to-string correction problem, and it was found independently by several others around the same time, including Needleman and Wunsch for protein alignment in 1970.",
+        "intuition": "Look at the last letters of the two prefixes. If they match, nothing needs to change, so copy the diagonal cell. If not, the last step was one of three edits: substitute a's letter with b's (diagonal), delete a's letter (the cell above) or insert b's letter (the cell to the left). Take the cheapest and add 1. Walking back from the bottom-right corner along those choices lists the edits.",
+        "realWorldUses_0": "Spell checkers and autocorrect suggest the dictionary words closest to a typo",
+        "realWorldUses_1": "Fuzzy search finds names and products even when the query has typos",
+        "realWorldUses_2": "Bioinformatics aligns DNA and protein sequences with weighted versions of the same table",
+        "realWorldUses_3": "Speech and handwriting recognition score results with the word error rate, an edit distance over words",
+        "facts_0": "\"kitten\" to \"sitting\" takes 3 edits: k→s, e→i and insert g.",
+        "facts_1": "The distance is a metric: it is symmetric and obeys the triangle inequality, so turning a into b costs the same as b into a.",
+        "facts_2": "Only two rows are needed for the distance alone, so the space drops to O(min(m, n)).",
+        "facts_3": "Allowing swaps of two neighbouring letters gives the Damerau-Levenshtein distance, which catches most typing mistakes."
+      },
+      "knapsack": {
+        "history": "Richard Bellman built dynamic programming in the early 1950s, and his 1957 book Dynamic Programming solves knapsack-type allocation problems with the same stage-by-stage recurrence used in this table. The name \"knapsack problem\" is often credited to the mathematician Tobias Dantzig, and in 1957 George Dantzig studied the version where items can be split, which a greedy rule solves.",
+        "intuition": "Go through the items one at a time. For item i and capacity w there are only two choices: skip it, so the best value is the one without it (the cell above), or, if it fits, take it: its value plus the best value for the capacity left over, using only earlier items (the cell above and its weight to the left). Keep the larger. Taking reads the row above, so each item is used at most once. To list the items, walk up from the bottom-right corner: wherever a cell differs from the one above, that item was taken.",
+        "realWorldUses_0": "Budget planning picks the projects or features worth the most for a fixed budget",
+        "realWorldUses_1": "Cargo and container loading choose what to ship within a weight limit",
+        "realWorldUses_2": "Portfolio and capital budgeting select investments under a spending cap",
+        "realWorldUses_3": "Resource schedulers fit jobs into limited memory, disk or time slots",
+        "facts_0": "With weights [1, 3, 4, 5], values [1, 4, 5, 7] and W = 7, the best value is 9: take the items of weight 3 and 4.",
+        "facts_1": "O(nW) is pseudo-polynomial: it grows with the value of W, so it is exponential in the number of digits of W. The decision version is NP-complete and was one of Karp's 21 problems in 1972.",
+        "facts_2": "One row is enough for the best value: loop w from W down to the item's weight so each item is still used once, and the space drops to O(W).",
+        "facts_3": "When items can be split (the fractional knapsack), sorting by value per unit of weight and taking greedily is optimal. For 0/1 items that greedy rule can fail."
+      },
+      "lis": {
+        "history": "Longest increasing subsequences were studied in combinatorics long before computers: the Erdős–Szekeres theorem (1935) guarantees long monotone subsequences in any long sequence, and in 1961 Craige Schensted linked the LIS length to Young tableaux. In 1975 Michael Fredman showed how to compute the length with O(n log n) comparisons, and that this is essentially the best a comparison method can do.",
+        "intuition": "dp[i] answers one small question: how long is the longest increasing subsequence that ends exactly at a[i]? Such a subsequence is either a[i] alone (length 1) or one that ends at an earlier, smaller a[j] with a[i] added on. So scan every j before i, keep those with a[j] < a[i], and take the best dp[j] + 1. The answer is the largest dp value, and stepping back to an earlier cell whose dp is one smaller and whose value is smaller rebuilds the subsequence.",
+        "realWorldUses_0": "Spotting the longest rising trend in prices, scores or sensor readings",
+        "realWorldUses_1": "Patience sorting deals cards into piles and finds the LIS in O(n log n)",
+        "realWorldUses_2": "Box, envelope and building stacking problems reduce to an LIS after sorting",
+        "realWorldUses_3": "Patience diff aligns the lines that appear once in both files using an LIS",
+        "facts_0": "[10, 9, 2, 5, 3, 7, 101, 18] has an LIS of length 4, for example 2, 3, 7, 18.",
+        "facts_1": "Keeping the smallest possible last value for each length and binary-searching it gives O(n log n), the method behind patience sorting.",
+        "facts_2": "The Erdős–Szekeres theorem says any n² + 1 distinct numbers contain an increasing or a decreasing subsequence of length n + 1.",
+        "facts_3": "For a random permutation of n numbers the LIS has length about 2√n, shown by Vershik and Kerov and by Logan and Shepp in 1977."
       }
     }
   },
@@ -1181,6 +1279,12 @@
       "outputOrder": "Topological order",
       "result": "Result / selected set",
       "cycle": "Cycle detected"
+    },
+    "dynamicProgramming": {
+      "current": "Cell being filled",
+      "dependency": "Cells it reads",
+      "updated": "Just written",
+      "path": "Answer"
     }
   },
   "visualization": {
@@ -1218,7 +1322,8 @@
     "passBadge": "Pass {{pass}}",
     "matrixIntermediateBadge": "Intermediate: {{node}}",
     "pathUpdateBadge": "Updated path: {{path}}",
-    "negativeCycleBadge": "Negative cycle detected"
+    "negativeCycleBadge": "Negative cycle detected",
+    "dpTable": "Dynamic programming table"
   },
   "languages": {
     "en": "English",
@@ -1438,7 +1543,56 @@
     "blocksGraphWrong": "Your answer: {{got}}. Expected: {{expected}}",
     "blocksGraphNoReturn": "Your program finished without returning an answer. Expected: {{expected}}",
     "blocksGraphPathLonger": "Path found: {{length}} nodes, but the shortest path has {{shortest}}. Valid, just not the shortest.",
-    "blocksMatrixWrite": "Setting the distance {{from}} → {{to}} to {{value}}"
+    "blocksMatrixWrite": "Setting the distance {{from}} → {{to}} to {{value}}",
+    "fibonacciStart": "Fibonacci tabulation: fill a table of {{count}} cells from left to right, starting from the base cases F(0) and F(1).",
+    "fibonacciBase": "Base case: F({{i}}) = {{value}}.",
+    "fibonacciRead": "To fill F({{i}}), read the two cells it depends on: F({{a}}) = {{va}} and F({{b}}) = {{vb}}.",
+    "fibonacciWrite": "F({{i}}) = F({{a}}) + F({{b}}) = {{va}} + {{vb}} = {{value}}.",
+    "fibonacciDone": "Done: F({{n}}) = {{value}}. Each cell was computed exactly once, so the work is O(n).",
+    "coinChangeStart": "Coin change: find the fewest coins from {{coins}} that sum to every amount from 0 to {{amount}}.",
+    "coinChangeBase": "Base case: dp[0] = 0, since no coins make the amount 0.",
+    "coinChangeRead": "To fill dp[{{a}}], read dp[{{a}} − c] for every coin c that fits: {{options}}.",
+    "coinChangeWrite": "dp[{{a}}] = dp[{{from}}] + 1 = {{value}} (last coin: {{coin}}).",
+    "coinChangeUnreachable": "No coin fits or every option is ∞, so dp[{{a}}] = ∞: amount {{a}} cannot be made.",
+    "coinChangeDone": "Done: amount {{amount}} needs at least {{value}} coins. Each cell tried every coin once, so the work is O(n · amount).",
+    "coinChangeImpossible": "Done: dp[{{amount}}] = ∞, so amount {{amount}} cannot be made from these coins.",
+    "lcsStart": "LCS: find the longest sequence of letters that appears, in order, in both a = \"{{a}}\" and b = \"{{b}}\".",
+    "lcsBase": "Base case: row 0 and column 0 are 0, since an empty prefix shares nothing with anything.",
+    "lcsReadMatch": "a[{{i}}] = b[{{j}}] = '{{letter}}': the letters match, so read the diagonal cell dp[{{i}} − 1][{{j}} − 1] = {{value}}.",
+    "lcsReadSkip": "'{{x}}' ≠ '{{y}}': drop one letter. Read the cell above, {{up}}, and the cell to the left, {{left}}.",
+    "lcsWrite": "dp[{{i}}][{{j}}] = {{formula}} = {{value}}.",
+    "lcsBacktrackMatch": "Backtrack at ({{i}}, {{j}}): the letters match, so '{{letter}}' is in the LCS. Move diagonally.",
+    "lcsBacktrackMove": "Backtrack at ({{i}}, {{j}}): no match, so follow the larger neighbor {{direction}}.",
+    "lcsDone": "Done: LCS = \"{{value}}\", length {{length}}. Every cell was filled once, so the work is O(mn).",
+    "editDistanceStart": "Edit distance: the fewest insertions, deletions and substitutions that turn a = \"{{a}}\" into b = \"{{b}}\".",
+    "editDistanceBase": "Base case: dp[i][0] = i (delete every letter) and dp[0][j] = j (insert every letter).",
+    "editDistanceReadMatch": "a[{{i}}] = b[{{j}}] = '{{letter}}': the letters match, so no edit is needed. Read the diagonal cell dp[{{i}} − 1][{{j}} − 1] = {{value}}.",
+    "editDistanceReadEdit": "'{{x}}' ≠ '{{y}}': one edit is needed. Read substitute ↖ {{diag}}, delete ↑ {{up}} and insert ← {{left}}.",
+    "editDistanceWrite": "dp[{{i}}][{{j}}] = {{formula}} = {{value}}.",
+    "editDistanceBacktrackKeep": "Backtrack at ({{i}}, {{j}}): '{{x}}' matches, so keep it. Move diagonally.",
+    "editDistanceBacktrackSub": "Backtrack at ({{i}}, {{j}}): substitute '{{x}}' with '{{y}}'. Move diagonally.",
+    "editDistanceBacktrackDelete": "Backtrack at ({{i}}, {{j}}): delete '{{x}}' from a. Move up.",
+    "editDistanceBacktrackInsert": "Backtrack at ({{i}}, {{j}}): insert '{{y}}' from b. Move left.",
+    "editDistanceDone": "Done: the edit distance is {{value}}. Every cell was filled once, so the work is O(mn).",
+    "knapsackStart": "0/1 knapsack: choose from {{n}} items, each taken at most once, for the most value with a total weight ≤ W = {{capacity}}.",
+    "knapsackBase": "Base case: dp[0][w] = 0 (no items) and dp[i][0] = 0 (no capacity).",
+    "knapsackReadSkipOnly": "Item {{i}} weighs {{weight}} > w = {{w}}, so it can't be taken. Read the cell above: skip ↑ {{skip}}.",
+    "knapsackReadChoice": "Item {{i}} (weight {{weight}}, value {{value}}) fits in w = {{w}}. Read skip ↑ {{skip}} and take = {{value}} + dp[{{i}} − 1][{{w}} − {{weight}}] = {{value}} + {{prev}}.",
+    "knapsackWrite": "dp[{{i}}][{{w}}] = {{formula}} = {{value}}.",
+    "knapsackBacktrackTake": "Backtrack at ({{i}}, {{w}}): {{value}} ≠ {{above}} above, so item {{i}} was taken. Move up and {{weight}} to the left.",
+    "knapsackBacktrackSkip": "Backtrack at ({{i}}, {{w}}): {{value}} = {{above}} above, so item {{i}} was skipped. Move up.",
+    "knapsackDone": "Done: the best value is {{value}} (items: {{items}}). Every cell was filled once, so the work is O(nW).",
+    "lisStart": "Longest increasing subsequence: the longest run of strictly increasing values, not necessarily next to each other, in {{n}} numbers. dp[i] is the length of the longest one that ends at a[i].",
+    "lisBase": "Base case: every element alone is an increasing subsequence, so dp[i] = 1 for all i.",
+    "lisCompareSkip": "a[{{j}}] = {{x}} ≥ a[{{i}}] = {{y}}: {{y}} can't come after {{x}} in an increasing subsequence.",
+    "lisCompareNoGain": "a[{{j}}] = {{x}} < a[{{i}}] = {{y}}, but dp[{{j}}] + 1 = {{dpj}} + 1 is not longer than dp[{{i}}] = {{dpi}}.",
+    "lisCompareExtend": "a[{{j}}] = {{x}} < a[{{i}}] = {{y}}: extend the subsequence ending at {{j}}. dp[{{j}}] + 1 = {{dpj}} + 1 > dp[{{i}}] = {{dpi}}.",
+    "lisWrite": "dp[{{i}}] = {{value}}.",
+    "lisBacktrackEnd": "Backtrack: dp is largest at i = {{i}} ({{value}}), so a longest subsequence ends there.",
+    "lisBacktrackStep": "Backtrack: the nearest earlier cell with dp = {{value}} and a smaller value than a[{{from}}] is i = {{i}} (a[{{i}}] = {{x}}).",
+    "lisDone": "Done: the longest increasing subsequence has length {{length}}. Every pair (j, i) was compared once, so the work is O(n²).",
+    "blocksDpRead": "Reading dp[{{index}}] = {{value}}",
+    "blocksDpWrite": "Writing {{value}} into dp[{{index}}]"
   },
   "landing": {
     "hero": {
@@ -1451,8 +1605,8 @@
       "ariaLabel": "Product highlights",
       "items": {
         "algorithms": {
-          "value": "45 algorithms",
-          "label": "Across five categories"
+          "value": "51 algorithms",
+          "label": "Across six categories"
         },
         "locales": {
           "value": "EN · FR · AR",
@@ -1497,6 +1651,11 @@
         "title": "Graph Algorithms",
         "description": "Study dependency ordering, strongly connected components, minimum spanning trees, and all-pairs shortest paths through interactive graph and matrix visualizations.",
         "algorithms": "Topological Sort, Tarjan, Kosaraju, Floyd-Warshall"
+      },
+      "dynamicProgramming": {
+        "title": "Dynamic Programming",
+        "description": "Watch a DP table fill cell by cell and see which earlier cells each new value is built from.",
+        "algorithms": "Fibonacci, Coin Change, Longest Common Subsequence, Edit Distance, 0/1 Knapsack, Longest Increasing Subsequence"
       }
     },
     "features": {
@@ -1513,7 +1672,7 @@
       },
       "blocks": {
         "title": "Build It With Blocks",
-        "description": "Snap blocks together to build any of the 45 algorithms, then watch your own program run in the visualizer, step by step.",
+        "description": "Snap blocks together to build any of the 51 algorithms, then watch your own program run in the visualizer, step by step.",
         "badge": "New"
       },
       "sound": {
@@ -1559,7 +1718,7 @@
         "customization": "Customizable: Adjust Array Size (5-100) or Grid Size (15×15 to 35×35)",
         "pythonCode": "Interactive Python Online Editor",
         "blocks": "Block-Based Coding",
-        "blocksFree": "Playground for All 45 Algorithms",
+        "blocksFree": "Playground for All 51 Algorithms",
         "blocksPro": "Saved & Shareable Programs, Custom Challenges",
         "sound": "Interactive Sound",
         "fullscreen": "Full Screen Mode",
@@ -1632,7 +1791,9 @@
     "topologicalOrdering": "Topological ordering",
     "minimumSpanningTree": "Minimum spanning tree",
     "stronglyConnectedComponents": "Strongly connected components",
-    "allPairsShortestPath": "All-pairs shortest path"
+    "allPairsShortestPath": "All-pairs shortest path",
+    "oneDimensionalDp": "1D tables",
+    "twoDimensionalDp": "2D tables"
   },
   "roadmap": {
     "hero": {
@@ -1662,7 +1823,7 @@
     "sound": "Sound",
     "fullscreen": "Fullscreen Mode",
     "algorithm_lock": "Unlock {{algorithmName}}",
-    "algorithm_lock_description": "Sign in to access all 45 algorithms across 5 categories.",
+    "algorithm_lock_description": "Sign in to access all 51 algorithms across 6 categories.",
     "session_limit": "Continue Learning",
     "session_limit_description": "You've explored {{limit}} visualizations. Sign in to continue with unlimited access.",
     "favorite": "Favorite Algorithms",
@@ -1713,7 +1874,13 @@
     "ternarySearch": "A common follow-up question that compares extra probes against comparison count.",
     "timSort": "Python and Java's built-in sort, the standard for real-world data with ordered runs.",
     "topologicalSort": "Orders build steps and course prerequisites, making dependency resolution clear.",
-    "zigzagLevelOrderTraversal": "The spiral variant that keeps BFS guarantees, often seen in LeetCode problems."
+    "zigzagLevelOrderTraversal": "The spiral variant that keeps BFS guarantees, often seen in LeetCode problems.",
+    "fibonacci": "The first dynamic programming problem: turn a recurrence into a table that is filled once, left to right.",
+    "coinChange": "Fewest coins for an amount: each cell picks the best of several earlier cells, one per coin.",
+    "lcs": "Two strings on the axes of a 2D table, filled cell by cell, then walked back from the corner to spell the shared letters.",
+    "editDistance": "The same two-string table as LCS, but each cell counts edits: keep, substitute, delete or insert.",
+    "knapsack": "Items on the rows and capacities on the columns: each cell skips or takes one item, then a walk back from the corner lists what was packed.",
+    "lis": "The array sits above a single dp row: each cell scans the earlier values, then a walk back picks out the longest rising run."
   },
   "algorithmTips": {
     "aStar": "A go-to answer for pathfinding interview questions. Mention it to show you know more than BFS.",
@@ -1760,7 +1927,13 @@
     "ternarySearch": "A classic follow-up that tests whether you really understand binary search.",
     "timSort": "The sort behind Python and Java. Mention it to show you know what powers real codebases.",
     "topologicalSort": "Course scheduling and dependency problems are common interview questions.",
-    "zigzagLevelOrderTraversal": "The spiral variant is a LeetCode favorite that tests BFS with direction control."
+    "zigzagLevelOrderTraversal": "The spiral variant is a LeetCode favorite that tests BFS with direction control.",
+    "fibonacci": "Fibonacci. Interviewers expect you to go from O(2^n) recursion to an O(n) table, then to two variables.",
+    "coinChange": "Coin Change. Show why greedy fails (coins 1, 3, 4 and amount 6), then write the O(n · amount) table.",
+    "lcs": "LCS. Draw the 2D table, explain the match and mismatch cases, then backtrack from the corner to recover the string.",
+    "editDistance": "Edit Distance. Name the three operations behind the three neighbour cells, then mention the two-row O(min(m, n)) space trick.",
+    "knapsack": "0/1 Knapsack. Point at the skip and take cells, explain why take reads the row above (each item once), then mention the one-row O(W) version that loops w downwards.",
+    "lis": "LIS. Build the O(n²) table first and explain why dp[i] means \"ending at i\", then mention the O(n log n) version that binary-searches the smallest tails."
   },
   "a11y": {
     "loadingPage": "Loading page",
@@ -1800,8 +1973,10 @@
     "BF_ARR_MAX": "max(arr)",
     "BF_ARR_MIN": "min(arr)",
     "BF_MIN": "min( %1 , %2 )",
+    "BF_MAX": "max( %1 , %2 )",
     "BF_SQRT": "int( %1 ** 0.5 )",
     "BF_ZEROS": "[0] * %1",
+    "BF_FILL": "[ %1 ] * %2",
     "BF_BUCKETS": "[[] for _ in range( %1 )]",
     "BF_SLICE": "arr[ %1 : %2 ]",
     "BF_LIST_GET": "%1 [ %2 ]",
@@ -1822,8 +1997,10 @@
     "BF_ARR_MAX_TOOLTIP": "The largest value in the array.",
     "BF_ARR_MIN_TOOLTIP": "The smallest value in the array.",
     "BF_MIN_TOOLTIP": "The smaller of two numbers.",
+    "BF_MAX_TOOLTIP": "The larger of two numbers.",
     "BF_SQRT_TOOLTIP": "The square root, rounded down to a whole number.",
     "BF_ZEROS_TOOLTIP": "A new list holding this many zeros.",
+    "BF_FILL_TOOLTIP": "A new list holding this many copies of one value.",
     "BF_BUCKETS_TOOLTIP": "A list of this many empty lists (buckets).",
     "BF_SLICE_TOOLTIP": "A copy of the array from the first index up to (not including) the second.",
     "BF_LIST_GET_TOOLTIP": "Read one element of a helper list.",
@@ -1927,8 +2104,10 @@
     "BF_MATRIX": "n × n matrix of infinity, n = %1",
     "BF_MATRIX_TOOLTIP": "A square table of distances, every one infinity (no path known yet).",
     "BF_CELL_GET": "%1 [ %2 ][ %3 ]",
-    "BF_CELL_GET_TOOLTIP": "Read one distance from the matrix. The cell lights up in the table.",
+    "BF_CELL_GET_TOOLTIP": "Read one cell of a table (a distance, or a dp value). The cell lights up in the table.",
     "BF_CELL_SET": "%1 [ %2 ][ %3 ] = %4",
-    "BF_CELL_SET_TOOLTIP": "Write one distance into the matrix. The cell is updated in the table."
+    "BF_CELL_SET_TOOLTIP": "Write one cell of a table (a distance, or a dp value). The cell is updated in the table.",
+    "BF_DEFINE_DP": "define %1",
+    "BF_DEFINE_DP_TOOLTIP": "Your dynamic programming function. Fill the table dp cell by cell and return the answer; reads and writes of dp[i] or dp[i][j] show in the table."
   }
 }

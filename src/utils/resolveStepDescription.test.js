@@ -7,6 +7,11 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import i18n from '../i18n';
 import { resolveStepDescription } from './resolveStepDescription.js';
+import {
+  ALGORITHM_STEPS,
+  describeText,
+  getAlgorithmDescription,
+} from './algorithmTranslations.js';
 
 describe('resolveStepDescription', () => {
   beforeAll(async () => {
@@ -36,5 +41,43 @@ describe('resolveStepDescription', () => {
     expect(
       resolveStepDescription('algorithms.descriptions.bubbleSort', 'ar')
     ).toBe('بدء الترتيب الفقاعي');
+  });
+
+  it('translates a step descriptor in the current language when resolved', async () => {
+    const step = getAlgorithmDescription(ALGORITHM_STEPS.LCS_BASE);
+    await i18n.changeLanguage('en');
+    expect(resolveStepDescription(step)).toMatch(/^Base case/);
+    await i18n.changeLanguage('fr');
+    expect(resolveStepDescription(step)).toMatch(/^Cas de base/);
+    await i18n.changeLanguage('en');
+  });
+
+  it('interpolates params and resolves nested descriptors', () => {
+    const badge = describeText('visualization.topologicalOrderBadge', {
+      order: 'A → B',
+    });
+    expect(resolveStepDescription(badge, 'en')).toBe(
+      'Topological order: A → B'
+    );
+    const nested = describeText('visualization.topologicalOrderBadge', {
+      order: getAlgorithmDescription(ALGORITHM_STEPS.LCS_WRITE, {
+        i: 1,
+        j: 2,
+        formula: 'max(0, 1)',
+        value: 1,
+      }),
+    });
+    expect(resolveStepDescription(nested, 'fr')).toBe(
+      'Ordre topologique : dp[1][2] = max(0, 1) = 1.'
+    );
+  });
+
+  it('resolves a descriptor in a given export language', () => {
+    expect(
+      resolveStepDescription(
+        getAlgorithmDescription(ALGORITHM_STEPS.LCS_BASE),
+        'ar'
+      )
+    ).toMatch(/^الحالة الأساسية/);
   });
 });

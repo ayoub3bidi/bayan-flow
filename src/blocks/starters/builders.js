@@ -40,6 +40,8 @@ export const mod = (a, b) =>
   });
 export const min = (a, b) =>
   value('bf_min', { inputs: { A: toValue(a), B: toValue(b) } });
+export const max = (a, b) =>
+  value('bf_max', { inputs: { A: toValue(a), B: toValue(b) } });
 export const sqrt = a => value('bf_sqrt', { inputs: { A: toValue(a) } });
 
 const LOGIC_COMPARE = {
@@ -88,6 +90,9 @@ export const isSorted = () => value('bf_is_sorted');
 
 export const zeros = size =>
   value('bf_zeros', { inputs: { SIZE: toValue(size) } });
+/** `[x] * size`. */
+export const fill = (x, size) =>
+  value('bf_fill', { inputs: { VALUE: toValue(x), SIZE: toValue(size) } });
 export const buckets = size =>
   value('bf_buckets', { inputs: { SIZE: toValue(size) } });
 export const slice = (from, to) =>
@@ -102,6 +107,8 @@ export const start = () => value('bf_start');
 export const end = () => value('bf_end');
 export const none = () => value('logic_null');
 export const infinity = () => value('bf_infinity');
+/** A string literal (Blockly's text block). */
+export const text = s => value('text', { fields: { TEXT: s } });
 export const grid = () => value('bf_grid');
 export const rows = () => value('bf_rows');
 export const cols = () => value('bf_cols');
@@ -410,7 +417,7 @@ export function whileLoop(cond, statements) {
  * Path, tree and graph helpers take every argument, so their calls drop the
  * implicit `arr`.
  *
- * @param {{ variables: string[], kind: 'sort'|'search'|'path'|'tree'|'graph', signature: string,
+ * @param {{ variables: string[], kind: 'sort'|'search'|'path'|'tree'|'graph'|'dp', signature: string,
  *   main: object[], helpers?: Array<{ signature: string, body: object[] }> }} spec
  */
 const HAT_BY_KIND = {
@@ -419,6 +426,7 @@ const HAT_BY_KIND = {
   path: 'bf_define_path',
   tree: 'bf_define_tree',
   graph: 'bf_define_graph',
+  dp: 'bf_define_dp',
 };
 
 /** Marks every helper call under `block` so it doesn't add `arr`. */

@@ -15,7 +15,6 @@ import {
   GRID_ELEMENT_STATES,
   TREE_NODE_STATES,
 } from '../constants/index.js';
-import i18n from '../i18n/index.js';
 import { pureTreeTraversalAlgorithms } from '../algorithms/treeTraversal/index.js';
 import {
   isValidTopologicalOrder,
@@ -28,8 +27,27 @@ import {
   sortNodeIds,
 } from '../algorithms/graphAlgorithm/shared.js';
 import { makeFloydMatrixStep } from '../algorithms/graphAlgorithm/floydWarshallAlgorithm.js';
+import {
+  fibonacciPure,
+  makeFibonacciStep,
+} from '../algorithms/dynamicProgramming/fibonacci.js';
+import {
+  coinChangePure,
+  makeCoinChangeStep,
+} from '../algorithms/dynamicProgramming/coinChange.js';
+import { lcsPure, makeLcsStep } from '../algorithms/dynamicProgramming/lcs.js';
+import {
+  editDistancePure,
+  makeEditDistanceStep,
+} from '../algorithms/dynamicProgramming/editDistance.js';
+import {
+  knapsackPure,
+  makeKnapsackStep,
+} from '../algorithms/dynamicProgramming/knapsack.js';
+import { lisPure, makeLisStep } from '../algorithms/dynamicProgramming/lis.js';
 import { isNodeLinkSearchingAlgorithm } from '../registry/searchingSubstrate.js';
 import {
+  describeText,
   getAlgorithmDescription,
   ALGORITHM_STEPS,
 } from '../utils/algorithmTranslations.js';
@@ -936,7 +954,7 @@ export function buildGraphProgramSteps(
     return states;
   };
   const badgeText = (key, params) =>
-    i18n.t(`visualization.${key}`, {
+    describeText(`visualization.${key}`, {
       ...params,
       defaultValue: Object.values(params).join(' '),
     });
@@ -1440,4 +1458,335 @@ export function buildMatrixProgramSteps(
     got: Array.isArray(returned) ? show(got) : 'None',
     expected: show(pure.distances),
   };
+}
+
+const dpCell = value => (value == null || value === Infinity ? '∞' : value);
+
+/** Whether `sub` is a subsequence of `text` (letters in order, gaps allowed). */
+function isSubsequence(sub, text) {
+  let k = 0;
+  for (const letter of text) if (letter === sub[k]) k += 1;
+  return k === sub.length;
+}
+
+const showReturned = returned => {
+  if (returned == null) return 'None';
+  if (Array.isArray(returned)) return `[${returned.join(', ')}]`;
+  return typeof returned === 'string' ? `"${returned}"` : String(returned);
+};
+
+/**
+ * Per DP problem: the program's arguments, the table size, how a table step is
+ * drawn (the algorithm's own step maker, so Blocks matches the visualizer) and
+ * the verdict on the returned value.
+ */
+const DP_PROGRAMS = {
+  fibonacci: {
+    args: ({ n }) => [n],
+    size: ({ n }) => [1, n + 1],
+    draw: ({ n }, values, cellStates, description, result) =>
+      makeFibonacciStep({
+        n,
+        values: values[0],
+        cellStates: cellStates[0],
+        description,
+        result,
+      }),
+    judge: ({ n }, returned) => {
+      const expected = fibonacciPure(n);
+      const solved =
+        Array.isArray(returned) &&
+        returned.length === expected.length &&
+        returned.every((value, i) => value === expected[i]);
+      return {
+        solved,
+        expected: `[${expected.join(', ')}]`,
+        cell: [0, n],
+        table: [expected],
+        result: expected[n],
+        done: getAlgorithmDescription(ALGORITHM_STEPS.FIBONACCI_DONE, {
+          n,
+          value: expected[n],
+        }),
+      };
+    },
+  },
+  coinChange: {
+    args: ({ coins, amount }) => [coins, amount],
+    size: ({ amount }) => [1, amount + 1],
+    draw: ({ coins, amount }, values, cellStates, description, result) =>
+      makeCoinChangeStep({
+        coins,
+        amount,
+        // Unwritten cells stay blank; a traced ∞ arrives as null.
+        values: values[0].map(value => (value === null ? Infinity : value)),
+        cellStates: cellStates[0],
+        description,
+        result,
+      }),
+    judge: ({ coins, amount }, returned) => {
+      const dp = coinChangePure(coins, amount);
+      const best = dp[amount];
+      const answer = Number.isFinite(best) ? best : -1;
+      return {
+        solved: returned === answer,
+        expected: String(answer),
+        cell: [0, amount],
+        table: [dp],
+        result: best,
+        done: Number.isFinite(best)
+          ? getAlgorithmDescription(ALGORITHM_STEPS.COIN_CHANGE_DONE, {
+              amount,
+              value: best,
+            })
+          : getAlgorithmDescription(ALGORITHM_STEPS.COIN_CHANGE_IMPOSSIBLE, {
+              amount,
+            }),
+      };
+    },
+  },
+  lcs: {
+    args: ({ a, b }) => [a, b],
+    size: ({ a, b }) => [a.length + 1, b.length + 1],
+    draw: ({ a, b }, values, cellStates, description, result) =>
+      makeLcsStep({
+        a,
+        b,
+        values: values.map(row =>
+          row.map(value => (value === undefined ? '' : String(dpCell(value))))
+        ),
+        cellStates,
+        description,
+        result,
+      }),
+    judge: ({ a, b }, returned) => {
+      const { table, subsequence } = lcsPure(a, b);
+      const length = table[a.length][b.length];
+      // Any longest common subsequence is right, not only the one lcsPure finds.
+      const solved =
+        typeof returned === 'string' &&
+        returned.length === length &&
+        isSubsequence(returned, a) &&
+        isSubsequence(returned, b);
+      return {
+        solved,
+        expected: `"${subsequence}"`,
+        cell: [a.length, b.length],
+        table,
+        result: solved ? `LCS = "${returned}" (length ${length})` : null,
+        done: getAlgorithmDescription(ALGORITHM_STEPS.LCS_DONE, {
+          value: returned,
+          length,
+        }),
+      };
+    },
+  },
+  editDistance: {
+    args: ({ a, b }) => [a, b],
+    size: ({ a, b }) => [a.length + 1, b.length + 1],
+    draw: ({ a, b }, values, cellStates, description, result) =>
+      makeEditDistanceStep({
+        a,
+        b,
+        values: values.map(row =>
+          row.map(value => (value === undefined ? '' : String(dpCell(value))))
+        ),
+        cellStates,
+        description,
+        result,
+      }),
+    judge: ({ a, b }, returned) => {
+      const { table, distance } = editDistancePure(a, b);
+      return {
+        solved: returned === distance,
+        expected: String(distance),
+        cell: [a.length, b.length],
+        table,
+        result: `distance = ${distance}`,
+        done: getAlgorithmDescription(ALGORITHM_STEPS.EDIT_DISTANCE_DONE, {
+          value: distance,
+        }),
+      };
+    },
+  },
+  knapsack: {
+    args: ({ weights, values, capacity }) => [weights, values, capacity],
+    size: ({ weights, capacity }) => [weights.length + 1, capacity + 1],
+    draw: (
+      { weights, values, capacity },
+      cells,
+      cellStates,
+      description,
+      result
+    ) =>
+      makeKnapsackStep({
+        weights,
+        values,
+        capacity,
+        cells: cells.map(row =>
+          row.map(value => (value === undefined ? '' : String(dpCell(value))))
+        ),
+        cellStates,
+        description,
+        result,
+      }),
+    judge: ({ weights, values, capacity }, returned) => {
+      const { table, best, chosen } = knapsackPure(weights, values, capacity);
+      return {
+        solved: returned === best,
+        expected: String(best),
+        cell: [weights.length, capacity],
+        table,
+        result: `best = ${best}`,
+        done: getAlgorithmDescription(ALGORITHM_STEPS.KNAPSACK_DONE, {
+          value: best,
+          items: chosen.length ? chosen.join(', ') : '∅',
+        }),
+      };
+    },
+  },
+  lis: {
+    args: ({ nums }) => [nums],
+    // The traced dp list is row 0; draw puts the array above it with the same highlights.
+    size: ({ nums }) => [1, nums.length],
+    draw: ({ nums }, values, cellStates, description, result) =>
+      makeLisStep({
+        nums,
+        dpValues: values[0],
+        states: cellStates[0],
+        description,
+        result,
+      }),
+    judge: ({ nums }, returned) => {
+      const { dp, length } = lisPure(nums);
+      return {
+        solved: returned === length,
+        expected: String(length),
+        cell: [0, Math.max(0, dp.indexOf(length))],
+        table: [dp],
+        result: `length = ${length}`,
+        done: getAlgorithmDescription(ALGORITHM_STEPS.LIS_DONE, { length }),
+      };
+    },
+  },
+};
+
+const dpProgramOf = algorithmKey =>
+  DP_PROGRAMS[algorithmKey] ?? DP_PROGRAMS.fibonacci;
+
+/**
+ * Arguments a DP block program is called with, from the hook's `dpContext`.
+ * @param {string} algorithmKey
+ * @param {object} input
+ */
+export function dpProgramArgs(algorithmKey, input) {
+  return dpProgramOf(algorithmKey).args(input);
+}
+
+/**
+ * Table steps for a DP block program from its table reads and writes: `dp[i]`
+ * events (with the list) or `dp[i][j]` events (with the value). Reads since the
+ * last write show as dependencies of the cell being written.
+ * @param {object[]} events
+ * @param {string} algorithmKey
+ * @param {object} input - The hook's `dpContext` ({ n }, { coins, amount }, { a, b },
+ *   { weights, values, capacity } or { nums })
+ * @param {unknown} returned - The program's return value
+ * @param {string} [functionName]
+ */
+export function buildDpProgramSteps(
+  events,
+  algorithmKey,
+  input,
+  returned,
+  functionName = algorithmKey
+) {
+  const problem = dpProgramOf(algorithmKey);
+  const [rows, cols] = problem.size(input);
+  const values = Array.from({ length: rows }, () =>
+    Array(cols).fill(undefined)
+  );
+  const blank = () =>
+    Array.from({ length: rows }, () => Array(cols).fill('default'));
+  const steps = [];
+  const push = (cellStates, description, blockId = null, result = null) =>
+    steps.push({
+      ...problem.draw(input, values, cellStates, description, result),
+      blockId,
+    });
+
+  push(
+    blank(),
+    getAlgorithmDescription(ALGORITHM_STEPS.STARTING, {
+      algorithm: functionName,
+    })
+  );
+  let reads = [];
+  for (const event of events) {
+    const { kind, blockId } = event;
+    const flat = Array.isArray(event.array);
+    const r = flat ? 0 : event.i;
+    const c = flat ? event.i : event.j;
+    // Only cells of the table are drawn.
+    if (!Number.isInteger(r) || !Number.isInteger(c)) continue;
+    if (r < 0 || r >= rows || c < 0 || c >= cols) continue;
+    const value = flat ? event.array[c] : event.value;
+    const index = flat ? c : `${r}][${c}`;
+    const states = blank();
+    reads.forEach(([rr, cc]) => {
+      states[rr][cc] = 'dependency';
+    });
+    if (kind === 'read') {
+      reads.push([r, c]);
+      states[r][c] = 'dependency';
+      // A cell the program never wrote (an initial 0 or ∞) shows once it's read.
+      if (values[r][c] === undefined) values[r][c] = value;
+      push(
+        states,
+        getAlgorithmDescription(ALGORITHM_STEPS.BLOCKS_DP_READ, {
+          index,
+          value: dpCell(value),
+        }),
+        blockId
+      );
+    } else if (kind === 'write') {
+      values[r][c] = value;
+      states[r][c] = 'updated';
+      push(
+        states,
+        getAlgorithmDescription(ALGORITHM_STEPS.BLOCKS_DP_WRITE, {
+          index,
+          value: dpCell(value),
+        }),
+        blockId
+      );
+      reads = [];
+    }
+  }
+
+  const verdict = problem.judge(input, returned);
+  const got = showReturned(returned);
+  // A right answer ends on the full table it was judged against.
+  if (verdict.solved) {
+    verdict.table.forEach((row, r) =>
+      row.forEach((value, c) => {
+        values[r][c] = value;
+      })
+    );
+  }
+  const final = blank();
+  if (verdict.solved) final[verdict.cell[0]][verdict.cell[1]] = 'path';
+  push(
+    final,
+    verdict.solved
+      ? verdict.done
+      : getAlgorithmDescription(ALGORITHM_STEPS.BLOCKS_GRAPH_WRONG, {
+          got,
+          expected: verdict.expected,
+        }),
+    null,
+    verdict.solved ? verdict.result : null
+  );
+
+  return { steps, solved: verdict.solved, got, expected: verdict.expected };
 }

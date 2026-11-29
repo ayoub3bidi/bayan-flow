@@ -13,12 +13,15 @@ import {
   treeToDict,
   buildGraphProgramSteps,
   buildMatrixProgramSteps,
+  buildDpProgramSteps,
+  dpProgramArgs,
   graphNodeNames,
   graphToArgs,
   isValidGridPath,
   shortestPathLength,
   isSortedAscending,
 } from './programSteps.js';
+import { stepText } from '../test/stepText.js';
 
 // Events a correct bubble sort records for [3, 1, 2].
 const EVENTS = [
@@ -46,7 +49,7 @@ describe('buildProgramSteps', () => {
       'default',
       'default',
     ]);
-    expect(overwritten.steps.at(-1).description).toContain(
+    expect(stepText(overwritten.steps.at(-1).description)).toContain(
       'its values changed'
     );
 
@@ -133,8 +136,7 @@ describe('buildProgramSteps: reads, writes, shuffles and checks', () => {
       'ok',
     ]);
     expect(steps[2].array).toEqual([1, 1, 2]);
-    for (const step of steps)
-      expect(step.description).toEqual(expect.any(String));
+    for (const step of steps) expect(stepText(step.description)).toBeTruthy();
   });
 
   it('ignores out-of-range indexes instead of growing the states', () => {
@@ -213,7 +215,7 @@ describe('buildSearchProgramSteps', () => {
       states: ['default', 'default', 'sorted', 'default'],
       blockId: null,
     });
-    expect(steps.at(-1).description).toContain('6');
+    expect(stepText(steps.at(-1).description)).toContain('6');
   });
 
   it.each([
@@ -310,11 +312,13 @@ describe('buildPathProgramSteps', () => {
     );
     expect(solved).toBe(true);
     expect(shortest).toBe(4);
-    expect(steps.at(-1).description).toBe(
+    expect(stepText(steps.at(-1).description)).toBe(
       'Path found: 6 cells, but the shortest path has 4. Valid, just not the shortest.'
     );
     const best = buildPathProgramSteps([], GRID, START, END, PATH);
-    expect(best.steps.at(-1).description).toBe('Path found! Length: 4 cells');
+    expect(stepText(best.steps.at(-1).description)).toBe(
+      'Path found! Length: 4 cells'
+    );
   });
 
   it('measures the shortest path around walls, 0 when unreachable', () => {
@@ -422,7 +426,7 @@ describe('buildTreeProgramSteps', () => {
     expect(solved).toBe(false);
     expect(got).toBe('2, 1, 3');
     expect(expected).toBe('1, 2, 3');
-    expect(steps.at(-1).description).toContain('1, 2, 3');
+    expect(stepText(steps.at(-1).description)).toContain('1, 2, 3');
     expect(
       buildTreeProgramSteps([], TREE, 'inorderTraversal', null).solved
     ).toBe(false);
@@ -472,7 +476,7 @@ describe('buildTreeProgramSteps', () => {
       []
     );
     expect(steps[1].edges).toContainEqual({ from: '1', to: '0' });
-    expect(steps[1].description).toContain('1 → 2');
+    expect(stepText(steps[1].description)).toContain('1 → 2');
     expect(steps[2].edges).toEqual(TREE.edges);
     expect(steps[2].blockId).toBe('un');
   });
@@ -520,7 +524,7 @@ describe('buildTreeProgramSteps', () => {
     );
     expect(solved).toBe(false);
     expect(threadsLeft).toBe(1);
-    expect(steps.at(-1).description).toContain('still in the tree');
+    expect(stepText(steps.at(-1).description)).toContain('still in the tree');
     expect(steps.at(-1).edges).toContainEqual({ from: '1', to: '0' });
   });
 });
@@ -602,17 +606,19 @@ describe('buildGraphProgramSteps', () => {
     expect(steps[2].edgeStates['0->1']).toBe('active');
     // The next event settles the lit edge.
     expect(steps[3].edgeStates['0->1']).toBe('visited');
-    expect(steps[5].graphArtifacts.badges[0].text).toContain('A → B → C');
+    expect(stepText(steps[5].graphArtifacts.badges[0].text)).toContain(
+      'A → B → C'
+    );
     expect(steps[6].nodeStates[2]).toBe('path');
     expect(steps.every(step => step.blockId !== undefined)).toBe(true);
     expect(steps.at(-1).graphArtifacts.badges.map(b => b.id)).toEqual([
       'order',
     ]);
     // Appends are the finish order; the end shows the returned order.
-    expect(steps[6].graphArtifacts.badges.at(-1).text).toContain(
+    expect(stepText(steps[6].graphArtifacts.badges.at(-1).text)).toContain(
       'Finish order: C'
     );
-    expect(steps.at(-1).graphArtifacts.badges[0].text).toContain(
+    expect(stepText(steps.at(-1).graphArtifacts.badges[0].text)).toContain(
       'Topological order: A → B → C'
     );
   });
@@ -635,7 +641,7 @@ describe('buildGraphProgramSteps', () => {
     expect(kahn.steps).toHaveLength(1 + 2 + 1);
     expect(kahn.steps[1].edgeStates['0->1']).toBe('active');
     const badgeOf = (step, id) =>
-      step.graphArtifacts.badges.find(b => b.id === id)?.text;
+      stepText(step.graphArtifacts.badges.find(b => b.id === id)?.text);
     expect(badgeOf(kahn.steps[1], 'inDegree')).toContain('A:0, B:1');
     expect(badgeOf(kahn.steps[2], 'inDegree')).toContain('A:0, B:0');
 
@@ -723,7 +729,7 @@ describe('buildGraphProgramSteps', () => {
       null
     );
     const queueOf = step =>
-      step.graphArtifacts.badges.find(b => b.id === 'stack')?.text;
+      stepText(step.graphArtifacts.badges.find(b => b.id === 'stack')?.text);
     expect(queueOf(steps[1])).toContain('C');
     // The reorder adds no step: the push before it shows the sorted queue,
     // and so does the next step.
@@ -750,7 +756,7 @@ describe('buildGraphProgramSteps', () => {
       );
       expect(solved).toBe(false);
       expect(noReturn).toBe(true);
-      expect(steps.at(-1).description).toContain(
+      expect(stepText(steps.at(-1).description)).toContain(
         'finished without returning an answer'
       );
     }
@@ -780,7 +786,7 @@ describe('buildGraphProgramSteps', () => {
       '1<->2': 'selected',
       '0<->2': 'cycle',
     });
-    expect(steps.at(-1).graphArtifacts.badges[0].text).toContain('3');
+    expect(stepText(steps.at(-1).graphArtifacts.badges[0].text)).toContain('3');
     // A malformed entry is a wrong answer, not a crash.
     expect(
       buildGraphProgramSteps([], TRIANGLE, 'kruskalAlgorithm', [null]).solved
@@ -936,5 +942,300 @@ describe('buildMatrixProgramSteps', () => {
     );
     expect(steps[2].matrix.cellStates[1][1]).not.toBe('current');
     expect(steps[2].intermediateId ?? null).toBeNull();
+  });
+});
+
+describe('buildDpProgramSteps', () => {
+  const write = (i, array) => ({ kind: 'write', i, array, blockId: `w${i}` });
+  const read = (i, array) => ({ kind: 'read', i, array, blockId: `r${i}` });
+
+  it('shows the reads as dependencies of the cell being written', () => {
+    const events = [
+      write(0, [0, 0, 0]),
+      write(1, [0, 1, 0]),
+      read(1, [0, 1, 0]),
+      read(0, [0, 1, 0]),
+      write(2, [0, 1, 1]),
+    ];
+    const { steps, solved } = buildDpProgramSteps(
+      events,
+      'fibonacci',
+      { n: 2 },
+      [0, 1, 1]
+    );
+
+    expect(solved).toBe(true);
+    expect(steps).toHaveLength(7);
+    expect(steps.every(step => 'blockId' in step)).toBe(true);
+    expect(steps[5].matrix.cellStates[0]).toEqual([
+      'dependency',
+      'dependency',
+      'updated',
+    ]);
+    expect(steps[5].blockId).toBe('w2');
+    expect(steps.at(-1).matrix.cellStates[0][2]).toBe('path');
+  });
+
+  it('fails a wrong table and shows both answers', () => {
+    const { solved, got, expected, steps } = buildDpProgramSteps(
+      [write(5, [0, 0, 0, 0, 0, 9])],
+      'fibonacci',
+      { n: 3 },
+      [0, 1, 2, 3]
+    );
+    expect(solved).toBe(false);
+    expect(got).toBe('[0, 1, 2, 3]');
+    expect(expected).toBe('[0, 1, 1, 2]');
+    // Out-of-table writes are skipped: only the start and verdict steps.
+    expect(steps).toHaveLength(2);
+    expect(stepText(steps.at(-1).description)).toContain('[0, 1, 1, 2]');
+  });
+
+  it('passes the program arguments each DP problem takes', () => {
+    expect(dpProgramArgs('fibonacci', { n: 6 })).toEqual([6]);
+    expect(dpProgramArgs('coinChange', { coins: [1, 3], amount: 4 })).toEqual([
+      [1, 3],
+      4,
+    ]);
+    expect(dpProgramArgs('lcs', { a: 'AB', b: 'BA' })).toEqual(['AB', 'BA']);
+  });
+
+  describe('coinChange', () => {
+    const input = { coins: [2, 3], amount: 4 };
+
+    it('draws ∞ cells and accepts the fewest coins', () => {
+      const events = [
+        write(0, [0, null, null, null, null]),
+        write(1, [0, null, null, null, null]),
+        read(0, [0, null, null, null, null]),
+        write(2, [0, null, 1, null, null]),
+      ];
+      const { steps, solved } = buildDpProgramSteps(
+        events,
+        'coinChange',
+        input,
+        2
+      );
+      expect(solved).toBe(true);
+      // A traced ∞ (null) shows as ∞; unwritten cells stay blank.
+      expect(steps[2].matrix.cells[0]).toEqual(['0', '∞', '', '', '']);
+      expect(steps[4].matrix.cellStates[0].slice(0, 3)).toEqual([
+        'dependency',
+        'default',
+        'updated',
+      ]);
+      const last = steps.at(-1);
+      expect(last.matrix.cellStates[0][4]).toBe('path');
+      expect(last.graphArtifacts.badges.at(-1).text).toBe('dp[4] = 2');
+    });
+
+    it('expects -1 when the amount cannot be made', () => {
+      const impossible = { coins: [2], amount: 3 };
+      expect(buildDpProgramSteps([], 'coinChange', impossible, -1).solved).toBe(
+        true
+      );
+      const wrong = buildDpProgramSteps([], 'coinChange', impossible, null);
+      expect(wrong.solved).toBe(false);
+      expect(wrong.got).toBe('None');
+      expect(wrong.expected).toBe('-1');
+    });
+
+    it('fails a wrong count', () => {
+      const { solved, got, expected } = buildDpProgramSteps(
+        [],
+        'coinChange',
+        input,
+        4
+      );
+      expect([solved, got, expected]).toEqual([false, '4', '2']);
+    });
+  });
+
+  describe('lcs', () => {
+    const input = { a: 'ABCBDAB', b: 'BDCABA' };
+    const cellWrite = (i, j, value) => ({
+      kind: 'write',
+      i,
+      j,
+      value,
+      blockId: `w${i}${j}`,
+    });
+    const cellRead = (i, j, value) => ({
+      kind: 'read',
+      i,
+      j,
+      value,
+      blockId: `r${i}${j}`,
+    });
+
+    it('draws dp[i][j] reads and writes on the 2D table', () => {
+      const { steps } = buildDpProgramSteps(
+        [cellRead(0, 0, 0), cellWrite(1, 1, 0), cellRead(9, 9, 1)],
+        'lcs',
+        input,
+        'BCBA'
+      );
+      // Start, read, write, verdict: the out-of-table read is skipped.
+      expect(steps).toHaveLength(4);
+      expect(steps[0].matrix.cornerLabel).toBe('a \\ b');
+      expect(steps[2].matrix.cellStates[0][0]).toBe('dependency');
+      expect(steps[2].matrix.cellStates[1][1]).toBe('updated');
+      expect(steps[2].matrix.cells[1][1]).toBe('0');
+      expect(stepText(steps[1].description)).toContain('dp[0][0]');
+      // dp[0][0] was never written, but the read shows its 0.
+      expect(steps[1].matrix.cells[0][0]).toBe('0');
+    });
+
+    it('ends a right answer on the full table it was judged against', () => {
+      const last = buildDpProgramSteps([], 'lcs', input, 'BDAB').steps.at(-1);
+      expect(last.matrix.cells[0].every(cell => cell === '0')).toBe(true);
+      expect(last.matrix.cells[7][6]).toBe('4');
+      const wrong = buildDpProgramSteps([], 'lcs', input, 'X').steps.at(-1);
+      expect(wrong.matrix.cells[7][6]).toBe('');
+    });
+
+    it('accepts any longest common subsequence', () => {
+      for (const answer of ['BCBA', 'BDAB', 'BCAB']) {
+        const { solved, steps } = buildDpProgramSteps([], 'lcs', input, answer);
+        expect(solved).toBe(true);
+        expect(steps.at(-1).matrix.cellStates[7][6]).toBe('path');
+        expect(steps.at(-1).graphArtifacts.badges.at(-1).text).toBe(
+          `LCS = "${answer}" (length 4)`
+        );
+      }
+    });
+
+    it('fails a string that is too short or not a common subsequence', () => {
+      for (const answer of ['BCB', 'ABCD', 'AAAA', 4]) {
+        const { solved, expected } = buildDpProgramSteps(
+          [],
+          'lcs',
+          input,
+          answer
+        );
+        expect(solved).toBe(false);
+        expect(expected).toBe('"BCBA"');
+      }
+      expect(
+        buildDpProgramSteps([], 'lcs', { a: 'ABC', b: 'DEF' }, '').solved
+      ).toBe(true);
+    });
+  });
+
+  describe('editDistance', () => {
+    const input = { a: 'kitten', b: 'sitting' };
+
+    it('passes both strings and judges the returned distance', () => {
+      expect(dpProgramArgs('editDistance', input)).toEqual([
+        'kitten',
+        'sitting',
+      ]);
+      const { solved, steps } = buildDpProgramSteps(
+        [],
+        'editDistance',
+        input,
+        3
+      );
+      expect(solved).toBe(true);
+      const last = steps.at(-1);
+      expect(last.matrix.cornerLabel).toBe('a \\ b');
+      expect(last.matrix.cells[0]).toEqual([
+        '0',
+        '1',
+        '2',
+        '3',
+        '4',
+        '5',
+        '6',
+        '7',
+      ]);
+      expect(last.matrix.cellStates[6][7]).toBe('path');
+      expect(last.graphArtifacts.badges.at(-1).text).toBe('distance = 3');
+    });
+
+    it('fails a wrong distance and shows the expected one', () => {
+      for (const answer of [2, '3', null]) {
+        const { solved, expected } = buildDpProgramSteps(
+          [],
+          'editDistance',
+          input,
+          answer
+        );
+        expect(solved).toBe(false);
+        expect(expected).toBe('3');
+      }
+    });
+  });
+
+  describe('knapsack', () => {
+    const input = { weights: [1, 3, 4, 5], values: [1, 4, 5, 7], capacity: 7 };
+
+    it('passes the items and capacity and judges the returned best value', () => {
+      expect(dpProgramArgs('knapsack', input)).toEqual([
+        [1, 3, 4, 5],
+        [1, 4, 5, 7],
+        7,
+      ]);
+      const { solved, steps } = buildDpProgramSteps([], 'knapsack', input, 9);
+      expect(solved).toBe(true);
+      const last = steps.at(-1);
+      expect(last.matrix.cornerLabel).toBe('i \\ w');
+      expect(last.matrix.rowLabels).toEqual(['∅', '1', '2', '3', '4']);
+      expect(last.matrix.cellStates[4][7]).toBe('path');
+      expect(last.graphArtifacts.badges.at(-1).text).toBe('best = 9');
+    });
+
+    it('fails a wrong best value and shows the expected one', () => {
+      for (const answer of [8, '9', null]) {
+        const { solved, expected } = buildDpProgramSteps(
+          [],
+          'knapsack',
+          input,
+          answer
+        );
+        expect(solved).toBe(false);
+        expect(expected).toBe('9');
+      }
+    });
+  });
+
+  describe('lis', () => {
+    const input = { nums: [10, 9, 2, 5, 3, 7, 101, 18] };
+
+    it('passes the array, judges the returned length and draws both rows', () => {
+      expect(dpProgramArgs('lis', input)).toEqual([
+        [10, 9, 2, 5, 3, 7, 101, 18],
+      ]);
+      const { solved, steps } = buildDpProgramSteps([], 'lis', input, 4);
+      expect(solved).toBe(true);
+      const last = steps.at(-1);
+      expect(last.matrix.rowLabels).toEqual(['a[i]', 'dp[i]']);
+      expect(last.matrix.cells[1]).toEqual([
+        '1',
+        '1',
+        '1',
+        '2',
+        '2',
+        '3',
+        '4',
+        '4',
+      ]);
+      expect(last.matrix.cellStates[0]).toEqual(last.matrix.cellStates[1]);
+      expect(last.matrix.cellStates[1][6]).toBe('path');
+      expect(last.graphArtifacts.badges.at(-1).text).toBe('length = 4');
+    });
+
+    it('fails a wrong length and shows the expected one', () => {
+      for (const answer of [3, '4', null]) {
+        const { solved, expected } = buildDpProgramSteps(
+          [],
+          'lis',
+          input,
+          answer
+        );
+        expect(solved).toBe(false);
+        expect(expected).toBe('4');
+      }
+    });
   });
 });

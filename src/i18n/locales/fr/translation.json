@@ -184,7 +184,13 @@
     "removeFavorite": "Retirer {{name}} des favoris",
     "useCases": "Cas d'usage",
     "comingSoonBadge": "Bientôt",
-    "categoryComingSoon": "{{name}} — bientôt disponible"
+    "categoryComingSoon": "{{name}} — bientôt disponible",
+    "dpInputSize": "Taille du problème",
+    "sizePresets": {
+      "small": "Petit",
+      "medium": "Moyen",
+      "large": "Grand"
+    }
   },
   "modes": {
     "sorting": "Tri",
@@ -298,7 +304,21 @@
       "tarjanAlgorithm": "Démarrage de l'algorithme des composantes fortement connexes de Tarjan",
       "kosarajuAlgorithm": "Démarrage de l'algorithme des composantes fortement connexes de Kosaraju",
       "floydWarshallAlgorithm": "Démarrage du plus court chemin tous couples de Floyd-Warshall",
-      "idaStar": "Recherche IDA*"
+      "idaStar": "Recherche IDA*",
+      "fibonacci": "Démarrage de la tabulation de Fibonacci",
+      "coinChange": "Démarrage du rendu de monnaie (nombre minimal de pièces)",
+      "lcs": "Démarrage de la plus longue sous-séquence commune",
+      "editDistance": "Démarrage de la distance d’édition (Levenshtein)",
+      "knapsack": "Démarrage du sac à dos 0/1",
+      "lis": "Démarrage de la plus longue sous-séquence croissante"
+    },
+    "dynamicProgramming": {
+      "fibonacci": "Fibonacci (tabulation)",
+      "coinChange": "Rendu de monnaie (pièces minimales)",
+      "lcs": "Plus longue sous-séquence commune",
+      "editDistance": "Distance d’édition (Levenshtein)",
+      "knapsack": "Sac à dos 0/1",
+      "lis": "Plus longue sous-séquence croissante"
     }
   },
   "complexity": {
@@ -346,7 +366,13 @@
     "primAlgorithm": "O((V + E) log V)",
     "tarjanAlgorithm": "O(V + E)",
     "kosarajuAlgorithm": "O(V + E)",
-    "floydWarshallAlgorithm": "O(V³)"
+    "floydWarshallAlgorithm": "O(V³)",
+    "fibonacci": "O(n)",
+    "coinChange": "O(n · amount)",
+    "lcs": "O(mn)",
+    "editDistance": "O(mn)",
+    "knapsack": "O(nW)",
+    "lis": "O(n²)"
   },
   "gridSizes": {
     "small": "Petit (15×15)",
@@ -521,7 +547,7 @@
       "workspaceLabel": "Espace de travail des blocs",
       "toolbox": "Blocs",
       "coming_soon": "Les blocs arrivent bientôt pour cet algorithme",
-      "coming_soon_desc": "Les blocs sont disponibles pour les algorithmes de tri, de recherche dans un tableau et de recherche de chemin. D’autres catégories arrivent.",
+      "coming_soon_desc": "Les blocs arrivent bientôt pour cet algorithme.",
       "soon_badge": "Bientôt",
       "resize_split": "Redimensionner les blocs et le Python",
       "run_path_found": "✓ Votre programme a trouvé un chemin de {{length}} cases en {{count}} étapes. Regardez-le dans le visualiseur.",
@@ -1067,6 +1093,78 @@
         "facts_1": "Espace auxiliaire en O(1) : pas de pile explicite ni de file.",
         "facts_2": "Les fils sont retirés avant la fin du parcours ; la forme finale de l’arbre est inchangée.",
         "facts_3": "La visualisation représente chaque fil temporaire par une arête supplémentaire sur l’étape concernée."
+      },
+      "fibonacci": {
+        "history": "Léonard de Pise, dit Fibonacci, a fait connaître la suite en Europe dans son Liber Abaci de 1202, à travers un problème de reproduction de lapins ; des savants indiens comme Pingala, Virahanka et Hemachandra l’avaient décrite des siècles plus tôt. La méthode par tabulation vient de Richard Bellman, qui a développé la programmation dynamique dans les années 1950.",
+        "intuition": "La récursion naïve F(n) = F(n-1) + F(n-2) résout les mêmes sous-problèmes encore et encore. La tabulation inverse la démarche : écrire F(0) et F(1) dans une table, puis remplir chaque case suivante à partir des deux cases précédentes. Chaque valeur est calculée une fois puis réutilisée.",
+        "realWorldUses_0": "Problèmes de dénombrement, comme monter un escalier par pas de 1 ou 2 marches",
+        "realWorldUses_1": "L’analyse de la recherche de Fibonacci et des tas de Fibonacci",
+        "realWorldUses_2": "Apprendre à passer d’une récurrence à une table, la base de tout problème de programmation dynamique",
+        "realWorldUses_3": "Modéliser des croissances, des populations de lapins aux spirales des plantes",
+        "facts_0": "La récursion naïve fait 331 160 281 appels pour calculer F(40) ; la table n’a besoin que de 41 cases.",
+        "facts_1": "Seules les deux dernières cases sont lues, la table peut donc se réduire à deux variables et un espace en O(1).",
+        "facts_2": "F(n) croît comme φⁿ/√5, où φ ≈ 1,618 est le nombre d’or.",
+        "facts_3": "L’exponentiation de matrice ou le « fast doubling » calcule F(n) avec seulement O(log n) opérations arithmétiques."
+      },
+      "coinChange": {
+        "history": "Le rendu de monnaie est un cas particulier du problème du sac à dos non borné, où chaque pièce peut servir autant de fois qu’on veut. Richard Bellman, qui a introduit la programmation dynamique dans les années 1950 et publié le livre Dynamic Programming en 1957, a donné la méthode qui le résout avec une table : la réponse pour un montant se construit à partir des réponses pour des montants plus petits.",
+        "intuition": "Si la dernière pièce utilisée pour le montant a est c, le reste est une façon optimale de former a − c. Donc dp[a] vaut 1 plus le plus petit dp[a − c] parmi les pièces qui conviennent. En remplissant la table à partir de 0, chaque valeur nécessaire est déjà calculée.",
+        "realWorldUses_0": "Caisses enregistreuses et distributeurs qui rendent la monnaie avec le moins de pièces possible",
+        "realWorldUses_1": "Vérifier si un système monétaire est « canonique », c’est-à-dire si le rendu glouton est toujours optimal",
+        "realWorldUses_2": "Répartir des ressources qui existent en tailles fixes, comme des emballages ou des lots",
+        "realWorldUses_3": "Un problème d’entretien classique pour passer de la pensée gloutonne à la programmation dynamique",
+        "facts_0": "L’algorithme glouton échoue pour les pièces {1, 3, 4} et le montant 6 : il choisit 4 + 1 + 1 (trois pièces), alors que 3 + 3 en utilise deux.",
+        "facts_1": "Pour des systèmes comme 1, 2, 5, 10, 20 et 50 centimes, la règle gloutonne se trouve être optimale.",
+        "facts_2": "O(n · amount) est pseudo-polynomial : il croît avec la valeur du montant, pas avec le nombre de chiffres nécessaires pour l’écrire.",
+        "facts_3": "Remplacer le minimum par une somme transforme la même table en nombre de façons de former le montant."
+      },
+      "lcs": {
+        "history": "Le problème de la plus longue sous-séquence commune a été résolu par une table par plusieurs chercheurs, indépendamment, vers 1970. Needleman et Wunsch ont utilisé l’idée pour aligner des séquences de protéines en 1970, puis Robert Wagner et Michael Fischer ont publié en 1974 la méthode générale de correction d’une chaîne en une autre, dont la LCS est un cas particulier. En 1975, Dan Hirschberg a montré comment retrouver la sous-séquence avec un espace seulement linéaire.",
+        "intuition": "Comparez les dernières lettres des deux préfixes. Si elles sont égales, cette lettre termine une plus longue sous-séquence commune : la réponse est la case diagonale + 1. Sinon, l’une des deux lettres est écartée : on prend le meilleur entre retirer la lettre de a (case du dessus) et retirer celle de b (case de gauche). En remontant depuis le coin inférieur droit selon ces choix, on lit la sous-séquence.",
+        "realWorldUses_0": "Les outils de diff comme diff sous Unix et git comparent les fichiers ligne par ligne avec des algorithmes de type LCS",
+        "realWorldUses_1": "La bio-informatique compare des séquences d’ADN et de protéines pour mesurer leur parenté",
+        "realWorldUses_2": "La détection de plagiat et de quasi-doublons mesure ce que deux textes ont en commun",
+        "realWorldUses_3": "Les fusions en gestion de versions alignent les changements de deux branches grâce aux sous-séquences communes",
+        "facts_0": "Une sous-séquence garde l’ordre des lettres mais peut en sauter : « ACE » est une sous-séquence de « ABCDE », mais pas une sous-chaîne.",
+        "facts_1": "La LCS n’est pas toujours unique : « ABCBDAB » et « BDCABA » ont plusieurs sous-séquences communes de longueur 4, comme « BCBA » et « BDAB ».",
+        "facts_2": "La méthode de Hirschberg (1975) trouve la sous-séquence en espace O(min(m, n)) en coupant le problème en deux.",
+        "facts_3": "La distance d’édition utilise la même table à deux chaînes avec d’autres coûts : insertion, suppression et remplacement."
+      },
+      "editDistance": {
+        "history": "Vladimir Levenshtein a défini cette distance en 1965 en étudiant des codes capables de corriger des symboles supprimés, insérés ou inversés. La méthode par table utilisée aujourd’hui a été publiée par Robert Wagner et Michael Fischer en 1974 sous le nom de problème de correction d’une chaîne en une autre, et plusieurs chercheurs l’ont trouvée indépendamment à la même époque, dont Needleman et Wunsch pour l’alignement de protéines en 1970.",
+        "intuition": "Regardez les dernières lettres des deux préfixes. Si elles sont égales, rien ne change : on recopie la case diagonale. Sinon, la dernière étape est l’une de trois modifications : remplacer la lettre de a par celle de b (diagonale), supprimer la lettre de a (case du dessus) ou insérer la lettre de b (case de gauche). On prend la moins chère et on ajoute 1. En remontant depuis le coin inférieur droit selon ces choix, on obtient la liste des modifications.",
+        "realWorldUses_0": "Les correcteurs orthographiques et l’autocorrection proposent les mots du dictionnaire les plus proches d’une faute de frappe",
+        "realWorldUses_1": "La recherche approximative retrouve noms et produits même quand la requête contient des fautes",
+        "realWorldUses_2": "La bio-informatique aligne des séquences d’ADN et de protéines avec des versions pondérées de la même table",
+        "realWorldUses_3": "La reconnaissance de la parole et de l’écriture se mesure au taux d’erreur sur les mots, une distance d’édition entre mots",
+        "facts_0": "Passer de « kitten » à « sitting » demande 3 modifications : k→s, e→i et l’insertion de g.",
+        "facts_1": "C’est une distance au sens mathématique : symétrique et respectant l’inégalité triangulaire, transformer a en b coûte autant que b en a.",
+        "facts_2": "Deux lignes suffisent pour la distance seule, l’espace descend alors à O(min(m, n)).",
+        "facts_3": "Autoriser l’échange de deux lettres voisines donne la distance de Damerau-Levenshtein, qui détecte la plupart des fautes de frappe."
+      },
+      "knapsack": {
+        "history": "Richard Bellman a fondé la programmation dynamique au début des années 1950, et son livre Dynamic Programming de 1957 résout des problèmes d’allocation de type sac à dos avec la même récurrence étape par étape que cette table. Le nom « problème du sac à dos » est souvent attribué au mathématicien Tobias Dantzig, et en 1957 George Dantzig a étudié la version où les objets sont fractionnables, qu’une règle gloutonne résout.",
+        "intuition": "Parcourez les objets un par un. Pour l’objet i et la capacité w, il n’y a que deux choix : le laisser, et la meilleure valeur est celle sans lui (la case du dessus), ou, s’il tient, le prendre : sa valeur plus la meilleure valeur pour la capacité restante, avec les objets précédents seulement (la case du dessus, décalée de son poids vers la gauche). On garde la plus grande. Prendre lit la ligne du dessus, donc chaque objet sert au plus une fois. Pour lister les objets, remontez depuis le coin inférieur droit : là où une case diffère de celle du dessus, l’objet a été pris.",
+        "realWorldUses_0": "La planification budgétaire choisit les projets ou fonctionnalités qui rapportent le plus pour un budget fixe",
+        "realWorldUses_1": "Le chargement de cargaisons et de conteneurs choisit quoi expédier sous une limite de poids",
+        "realWorldUses_2": "La gestion de portefeuille sélectionne des investissements sous un plafond de dépenses",
+        "realWorldUses_3": "Les ordonnanceurs placent des tâches dans une mémoire, un disque ou des créneaux limités",
+        "facts_0": "Avec les poids [1, 3, 4, 5], les valeurs [1, 4, 5, 7] et W = 7, la meilleure valeur est 9 : prendre les objets de poids 3 et 4.",
+        "facts_1": "O(nW) est pseudo-polynomial : cela croît avec la valeur de W, donc de façon exponentielle en son nombre de chiffres. La version décisionnelle est NP-complète et figurait parmi les 21 problèmes de Karp en 1972.",
+        "facts_2": "Une seule ligne suffit pour la meilleure valeur : on parcourt w de W jusqu’au poids de l’objet pour que chaque objet serve encore une fois, et l’espace descend à O(W).",
+        "facts_3": "Quand les objets sont fractionnables (sac à dos fractionnaire), trier par valeur par unité de poids et prendre goulûment est optimal. Pour des objets 0/1, cette règle gloutonne peut échouer."
+      },
+      "lis": {
+        "history": "Les plus longues sous-séquences croissantes ont été étudiées en combinatoire bien avant les ordinateurs : le théorème d’Erdős–Szekeres (1935) garantit de longues sous-suites monotones dans toute suite assez longue, et en 1961 Craige Schensted a relié la longueur de la LIS aux tableaux de Young. En 1975, Michael Fredman a montré comment calculer cette longueur en O(n log n) comparaisons, et qu’une méthode par comparaisons ne peut guère faire mieux.",
+        "intuition": "dp[i] répond à une petite question : quelle est la plus longue sous-séquence croissante qui se termine exactement en a[i] ? C’est soit a[i] seul (longueur 1), soit une sous-séquence qui se termine sur un a[j] antérieur et plus petit, prolongée par a[i]. On parcourt donc chaque j avant i, on garde ceux où a[j] < a[i], et on prend le meilleur dp[j] + 1. La réponse est la plus grande valeur de dp, et en revenant vers une case antérieure dont le dp vaut un de moins et la valeur est plus petite, on reconstruit la sous-séquence.",
+        "realWorldUses_0": "Repérer la plus longue tendance haussière dans des prix, des scores ou des mesures",
+        "realWorldUses_1": "Le tri par patience range des cartes en piles et trouve la LIS en O(n log n)",
+        "realWorldUses_2": "Les problèmes d’empilement de boîtes, d’enveloppes ou de bâtiments se ramènent à une LIS après un tri",
+        "realWorldUses_3": "Le patience diff aligne les lignes présentes une seule fois dans les deux fichiers grâce à une LIS",
+        "facts_0": "[10, 9, 2, 5, 3, 7, 101, 18] a une LIS de longueur 4, par exemple 2, 3, 7, 18.",
+        "facts_1": "Garder la plus petite dernière valeur possible pour chaque longueur et la chercher par dichotomie donne O(n log n), la méthode du tri par patience.",
+        "facts_2": "Le théorème d’Erdős–Szekeres affirme que n² + 1 nombres distincts contiennent une sous-suite croissante ou décroissante de longueur n + 1.",
+        "facts_3": "Pour une permutation aléatoire de n nombres, la LIS mesure environ 2√n, comme l’ont montré Vershik et Kerov ainsi que Logan et Shepp en 1977."
       }
     }
   },
@@ -1181,6 +1279,12 @@
       "outputOrder": "Ordre topologique",
       "result": "Résultat / ensemble sélectionné",
       "cycle": "Cycle détecté"
+    },
+    "dynamicProgramming": {
+      "current": "Case en cours",
+      "dependency": "Cases lues",
+      "updated": "Tout juste écrite",
+      "path": "Réponse"
     }
   },
   "visualization": {
@@ -1218,7 +1322,8 @@
     "passBadge": "Passage {{pass}}",
     "matrixIntermediateBadge": "Intermédiaire : {{node}}",
     "pathUpdateBadge": "Chemin mis à jour : {{path}}",
-    "negativeCycleBadge": "Cycle négatif détecté"
+    "negativeCycleBadge": "Cycle négatif détecté",
+    "dpTable": "Table de programmation dynamique"
   },
   "languages": {
     "en": "English",
@@ -1439,7 +1544,56 @@
     "blocksGraphWrong": "Votre réponse : {{got}}. Attendu : {{expected}}",
     "blocksGraphNoReturn": "Votre programme est terminé sans renvoyer de réponse. Attendu : {{expected}}",
     "blocksGraphPathLonger": "Chemin trouvé : {{length}} nœuds, mais le plus court en a {{shortest}}. Valide, mais pas le plus court.",
-    "blocksMatrixWrite": "La distance {{from}} → {{to}} passe à {{value}}"
+    "blocksMatrixWrite": "La distance {{from}} → {{to}} passe à {{value}}",
+    "fibonacciStart": "Tabulation de Fibonacci : remplir une table de {{count}} cases de gauche à droite, à partir des cas de base F(0) et F(1).",
+    "fibonacciBase": "Cas de base : F({{i}}) = {{value}}.",
+    "fibonacciRead": "Pour remplir F({{i}}), lire les deux cases dont elle dépend : F({{a}}) = {{va}} et F({{b}}) = {{vb}}.",
+    "fibonacciWrite": "F({{i}}) = F({{a}}) + F({{b}}) = {{va}} + {{vb}} = {{value}}.",
+    "fibonacciDone": "Terminé : F({{n}}) = {{value}}. Chaque case a été calculée une seule fois, le travail est donc en O(n).",
+    "coinChangeStart": "Rendu de monnaie : trouver le plus petit nombre de pièces parmi {{coins}} pour chaque montant de 0 à {{amount}}.",
+    "coinChangeBase": "Cas de base : dp[0] = 0, aucune pièce ne forme le montant 0.",
+    "coinChangeRead": "Pour remplir dp[{{a}}], lire dp[{{a}} − c] pour chaque pièce c qui convient : {{options}}.",
+    "coinChangeWrite": "dp[{{a}}] = dp[{{from}}] + 1 = {{value}} (dernière pièce : {{coin}}).",
+    "coinChangeUnreachable": "Aucune pièce ne convient ou toutes les options valent ∞, donc dp[{{a}}] = ∞ : le montant {{a}} est impossible.",
+    "coinChangeDone": "Terminé : le montant {{amount}} demande au moins {{value}} pièces. Chaque case a essayé chaque pièce une fois, le travail est donc en O(n · amount).",
+    "coinChangeImpossible": "Terminé : dp[{{amount}}] = ∞, le montant {{amount}} ne peut pas être formé avec ces pièces.",
+    "lcsStart": "LCS : trouver la plus longue suite de lettres présente, dans l’ordre, dans a = « {{a}} » et b = « {{b}} ».",
+    "lcsBase": "Cas de base : la ligne 0 et la colonne 0 valent 0, un préfixe vide n’a rien en commun.",
+    "lcsReadMatch": "a[{{i}}] = b[{{j}}] = '{{letter}}' : les lettres sont égales, lire la case diagonale dp[{{i}} − 1][{{j}} − 1] = {{value}}.",
+    "lcsReadSkip": "'{{x}}' ≠ '{{y}}' : on écarte une lettre. Lire la case du dessus, {{up}}, et celle de gauche, {{left}}.",
+    "lcsWrite": "dp[{{i}}][{{j}}] = {{formula}} = {{value}}.",
+    "lcsBacktrackMatch": "Remontée en ({{i}}, {{j}}) : les lettres sont égales, '{{letter}}' fait partie de la LCS. Déplacement en diagonale.",
+    "lcsBacktrackMove": "Remontée en ({{i}}, {{j}}) : pas d’égalité, suivre le plus grand voisin {{direction}}.",
+    "lcsDone": "Terminé : LCS = « {{value}} », longueur {{length}}. Chaque case a été remplie une fois, le travail est donc en O(mn).",
+    "editDistanceStart": "Distance d’édition : le plus petit nombre d’insertions, suppressions et remplacements pour transformer a = « {{a}} » en b = « {{b}} ».",
+    "editDistanceBase": "Cas de base : dp[i][0] = i (supprimer chaque lettre) et dp[0][j] = j (insérer chaque lettre).",
+    "editDistanceReadMatch": "a[{{i}}] = b[{{j}}] = '{{letter}}' : les lettres sont égales, aucune modification. Lire la case diagonale dp[{{i}} − 1][{{j}} − 1] = {{value}}.",
+    "editDistanceReadEdit": "'{{x}}' ≠ '{{y}}' : une modification est nécessaire. Lire remplacer ↖ {{diag}}, supprimer ↑ {{up}} et insérer ← {{left}}.",
+    "editDistanceWrite": "dp[{{i}}][{{j}}] = {{formula}} = {{value}}.",
+    "editDistanceBacktrackKeep": "Remontée en ({{i}}, {{j}}) : '{{x}}' est identique, on le garde. Déplacement en diagonale.",
+    "editDistanceBacktrackSub": "Remontée en ({{i}}, {{j}}) : remplacer '{{x}}' par '{{y}}'. Déplacement en diagonale.",
+    "editDistanceBacktrackDelete": "Remontée en ({{i}}, {{j}}) : supprimer '{{x}}' de a. Déplacement vers le haut.",
+    "editDistanceBacktrackInsert": "Remontée en ({{i}}, {{j}}) : insérer '{{y}}' de b. Déplacement vers la gauche.",
+    "editDistanceDone": "Terminé : la distance d’édition vaut {{value}}. Chaque case a été remplie une fois, le travail est donc en O(mn).",
+    "knapsackStart": "Sac à dos 0/1 : choisir parmi {{n}} objets, chacun pris au plus une fois, pour la plus grande valeur avec un poids total ≤ W = {{capacity}}.",
+    "knapsackBase": "Cas de base : dp[0][w] = 0 (aucun objet) et dp[i][0] = 0 (aucune capacité).",
+    "knapsackReadSkipOnly": "L’objet {{i}} pèse {{weight}} > w = {{w}}, il ne peut pas être pris. Lire la case du dessus : laisser ↑ {{skip}}.",
+    "knapsackReadChoice": "L’objet {{i}} (poids {{weight}}, valeur {{value}}) tient dans w = {{w}}. Lire laisser ↑ {{skip}} et prendre = {{value}} + dp[{{i}} − 1][{{w}} − {{weight}}] = {{value}} + {{prev}}.",
+    "knapsackWrite": "dp[{{i}}][{{w}}] = {{formula}} = {{value}}.",
+    "knapsackBacktrackTake": "Remontée en ({{i}}, {{w}}) : {{value}} ≠ {{above}} au-dessus, l’objet {{i}} a donc été pris. Déplacement vers le haut et de {{weight}} vers la gauche.",
+    "knapsackBacktrackSkip": "Remontée en ({{i}}, {{w}}) : {{value}} = {{above}} au-dessus, l’objet {{i}} a donc été laissé. Déplacement vers le haut.",
+    "knapsackDone": "Terminé : la meilleure valeur est {{value}} (objets : {{items}}). Chaque case a été remplie une fois, le travail est donc en O(nW).",
+    "lisStart": "Plus longue sous-séquence croissante : la plus longue suite de valeurs strictement croissantes, pas forcément voisines, parmi {{n}} nombres. dp[i] est la longueur de la plus longue qui se termine en a[i].",
+    "lisBase": "Cas de base : chaque élément seul forme une sous-séquence croissante, donc dp[i] = 1 pour tout i.",
+    "lisCompareSkip": "a[{{j}}] = {{x}} ≥ a[{{i}}] = {{y}} : {{y}} ne peut pas suivre {{x}} dans une sous-séquence croissante.",
+    "lisCompareNoGain": "a[{{j}}] = {{x}} < a[{{i}}] = {{y}}, mais dp[{{j}}] + 1 = {{dpj}} + 1 n’est pas plus long que dp[{{i}}] = {{dpi}}.",
+    "lisCompareExtend": "a[{{j}}] = {{x}} < a[{{i}}] = {{y}} : on prolonge la sous-séquence qui se termine en {{j}}. dp[{{j}}] + 1 = {{dpj}} + 1 > dp[{{i}}] = {{dpi}}.",
+    "lisWrite": "dp[{{i}}] = {{value}}.",
+    "lisBacktrackEnd": "Remontée : dp est maximal en i = {{i}} ({{value}}), une plus longue sous-séquence se termine donc là.",
+    "lisBacktrackStep": "Remontée : la case antérieure la plus proche avec dp = {{value}} et une valeur plus petite que a[{{from}}] est i = {{i}} (a[{{i}}] = {{x}}).",
+    "lisDone": "Terminé : la plus longue sous-séquence croissante a une longueur de {{length}}. Chaque paire (j, i) a été comparée une fois, le travail est donc en O(n²).",
+    "blocksDpRead": "Lecture de dp[{{index}}] = {{value}}",
+    "blocksDpWrite": "Écriture de {{value}} dans dp[{{index}}]"
   },
   "landing": {
     "hero": {
@@ -1452,8 +1606,8 @@
       "ariaLabel": "Points forts du produit",
       "items": {
         "algorithms": {
-          "value": "45 algorithmes",
-          "label": "Sur cinq catégories"
+          "value": "51 algorithmes",
+          "label": "Sur six catégories"
         },
         "locales": {
           "value": "EN · FR · AR",
@@ -1498,6 +1652,11 @@
         "title": "Algorithmes de graphe",
         "description": "Étudiez l'ordonnancement des dépendances, les composantes fortement connexes, les arbres couvrants minimaux et les plus courts chemins tous couples via des visualisations interactives de graphes et de matrices.",
         "algorithms": "Tri topologique, Tarjan, Kosaraju, Floyd-Warshall"
+      },
+      "dynamicProgramming": {
+        "title": "Programmation dynamique",
+        "description": "Regardez une table de programmation dynamique se remplir case par case et voyez de quelles cases précédentes chaque nouvelle valeur est construite.",
+        "algorithms": "Fibonacci, rendu de monnaie, plus longue sous-séquence commune, distance d’édition, sac à dos 0/1, plus longue sous-séquence croissante"
       }
     },
     "features": {
@@ -1514,7 +1673,7 @@
       },
       "blocks": {
         "title": "Construisez avec des blocs",
-        "description": "Assemblez des blocs pour construire n'importe lequel des 45 algorithmes, puis regardez votre propre programme s'exécuter dans le visualiseur, étape par étape.",
+        "description": "Assemblez des blocs pour construire n'importe lequel des 51 algorithmes, puis regardez votre propre programme s'exécuter dans le visualiseur, étape par étape.",
         "badge": "Nouveau"
       },
       "sound": {
@@ -1556,11 +1715,11 @@
         "proLabel": "Pro",
         "included": "Inclus",
         "notIncluded": "Non inclus",
-        "allAlgorithms": "Visualisez les 45 algorithmes",
+        "allAlgorithms": "Visualisez tous les algorithmes",
         "customization": "Personnalisable : ajustez la taille du tableau (5-100) ou de la grille (15×15 à 35×35)",
         "pythonCode": "Python Interactif",
         "blocks": "Programmation par blocs",
-        "blocksFree": "Bac à sable pour les 45 algorithmes",
+        "blocksFree": "Bac à sable pour les 51 algorithmes",
         "blocksPro": "Programmes enregistrés et partageables, défis personnalisés",
         "sound": "Son Interactif",
         "fullscreen": "Mode plein écran",
@@ -1633,7 +1792,9 @@
     "topologicalOrdering": "Ordonnancement topologique",
     "minimumSpanningTree": "Arbre couvrant minimal",
     "stronglyConnectedComponents": "Composantes fortement connexes",
-    "allPairsShortestPath": "Plus court chemin tous couples"
+    "allPairsShortestPath": "Plus court chemin tous couples",
+    "oneDimensionalDp": "Tables à une dimension",
+    "twoDimensionalDp": "Tables à deux dimensions"
   },
   "roadmap": {
     "hero": {
@@ -1705,7 +1866,7 @@
         "date": "T4 2026",
         "title": "Programmation dynamique et algorithmes sur les chaînes (0.6.0)",
         "highlights": [
-          "Programmation dynamique : Fibonacci (mémoïsation vs tabulation), sac à dos 0/1, LCS, LIS, distance d’édition et rendu de monnaie",
+          "Programmation dynamique : Fibonacci, sac à dos 0/1, LCS, LIS, distance d’édition et rendu de monnaie",
           "Moteur de rendu de tableaux/matrices réutilisable pour les visualisations de programmation dynamique"
         ]
       },
@@ -1735,7 +1896,7 @@
     "sound": "Son",
     "fullscreen": "Mode plein écran",
     "algorithm_lock": "Débloquer {{algorithmName}}",
-    "algorithm_lock_description": "Connectez-vous pour accéder aux 45 algorithmes répartis dans 5 catégories.",
+    "algorithm_lock_description": "Connectez-vous pour accéder aux 51 algorithmes répartis dans 6 catégories.",
     "session_limit": "Continuer à apprendre",
     "session_limit_description": "Vous avez exploré {{limit}} visualisations. Connectez-vous pour continuer avec un accès illimité.",
     "favorite": "Algorithmes favoris",
@@ -1786,7 +1947,13 @@
     "ternarySearch": "Une question de suivi courante qui compare les sondes supplémentaires au nombre de comparaisons.",
     "timSort": "Le tri intégré de Python et Java, la référence pour les données réelles comportant des séquences ordonnées.",
     "topologicalSort": "Ordonne les étapes de build et les prérequis de cours, rendant la résolution des dépendances claire.",
-    "zigzagLevelOrderTraversal": "La variante en spirale qui conserve les garanties du BFS, souvent vue dans les problèmes LeetCode."
+    "zigzagLevelOrderTraversal": "La variante en spirale qui conserve les garanties du BFS, souvent vue dans les problèmes LeetCode.",
+    "fibonacci": "Le premier problème de programmation dynamique : transformer une récurrence en une table remplie une seule fois, de gauche à droite.",
+    "coinChange": "Le moins de pièces pour un montant : chaque case prend la meilleure de plusieurs cases précédentes, une par pièce.",
+    "lcs": "Deux chaînes sur les axes d’une table 2D, remplie case par case, puis parcourue depuis le coin pour lire les lettres communes.",
+    "editDistance": "La même table à deux chaînes que la LCS, mais chaque case compte des modifications : garder, remplacer, supprimer ou insérer.",
+    "knapsack": "Les objets en lignes et les capacités en colonnes : chaque case laisse ou prend un objet, puis une remontée depuis le coin liste ce qui a été emporté.",
+    "lis": "Le tableau est placé au-dessus d’une seule ligne dp : chaque case parcourt les valeurs précédentes, puis une remontée extrait la plus longue suite croissante."
   },
   "algorithmTips": {
     "aStar": "La réponse à donner pour les questions de recherche de chemin en entretien. La citer montre que vous connaissez plus que le BFS.",
@@ -1833,7 +2000,13 @@
     "ternarySearch": "Une question de suivi classique qui vérifie que vous comprenez vraiment le binary search.",
     "timSort": "Le tri derrière Python et Java. Mentionnez-le pour montrer que vous savez ce qui alimente de vraies bases de code.",
     "topologicalSort": "Les problèmes de planification de cours et de dépendances sont des questions d'entretien courantes.",
-    "zigzagLevelOrderTraversal": "La variante en spirale est un favori de LeetCode qui teste le BFS avec gestion de direction."
+    "zigzagLevelOrderTraversal": "La variante en spirale est un favori de LeetCode qui teste le BFS avec gestion de direction.",
+    "fibonacci": "Fibonacci. On attend de vous que vous passiez d’une récursion en O(2^n) à une table en O(n), puis à deux variables.",
+    "coinChange": "Rendu de monnaie. Montrez pourquoi l’algorithme glouton échoue (pièces 1, 3, 4 et montant 6), puis écrivez la table en O(n · amount).",
+    "lcs": "LCS. Dessinez la table 2D, expliquez les cas égal et différent, puis remontez depuis le coin pour retrouver la chaîne.",
+    "editDistance": "Distance d’édition. Nommez les trois opérations derrière les trois cases voisines, puis citez l’astuce des deux lignes en espace O(min(m, n)).",
+    "knapsack": "Sac à dos 0/1. Montrez les cases laisser et prendre, expliquez pourquoi prendre lit la ligne du dessus (chaque objet une fois), puis citez la version à une ligne en O(W) qui parcourt w à rebours.",
+    "lis": "LIS. Construisez d’abord la table en O(n²) et expliquez pourquoi dp[i] signifie « se terminant en i », puis citez la version en O(n log n) qui cherche par dichotomie les plus petites fins."
   },
   "a11y": {
     "loadingPage": "Chargement de la page",
@@ -1873,8 +2046,10 @@
     "BF_ARR_MAX": "max(arr)",
     "BF_ARR_MIN": "min(arr)",
     "BF_MIN": "min( %1 , %2 )",
+    "BF_MAX": "max( %1 , %2 )",
     "BF_SQRT": "int( %1 ** 0.5 )",
     "BF_ZEROS": "[0] * %1",
+    "BF_FILL": "[ %1 ] * %2",
     "BF_BUCKETS": "[[] for _ in range( %1 )]",
     "BF_SLICE": "arr[ %1 : %2 ]",
     "BF_LIST_GET": "%1 [ %2 ]",
@@ -1895,8 +2070,10 @@
     "BF_ARR_MAX_TOOLTIP": "La plus grande valeur du tableau.",
     "BF_ARR_MIN_TOOLTIP": "La plus petite valeur du tableau.",
     "BF_MIN_TOOLTIP": "Le plus petit de deux nombres.",
+    "BF_MAX_TOOLTIP": "Le plus grand de deux nombres.",
     "BF_SQRT_TOOLTIP": "La racine carrée, arrondie à l’entier inférieur.",
     "BF_ZEROS_TOOLTIP": "Une nouvelle liste contenant autant de zéros.",
+    "BF_FILL_TOOLTIP": "Une nouvelle liste contenant autant de copies d’une même valeur.",
     "BF_BUCKETS_TOOLTIP": "Une liste d’autant de listes vides (seaux).",
     "BF_SLICE_TOOLTIP": "Une copie du tableau du premier indice jusqu’au second (exclu).",
     "BF_LIST_GET_TOOLTIP": "Lit un élément d’une liste auxiliaire.",
@@ -2000,8 +2177,10 @@
     "BF_MATRIX": "matrice n × n remplie d’infini, n = %1",
     "BF_MATRIX_TOOLTIP": "Un tableau carré de distances, toutes infinies (aucun chemin connu pour l’instant).",
     "BF_CELL_GET": "%1 [ %2 ][ %3 ]",
-    "BF_CELL_GET_TOOLTIP": "Lire une distance dans la matrice. La case s’allume dans le tableau.",
+    "BF_CELL_GET_TOOLTIP": "Lire une case d’une table (une distance ou une valeur dp). La case s’allume dans le tableau.",
     "BF_CELL_SET": "%1 [ %2 ][ %3 ] = %4",
-    "BF_CELL_SET_TOOLTIP": "Écrire une distance dans la matrice. La case est mise à jour dans le tableau."
+    "BF_CELL_SET_TOOLTIP": "Écrire une case d’une table (une distance ou une valeur dp). La case est mise à jour dans le tableau.",
+    "BF_DEFINE_DP": "définir %1",
+    "BF_DEFINE_DP_TOOLTIP": "Votre fonction de programmation dynamique. Remplissez la table dp case par case puis renvoyez la réponse ; les lectures et écritures de dp[i] ou dp[i][j] s’affichent dans la table."
   }
 }

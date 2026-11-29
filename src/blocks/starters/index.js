@@ -13,6 +13,7 @@ import { SEARCHING_STARTERS } from './searching.js';
 import { PATHFINDING_STARTERS } from './pathfinding.js';
 import { TREE_STARTERS } from './tree.js';
 import { GRAPH_STARTERS } from './graph.js';
+import { DYNAMIC_PROGRAMMING_STARTERS } from './dynamicProgramming.js';
 
 const HAT_TYPES = new Set([
   'bf_define_sort',
@@ -20,6 +21,7 @@ const HAT_TYPES = new Set([
   'bf_define_path',
   'bf_define_tree',
   'bf_define_graph',
+  'bf_define_dp',
   'bf_define_helper',
 ]);
 
@@ -80,6 +82,7 @@ const STARTERS = Object.fromEntries(
     ...PATHFINDING_STARTERS,
     ...TREE_STARTERS,
     ...GRAPH_STARTERS,
+    ...DYNAMIC_PROGRAMMING_STARTERS,
   }).map(([key, workspace]) => [
     key,
     { workspace, toolbox: toolboxFor(workspace) },

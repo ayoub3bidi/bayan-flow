@@ -10,6 +10,7 @@ import { ALGORITHM_TYPES, VISUALIZATION_MODES } from '../constants/index.js';
 import { binarySearch } from '../algorithms/searching/binarySearch.js';
 import { jumpSearch } from '../algorithms/searching/jumpSearch.js';
 import { useSearchingVisualization } from './useSearchingVisualization.js';
+import { stepText } from '../test/stepText.js';
 
 const { soundManager } = vi.hoisted(() => ({
   soundManager: {
@@ -48,7 +49,7 @@ describe('useSearchingVisualization', () => {
     );
 
     await waitFor(() => {
-      expect(result.current.description).toBe(expectedSteps[0].description);
+      expect(result.current.description).toEqual(expectedSteps[0].description);
     });
 
     expect(result.current.array).toEqual(expectedSteps[0].array);
@@ -74,7 +75,7 @@ describe('useSearchingVisualization', () => {
     );
 
     await waitFor(() => {
-      expect(result.current.description).toBe(expectedSteps[0].description);
+      expect(result.current.description).toEqual(expectedSteps[0].description);
     });
 
     expect(result.current.array).toEqual(expectedSteps[0].array);
@@ -99,7 +100,7 @@ describe('useSearchingVisualization', () => {
     );
 
     await waitFor(() => {
-      expect(result.current.description).toBe(expectedSteps[0].description);
+      expect(result.current.description).toEqual(expectedSteps[0].description);
     });
     expect(result.current.totalSteps).toBe(expectedSteps.length);
 
@@ -108,7 +109,7 @@ describe('useSearchingVisualization', () => {
     await waitFor(() => {
       expect(result.current.totalSteps).toBe(0);
     });
-    expect(result.current.description).toBe('');
+    expect(stepText(result.current.description)).toBe('');
   });
 
   it('reloads steps when the input array changes', async () => {
@@ -129,13 +130,13 @@ describe('useSearchingVisualization', () => {
     );
 
     await waitFor(() => {
-      expect(result.current.description).toBe(initialSteps[0].description);
+      expect(result.current.description).toEqual(initialSteps[0].description);
     });
 
     rerender({ values: second });
 
     await waitFor(() => {
-      expect(result.current.description).toBe(updatedSteps[0].description);
+      expect(result.current.description).toEqual(updatedSteps[0].description);
     });
 
     expect(result.current.array).toEqual(updatedSteps[0].array);
@@ -171,7 +172,7 @@ describe('useSearchingVisualization', () => {
     });
 
     await waitFor(() => {
-      expect(result.current.description).toBe(expectedSteps[0].description);
+      expect(result.current.description).toEqual(expectedSteps[0].description);
     });
 
     expect(result.current.currentStep).toBe(0);
@@ -225,7 +226,7 @@ describe('useSearchingVisualization', () => {
       expect(result.current.totalSteps).toBe(0);
     });
 
-    expect(result.current.description).toBe('');
+    expect(stepText(result.current.description)).toBe('');
     expect(result.current.array).toEqual([]);
     expect(result.current.states).toEqual([]);
     expect(result.current.targetValue).toBeNull();

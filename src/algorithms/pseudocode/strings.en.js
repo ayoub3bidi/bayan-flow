@@ -710,4 +710,97 @@ Uses only O(1) extra space; restores original tree links after the walk.`,
     REPORT negative cycle
 
   RETURN dist, next`,
+
+  fibonacci: `FUNCTION Fibonacci(n):
+  dp ← array of size n + 1
+  dp[0] ← 0
+  IF n ≥ 1:
+    dp[1] ← 1
+
+  FOR i FROM 2 TO n:
+    dp[i] ← dp[i - 1] + dp[i - 2]
+
+  RETURN dp`,
+
+  coinChange: `FUNCTION CoinChange(coins, amount):
+  dp ← array of size amount + 1 filled with ∞
+  dp[0] ← 0
+
+  FOR a FROM 1 TO amount:
+    FOR each coin c in coins:
+      IF c ≤ a AND dp[a - c] + 1 < dp[a]:
+        dp[a] ← dp[a - c] + 1
+
+  IF dp[amount] = ∞:
+    RETURN -1
+  RETURN dp[amount]`,
+
+  lcs: `FUNCTION LongestCommonSubsequence(a, b):
+  m ← length of string a
+  n ← length of string b
+  dp ← (m + 1) × (n + 1) table filled with 0
+
+  FOR i FROM 1 TO m:
+    FOR j FROM 1 TO n:
+      IF a[i] = b[j]:
+        dp[i][j] ← dp[i - 1][j - 1] + 1
+      ELSE:
+        dp[i][j] ← max(dp[i - 1][j], dp[i][j - 1])
+
+  result ← empty string
+  i ← m
+  j ← n
+  WHILE i > 0 AND j > 0:
+    IF a[i] = b[j]:
+      prepend a[i] to result
+      i ← i - 1
+      j ← j - 1
+    ELSE IF dp[i - 1][j] ≥ dp[i][j - 1]:
+      i ← i - 1
+    ELSE:
+      j ← j - 1
+
+  RETURN result`,
+
+  editDistance: `FUNCTION EditDistance(a, b):
+  m ← length of string a
+  n ← length of string b
+  dp ← (m + 1) × (n + 1) table filled with 0
+  FOR i FROM 0 TO m:
+    dp[i][0] ← i
+  FOR j FROM 0 TO n:
+    dp[0][j] ← j
+
+  FOR i FROM 1 TO m:
+    FOR j FROM 1 TO n:
+      IF a[i] = b[j]:
+        dp[i][j] ← dp[i - 1][j - 1]
+      ELSE:
+        dp[i][j] ← 1 + min(dp[i - 1][j - 1], dp[i - 1][j], dp[i][j - 1])
+
+  RETURN dp[m][n]`,
+
+  knapsack: `FUNCTION Knapsack(weights, values, W):
+  n ← number of items
+  dp ← (n + 1) × (W + 1) table filled with 0
+
+  FOR i FROM 1 TO n:
+    FOR w FROM 1 TO W:
+      IF weights[i] > w:
+        dp[i][w] ← dp[i - 1][w]
+      ELSE:
+        dp[i][w] ← max(dp[i - 1][w], values[i] + dp[i - 1][w - weights[i]])
+
+  RETURN dp[n][W]`,
+
+  lis: `FUNCTION LongestIncreasingSubsequence(a):
+  n ← length of array
+  dp ← array of size n filled with 1
+
+  FOR i FROM 1 TO n - 1:
+    FOR j FROM 0 TO i - 1:
+      IF a[j] < a[i] AND dp[j] + 1 > dp[i]:
+        dp[i] ← dp[j] + 1
+
+  RETURN maximum of dp`,
 };

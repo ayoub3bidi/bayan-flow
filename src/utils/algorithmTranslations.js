@@ -4,16 +4,29 @@
  * See LICENSE for details.
  */
 
-import i18n from '../i18n';
+/**
+ * A step message: an i18n key plus its params, translated only when shown
+ * (resolveStepDescription), so the text follows the current language.
+ * @typedef {{ key: string, params: Object }} StepText
+ */
 
 /**
- * Get translated algorithm description
- * @param {string} key - Translation key
- * @param {Object} options - Interpolation options
- * @returns {string} Translated description
+ * @param {string} key - Full i18n key
+ * @param {Object} [params] - Interpolation params (may hold other StepTexts)
+ * @returns {StepText}
+ */
+export function describeText(key, params = {}) {
+  return { key, params };
+}
+
+/**
+ * Step description for an `algorithmSteps.*` key.
+ * @param {string} key - Key under algorithmSteps
+ * @param {Object} [options] - Interpolation params
+ * @returns {StepText}
  */
 export function getAlgorithmDescription(key, options = {}) {
-  return i18n.t(`algorithmSteps.${key}`, options);
+  return describeText(`algorithmSteps.${key}`, options);
 }
 
 /**
@@ -57,6 +70,8 @@ export const ALGORITHM_STEPS = {
   BLOCKS_GRAPH_COMPLETE: 'blocksGraphComplete',
   BLOCKS_GRAPH_NO_ORDER: 'blocksGraphNoOrder',
   BLOCKS_GRAPH_WRONG: 'blocksGraphWrong',
+  BLOCKS_DP_READ: 'blocksDpRead',
+  BLOCKS_DP_WRITE: 'blocksDpWrite',
   BLOCKS_GRAPH_NO_RETURN: 'blocksGraphNoReturn',
   BLOCKS_GRAPH_PATH_LONGER: 'blocksGraphPathLonger',
   BLOCKS_MATRIX_WRITE: 'blocksMatrixWrite',
@@ -229,6 +244,55 @@ export const ALGORITHM_STEPS = {
   FLOYD_WARSHALL_UPDATE: 'floydWarshallUpdate',
   FLOYD_WARSHALL_NEGATIVE_CYCLE: 'floydWarshallNegativeCycle',
   FLOYD_WARSHALL_FINISH: 'floydWarshallFinish',
+
+  // Dynamic programming
+  FIBONACCI_START: 'fibonacciStart',
+  FIBONACCI_BASE: 'fibonacciBase',
+  FIBONACCI_READ: 'fibonacciRead',
+  FIBONACCI_WRITE: 'fibonacciWrite',
+  FIBONACCI_DONE: 'fibonacciDone',
+  COIN_CHANGE_START: 'coinChangeStart',
+  COIN_CHANGE_BASE: 'coinChangeBase',
+  COIN_CHANGE_READ: 'coinChangeRead',
+  COIN_CHANGE_WRITE: 'coinChangeWrite',
+  COIN_CHANGE_UNREACHABLE: 'coinChangeUnreachable',
+  COIN_CHANGE_DONE: 'coinChangeDone',
+  COIN_CHANGE_IMPOSSIBLE: 'coinChangeImpossible',
+  LCS_START: 'lcsStart',
+  LCS_BASE: 'lcsBase',
+  LCS_READ_MATCH: 'lcsReadMatch',
+  LCS_READ_SKIP: 'lcsReadSkip',
+  LCS_WRITE: 'lcsWrite',
+  LCS_BACKTRACK_MATCH: 'lcsBacktrackMatch',
+  LCS_BACKTRACK_MOVE: 'lcsBacktrackMove',
+  LCS_DONE: 'lcsDone',
+  EDIT_DISTANCE_START: 'editDistanceStart',
+  EDIT_DISTANCE_BASE: 'editDistanceBase',
+  EDIT_DISTANCE_READ_MATCH: 'editDistanceReadMatch',
+  EDIT_DISTANCE_READ_EDIT: 'editDistanceReadEdit',
+  EDIT_DISTANCE_WRITE: 'editDistanceWrite',
+  EDIT_DISTANCE_BACKTRACK_KEEP: 'editDistanceBacktrackKeep',
+  EDIT_DISTANCE_BACKTRACK_SUB: 'editDistanceBacktrackSub',
+  EDIT_DISTANCE_BACKTRACK_DELETE: 'editDistanceBacktrackDelete',
+  EDIT_DISTANCE_BACKTRACK_INSERT: 'editDistanceBacktrackInsert',
+  EDIT_DISTANCE_DONE: 'editDistanceDone',
+  KNAPSACK_START: 'knapsackStart',
+  KNAPSACK_BASE: 'knapsackBase',
+  KNAPSACK_READ_SKIP_ONLY: 'knapsackReadSkipOnly',
+  KNAPSACK_READ_CHOICE: 'knapsackReadChoice',
+  KNAPSACK_WRITE: 'knapsackWrite',
+  KNAPSACK_BACKTRACK_TAKE: 'knapsackBacktrackTake',
+  KNAPSACK_BACKTRACK_SKIP: 'knapsackBacktrackSkip',
+  KNAPSACK_DONE: 'knapsackDone',
+  LIS_START: 'lisStart',
+  LIS_BASE: 'lisBase',
+  LIS_COMPARE_SKIP: 'lisCompareSkip',
+  LIS_COMPARE_NO_GAIN: 'lisCompareNoGain',
+  LIS_COMPARE_EXTEND: 'lisCompareExtend',
+  LIS_WRITE: 'lisWrite',
+  LIS_BACKTRACK_END: 'lisBacktrackEnd',
+  LIS_BACKTRACK_STEP: 'lisBacktrackStep',
+  LIS_DONE: 'lisDone',
 
   // Pathfinding
   EXPLORING: 'exploring',

@@ -10,6 +10,7 @@ export const ALGORITHM_TYPES = {
   SEARCHING: 'searching',
   TREE_TRAVERSAL: 'treeTraversal',
   GRAPH_ALGORITHM: 'graphAlgorithm',
+  DYNAMIC_PROGRAMMING: 'dynamicProgramming',
 };
 
 // Ordered list for UI tab rendering and registry iteration.
@@ -88,6 +89,15 @@ export const GRAPH_ALGORITHMS = {
   TARJAN_ALGORITHM: 'tarjanAlgorithm',
   KOSARAJU_ALGORITHM: 'kosarajuAlgorithm',
   FLOYD_WARSHALL_ALGORITHM: 'floydWarshallAlgorithm',
+};
+
+export const DYNAMIC_PROGRAMMING_ALGORITHMS = {
+  FIBONACCI: 'fibonacci',
+  COIN_CHANGE: 'coinChange',
+  LCS: 'lcs',
+  EDIT_DISTANCE: 'editDistance',
+  KNAPSACK: 'knapsack',
+  LIS: 'lis',
 };
 
 export const ANIMATION_SPEEDS = {
@@ -218,6 +228,15 @@ export const GRAPH_NODE_COUNT = {
   max: 18,
   step: 1,
 };
+
+/** Input size presets for DP tables; each algorithm maps them to its own readable limit. */
+export const DP_SIZES = {
+  SMALL: 'small',
+  MEDIUM: 'medium',
+  LARGE: 'large',
+};
+
+export const DEFAULT_DP_SIZE = DP_SIZES.MEDIUM;
 
 export const VISUALIZATION_MODES = {
   AUTOPLAY: 'autoplay',
@@ -815,6 +834,111 @@ export const GRAPH_ALGORITHM_COMPLEXITY = {
   },
 };
 
+export const DYNAMIC_PROGRAMMING_COMPLEXITY = {
+  fibonacci: {
+    name: 'Fibonacci (Tabulation)',
+    timeComplexity: {
+      best: 'O(n)',
+      average: 'O(n)',
+      worst: 'O(n)',
+    },
+    spaceComplexity: 'O(n)',
+    description:
+      'Tabulation computes F(n) bottom-up: each cell of the table is the sum of the two cells before it, so every subproblem is solved exactly once. The naive recursion solves the same subproblems again and again and takes O(2^n) time.',
+    useCases: [
+      'Learning how a recurrence becomes a table',
+      'Comparing naive recursion with dynamic programming',
+      'Counting problems such as climbing stairs or tilings',
+      'Reducing the table to two variables for O(1) space',
+    ],
+  },
+  coinChange: {
+    name: 'Coin Change (Minimum Coins)',
+    timeComplexity: {
+      best: 'O(n · amount)',
+      average: 'O(n · amount)',
+      worst: 'O(n · amount)',
+    },
+    spaceComplexity: 'O(amount)',
+    description:
+      'Bottom-up coin change fills dp[0..amount]: dp[a] is one more than the smallest dp[a − c] over every coin c that fits. Each of the amount cells tries all n coins, so the work is O(n · amount), pseudo-polynomial in the amount.',
+    useCases: [
+      'Making change with the fewest coins or notes',
+      'Seeing where the greedy "largest coin first" rule fails',
+      'Unbounded knapsack-style problems with unlimited copies of each item',
+      'A classic interview problem (minimum coins for an amount)',
+    ],
+  },
+  lcs: {
+    name: 'Longest Common Subsequence',
+    timeComplexity: {
+      best: 'O(mn)',
+      average: 'O(mn)',
+      worst: 'O(mn)',
+    },
+    spaceComplexity: 'O(mn)',
+    description:
+      'Bottom-up LCS fills an (m + 1) × (n + 1) table: on a matching letter a cell is its diagonal neighbour + 1, otherwise the larger of its top and left neighbours. Every cell is filled once in O(1), and a walk back from the corner spells the subsequence in O(m + n).',
+    useCases: [
+      'Line-by-line file comparison (diff tools)',
+      'Comparing DNA and protein sequences',
+      'Plagiarism and near-duplicate detection',
+      'A classic two-string interview problem',
+    ],
+  },
+  editDistance: {
+    name: 'Edit Distance (Levenshtein)',
+    timeComplexity: {
+      best: 'O(mn)',
+      average: 'O(mn)',
+      worst: 'O(mn)',
+    },
+    spaceComplexity: 'O(mn)',
+    description:
+      'The Wagner–Fischer table has (m + 1) × (n + 1) cells: on a matching letter a cell copies its diagonal neighbour, otherwise it is 1 + the smallest of substitute (diagonal), delete (above) and insert (left). Every cell is filled once in O(1), and a walk back from the corner recovers the edit script in O(m + n).',
+    useCases: [
+      'Spell checkers and autocorrect suggestions',
+      'Fuzzy search and typo-tolerant matching',
+      'Aligning DNA sequences in bioinformatics',
+      'A classic two-string interview problem',
+    ],
+  },
+  knapsack: {
+    name: '0/1 Knapsack',
+    timeComplexity: {
+      best: 'O(nW)',
+      average: 'O(nW)',
+      worst: 'O(nW)',
+    },
+    spaceComplexity: 'O(nW)',
+    description:
+      'Bottom-up 0/1 knapsack fills an (n + 1) × (W + 1) table: dp[i][w] is the best value using the first i items within capacity w, the larger of skipping item i (the cell above) and taking it (its value + the cell above and its weight to the left). Every cell is filled once in O(1), so the work is O(nW), pseudo-polynomial in the capacity, and a walk back from the corner recovers the chosen items in O(n).',
+    useCases: [
+      'Budget and resource allocation under a hard limit',
+      'Cargo loading and packing',
+      'Choosing projects or investments for a fixed budget',
+      'A classic interview DP problem',
+    ],
+  },
+  lis: {
+    name: 'Longest Increasing Subsequence',
+    timeComplexity: {
+      best: 'O(n²)',
+      average: 'O(n²)',
+      worst: 'O(n²)',
+    },
+    spaceComplexity: 'O(n)',
+    description:
+      'The O(n²) method keeps dp[i], the length of the longest strictly increasing subsequence ending at index i. It starts at 1 and, for every earlier j with a[j] < a[i], becomes dp[j] + 1 when that is longer. Every pair (j, i) is checked once, so the work is O(n²); the patience-sorting method with binary search brings it down to O(n log n).',
+    useCases: [
+      'Finding the longest rising trend in a sequence of values',
+      'A building block for patience sorting and box or envelope stacking',
+      'Aligning two sequences of distinct items (it underlies some diff tools)',
+      'A classic interview DP problem',
+    ],
+  },
+};
+
 export const COMPLEXITY_FUNCTIONS = {
   // eslint-disable-next-line no-unused-vars
   'O(1)': n => 1,
@@ -837,6 +961,9 @@ export const COMPLEXITY_FUNCTIONS = {
   'O(nk)': n => n * Math.log10(n), // Approximation: k ≈ log10(n) for distinct numbers
   'O(d)': n => Math.log2(n), // Approximation: d is depth, often log(n) in balanced trees/grids
   'O(n + k)': n => n + Math.log2(n) * 10, // Approximation: n + k where k ≈ log(n) * 10
+  'O(n · amount)': n => n * n, // Approximation: n coins × an amount that grows with the input
+  'O(mn)': n => n * n, // Approximation: two strings of length n
+  'O(nW)': n => n * n, // Approximation: n items × a capacity that grows with the input
 };
 
 export const DEFAULT_ARRAY_SIZE = 20;

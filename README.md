@@ -22,7 +22,7 @@
 
 ## What it is
 
-Bayan Flow is an open source educational tool with **45 algorithms** across five categories. Choose an algorithm and step through or autoplay the visualization. Optional **Python** implementations run in the browser (Pyodide `0.27.5`), with a **complexity** panel after completion and **video export** (horizontal or vertical MP4) when you want to share or study offline.
+Bayan Flow is an open source educational tool with **51 algorithms** across six categories. Choose an algorithm and step through or autoplay the visualization. Optional **Python** implementations run in the browser (Pyodide `0.27.5`), with a **complexity** panel after completion and **video export** (horizontal or vertical MP4) when you want to share or study offline.
 
 ## Features (overview)
 
@@ -33,6 +33,7 @@ Bayan Flow is an open source educational tool with **45 algorithms** across five
 | **Searching**        | 9          | **Array** search on sorted data (linear through Fibonacci) with target highlighting; **node–link graph** search (DFS, BFS-on-graph)—separate from the pathfinding grid |
 | **Tree Traversals**  | 6          | Binary-tree traversals with visit order, queue/stack context, and Morris in-place walk |
 | **Graph Algorithms** | 7          | Node–link and matrix views: topological sort, MST (Kruskal/Prim), SCC (Tarjan/Kosaraju), Floyd–Warshall; preset scenarios for edge cases |
+| **Dynamic Programming** | 6 | DP table that fills cell by cell, highlighting the cells each value is built from: Fibonacci, Coin Change, LCS, Edit Distance, 0/1 Knapsack, LIS |
 
 **Shared**
 

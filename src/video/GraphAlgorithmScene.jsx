@@ -13,6 +13,7 @@ import {
   GRAPH_NODE_STATE_COLORS,
 } from '../constants/index.js';
 import { getVideoExportTheme } from './videoExportTheme.js';
+import { resolveStepDescription } from '../utils/resolveStepDescription.js';
 
 const VIEW_PAD = 8;
 const VIEW_INNER = 100 - 2 * VIEW_PAD;
@@ -44,6 +45,7 @@ function GraphAlgorithmSceneInner({
   steps,
   framesPerStep,
   exportTheme = 'dark',
+  lng,
 }) {
   const frame = useCurrentFrame();
   const { graphEdgeStroke, graphNodeRing, captionBg, captionBorder, descText } =
@@ -129,7 +131,7 @@ function GraphAlgorithmSceneInner({
                 textOverflow: 'ellipsis',
               }}
             >
-              {badge.text}
+              {resolveStepDescription(badge.text, lng)}
             </div>
           ))}
         </div>

@@ -85,14 +85,14 @@ Bayan Flow is built as a single-page application (SPA) with multiple routes:
 
 #### **VisualizerApp** (`/app`)
 - Main algorithm visualization interface
-- All **five** categories: sorting, pathfinding, searching, tree traversal, graph algorithms
+- All **six** categories: sorting, pathfinding, searching, tree traversal, graph algorithms, dynamic programming
 - Full control panel and settings
 - Python code panel and algorithm insight panel (lazy-loaded overlays)
 - Complexity analysis shown inside each visualizer after completion
 
 **Key State (conceptual):**
 ```javascript
-- algorithmType: 'sorting' | 'pathfinding' | 'searching' | 'treeTraversal' | 'graphAlgorithm'
+- algorithmType: 'sorting' | 'pathfinding' | 'searching' | 'treeTraversal' | 'graphAlgorithm' | 'dynamicProgramming'
 - selectedAlgorithms: per-category algorithm key map
 - arraySize: sorting + array-substrate searching
 - searchGraphNodeCount: node–link searching (independent of pathfinding grid)
@@ -134,11 +134,11 @@ Runtime behavior is driven by synchronized registries. Treat these as the source
 **Category hooks** (each called unconditionally in `VisualizerApp`):
 
 - `useSortingVisualization`, `usePathfindingVisualization`, `useSearchingVisualization`
-- `useTreeTraversalVisualization`, `useGraphAlgorithmVisualization`
+- `useTreeTraversalVisualization`, `useGraphAlgorithmVisualization`, `useDynamicProgrammingVisualization`
 
 **Shared playback:** `useVisualization` owns step navigation and sound emission; category hooks supply `executeStep` and domain state.
 
-**Merged lookup:** `useCategoryVisualizations()` exposes all five controllers keyed by `ALGORITHM_TYPES`.
+**Merged lookup:** `useCategoryVisualizations()` exposes all six controllers keyed by `ALGORITHM_TYPES`.
 
 ## Component Hierarchy
 
@@ -168,6 +168,7 @@ VisualizerApp
 │   | SearchingCategoryVisualizer → ArrayVisualizer | GraphVisualizer (by substrate)
 │   | TreeVisualizer (treeTraversal)
 │   | GraphAlgorithmCategoryVisualizer → node-link | GraphAlgorithmMatrixVisualizer (Floyd–Warshall)
+│   | DynamicProgrammingVisualizer → GraphAlgorithmMatrixVisualizer (DP tables)
 ├── ControlPanel (playback, shuffle, sort order, sound, export, fullscreen)
 ├── FloatingActionButton (Python panel)
 ├── InsightFloatingActionButton
@@ -225,7 +226,7 @@ Roadmap
 - Export video button (triggers orientation selection flow)
 
 #### **SettingsPanel** (Configuration)
-- Category tabs for all five modes
+- Category tabs for all six modes
 - **AlgorithmDropdown**: grouped algorithm selection (`useAlgorithmConfig`)
 - **GraphScenarioDropdown**: preset scenarios for supported graph algorithms
 - Control mode toggle (manual/autoplay)
@@ -240,7 +241,7 @@ Roadmap
 Sound toggle lives in **ControlPanel** (not SettingsPanel).
 
 #### **Config Layer** (`src/config/`)
-- **useAlgorithmConfig**: Returns algorithm lists and groups for all five categories (from `CATEGORY_CONFIG`, i18n-aware)
+- **useAlgorithmConfig**: Returns algorithm lists and groups for all six categories (from `CATEGORY_CONFIG`, i18n-aware)
 - **useSettingsConfig**: Returns `gridSizeOptions`, `speedOptions` from constants
 
 #### **PythonCodePanel** (Interactive Code & Testing)
@@ -1092,7 +1093,7 @@ Representative ideas (see `src/data/roadmapData.js` and open issues for current 
 
 Bayan Flow is built with:
 
-- **Registry-driven modularity**: Five categories wired through `CATEGORY_CONFIG`, visualizer/video/complexity registries, and unconditional category hooks
+- **Registry-driven modularity**: Six categories wired through `CATEGORY_CONFIG`, visualizer/video/complexity registries, and unconditional category hooks
 - **Shared playback**: `useVisualization` + semantic `soundEvents` keep categories consistent
 - **Maintainability**: Dual implementation (visualization steps + pure functions) for algorithms
 - **Testability**: 98 test files including registry completeness coverage

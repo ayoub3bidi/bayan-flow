@@ -69,12 +69,20 @@ class BayanPythonGenerator extends PythonGenerator {
       const [a, b] = indexes(block, generator);
       return [`min(${a}, ${b})`, Order.FUNCTION_CALL];
     };
+    this.forBlock[BLOCK_TYPES.MAX] = (block, generator) => {
+      const [a, b] = indexes(block, generator);
+      return [`max(${a}, ${b})`, Order.FUNCTION_CALL];
+    };
     this.forBlock[BLOCK_TYPES.SQRT] = (block, generator) => [
       `int(${generator.valueToCode(block, 'A', Order.EXPONENTIATION) || '0'} ** 0.5)`,
       Order.FUNCTION_CALL,
     ];
     this.forBlock[BLOCK_TYPES.ZEROS] = (block, generator) => [
       `[0] * ${generator.valueToCode(block, 'SIZE', Order.MULTIPLICATIVE) || '0'}`,
+      Order.MULTIPLICATIVE,
+    ];
+    this.forBlock[BLOCK_TYPES.FILL] = (block, generator) => [
+      `[${generator.valueToCode(block, 'VALUE', Order.NONE) || 'None'}] * ${generator.valueToCode(block, 'SIZE', Order.MULTIPLICATIVE) || '0'}`,
       Order.MULTIPLICATIVE,
     ];
     this.forBlock[BLOCK_TYPES.BUCKETS] = (block, generator) => [
@@ -85,10 +93,17 @@ class BayanPythonGenerator extends PythonGenerator {
       `arr[${generator.valueToCode(block, 'FROM', Order.NONE) || '0'}:${generator.valueToCode(block, 'TO', Order.NONE) || '0'}]`,
       Order.MEMBER,
     ];
-    this.forBlock[BLOCK_TYPES.LIST_GET] = (block, generator) => [
-      `${listOf(block, generator)}[${generator.valueToCode(block, 'INDEX', Order.NONE) || '0'}]`,
-      Order.MEMBER,
-    ];
+    this.forBlock[BLOCK_TYPES.LIST_GET] = (block, generator) => {
+      const list = listOf(block, generator);
+      const index = generator.valueToCode(block, 'INDEX', Order.NONE) || '0';
+      if (isTracedDpTable(generator, list)) {
+        return [
+          `__bf.get(${list}, ${index}, ${generator.quote_(block.id)})`,
+          Order.FUNCTION_CALL,
+        ];
+      }
+      return [`${list}[${index}]`, Order.MEMBER];
+    };
     this.forBlock[BLOCK_TYPES.LIST_SET] = listSet;
     this.forBlock[BLOCK_TYPES.APPEND] = (block, generator) =>
       `${listOf(block, generator)}.append(${generator.valueToCode(block, 'VALUE', Order.NONE) || '0'})\n`;
@@ -190,6 +205,7 @@ class BayanPythonGenerator extends PythonGenerator {
       Order.RELATIONAL,
     ];
     this.forBlock[BLOCK_TYPES.DEFINE_GRAPH] = defineGraph;
+    this.forBlock[BLOCK_TYPES.DEFINE_DP] = defineDp;
     this.forBlock[BLOCK_TYPES.GRAPH] = () => ['graph', Order.ATOMIC];
     this.forBlock[BLOCK_TYPES.NODES] = () => ['nodes', Order.ATOMIC];
     this.forBlock[BLOCK_TYPES.EDGES] = () => ['edges', Order.ATOMIC];
@@ -307,6 +323,16 @@ function defineGraph(block, generator) {
   return `def ${block.getFieldValue('NAME')}:\n${body}${fallThrough}`;
 }
 
+/** In DP programs exec records reads and writes of the list named `dp` (the table). */
+function isTracedDpTable(generator, list) {
+  return generator.execMode && generator.traceDpTable && list === 'dp';
+}
+
+function defineDp(block, generator) {
+  const body = generator.statementToCode(block, 'STACK') || generator.PASS;
+  return `def ${block.getFieldValue('NAME')}:\n${body}`;
+}
+
 function defineTree(block, generator) {
   const body = generator.statementToCode(block, 'STACK') || generator.PASS;
   return `def ${functionNameOf(block)}(root):\n${body}`;
@@ -385,6 +411,9 @@ function listSet(block, generator) {
   const list = listOf(block, generator);
   const index = generator.valueToCode(block, 'INDEX', Order.NONE) || '0';
   const value = generator.valueToCode(block, 'VALUE', Order.NONE) || '0';
+  if (isTracedDpTable(generator, list)) {
+    return `__bf.set(${list}, ${index}, ${value}, ${generator.quote_(block.id)})\n`;
+  }
   if (generator.execMode && generator.traceStores) {
     const target = valueOf(generator, block, 'LIST', '[]');
     return `__bf.store(${target}, ${index}, ${value}, ${generator.quote_(list)}, ${generator.quote_(block.id)})\n`;
@@ -721,7 +750,7 @@ function generate(generator, workspace, hats) {
 
 /**
  * @param {import('blockly/core').Workspace} workspace
- * @returns {{ kind: 'sort'|'search'|'path'|'tree'|'graph', functionName: string,
+ * @returns {{ kind: 'sort'|'search'|'path'|'tree'|'graph'|'dp', functionName: string,
  *   displayCode: string, execCode: string,
  *   lineBlockIds: (string|null)[], statementIds: Record<string, string> } | null}
  *   null when the workspace has no `define …` block.
@@ -735,6 +764,7 @@ export function generateProgram(workspace) {
       ['path', hatOf(BLOCK_TYPES.DEFINE_PATH)],
       ['tree', hatOf(BLOCK_TYPES.DEFINE_TREE)],
       ['graph', hatOf(BLOCK_TYPES.DEFINE_GRAPH)],
+      ['dp', hatOf(BLOCK_TYPES.DEFINE_DP)],
     ].find(([, found]) => found) ?? [];
   if (!hat) return null;
   const helpers = workspace.getBlocksByType(BLOCK_TYPES.DEFINE_HELPER, true);
@@ -754,6 +784,7 @@ export function generateProgram(workspace) {
   generator.execMode = true;
   // Sort/search/path/tree builders only know their own events.
   generator.traceStores = kind === 'graph';
+  generator.traceDpTable = kind === 'dp';
   const execCode = generate(generator, workspace, hats);
 
   return {

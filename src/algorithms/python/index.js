@@ -49,6 +49,12 @@ import primAlgorithmPython from './prim_algorithm.py?raw';
 import tarjanAlgorithmPython from './tarjan_algorithm.py?raw';
 import kosarajuAlgorithmPython from './kosaraju_algorithm.py?raw';
 import floydWarshallAlgorithmPython from './floyd_warshall_algorithm.py?raw';
+import fibonacciPython from './fibonacci.py?raw';
+import coinChangePython from './coin_change.py?raw';
+import lcsPython from './lcs.py?raw';
+import editDistancePython from './edit_distance.py?raw';
+import knapsackPython from './knapsack.py?raw';
+import lisPython from './longest_increasing_subsequence.py?raw';
 
 export const pythonAlgorithms = {
   bubbleSort: bubbleSortPython,
@@ -96,6 +102,12 @@ export const pythonAlgorithms = {
   tarjanAlgorithm: tarjanAlgorithmPython,
   kosarajuAlgorithm: kosarajuAlgorithmPython,
   floydWarshallAlgorithm: floydWarshallAlgorithmPython,
+  fibonacci: fibonacciPython,
+  coinChange: coinChangePython,
+  lcs: lcsPython,
+  editDistance: editDistancePython,
+  knapsack: knapsackPython,
+  lis: lisPython,
 };
 
 export const algorithmDisplayNames = {
@@ -144,6 +156,12 @@ export const algorithmDisplayNames = {
   tarjanAlgorithm: "Tarjan's Algorithm",
   kosarajuAlgorithm: "Kosaraju's Algorithm",
   floydWarshallAlgorithm: 'Floyd-Warshall Algorithm',
+  fibonacci: 'Fibonacci (Tabulation)',
+  coinChange: 'Coin Change (Minimum Coins)',
+  lcs: 'Longest Common Subsequence',
+  editDistance: 'Edit Distance (Levenshtein)',
+  knapsack: '0/1 Knapsack',
+  lis: 'Longest Increasing Subsequence',
 };
 
 export function getPythonCode(algorithmName) {

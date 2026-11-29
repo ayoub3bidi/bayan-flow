@@ -10,6 +10,7 @@ import PathfindingScene from '../video/PathfindingScene.jsx';
 import SearchingVideoScene from '../video/SearchingVideoScene.jsx';
 import TreeTraversalScene from '../video/TreeTraversalScene.jsx';
 import GraphAlgorithmVideoScene from '../video/GraphAlgorithmVideoScene.jsx';
+import GraphAlgorithmMatrixScene from '../video/GraphAlgorithmMatrixScene.jsx';
 
 /**
  * Remotion main-scene renderers. Add an entry when a new category exports video.
@@ -69,12 +70,28 @@ export const VIDEO_SCENE_RENDERERS = {
     framesPerStep,
     exportTheme,
     algorithmKey,
+    lng,
   }) => (
     <GraphAlgorithmVideoScene
       steps={steps}
       framesPerStep={framesPerStep}
       exportTheme={exportTheme}
       algorithmKey={algorithmKey}
+      lng={lng}
+    />
+  ),
+  [ALGORITHM_TYPES.DYNAMIC_PROGRAMMING]: ({
+    steps,
+    framesPerStep,
+    exportTheme,
+    lng,
+  }) => (
+    <GraphAlgorithmMatrixScene
+      steps={steps}
+      framesPerStep={framesPerStep}
+      exportTheme={exportTheme}
+      cornerLabel="i"
+      lng={lng}
     />
   ),
 };
@@ -86,4 +103,5 @@ export const VIDEO_TITLE_FALLBACK = {
   [ALGORITHM_TYPES.SEARCHING]: 'Searching',
   [ALGORITHM_TYPES.TREE_TRAVERSAL]: 'Tree Traversals',
   [ALGORITHM_TYPES.GRAPH_ALGORITHM]: 'Graph Algorithms',
+  [ALGORITHM_TYPES.DYNAMIC_PROGRAMMING]: 'Dynamic Programming',
 };

@@ -7,6 +7,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { resolveStepDescription } from '../utils/resolveStepDescription.js';
 import ArrayBox from './ArrayBox';
 import ArrayBarChart from './ArrayBarChart';
 import ComplexityPanel from './ComplexityPanel';
@@ -60,6 +61,8 @@ function ArrayVisualizer({
   maxValue,
 }) {
   const { t } = useTranslation();
+  // Resolved on each render, so a language switch re-translates the current step.
+  const descriptionText = resolveStepDescription(description);
   const isCompactArray = useIsBelowLg();
   const arrayLength = array.length;
   const [showComplexityPanel, setShowComplexityPanel] = useState(false);
@@ -258,7 +261,7 @@ function ArrayVisualizer({
             <AnimatePresence mode="wait">
               {showCaption && description && (
                 <motion.div
-                  key={description}
+                  key={descriptionText}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
@@ -271,9 +274,7 @@ function ArrayVisualizer({
                       role="status"
                       aria-live="polite"
                     >
-                      {visualizerVariant === 'searching'
-                        ? description
-                        : t(description)}
+                      {descriptionText}
                     </p>
                   </div>
                 </motion.div>

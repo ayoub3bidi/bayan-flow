@@ -82,6 +82,7 @@ const constantsMockValue = {
     SEARCHING: 'searching',
     TREE_TRAVERSAL: 'treeTraversal',
     GRAPH_ALGORITHM: 'graphAlgorithm',
+    DYNAMIC_PROGRAMMING: 'dynamicProgramming',
   },
   ALGORITHM_TYPE_LIST: [
     'sorting',
@@ -89,7 +90,18 @@ const constantsMockValue = {
     'searching',
     'treeTraversal',
     'graphAlgorithm',
+    'dynamicProgramming',
   ],
+  DYNAMIC_PROGRAMMING_ALGORITHMS: {
+    FIBONACCI: 'fibonacci',
+    COIN_CHANGE: 'coinChange',
+    LCS: 'lcs',
+    EDIT_DISTANCE: 'editDistance',
+    KNAPSACK: 'knapsack',
+    LIS: 'lis',
+  },
+  DP_SIZES: { SMALL: 'small', MEDIUM: 'medium', LARGE: 'large' },
+  DEFAULT_DP_SIZE: 'medium',
   SORT_ORDERS: {
     ASCENDING: 'ascending',
     DESCENDING: 'descending',
@@ -210,6 +222,42 @@ const constantsMockValue = {
         worst: 'O(V³)',
       },
       spaceComplexity: 'O(V²)',
+    },
+  },
+  DYNAMIC_PROGRAMMING_COMPLEXITY: {
+    fibonacci: {
+      name: 'Fibonacci (Tabulation)',
+      timeComplexity: { best: 'O(n)', average: 'O(n)', worst: 'O(n)' },
+      spaceComplexity: 'O(n)',
+    },
+    coinChange: {
+      name: 'Coin Change (Minimum Coins)',
+      timeComplexity: {
+        best: 'O(n · amount)',
+        average: 'O(n · amount)',
+        worst: 'O(n · amount)',
+      },
+      spaceComplexity: 'O(amount)',
+    },
+    lcs: {
+      name: 'Longest Common Subsequence',
+      timeComplexity: { best: 'O(mn)', average: 'O(mn)', worst: 'O(mn)' },
+      spaceComplexity: 'O(mn)',
+    },
+    editDistance: {
+      name: 'Edit Distance (Levenshtein)',
+      timeComplexity: { best: 'O(mn)', average: 'O(mn)', worst: 'O(mn)' },
+      spaceComplexity: 'O(mn)',
+    },
+    knapsack: {
+      name: '0/1 Knapsack',
+      timeComplexity: { best: 'O(nW)', average: 'O(nW)', worst: 'O(nW)' },
+      spaceComplexity: 'O(nW)',
+    },
+    lis: {
+      name: 'Longest Increasing Subsequence',
+      timeComplexity: { best: 'O(n²)', average: 'O(n²)', worst: 'O(n²)' },
+      spaceComplexity: 'O(n)',
     },
   },
   COMPLEXITY_FUNCTIONS: {},

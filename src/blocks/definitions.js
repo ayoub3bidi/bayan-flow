@@ -60,10 +60,14 @@ export const DEFAULT_BLOCK_MESSAGES = {
   BF_ARR_MIN_TOOLTIP: 'The smallest value in the array.',
   BF_MIN: 'min( %1 , %2 )',
   BF_MIN_TOOLTIP: 'The smaller of two numbers.',
+  BF_MAX: 'max( %1 , %2 )',
+  BF_MAX_TOOLTIP: 'The larger of two numbers.',
   BF_SQRT: 'int( %1 ** 0.5 )',
   BF_SQRT_TOOLTIP: 'The square root, rounded down to a whole number.',
   BF_ZEROS: '[0] * %1',
   BF_ZEROS_TOOLTIP: 'A new list holding this many zeros.',
+  BF_FILL: '[ %1 ] * %2',
+  BF_FILL_TOOLTIP: 'A new list holding this many copies of one value.',
   BF_BUCKETS: '[[] for _ in range( %1 )]',
   BF_BUCKETS_TOOLTIP: 'A list of this many empty lists (buckets).',
   BF_SLICE: 'arr[ %1 : %2 ]',
@@ -164,6 +168,9 @@ export const DEFAULT_BLOCK_MESSAGES = {
   BF_DEFINE_GRAPH: 'define %1',
   BF_DEFINE_GRAPH_TOOLTIP:
     'Your graph function. Nodes are named by their labels (A, B, …); return the answer the algorithm asks for.',
+  BF_DEFINE_DP: 'define %1',
+  BF_DEFINE_DP_TOOLTIP:
+    'Your dynamic programming function. Fill the table dp cell by cell and return the answer; reads and writes of dp[i] or dp[i][j] show in the table.',
   BF_GRAPH: 'graph',
   BF_GRAPH_TOOLTIP:
     'The graph as a dictionary: each node maps to the list of its neighbours.',
@@ -200,10 +207,10 @@ export const DEFAULT_BLOCK_MESSAGES = {
     'A square table of distances, every one infinity (no path known yet).',
   BF_CELL_GET: '%1 [ %2 ][ %3 ]',
   BF_CELL_GET_TOOLTIP:
-    'Read one distance from the matrix. The cell lights up in the table.',
+    'Read one cell of a table (a distance, or a dp value). The cell lights up in the table.',
   BF_CELL_SET: '%1 [ %2 ][ %3 ] = %4',
   BF_CELL_SET_TOOLTIP:
-    'Write one distance into the matrix. The cell is updated in the table.',
+    'Write one cell of a table (a distance, or a dp value). The cell is updated in the table.',
 };
 
 export const BLOCK_TYPES = {
@@ -227,8 +234,10 @@ export const BLOCK_TYPES = {
   ARR_MAX: 'bf_arr_max',
   ARR_MIN: 'bf_arr_min',
   MIN: 'bf_min',
+  MAX: 'bf_max',
   SQRT: 'bf_sqrt',
   ZEROS: 'bf_zeros',
+  FILL: 'bf_fill',
   BUCKETS: 'bf_buckets',
   SLICE: 'bf_slice',
   LIST_GET: 'bf_list_get',
@@ -269,6 +278,7 @@ export const BLOCK_TYPES = {
   SET_CHILD: 'bf_set_child',
   IS: 'bf_is',
   DEFINE_GRAPH: 'bf_define_graph',
+  DEFINE_DP: 'bf_define_dp',
   GRAPH: 'bf_graph',
   NODES: 'bf_nodes',
   EDGES: 'bf_edges',
@@ -497,11 +507,25 @@ const BLOCK_DEFINITIONS = [
     'Number',
     'math_blocks'
   ),
+  simpleBlock(
+    BLOCK_TYPES.MAX,
+    'BF_MAX',
+    [num('A'), num('B')],
+    'Number',
+    'math_blocks'
+  ),
   simpleBlock(BLOCK_TYPES.SQRT, 'BF_SQRT', [num('A')], 'Number', 'math_blocks'),
   simpleBlock(
     BLOCK_TYPES.ZEROS,
     'BF_ZEROS',
     [num('SIZE')],
+    'Array',
+    'list_blocks'
+  ),
+  simpleBlock(
+    BLOCK_TYPES.FILL,
+    'BF_FILL',
+    [any('VALUE'), num('SIZE')],
     'Array',
     'list_blocks'
   ),
@@ -782,6 +806,21 @@ const BLOCK_DEFINITIONS = [
     args1: [{ type: 'input_statement', name: 'STACK' }],
     style: 'procedure_blocks',
     tooltip: '%{BKY_BF_DEFINE_GRAPH_TOOLTIP}',
+  },
+  {
+    type: BLOCK_TYPES.DEFINE_DP,
+    message0: '%{BKY_BF_DEFINE_DP}',
+    args0: [
+      {
+        type: 'field_label_serializable',
+        name: 'NAME',
+        text: 'fibonacci(n)',
+      },
+    ],
+    message1: '%1',
+    args1: [{ type: 'input_statement', name: 'STACK' }],
+    style: 'procedure_blocks',
+    tooltip: '%{BKY_BF_DEFINE_DP_TOOLTIP}',
   },
   simpleBlock(BLOCK_TYPES.GRAPH, 'BF_GRAPH', [], null, 'variable_blocks'),
   simpleBlock(BLOCK_TYPES.NODES, 'BF_NODES', [], 'Array', 'variable_blocks'),

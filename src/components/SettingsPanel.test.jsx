@@ -27,6 +27,7 @@ vi.mock('../config/algorithmConfig', () => ({
           },
         ],
       },
+      dynamicProgramming: { algorithms: [], groups: [] },
     },
   }),
 }));
@@ -119,28 +120,54 @@ describe('SettingsPanel', () => {
     ]);
   });
 
-  it('renders upcoming categories as disabled teasers, last one full width', () => {
+  it('renders the upcoming category as a disabled teaser, last one full width', () => {
     const onAlgorithmTypeChange = vi.fn();
     renderWithI18n(
       <SettingsPanel {...getBaseProps({ onAlgorithmTypeChange })} />
     );
 
-    const dp = screen.getByRole('button', {
-      name: 'Dynamic Programming — coming soon',
-    });
+    const dp = screen.getByRole('button', { name: /Dynamic Programming/ });
     const strings = screen.getByRole('button', {
       name: 'String Algorithms — coming soon',
     });
-    expect(dp).toBeDisabled();
+    expect(dp).toBeEnabled();
     expect(strings).toBeDisabled();
-    expect(screen.getAllByText('Soon')).toHaveLength(2);
+    expect(screen.getAllByText('Soon')).toHaveLength(1);
 
-    fireEvent.click(dp);
+    fireEvent.click(strings);
     expect(onAlgorithmTypeChange).not.toHaveBeenCalled();
+    fireEvent.click(dp);
+    expect(onAlgorithmTypeChange).toHaveBeenCalledWith('dynamicProgramming');
 
     // 7 tiles on a 3-per-row grid: the 7th stretches across the last row.
     expect(strings).toHaveClass('col-span-6');
     expect(dp).toHaveClass('col-span-2');
+  });
+
+  it('shows named size presets for dynamic programming', () => {
+    const onDpSizeChange = vi.fn();
+    renderWithI18n(
+      <SettingsPanel
+        {...getBaseProps({
+          algorithmType: 'dynamicProgramming',
+          selectedAlgorithm: 'fibonacci',
+          dpSize: 'medium',
+          onDpSizeChange,
+        })}
+      />
+    );
+
+    expect(screen.getByText('Problem size')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Medium' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+    expect(screen.getByRole('button', { name: 'Large' })).toHaveAttribute(
+      'aria-pressed',
+      'false'
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Large' }));
+    expect(onDpSizeChange).toHaveBeenCalledWith('large');
   });
 
   it('labels mode buttons and sliders for assistive tech', () => {

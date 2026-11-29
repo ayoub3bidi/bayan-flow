@@ -58,6 +58,7 @@ function ControlPanel({
   totalSteps,
   onGenerateInput,
   algorithmType,
+  algorithmKey,
   sortOrder = SORT_ORDERS.ASCENDING,
   onSortOrderChange,
   arrayView = ARRAY_VIEWS.BARS,
@@ -91,8 +92,11 @@ function ControlPanel({
   const BackwardIcon = isRTL ? SkipForward : SkipBack;
   const ForwardIcon = isRTL ? SkipBack : SkipForward;
 
+  const dataRefresh = CATEGORY_CONFIG[algorithmType]?.features?.hasDataRefresh;
   const hasDataRefresh =
-    CATEGORY_CONFIG[algorithmType]?.features?.hasDataRefresh === true;
+    typeof dataRefresh === 'function'
+      ? dataRefresh(algorithmKey)
+      : dataRefresh === true;
   const isSorting = algorithmType === ALGORITHM_TYPES.SORTING;
   const isExporting = exportState === 'checking' || exportState === 'rendering';
   const progressPct =
