@@ -792,4 +792,15 @@ Uses only O(1) extra space; restores original tree links after the walk.`,
         dp[i][w] ← max(dp[i - 1][w], values[i] + dp[i - 1][w - weights[i]])
 
   RETURN dp[n][W]`,
+
+  lis: `FUNCTION LongestIncreasingSubsequence(a):
+  n ← length of array
+  dp ← array of size n filled with 1
+
+  FOR i FROM 1 TO n - 1:
+    FOR j FROM 0 TO i - 1:
+      IF a[j] < a[i] AND dp[j] + 1 > dp[i]:
+        dp[i] ← dp[j] + 1
+
+  RETURN maximum of dp`,
 };

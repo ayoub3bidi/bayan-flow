@@ -44,6 +44,7 @@ import {
   knapsackPure,
   makeKnapsackStep,
 } from '../algorithms/dynamicProgramming/knapsack.js';
+import { lisPure, makeLisStep } from '../algorithms/dynamicProgramming/lis.js';
 import { isNodeLinkSearchingAlgorithm } from '../registry/searchingSubstrate.js';
 import {
   describeText,
@@ -1644,6 +1645,30 @@ const DP_PROGRAMS = {
       };
     },
   },
+  lis: {
+    args: ({ nums }) => [nums],
+    // The traced dp list is row 0; draw puts the array above it with the same highlights.
+    size: ({ nums }) => [1, nums.length],
+    draw: ({ nums }, values, cellStates, description, result) =>
+      makeLisStep({
+        nums,
+        dpValues: values[0],
+        states: cellStates[0],
+        description,
+        result,
+      }),
+    judge: ({ nums }, returned) => {
+      const { dp, length } = lisPure(nums);
+      return {
+        solved: returned === length,
+        expected: String(length),
+        cell: [0, Math.max(0, dp.indexOf(length))],
+        table: [dp],
+        result: `length = ${length}`,
+        done: getAlgorithmDescription(ALGORITHM_STEPS.LIS_DONE, { length }),
+      };
+    },
+  },
 };
 
 const dpProgramOf = algorithmKey =>
@@ -1664,8 +1689,8 @@ export function dpProgramArgs(algorithmKey, input) {
  * last write show as dependencies of the cell being written.
  * @param {object[]} events
  * @param {string} algorithmKey
- * @param {object} input - The hook's `dpContext` ({ n }, { coins, amount }, { a, b } or
- *   { weights, values, capacity })
+ * @param {object} input - The hook's `dpContext` ({ n }, { coins, amount }, { a, b },
+ *   { weights, values, capacity } or { nums })
  * @param {unknown} returned - The program's return value
  * @param {string} [functionName]
  */

@@ -182,6 +182,11 @@ function starterCases() {
         input: createDynamicProgrammingInput('knapsack', preset, rng),
         judge: 'dp',
       });
+      cases.push({
+        key: 'lis',
+        input: createDynamicProgrammingInput('lis', preset, rng),
+        judge: 'dp',
+      });
     }
   }
   // Edge cases: no way to make the amount, no shared letter, an empty string.
@@ -202,7 +207,9 @@ function starterCases() {
       key: 'knapsack',
       input: { weights: [1, 2], values: [3, 4], capacity: 0 },
       judge: 'dp',
-    }
+    },
+    { key: 'lis', input: { nums: [] }, judge: 'dp' },
+    { key: 'lis', input: { nums: [5, 4, 3, 2, 1] }, judge: 'dp' }
   );
   return cases;
 }
@@ -326,8 +333,8 @@ describe.skipIf(!hasPython3)('Blocks tracer under python3', () => {
       .filter(Boolean);
 
     expect(failures).toEqual([]);
-    // All 50 algorithms (more cases: one per graph scenario).
-    expect(new Set(cases.map(c => c.key)).size).toBe(50);
+    // All 51 algorithms (more cases: one per graph scenario).
+    expect(new Set(cases.map(c => c.key)).size).toBe(51);
   });
 
   it('reports runaway loops, recursion and the event cap', () => {

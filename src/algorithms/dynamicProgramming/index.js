@@ -14,6 +14,7 @@ import {
 import { lcs, lcsPure, createLcsInput } from './lcs.js';
 import { editDistance, editDistancePure } from './editDistance.js';
 import { knapsack, knapsackPure, createKnapsackInput } from './knapsack.js';
+import { lis, lisPure, createLisInput } from './lis.js';
 
 export {
   fibonacci,
@@ -26,6 +27,8 @@ export {
   editDistancePure,
   knapsack,
   knapsackPure,
+  lis,
+  lisPure,
 };
 
 export const dynamicProgrammingAlgorithms = {
@@ -34,6 +37,7 @@ export const dynamicProgrammingAlgorithms = {
   lcs,
   editDistance,
   knapsack,
+  lis,
 };
 
 export const pureDynamicProgrammingAlgorithms = {
@@ -42,6 +46,7 @@ export const pureDynamicProgrammingAlgorithms = {
   lcs: lcsPure,
   editDistance: editDistancePure,
   knapsack: knapsackPure,
+  lis: lisPure,
 };
 
 const INPUT_BUILDERS = {
@@ -51,6 +56,7 @@ const INPUT_BUILDERS = {
   // Same two random strings as LCS.
   editDistance: createLcsInput,
   knapsack: createKnapsackInput,
+  lis: createLisInput,
 };
 
 /** Algorithms whose input is fixed per preset ("Generate New Input" would change nothing). */

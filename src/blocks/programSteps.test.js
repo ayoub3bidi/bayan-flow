@@ -1198,4 +1198,44 @@ describe('buildDpProgramSteps', () => {
       }
     });
   });
+
+  describe('lis', () => {
+    const input = { nums: [10, 9, 2, 5, 3, 7, 101, 18] };
+
+    it('passes the array, judges the returned length and draws both rows', () => {
+      expect(dpProgramArgs('lis', input)).toEqual([
+        [10, 9, 2, 5, 3, 7, 101, 18],
+      ]);
+      const { solved, steps } = buildDpProgramSteps([], 'lis', input, 4);
+      expect(solved).toBe(true);
+      const last = steps.at(-1);
+      expect(last.matrix.rowLabels).toEqual(['a[i]', 'dp[i]']);
+      expect(last.matrix.cells[1]).toEqual([
+        '1',
+        '1',
+        '1',
+        '2',
+        '2',
+        '3',
+        '4',
+        '4',
+      ]);
+      expect(last.matrix.cellStates[0]).toEqual(last.matrix.cellStates[1]);
+      expect(last.matrix.cellStates[1][6]).toBe('path');
+      expect(last.graphArtifacts.badges.at(-1).text).toBe('length = 4');
+    });
+
+    it('fails a wrong length and shows the expected one', () => {
+      for (const answer of [3, '4', null]) {
+        const { solved, expected } = buildDpProgramSteps(
+          [],
+          'lis',
+          input,
+          answer
+        );
+        expect(solved).toBe(false);
+        expect(expected).toBe('4');
+      }
+    });
+  });
 });

@@ -353,11 +353,12 @@ export const CATEGORY_CONFIG = {
       'lcs',
       'editDistance',
       'knapsack',
+      'lis',
     ],
     groupDefs: [
       {
         labelKey: 'algorithmGroups.oneDimensionalDp',
-        algorithms: ['fibonacci', 'coinChange'],
+        algorithms: ['fibonacci', 'coinChange', 'lis'],
       },
       {
         labelKey: 'algorithmGroups.twoDimensionalDp',

@@ -508,6 +508,7 @@ describe('Python Algorithms Index', () => {
         'lcs',
         'editDistance',
         'knapsack',
+        'lis',
       ];
 
       supportedAlgorithms.forEach(algorithm => {

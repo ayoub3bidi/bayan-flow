@@ -791,6 +791,39 @@ const KNAPSACK_TEST_CASES = [
   },
 ];
 
+const LIS_TEST_CASES = [
+  {
+    id: 'lis-classic',
+    name: 'Classic: [10, 9, 2, 5, 3, 7, 101, 18]',
+    input: '[10, 9, 2, 5, 3, 7, 101, 18]',
+    expected: '4',
+  },
+  {
+    id: 'lis-decreasing',
+    name: 'Strictly decreasing',
+    input: '[5, 4, 3, 2, 1]',
+    expected: '1',
+  },
+  {
+    id: 'lis-equal',
+    name: 'All equal (strictly increasing needs distinct steps)',
+    input: '[7, 7, 7, 7]',
+    expected: '1',
+  },
+  {
+    id: 'lis-sorted',
+    name: 'Already sorted',
+    input: '[1, 2, 3, 4, 5, 6]',
+    expected: '6',
+  },
+  {
+    id: 'lis-empty',
+    name: 'Empty array',
+    input: '[]',
+    expected: '0',
+  },
+];
+
 const FIBONACCI_TEST_CASES = [
   {
     id: 'fib-zero',
@@ -1085,6 +1118,10 @@ export const algorithmTestCases = {
   knapsack: {
     functionName: 'knapsack',
     testCases: KNAPSACK_TEST_CASES,
+  },
+  lis: {
+    functionName: 'longest_increasing_subsequence',
+    testCases: LIS_TEST_CASES,
   },
   levelOrderTraversal: {
     functionName: 'level_order_traversal',

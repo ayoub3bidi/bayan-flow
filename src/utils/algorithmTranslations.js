@@ -284,6 +284,15 @@ export const ALGORITHM_STEPS = {
   KNAPSACK_BACKTRACK_TAKE: 'knapsackBacktrackTake',
   KNAPSACK_BACKTRACK_SKIP: 'knapsackBacktrackSkip',
   KNAPSACK_DONE: 'knapsackDone',
+  LIS_START: 'lisStart',
+  LIS_BASE: 'lisBase',
+  LIS_COMPARE_SKIP: 'lisCompareSkip',
+  LIS_COMPARE_NO_GAIN: 'lisCompareNoGain',
+  LIS_COMPARE_EXTEND: 'lisCompareExtend',
+  LIS_WRITE: 'lisWrite',
+  LIS_BACKTRACK_END: 'lisBacktrackEnd',
+  LIS_BACKTRACK_STEP: 'lisBacktrackStep',
+  LIS_DONE: 'lisDone',
 
   // Pathfinding
   EXPLORING: 'exploring',

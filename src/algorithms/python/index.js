@@ -54,6 +54,7 @@ import coinChangePython from './coin_change.py?raw';
 import lcsPython from './lcs.py?raw';
 import editDistancePython from './edit_distance.py?raw';
 import knapsackPython from './knapsack.py?raw';
+import lisPython from './longest_increasing_subsequence.py?raw';
 
 export const pythonAlgorithms = {
   bubbleSort: bubbleSortPython,
@@ -106,6 +107,7 @@ export const pythonAlgorithms = {
   lcs: lcsPython,
   editDistance: editDistancePython,
   knapsack: knapsackPython,
+  lis: lisPython,
 };
 
 export const algorithmDisplayNames = {
@@ -159,6 +161,7 @@ export const algorithmDisplayNames = {
   lcs: 'Longest Common Subsequence',
   editDistance: 'Edit Distance (Levenshtein)',
   knapsack: '0/1 Knapsack',
+  lis: 'Longest Increasing Subsequence',
 };
 
 export function getPythonCode(algorithmName) {

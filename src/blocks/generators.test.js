@@ -626,4 +626,12 @@ describe('dp programs', () => {
     );
     expect(program.displayCode).toContain('return dp[n][capacity]');
   });
+
+  it('extends dp[i] from every smaller earlier value and keeps the best', () => {
+    const program = generate('lis');
+    expect(program.functionName).toBe('longest_increasing_subsequence');
+    expect(program.displayCode).toContain('dp[i] = dp[j] + 1');
+    expect(program.displayCode).toContain('best = max(best, dp[i])');
+    expect(program.displayCode).toContain('return best');
+  });
 });

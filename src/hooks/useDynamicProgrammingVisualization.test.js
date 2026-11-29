@@ -80,4 +80,13 @@ describe('useDynamicProgrammingVisualization', () => {
     expect(result.current.matrix.cells).toHaveLength(4);
     expect(result.current.matrix.columnLabels).toHaveLength(6);
   });
+
+  it('builds the LIS strip from the preset array', () => {
+    const { result } = renderHook(() =>
+      useDynamicProgrammingVisualization('lis', 1000, 'manual', 'small')
+    );
+    expect(result.current.dpContext.nums).toHaveLength(6);
+    expect(result.current.matrix.cells).toHaveLength(2);
+    expect(result.current.matrix.columnLabels).toHaveLength(6);
+  });
 });

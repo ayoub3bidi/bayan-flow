@@ -15,9 +15,10 @@ const NARROW_VIEWPORT = Object.freeze({ width: 400, height: 360 });
 function DynamicProgrammingVisualizer({ matrix, ...props }) {
   const { t } = useTranslation();
   const isNarrow = useMediaQuery('(max-width: 639px)');
+  // 1D tables and the LIS strip (array + dp row) wrap; 2D tables have ≥ 4 rows.
   const wrap =
     isNarrow &&
-    matrix?.cells?.length === 1 &&
+    matrix?.cells?.length <= 2 &&
     matrix.cells[0].length > WRAP_COLUMNS;
 
   return (

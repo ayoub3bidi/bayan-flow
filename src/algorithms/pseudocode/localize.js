@@ -58,6 +58,8 @@ const FR_PAIRS = [
   ],
   ['empty string', 'chaîne vide'],
   ['number of items', 'nombre d’objets'],
+  ['array of size n filled with 1', 'tableau de taille n rempli de 1'],
+  ['maximum of dp', 'maximum de dp'],
   [
     '(n + 1) × (W + 1) table filled with 0',
     'table (n + 1) × (W + 1) remplie de 0',
@@ -642,6 +644,8 @@ const AR_PAIRS = [
   ['(m + 1) × (n + 1) table filled with 0', 'جدول (m + 1) × (n + 1) معبأ بـ 0'],
   ['empty string', 'سلسلة فارغة'],
   ['number of items', 'عدد العناصر'],
+  ['array of size n filled with 1', 'مصفوفة بحجم n معبأة بـ 1'],
+  ['maximum of dp', 'أكبر قيمة في dp'],
   ['(n + 1) × (W + 1) table filled with 0', 'جدول (n + 1) × (W + 1) معبأ بـ 0'],
   ['prepend a[i] to result', 'أضف a[i] إلى بداية result'],
   ['each vertex i', 'كل رأس i'],

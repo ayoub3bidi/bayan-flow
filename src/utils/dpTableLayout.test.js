@@ -6,6 +6,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { fibonacci } from '../algorithms/dynamicProgramming/fibonacci.js';
+import { lis } from '../algorithms/dynamicProgramming/lis.js';
 import { wrapTableRow } from './dpTableLayout.js';
 
 describe('wrapTableRow', () => {
@@ -19,5 +20,23 @@ describe('wrapTableRow', () => {
     expect(wrapped.cells[3].slice(-2)).toEqual(['144', '']);
     expect(wrapped.cellStates[3].slice(-2)).toEqual(['path', 'label']);
     expect(wrapped.cellStates[0].every(state => state === 'label')).toBe(true);
+  });
+
+  it('keeps both rows of the LIS strip under each index row', () => {
+    const { matrix } = lis({ nums: [3, 1, 4, 1, 5, 9, 2, 6, 5] }).at(-1);
+    const wrapped = wrapTableRow(matrix);
+
+    expect(wrapped.rowLabels).toEqual([
+      'i',
+      'a[i]',
+      'dp[i]',
+      'i',
+      'a[i]',
+      'dp[i]',
+    ]);
+    expect(wrapped.cells[1]).toEqual(['3', '1', '4', '1', '5', '9', '2']);
+    expect(wrapped.cells[4]).toEqual(['6', '5', '', '', '', '', '']);
+    expect(wrapped.cellStates[1]).toEqual(wrapped.cellStates[2]);
+    expect(wrapped.cellStates[5].slice(-1)).toEqual(['label']);
   });
 });

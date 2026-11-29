@@ -309,14 +309,16 @@
       "coinChange": "Starting coin change (minimum coins)",
       "lcs": "Starting longest common subsequence",
       "editDistance": "Starting edit distance (Levenshtein)",
-      "knapsack": "Starting 0/1 knapsack"
+      "knapsack": "Starting 0/1 knapsack",
+      "lis": "Starting longest increasing subsequence"
     },
     "dynamicProgramming": {
       "fibonacci": "Fibonacci (Tabulation)",
       "coinChange": "Coin Change (Minimum Coins)",
       "lcs": "Longest Common Subsequence",
       "editDistance": "Edit Distance (Levenshtein)",
-      "knapsack": "0/1 Knapsack"
+      "knapsack": "0/1 Knapsack",
+      "lis": "Longest Increasing Subsequence"
     }
   },
   "complexity": {
@@ -369,7 +371,8 @@
     "coinChange": "O(n · amount)",
     "lcs": "O(mn)",
     "editDistance": "O(mn)",
-    "knapsack": "O(nW)"
+    "knapsack": "O(nW)",
+    "lis": "O(n²)"
   },
   "gridSizes": {
     "small": "Small (15×15)",
@@ -1150,6 +1153,18 @@
         "facts_1": "O(nW) is pseudo-polynomial: it grows with the value of W, so it is exponential in the number of digits of W. The decision version is NP-complete and was one of Karp's 21 problems in 1972.",
         "facts_2": "One row is enough for the best value: loop w from W down to the item's weight so each item is still used once, and the space drops to O(W).",
         "facts_3": "When items can be split (the fractional knapsack), sorting by value per unit of weight and taking greedily is optimal. For 0/1 items that greedy rule can fail."
+      },
+      "lis": {
+        "history": "Longest increasing subsequences were studied in combinatorics long before computers: the Erdős–Szekeres theorem (1935) guarantees long monotone subsequences in any long sequence, and in 1961 Craige Schensted linked the LIS length to Young tableaux. In 1975 Michael Fredman showed how to compute the length with O(n log n) comparisons, and that this is essentially the best a comparison method can do.",
+        "intuition": "dp[i] answers one small question: how long is the longest increasing subsequence that ends exactly at a[i]? Such a subsequence is either a[i] alone (length 1) or one that ends at an earlier, smaller a[j] with a[i] added on. So scan every j before i, keep those with a[j] < a[i], and take the best dp[j] + 1. The answer is the largest dp value, and stepping back to an earlier cell whose dp is one smaller and whose value is smaller rebuilds the subsequence.",
+        "realWorldUses_0": "Spotting the longest rising trend in prices, scores or sensor readings",
+        "realWorldUses_1": "Patience sorting deals cards into piles and finds the LIS in O(n log n)",
+        "realWorldUses_2": "Box, envelope and building stacking problems reduce to an LIS after sorting",
+        "realWorldUses_3": "Patience diff aligns the lines that appear once in both files using an LIS",
+        "facts_0": "[10, 9, 2, 5, 3, 7, 101, 18] has an LIS of length 4, for example 2, 3, 7, 18.",
+        "facts_1": "Keeping the smallest possible last value for each length and binary-searching it gives O(n log n), the method behind patience sorting.",
+        "facts_2": "The Erdős–Szekeres theorem says any n² + 1 distinct numbers contain an increasing or a decreasing subsequence of length n + 1.",
+        "facts_3": "For a random permutation of n numbers the LIS has length about 2√n, shown by Vershik and Kerov and by Logan and Shepp in 1977."
       }
     }
   },
@@ -1567,6 +1582,15 @@
     "knapsackBacktrackTake": "Backtrack at ({{i}}, {{w}}): {{value}} ≠ {{above}} above, so item {{i}} was taken. Move up and {{weight}} to the left.",
     "knapsackBacktrackSkip": "Backtrack at ({{i}}, {{w}}): {{value}} = {{above}} above, so item {{i}} was skipped. Move up.",
     "knapsackDone": "Done: the best value is {{value}} (items: {{items}}). Every cell was filled once, so the work is O(nW).",
+    "lisStart": "Longest increasing subsequence: the longest run of strictly increasing values, not necessarily next to each other, in {{n}} numbers. dp[i] is the length of the longest one that ends at a[i].",
+    "lisBase": "Base case: every element alone is an increasing subsequence, so dp[i] = 1 for all i.",
+    "lisCompareSkip": "a[{{j}}] = {{x}} ≥ a[{{i}}] = {{y}}: {{y}} can't come after {{x}} in an increasing subsequence.",
+    "lisCompareNoGain": "a[{{j}}] = {{x}} < a[{{i}}] = {{y}}, but dp[{{j}}] + 1 = {{dpj}} + 1 is not longer than dp[{{i}}] = {{dpi}}.",
+    "lisCompareExtend": "a[{{j}}] = {{x}} < a[{{i}}] = {{y}}: extend the subsequence ending at {{j}}. dp[{{j}}] + 1 = {{dpj}} + 1 > dp[{{i}}] = {{dpi}}.",
+    "lisWrite": "dp[{{i}}] = {{value}}.",
+    "lisBacktrackEnd": "Backtrack: dp is largest at i = {{i}} ({{value}}), so a longest subsequence ends there.",
+    "lisBacktrackStep": "Backtrack: the nearest earlier cell with dp = {{value}} and a smaller value than a[{{from}}] is i = {{i}} (a[{{i}}] = {{x}}).",
+    "lisDone": "Done: the longest increasing subsequence has length {{length}}. Every pair (j, i) was compared once, so the work is O(n²).",
     "blocksDpRead": "Reading dp[{{index}}] = {{value}}",
     "blocksDpWrite": "Writing {{value}} into dp[{{index}}]"
   },
@@ -1631,7 +1655,7 @@
       "dynamicProgramming": {
         "title": "Dynamic Programming",
         "description": "Watch a DP table fill cell by cell and see which earlier cells each new value is built from.",
-        "algorithms": "Fibonacci, Coin Change, Longest Common Subsequence, Edit Distance, 0/1 Knapsack"
+        "algorithms": "Fibonacci, Coin Change, Longest Common Subsequence, Edit Distance, 0/1 Knapsack, Longest Increasing Subsequence"
       }
     },
     "features": {
@@ -1855,7 +1879,8 @@
     "coinChange": "Fewest coins for an amount: each cell picks the best of several earlier cells, one per coin.",
     "lcs": "Two strings on the axes of a 2D table, filled cell by cell, then walked back from the corner to spell the shared letters.",
     "editDistance": "The same two-string table as LCS, but each cell counts edits: keep, substitute, delete or insert.",
-    "knapsack": "Items on the rows and capacities on the columns: each cell skips or takes one item, then a walk back from the corner lists what was packed."
+    "knapsack": "Items on the rows and capacities on the columns: each cell skips or takes one item, then a walk back from the corner lists what was packed.",
+    "lis": "The array sits above a single dp row: each cell scans the earlier values, then a walk back picks out the longest rising run."
   },
   "algorithmTips": {
     "aStar": "A go-to answer for pathfinding interview questions. Mention it to show you know more than BFS.",
@@ -1907,7 +1932,8 @@
     "coinChange": "Coin Change. Show why greedy fails (coins 1, 3, 4 and amount 6), then write the O(n · amount) table.",
     "lcs": "LCS. Draw the 2D table, explain the match and mismatch cases, then backtrack from the corner to recover the string.",
     "editDistance": "Edit Distance. Name the three operations behind the three neighbour cells, then mention the two-row O(min(m, n)) space trick.",
-    "knapsack": "0/1 Knapsack. Point at the skip and take cells, explain why take reads the row above (each item once), then mention the one-row O(W) version that loops w downwards."
+    "knapsack": "0/1 Knapsack. Point at the skip and take cells, explain why take reads the row above (each item once), then mention the one-row O(W) version that loops w downwards.",
+    "lis": "LIS. Build the O(n²) table first and explain why dp[i] means \"ending at i\", then mention the O(n log n) version that binary-searches the smallest tails."
   },
   "a11y": {
     "loadingPage": "Loading page",

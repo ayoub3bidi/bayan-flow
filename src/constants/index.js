@@ -97,6 +97,7 @@ export const DYNAMIC_PROGRAMMING_ALGORITHMS = {
   LCS: 'lcs',
   EDIT_DISTANCE: 'editDistance',
   KNAPSACK: 'knapsack',
+  LIS: 'lis',
 };
 
 export const ANIMATION_SPEEDS = {
@@ -916,6 +917,23 @@ export const DYNAMIC_PROGRAMMING_COMPLEXITY = {
       'Budget and resource allocation under a hard limit',
       'Cargo loading and packing',
       'Choosing projects or investments for a fixed budget',
+      'A classic interview DP problem',
+    ],
+  },
+  lis: {
+    name: 'Longest Increasing Subsequence',
+    timeComplexity: {
+      best: 'O(n²)',
+      average: 'O(n²)',
+      worst: 'O(n²)',
+    },
+    spaceComplexity: 'O(n)',
+    description:
+      'The O(n²) method keeps dp[i], the length of the longest strictly increasing subsequence ending at index i. It starts at 1 and, for every earlier j with a[j] < a[i], becomes dp[j] + 1 when that is longer. Every pair (j, i) is checked once, so the work is O(n²); the patience-sorting method with binary search brings it down to O(n log n).',
+    useCases: [
+      'Finding the longest rising trend in a sequence of values',
+      'A building block for patience sorting and box or envelope stacking',
+      'Aligning two sequences of distinct items (it underlies some diff tools)',
       'A classic interview DP problem',
     ],
   },

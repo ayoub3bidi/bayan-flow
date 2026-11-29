@@ -232,10 +232,35 @@ const knapsack = program({
   ],
 });
 
+const lis = program({
+  variables: ['nums', 'n', 'dp', 'best', 'i', 'j'],
+  kind: 'dp',
+  signature: 'longest_increasing_subsequence(nums)',
+  main: [
+    set('n', listLen('nums')),
+    set('dp', fill(1, 'n')),
+    set('best', 0),
+    forRange('i', 0, 'n', [
+      forRange('j', 0, 'i', [
+        ifThen(
+          and(
+            cmp(at('nums', 'j'), '<', at('nums', 'i')),
+            cmp(op(at('dp', 'j'), '+', 1), '>', at('dp', 'i'))
+          ),
+          [listSet('dp', 'i', op(at('dp', 'j'), '+', 1))]
+        ),
+      ]),
+      set('best', max('best', at('dp', 'i'))),
+    ]),
+    ret('best'),
+  ],
+});
+
 export const DYNAMIC_PROGRAMMING_STARTERS = {
   fibonacci,
   coinChange,
   lcs,
   editDistance,
   knapsack,
+  lis,
 };

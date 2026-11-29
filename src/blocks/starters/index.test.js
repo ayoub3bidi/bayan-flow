@@ -58,7 +58,7 @@ describe('blocks starters', () => {
   });
 
   it('covers every algorithm, and nothing else', () => {
-    expect(new Set(SUPPORTED).size).toBe(50);
+    expect(new Set(SUPPORTED).size).toBe(51);
     for (const key of SUPPORTED) expect(getBlocksStarter(key)).not.toBeNull();
     expect(getBlocksStarter('futureAlgorithm')).toBeNull();
     expect(getBlocksStarter('constructor')).toBeNull();
