@@ -1606,7 +1606,7 @@
       "ariaLabel": "Points forts du produit",
       "items": {
         "algorithms": {
-          "value": "46 algorithmes",
+          "value": "51 algorithmes",
           "label": "Sur six catégories"
         },
         "locales": {
@@ -1673,7 +1673,7 @@
       },
       "blocks": {
         "title": "Construisez avec des blocs",
-        "description": "Assemblez des blocs pour construire n'importe lequel des 46 algorithmes, puis regardez votre propre programme s'exécuter dans le visualiseur, étape par étape.",
+        "description": "Assemblez des blocs pour construire n'importe lequel des 51 algorithmes, puis regardez votre propre programme s'exécuter dans le visualiseur, étape par étape.",
         "badge": "Nouveau"
       },
       "sound": {
@@ -1719,7 +1719,7 @@
         "customization": "Personnalisable : ajustez la taille du tableau (5-100) ou de la grille (15×15 à 35×35)",
         "pythonCode": "Python Interactif",
         "blocks": "Programmation par blocs",
-        "blocksFree": "Bac à sable pour les 46 algorithmes",
+        "blocksFree": "Bac à sable pour les 51 algorithmes",
         "blocksPro": "Programmes enregistrés et partageables, défis personnalisés",
         "sound": "Son Interactif",
         "fullscreen": "Mode plein écran",
@@ -1866,7 +1866,7 @@
         "date": "T4 2026",
         "title": "Programmation dynamique et algorithmes sur les chaînes (0.6.0)",
         "highlights": [
-          "Programmation dynamique : Fibonacci (mémoïsation vs tabulation), sac à dos 0/1, LCS, LIS, distance d’édition et rendu de monnaie",
+          "Programmation dynamique : Fibonacci, sac à dos 0/1, LCS, LIS, distance d’édition et rendu de monnaie",
           "Moteur de rendu de tableaux/matrices réutilisable pour les visualisations de programmation dynamique"
         ]
       },
@@ -1896,7 +1896,7 @@
     "sound": "Son",
     "fullscreen": "Mode plein écran",
     "algorithm_lock": "Débloquer {{algorithmName}}",
-    "algorithm_lock_description": "Connectez-vous pour accéder aux 46 algorithmes répartis dans 6 catégories.",
+    "algorithm_lock_description": "Connectez-vous pour accéder aux 51 algorithmes répartis dans 6 catégories.",
     "session_limit": "Continuer à apprendre",
     "session_limit_description": "Vous avez exploré {{limit}} visualisations. Connectez-vous pour continuer avec un accès illimité.",
     "favorite": "Algorithmes favoris",

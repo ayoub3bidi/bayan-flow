@@ -13,11 +13,11 @@
     <!-- Static fallback; DocumentTitle.jsx overwrites at runtime with computed count from CATEGORY_CONFIG -->
     <meta
       name="description"
-      content="Learn 46 algorithms with interactive step-by-step visualizations — sorting, pathfinding, searching, tree traversal, graph, and dynamic programming. Free educational app."
+      content="Learn 51 algorithms with interactive step-by-step visualizations — sorting, pathfinding, searching, tree traversal, graph, and dynamic programming. Free educational app."
     />
     <meta
       name="keywords"
-      content="bayan flow, algorithm visualizer, sorting algorithms, pathfinding, graph algorithms, tree traversal, searching algorithms, computer science, education, interactive learning, dijkstra, bfs, merge sort, clarity"
+      content="bayan flow, algorithm visualizer, sorting algorithms, pathfinding, graph algorithms, tree traversal, searching algorithms, dynamic programming, fibonacci, knapsack, edit distance, lcs, computer science, education, interactive learning, dijkstra, bfs, merge sort, clarity"
     />
     <meta name="author" content="Ayoub Abidi" />
     <meta name="robots" content="index, follow" />
@@ -50,7 +50,7 @@
     />
     <meta
       property="og:description"
-      content="Learn 46 algorithms with interactive step-by-step visualizations — sorting, pathfinding, searching, tree traversal, graph, and dynamic programming. Free educational app."
+      content="Learn 51 algorithms with interactive step-by-step visualizations — sorting, pathfinding, searching, tree traversal, graph, and dynamic programming. Free educational app."
     />
     <meta property="og:image" content="https://bayanflow.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -71,7 +71,7 @@
     />
     <meta
       name="twitter:description"
-      content="Learn 46 algorithms with interactive step-by-step visualizations — sorting, pathfinding, searching, tree traversal, graph, and dynamic programming. Free educational app."
+      content="Learn 51 algorithms with interactive step-by-step visualizations — sorting, pathfinding, searching, tree traversal, graph, and dynamic programming. Free educational app."
     />
     <meta name="twitter:image" content="https://bayanflow.com/og-image.png" />
 
@@ -150,14 +150,14 @@
           navigator.modelContext.registerTool({
             name: 'bayan_flow_info',
             description:
-              'Get information about Bayan Flow, an interactive algorithm visualizer with 46 algorithms across sorting, pathfinding, searching, tree traversal, graph, and dynamic programming categories.',
+              'Get information about Bayan Flow, an interactive algorithm visualizer with 51 algorithms across sorting, pathfinding, searching, tree traversal, graph, and dynamic programming categories.',
             inputSchema: {
               type: 'object',
               properties: {
                 category: {
                   type: 'string',
                   description:
-                    'Optional algorithm category name (sorting, pathfinding, searching, tree, graph)',
+                    'Optional algorithm category name (sorting, pathfinding, searching, tree, graph, dynamic-programming)',
                 },
               },
             },
@@ -166,47 +166,48 @@
                 {
                   name: 'sorting',
                   description:
-                    'Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, Quick Sort, Heap Sort, Counting Sort, Radix Sort, Shell Sort, Cocktail Shaker Sort, Gnome Sort, Comb Sort, Tim Sort, Bitonic Sort, Pancake Sort, Bogo Sort, Stooge Sort',
-                  count: 17,
+                    'Bubble Sort, Quick Sort, Merge Sort, Selection Sort, Insertion Sort, Heap Sort, Shell Sort, Radix Sort, Counting Sort, Bucket Sort, Cycle Sort, Comb Sort, Tim Sort, Bogo Sort',
+                  count: 14,
                 },
                 {
                   name: 'pathfinding',
                   description:
-                    'Dijkstra, A*, BFS, DFS, Greedy BFS, Bidirectional BFS, Jump Point Search, GBFS',
-                  count: 8,
+                    'BFS, Dijkstra, A*, Bidirectional Search, Greedy Best-First Search, Jump Point Search, Bellman-Ford, IDA*, D* Lite',
+                  count: 9,
                 },
                 {
                   name: 'searching',
                   description:
-                    'Linear Search, Binary Search, Jump Search, Exponential Search, Ternary Search, Fibonacci Search',
-                  count: 6,
+                    'Linear Search, Binary Search, Ternary Search, Jump Search, Interpolation Search, Exponential Search, Fibonacci Search, DFS (graph), BFS (graph)',
+                  count: 9,
                 },
                 {
                   name: 'tree',
                   description:
-                    'Pre-order, In-order, Post-order, Level-order, BFS on Tree, DFS on Tree, Morris In-order',
-                  count: 7,
+                    'Inorder, Preorder, Postorder, Level-order, Zigzag Level-order, Morris Traversal',
+                  count: 6,
                 },
                 {
                   name: 'graph',
                   description:
-                    'BFS, DFS, Topological Sort (Kahn), Bellman-Ford, Floyd-Warshall, Kruskal, Prim, Tarjan, Kosaraju, Ford-Fulkerson',
-                  count: 10,
+                    "Topological Sort (DFS), Kahn's Algorithm, Kruskal's Algorithm, Prim's Algorithm, Tarjan's Algorithm, Kosaraju's Algorithm, Floyd-Warshall",
+                  count: 7,
+                },
+                {
+                  name: 'dynamic-programming',
+                  description:
+                    'Fibonacci, Coin Change, Longest Common Subsequence, Edit Distance, 0/1 Knapsack, Longest Increasing Subsequence',
+                  count: 6,
                 },
               ];
               return {
                 name: 'Bayan Flow',
                 description:
-                  'Interactive algorithm visualizer with 46 algorithms across sorting, pathfinding, searching, tree traversal, graph, and dynamic programming categories.',
+                  'Interactive algorithm visualizer with 51 algorithms across sorting, pathfinding, searching, tree traversal, graph, and dynamic programming categories.',
                 url: 'https://bayanflow.com',
                 categories:
                   args && args.category
-                    ? categories.filter(
-                        c =>
-                          c.name === args.category ||
-                          (args.category === 'tree' && c.name === 'tree') ||
-                          (args.category === 'graph' && c.name === 'graph')
-                      )
+                    ? categories.filter(c => c.name === args.category)
                     : categories,
               };
             },

@@ -1,11 +1,13 @@
 {
   "name": "bayan-flow",
-  "description": "Bayan Flow - Interactive algorithm visualizer with step-by-step animations for sorting, searching, pathfinding, and tree traversal algorithms. Bayan (بيان) means clarity in Arabic.",
+  "description": "Bayan Flow - Interactive algorithm visualizer with step-by-step animations for sorting, pathfinding, searching, tree traversal, graph, and dynamic programming algorithms. Bayan (بيان) means clarity in Arabic.",
   "keywords": [
     "algorithms",
     "visualization",
     "sorting",
     "pathfinding",
+    "graph-algorithms",
+    "dynamic-programming",
     "education",
     "react",
     "interactive",
