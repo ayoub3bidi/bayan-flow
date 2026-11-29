@@ -1166,4 +1166,36 @@ describe('buildDpProgramSteps', () => {
       }
     });
   });
+
+  describe('knapsack', () => {
+    const input = { weights: [1, 3, 4, 5], values: [1, 4, 5, 7], capacity: 7 };
+
+    it('passes the items and capacity and judges the returned best value', () => {
+      expect(dpProgramArgs('knapsack', input)).toEqual([
+        [1, 3, 4, 5],
+        [1, 4, 5, 7],
+        7,
+      ]);
+      const { solved, steps } = buildDpProgramSteps([], 'knapsack', input, 9);
+      expect(solved).toBe(true);
+      const last = steps.at(-1);
+      expect(last.matrix.cornerLabel).toBe('i \\ w');
+      expect(last.matrix.rowLabels).toEqual(['∅', '1', '2', '3', '4']);
+      expect(last.matrix.cellStates[4][7]).toBe('path');
+      expect(last.graphArtifacts.badges.at(-1).text).toBe('best = 9');
+    });
+
+    it('fails a wrong best value and shows the expected one', () => {
+      for (const answer of [8, '9', null]) {
+        const { solved, expected } = buildDpProgramSteps(
+          [],
+          'knapsack',
+          input,
+          answer
+        );
+        expect(solved).toBe(false);
+        expect(expected).toBe('9');
+      }
+    });
+  });
 });

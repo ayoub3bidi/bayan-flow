@@ -57,6 +57,11 @@ const FR_PAIRS = [
     'table (m + 1) × (n + 1) remplie de 0',
   ],
   ['empty string', 'chaîne vide'],
+  ['number of items', 'nombre d’objets'],
+  [
+    '(n + 1) × (W + 1) table filled with 0',
+    'table (n + 1) × (W + 1) remplie de 0',
+  ],
   ['prepend a[i] to result', 'ajouter a[i] au début de result'],
   ['length of array', 'longueur du tableau'],
   [
@@ -636,6 +641,8 @@ const AR_PAIRS = [
   ['length of string b', 'طول السلسلة b'],
   ['(m + 1) × (n + 1) table filled with 0', 'جدول (m + 1) × (n + 1) معبأ بـ 0'],
   ['empty string', 'سلسلة فارغة'],
+  ['number of items', 'عدد العناصر'],
+  ['(n + 1) × (W + 1) table filled with 0', 'جدول (n + 1) × (W + 1) معبأ بـ 0'],
   ['prepend a[i] to result', 'أضف a[i] إلى بداية result'],
   ['each vertex i', 'كل رأس i'],
   ['each directed edge (u, v, w)', 'كل حافة موجهة (u, v, w)'],

@@ -96,6 +96,7 @@ export const DYNAMIC_PROGRAMMING_ALGORITHMS = {
   COIN_CHANGE: 'coinChange',
   LCS: 'lcs',
   EDIT_DISTANCE: 'editDistance',
+  KNAPSACK: 'knapsack',
 };
 
 export const ANIMATION_SPEEDS = {
@@ -901,6 +902,23 @@ export const DYNAMIC_PROGRAMMING_COMPLEXITY = {
       'A classic two-string interview problem',
     ],
   },
+  knapsack: {
+    name: '0/1 Knapsack',
+    timeComplexity: {
+      best: 'O(nW)',
+      average: 'O(nW)',
+      worst: 'O(nW)',
+    },
+    spaceComplexity: 'O(nW)',
+    description:
+      'Bottom-up 0/1 knapsack fills an (n + 1) × (W + 1) table: dp[i][w] is the best value using the first i items within capacity w, the larger of skipping item i (the cell above) and taking it (its value + the cell above and its weight to the left). Every cell is filled once in O(1), so the work is O(nW), pseudo-polynomial in the capacity, and a walk back from the corner recovers the chosen items in O(n).',
+    useCases: [
+      'Budget and resource allocation under a hard limit',
+      'Cargo loading and packing',
+      'Choosing projects or investments for a fixed budget',
+      'A classic interview DP problem',
+    ],
+  },
 };
 
 export const COMPLEXITY_FUNCTIONS = {
@@ -927,6 +945,7 @@ export const COMPLEXITY_FUNCTIONS = {
   'O(n + k)': n => n + Math.log2(n) * 10, // Approximation: n + k where k ≈ log(n) * 10
   'O(n · amount)': n => n * n, // Approximation: n coins × an amount that grows with the input
   'O(mn)': n => n * n, // Approximation: two strings of length n
+  'O(nW)': n => n * n, // Approximation: n items × a capacity that grows with the input
 };
 
 export const DEFAULT_ARRAY_SIZE = 20;

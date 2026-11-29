@@ -53,6 +53,7 @@ import fibonacciPython from './fibonacci.py?raw';
 import coinChangePython from './coin_change.py?raw';
 import lcsPython from './lcs.py?raw';
 import editDistancePython from './edit_distance.py?raw';
+import knapsackPython from './knapsack.py?raw';
 
 export const pythonAlgorithms = {
   bubbleSort: bubbleSortPython,
@@ -104,6 +105,7 @@ export const pythonAlgorithms = {
   coinChange: coinChangePython,
   lcs: lcsPython,
   editDistance: editDistancePython,
+  knapsack: knapsackPython,
 };
 
 export const algorithmDisplayNames = {
@@ -156,6 +158,7 @@ export const algorithmDisplayNames = {
   coinChange: 'Coin Change (Minimum Coins)',
   lcs: 'Longest Common Subsequence',
   editDistance: 'Edit Distance (Levenshtein)',
+  knapsack: '0/1 Knapsack',
 };
 
 export function getPythonCode(algorithmName) {

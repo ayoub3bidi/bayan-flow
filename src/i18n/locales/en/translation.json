@@ -308,13 +308,15 @@
       "fibonacci": "Starting Fibonacci tabulation",
       "coinChange": "Starting coin change (minimum coins)",
       "lcs": "Starting longest common subsequence",
-      "editDistance": "Starting edit distance (Levenshtein)"
+      "editDistance": "Starting edit distance (Levenshtein)",
+      "knapsack": "Starting 0/1 knapsack"
     },
     "dynamicProgramming": {
       "fibonacci": "Fibonacci (Tabulation)",
       "coinChange": "Coin Change (Minimum Coins)",
       "lcs": "Longest Common Subsequence",
-      "editDistance": "Edit Distance (Levenshtein)"
+      "editDistance": "Edit Distance (Levenshtein)",
+      "knapsack": "0/1 Knapsack"
     }
   },
   "complexity": {
@@ -366,7 +368,8 @@
     "fibonacci": "O(n)",
     "coinChange": "O(n · amount)",
     "lcs": "O(mn)",
-    "editDistance": "O(mn)"
+    "editDistance": "O(mn)",
+    "knapsack": "O(nW)"
   },
   "gridSizes": {
     "small": "Small (15×15)",
@@ -1135,6 +1138,18 @@
         "facts_1": "The distance is a metric: it is symmetric and obeys the triangle inequality, so turning a into b costs the same as b into a.",
         "facts_2": "Only two rows are needed for the distance alone, so the space drops to O(min(m, n)).",
         "facts_3": "Allowing swaps of two neighbouring letters gives the Damerau-Levenshtein distance, which catches most typing mistakes."
+      },
+      "knapsack": {
+        "history": "Richard Bellman built dynamic programming in the early 1950s, and his 1957 book Dynamic Programming solves knapsack-type allocation problems with the same stage-by-stage recurrence used in this table. The name \"knapsack problem\" is often credited to the mathematician Tobias Dantzig, and in 1957 George Dantzig studied the version where items can be split, which a greedy rule solves.",
+        "intuition": "Go through the items one at a time. For item i and capacity w there are only two choices: skip it, so the best value is the one without it (the cell above), or, if it fits, take it: its value plus the best value for the capacity left over, using only earlier items (the cell above and its weight to the left). Keep the larger. Taking reads the row above, so each item is used at most once. To list the items, walk up from the bottom-right corner: wherever a cell differs from the one above, that item was taken.",
+        "realWorldUses_0": "Budget planning picks the projects or features worth the most for a fixed budget",
+        "realWorldUses_1": "Cargo and container loading choose what to ship within a weight limit",
+        "realWorldUses_2": "Portfolio and capital budgeting select investments under a spending cap",
+        "realWorldUses_3": "Resource schedulers fit jobs into limited memory, disk or time slots",
+        "facts_0": "With weights [1, 3, 4, 5], values [1, 4, 5, 7] and W = 7, the best value is 9: take the items of weight 3 and 4.",
+        "facts_1": "O(nW) is pseudo-polynomial: it grows with the value of W, so it is exponential in the number of digits of W. The decision version is NP-complete and was one of Karp's 21 problems in 1972.",
+        "facts_2": "One row is enough for the best value: loop w from W down to the item's weight so each item is still used once, and the space drops to O(W).",
+        "facts_3": "When items can be split (the fractional knapsack), sorting by value per unit of weight and taking greedily is optimal. For 0/1 items that greedy rule can fail."
       }
     }
   },
@@ -1544,6 +1559,14 @@
     "editDistanceBacktrackDelete": "Backtrack at ({{i}}, {{j}}): delete '{{x}}' from a. Move up.",
     "editDistanceBacktrackInsert": "Backtrack at ({{i}}, {{j}}): insert '{{y}}' from b. Move left.",
     "editDistanceDone": "Done: the edit distance is {{value}}. Every cell was filled once, so the work is O(mn).",
+    "knapsackStart": "0/1 knapsack: choose from {{n}} items, each taken at most once, for the most value with a total weight ≤ W = {{capacity}}.",
+    "knapsackBase": "Base case: dp[0][w] = 0 (no items) and dp[i][0] = 0 (no capacity).",
+    "knapsackReadSkipOnly": "Item {{i}} weighs {{weight}} > w = {{w}}, so it can't be taken. Read the cell above: skip ↑ {{skip}}.",
+    "knapsackReadChoice": "Item {{i}} (weight {{weight}}, value {{value}}) fits in w = {{w}}. Read skip ↑ {{skip}} and take = {{value}} + dp[{{i}} − 1][{{w}} − {{weight}}] = {{value}} + {{prev}}.",
+    "knapsackWrite": "dp[{{i}}][{{w}}] = {{formula}} = {{value}}.",
+    "knapsackBacktrackTake": "Backtrack at ({{i}}, {{w}}): {{value}} ≠ {{above}} above, so item {{i}} was taken. Move up and {{weight}} to the left.",
+    "knapsackBacktrackSkip": "Backtrack at ({{i}}, {{w}}): {{value}} = {{above}} above, so item {{i}} was skipped. Move up.",
+    "knapsackDone": "Done: the best value is {{value}} (items: {{items}}). Every cell was filled once, so the work is O(nW).",
     "blocksDpRead": "Reading dp[{{index}}] = {{value}}",
     "blocksDpWrite": "Writing {{value}} into dp[{{index}}]"
   },
@@ -1608,7 +1631,7 @@
       "dynamicProgramming": {
         "title": "Dynamic Programming",
         "description": "Watch a DP table fill cell by cell and see which earlier cells each new value is built from.",
-        "algorithms": "Fibonacci, Coin Change, Longest Common Subsequence, Edit Distance"
+        "algorithms": "Fibonacci, Coin Change, Longest Common Subsequence, Edit Distance, 0/1 Knapsack"
       }
     },
     "features": {
@@ -1831,7 +1854,8 @@
     "fibonacci": "The first dynamic programming problem: turn a recurrence into a table that is filled once, left to right.",
     "coinChange": "Fewest coins for an amount: each cell picks the best of several earlier cells, one per coin.",
     "lcs": "Two strings on the axes of a 2D table, filled cell by cell, then walked back from the corner to spell the shared letters.",
-    "editDistance": "The same two-string table as LCS, but each cell counts edits: keep, substitute, delete or insert."
+    "editDistance": "The same two-string table as LCS, but each cell counts edits: keep, substitute, delete or insert.",
+    "knapsack": "Items on the rows and capacities on the columns: each cell skips or takes one item, then a walk back from the corner lists what was packed."
   },
   "algorithmTips": {
     "aStar": "A go-to answer for pathfinding interview questions. Mention it to show you know more than BFS.",
@@ -1882,7 +1906,8 @@
     "fibonacci": "Fibonacci. Interviewers expect you to go from O(2^n) recursion to an O(n) table, then to two variables.",
     "coinChange": "Coin Change. Show why greedy fails (coins 1, 3, 4 and amount 6), then write the O(n · amount) table.",
     "lcs": "LCS. Draw the 2D table, explain the match and mismatch cases, then backtrack from the corner to recover the string.",
-    "editDistance": "Edit Distance. Name the three operations behind the three neighbour cells, then mention the two-row O(min(m, n)) space trick."
+    "editDistance": "Edit Distance. Name the three operations behind the three neighbour cells, then mention the two-row O(min(m, n)) space trick.",
+    "knapsack": "0/1 Knapsack. Point at the skip and take cells, explain why take reads the row above (each item once), then mention the one-row O(W) version that loops w downwards."
   },
   "a11y": {
     "loadingPage": "Loading page",

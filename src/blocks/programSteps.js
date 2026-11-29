@@ -40,6 +40,10 @@ import {
   editDistancePure,
   makeEditDistanceStep,
 } from '../algorithms/dynamicProgramming/editDistance.js';
+import {
+  knapsackPure,
+  makeKnapsackStep,
+} from '../algorithms/dynamicProgramming/knapsack.js';
 import { isNodeLinkSearchingAlgorithm } from '../registry/searchingSubstrate.js';
 import {
   describeText,
@@ -1604,6 +1608,42 @@ const DP_PROGRAMS = {
       };
     },
   },
+  knapsack: {
+    args: ({ weights, values, capacity }) => [weights, values, capacity],
+    size: ({ weights, capacity }) => [weights.length + 1, capacity + 1],
+    draw: (
+      { weights, values, capacity },
+      cells,
+      cellStates,
+      description,
+      result
+    ) =>
+      makeKnapsackStep({
+        weights,
+        values,
+        capacity,
+        cells: cells.map(row =>
+          row.map(value => (value === undefined ? '' : String(dpCell(value))))
+        ),
+        cellStates,
+        description,
+        result,
+      }),
+    judge: ({ weights, values, capacity }, returned) => {
+      const { table, best, chosen } = knapsackPure(weights, values, capacity);
+      return {
+        solved: returned === best,
+        expected: String(best),
+        cell: [weights.length, capacity],
+        table,
+        result: `best = ${best}`,
+        done: getAlgorithmDescription(ALGORITHM_STEPS.KNAPSACK_DONE, {
+          value: best,
+          items: chosen.length ? chosen.join(', ') : '∅',
+        }),
+      };
+    },
+  },
 };
 
 const dpProgramOf = algorithmKey =>
@@ -1624,7 +1664,8 @@ export function dpProgramArgs(algorithmKey, input) {
  * last write show as dependencies of the cell being written.
  * @param {object[]} events
  * @param {string} algorithmKey
- * @param {object} input - The hook's `dpContext` ({ n }, { coins, amount } or { a, b })
+ * @param {object} input - The hook's `dpContext` ({ n }, { coins, amount }, { a, b } or
+ *   { weights, values, capacity })
  * @param {unknown} returned - The program's return value
  * @param {string} [functionName]
  */

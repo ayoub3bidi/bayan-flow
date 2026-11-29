@@ -191,9 +191,51 @@ const editDistance = program({
   ],
 });
 
+// weights[i - 1] and values[i - 1]: the item behind table row i.
+const weightOfItem = () => at('weights', op('i', '-', 1));
+const valueOfItem = () => at('values', op('i', '-', 1));
+
+const knapsack = program({
+  variables: ['weights', 'values', 'capacity', 'n', 'dp', 'i', 'w'],
+  kind: 'dp',
+  signature: 'knapsack(weights, values, capacity)',
+  main: [
+    set('n', listLen('weights')),
+    set('dp', list()),
+    forRange('i', 0, op('n', '+', 1), [
+      append('dp', zeros(op('capacity', '+', 1))),
+    ]),
+    forRange('i', 1, op('n', '+', 1), [
+      forRange('w', 1, op('capacity', '+', 1), [
+        ifThen(
+          cmp(weightOfItem(), '>', 'w'),
+          [cellSet('dp', 'i', 'w', cellGet('dp', op('i', '-', 1), 'w'))],
+          [
+            cellSet(
+              'dp',
+              'i',
+              'w',
+              max(
+                cellGet('dp', op('i', '-', 1), 'w'),
+                op(
+                  valueOfItem(),
+                  '+',
+                  cellGet('dp', op('i', '-', 1), op('w', '-', weightOfItem()))
+                )
+              )
+            ),
+          ]
+        ),
+      ]),
+    ]),
+    ret(cellGet('dp', 'n', 'capacity')),
+  ],
+});
+
 export const DYNAMIC_PROGRAMMING_STARTERS = {
   fibonacci,
   coinChange,
   lcs,
   editDistance,
+  knapsack,
 };

@@ -758,6 +758,39 @@ const EDIT_DISTANCE_TEST_CASES = [
   },
 ];
 
+const KNAPSACK_TEST_CASES = [
+  {
+    id: 'knapsack-classic',
+    name: 'Classic: weights [1, 3, 4, 5], values [1, 4, 5, 7], W = 7',
+    input: '([1, 3, 4, 5], [1, 4, 5, 7], 7)',
+    expected: '9',
+  },
+  {
+    id: 'knapsack-nothing-fits',
+    name: 'Every item is heavier than the capacity',
+    input: '([6, 7, 8], [5, 6, 7], 5)',
+    expected: '0',
+  },
+  {
+    id: 'knapsack-all-fit',
+    name: 'Every item fits together',
+    input: '([1, 2, 3], [4, 5, 6], 10)',
+    expected: '15',
+  },
+  {
+    id: 'knapsack-zero-capacity',
+    name: 'Zero capacity',
+    input: '([1, 2], [3, 4], 0)',
+    expected: '0',
+  },
+  {
+    id: 'knapsack-not-greedy',
+    name: 'Best value per weight is not the best choice',
+    input: '([1, 3, 4], [15, 20, 30], 4)',
+    expected: '35',
+  },
+];
+
 const FIBONACCI_TEST_CASES = [
   {
     id: 'fib-zero',
@@ -1048,6 +1081,10 @@ export const algorithmTestCases = {
   editDistance: {
     functionName: 'edit_distance',
     testCases: EDIT_DISTANCE_TEST_CASES,
+  },
+  knapsack: {
+    functionName: 'knapsack',
+    testCases: KNAPSACK_TEST_CASES,
   },
   levelOrderTraversal: {
     functionName: 'level_order_traversal',

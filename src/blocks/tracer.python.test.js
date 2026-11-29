@@ -177,6 +177,11 @@ function starterCases() {
         input: createDynamicProgrammingInput('editDistance', preset, rng),
         judge: 'dp',
       });
+      cases.push({
+        key: 'knapsack',
+        input: createDynamicProgrammingInput('knapsack', preset, rng),
+        judge: 'dp',
+      });
     }
   }
   // Edge cases: no way to make the amount, no shared letter, an empty string.
@@ -187,7 +192,17 @@ function starterCases() {
     { key: 'lcs', input: { a: '', b: 'ABC' }, judge: 'dp' },
     { key: 'lcs', input: { a: 'ABCBDAB', b: 'BDCABA' }, judge: 'dp' },
     { key: 'editDistance', input: { a: '', b: 'ABC' }, judge: 'dp' },
-    { key: 'editDistance', input: { a: 'kitten', b: 'sitting' }, judge: 'dp' }
+    { key: 'editDistance', input: { a: 'kitten', b: 'sitting' }, judge: 'dp' },
+    {
+      key: 'knapsack',
+      input: { weights: [6, 7], values: [5, 6], capacity: 5 },
+      judge: 'dp',
+    },
+    {
+      key: 'knapsack',
+      input: { weights: [1, 2], values: [3, 4], capacity: 0 },
+      judge: 'dp',
+    }
   );
   return cases;
 }
@@ -311,8 +326,8 @@ describe.skipIf(!hasPython3)('Blocks tracer under python3', () => {
       .filter(Boolean);
 
     expect(failures).toEqual([]);
-    // All 49 algorithms (more cases: one per graph scenario).
-    expect(new Set(cases.map(c => c.key)).size).toBe(49);
+    // All 50 algorithms (more cases: one per graph scenario).
+    expect(new Set(cases.map(c => c.key)).size).toBe(50);
   });
 
   it('reports runaway loops, recursion and the event cap', () => {

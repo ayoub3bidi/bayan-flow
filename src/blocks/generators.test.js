@@ -616,4 +616,14 @@ describe('dp programs', () => {
     );
     expect(program.displayCode).toContain('return dp[m][n]');
   });
+
+  it('skips or takes each knapsack item from the row above', () => {
+    const program = generate('knapsack');
+    expect(program.functionName).toBe('knapsack');
+    expect(program.displayCode).toContain('dp[i][w] = dp[i - 1][w]');
+    expect(program.displayCode).toContain(
+      'dp[i][w] = max(dp[i - 1][w], values[i - 1] + dp[i - 1][w - weights[i - 1]])'
+    );
+    expect(program.displayCode).toContain('return dp[n][capacity]');
+  });
 });

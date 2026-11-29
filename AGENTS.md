@@ -12,10 +12,10 @@
 - Hosting: **Cloudflare Workers** (static SPA via `wrangler.jsonc`) — CI deploys through `.github/workflows/deploy-cloudflare.yml`
 - Tooling: React 19, Vite 7 (`rolldown-vite`), Tailwind 4, Vitest 3, Remotion 4, i18next `^25.7.1` (en/fr/ar RTL), Pyodide `0.27.5` in worker, Tone.js `^15.1.22`, DiceBear `^10.3.0`, Phosphor Icons, Monaco Editor, Framer Motion, Playwright (SFX generation only)
 - Engines: Node `>=24.11.1`, pnpm `>=8.15.9` · alias `@/` → `src/`
-- Version: `0.5.0` in `package.json` — **49 algorithms** across **6 categories** (14 sorting, 9 pathfinding, 9 searching, 6 tree traversal, 7 graph, 4 dynamic programming); optional Google sign-in when Supabase env vars are set
+- Version: `0.5.0` in `package.json` — **50 algorithms** across **6 categories** (14 sorting, 9 pathfinding, 9 searching, 6 tree traversal, 7 graph, 5 dynamic programming); optional Google sign-in when Supabase env vars are set
 - **PRs target `develop`**, not `main` (gated by `ensure-pr-source-develop.yml`)
-- **Tests**: 189 test files (~2,340 tests)
-- **Source**: 272 JS/JSX non-test files, 49 Python (one `.py` per algorithm), 1 `.css`
+- **Tests**: 199 test files (~2,510 tests)
+- **Source**: 279 JS/JSX non-test files, 50 Python (one `.py` per algorithm), 1 `.css`
 - **Supabase**: `eu-central-1` region, Postgres 17; 14 migrations — public tables `profiles`, `favorite_algorithms`, `algorithm_notes`, `waitlist`, `keepalive` + abuse tables `banned_ips`, `trusted_ips`, `signup_events`, `signup_pending` (RLS on, no policies = service-role only); 6 edge functions (`before-signup`, `post-signup`, `platform-access`, `delete-account`, `waitlist-welcome`, `sync-contacts`); `keep-supabase-alive.yml` prevents free-tier pausing
 
 ## Routes
@@ -65,7 +65,7 @@ When docs drift, trust runtime config:
 - Regenerate control is category-neutral ("Generate New Input")
 - Sorting only category with sort-order controls
 - Lazy panels (`PythonCodePanel`, `AlgorithmInsightPanel`) stay optional overlays — Monaco editor, Pyodide worker execution, editable test cases, LeetCode-style pass/fail
-- Blocks tab (code panel: Pseudocode | Python | Blocks; desktop ≥1280px only; Free tier): a playground of complete programs for **all 49 algorithms** (14 sorts, 9 searches incl. DFS/BFS-graph, 9 pathfinding, 6 tree traversals, 7 graph, 4 dynamic programming: Fibonacci, Coin Change, LCS, Edit Distance) in `src/blocks/starters/`; an algorithm without a starter (future categories) shows a disabled "coming soon" tab; no challenges and no Run tests in the tab; Blockly stays in the lazy `BlocksWorkspace` chunk; keep `blocklyNoAmd` in both `vite.config.js` plugin lists; inject with `sounds: false`; block-program playback goes through `consumeRunIfNeeded()`; leaving the tab restores the algorithm's own steps (`reloadSteps`) and Video Export never renders a learner's program — details in REFERENCE
+- Blocks tab (code panel: Pseudocode | Python | Blocks; desktop ≥1280px only; Free tier): a playground of complete programs for **all 50 algorithms** (14 sorts, 9 searches incl. DFS/BFS-graph, 9 pathfinding, 6 tree traversals, 7 graph, 5 dynamic programming: Fibonacci, Coin Change, LCS, Edit Distance, 0/1 Knapsack) in `src/blocks/starters/`; an algorithm without a starter (future categories) shows a disabled "coming soon" tab; no challenges and no Run tests in the tab; Blockly stays in the lazy `BlocksWorkspace` chunk; keep `blocklyNoAmd` in both `vite.config.js` plugin lists; inject with `sounds: false`; block-program playback goes through `consumeRunIfNeeded()`; leaving the tab restores the algorithm's own steps (`reloadSteps`) and Video Export never renders a learner's program — details in REFERENCE
 - Full-screen mode (`useFullScreen`) uses same `ControlPanel` + visualizer registry; F key toggle, Escape exits
 - Touch: horizontal swipe (`useSwipe`) for manual step navigation; one-time `SwipeTutorial` on mobile
 - Video export: horizontal (1920×1080) or vertical (1080×1920) MP4 via `@remotion/web-renderer`; orientation → capability check → render → preview → download
@@ -116,14 +116,14 @@ See reference doc for full checklists (JS, Python, pseudocode, sound, insight, t
 - **Session** — `getSession()`, `onAuthStateChange()`; `AuthProvider` in `src/main.jsx`; request-dedup via `requestRef`
 - **Tiered access model** — Anonymous (no account) gets limited access to drive sign-in conversion; Free account (Google sign-in) unlocks the full platform
 - **Anonymous tier (no account):**
-  - 20 of 49 algorithms (curated starter set across all 6 categories; see `src/constants/algorithmEntitlements.js`)
+  - 20 of 50 algorithms (curated starter set across all 6 categories; see `src/constants/algorithmEntitlements.js`)
   - 12 full runs per browser (localStorage counter `anon_viz_count`, cleared on sign-in), then `session_limit` sign-in gate
   - A run = one generated `steps` array, counted once in `VisualizerApp` `consumeRunIfNeeded()` on the first play, manual step-forward, or timeline seek; pause/resume, step-back, and replay of the same steps are free. Any new way to advance a visualization must go through that helper
   - During the trial everything interactive works: manual stepping, all speeds, category controls (grid size, sort order, node counts, graph scenarios), timeline scrub, complexity panel
   - No Code Panel, Insight Panel, Video Export, Sound, Fullscreen, or Favorites
   - Every sign-in gate fires `upgrade_modal_viewed` with `trigger` = gate name (via `openGatedFeature`)
 - **Free tier (Google sign-in):**
-  - All 49 algorithms, unlimited visualizations
+  - All 50 algorithms, unlimited visualizations
   - Manual controls, all 5 speed presets
   - Full complexity panel access, all category-specific controls
   - Code Panel, Insight Panel (with My Notes tab), Sound, Fullscreen

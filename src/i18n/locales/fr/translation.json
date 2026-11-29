@@ -308,13 +308,15 @@
       "fibonacci": "Démarrage de la tabulation de Fibonacci",
       "coinChange": "Démarrage du rendu de monnaie (nombre minimal de pièces)",
       "lcs": "Démarrage de la plus longue sous-séquence commune",
-      "editDistance": "Démarrage de la distance d’édition (Levenshtein)"
+      "editDistance": "Démarrage de la distance d’édition (Levenshtein)",
+      "knapsack": "Démarrage du sac à dos 0/1"
     },
     "dynamicProgramming": {
       "fibonacci": "Fibonacci (tabulation)",
       "coinChange": "Rendu de monnaie (pièces minimales)",
       "lcs": "Plus longue sous-séquence commune",
-      "editDistance": "Distance d’édition (Levenshtein)"
+      "editDistance": "Distance d’édition (Levenshtein)",
+      "knapsack": "Sac à dos 0/1"
     }
   },
   "complexity": {
@@ -366,7 +368,8 @@
     "fibonacci": "O(n)",
     "coinChange": "O(n · amount)",
     "lcs": "O(mn)",
-    "editDistance": "O(mn)"
+    "editDistance": "O(mn)",
+    "knapsack": "O(nW)"
   },
   "gridSizes": {
     "small": "Petit (15×15)",
@@ -1135,6 +1138,18 @@
         "facts_1": "C’est une distance au sens mathématique : symétrique et respectant l’inégalité triangulaire, transformer a en b coûte autant que b en a.",
         "facts_2": "Deux lignes suffisent pour la distance seule, l’espace descend alors à O(min(m, n)).",
         "facts_3": "Autoriser l’échange de deux lettres voisines donne la distance de Damerau-Levenshtein, qui détecte la plupart des fautes de frappe."
+      },
+      "knapsack": {
+        "history": "Richard Bellman a fondé la programmation dynamique au début des années 1950, et son livre Dynamic Programming de 1957 résout des problèmes d’allocation de type sac à dos avec la même récurrence étape par étape que cette table. Le nom « problème du sac à dos » est souvent attribué au mathématicien Tobias Dantzig, et en 1957 George Dantzig a étudié la version où les objets sont fractionnables, qu’une règle gloutonne résout.",
+        "intuition": "Parcourez les objets un par un. Pour l’objet i et la capacité w, il n’y a que deux choix : le laisser, et la meilleure valeur est celle sans lui (la case du dessus), ou, s’il tient, le prendre : sa valeur plus la meilleure valeur pour la capacité restante, avec les objets précédents seulement (la case du dessus, décalée de son poids vers la gauche). On garde la plus grande. Prendre lit la ligne du dessus, donc chaque objet sert au plus une fois. Pour lister les objets, remontez depuis le coin inférieur droit : là où une case diffère de celle du dessus, l’objet a été pris.",
+        "realWorldUses_0": "La planification budgétaire choisit les projets ou fonctionnalités qui rapportent le plus pour un budget fixe",
+        "realWorldUses_1": "Le chargement de cargaisons et de conteneurs choisit quoi expédier sous une limite de poids",
+        "realWorldUses_2": "La gestion de portefeuille sélectionne des investissements sous un plafond de dépenses",
+        "realWorldUses_3": "Les ordonnanceurs placent des tâches dans une mémoire, un disque ou des créneaux limités",
+        "facts_0": "Avec les poids [1, 3, 4, 5], les valeurs [1, 4, 5, 7] et W = 7, la meilleure valeur est 9 : prendre les objets de poids 3 et 4.",
+        "facts_1": "O(nW) est pseudo-polynomial : cela croît avec la valeur de W, donc de façon exponentielle en son nombre de chiffres. La version décisionnelle est NP-complète et figurait parmi les 21 problèmes de Karp en 1972.",
+        "facts_2": "Une seule ligne suffit pour la meilleure valeur : on parcourt w de W jusqu’au poids de l’objet pour que chaque objet serve encore une fois, et l’espace descend à O(W).",
+        "facts_3": "Quand les objets sont fractionnables (sac à dos fractionnaire), trier par valeur par unité de poids et prendre goulûment est optimal. Pour des objets 0/1, cette règle gloutonne peut échouer."
       }
     }
   },
@@ -1545,6 +1560,14 @@
     "editDistanceBacktrackDelete": "Remontée en ({{i}}, {{j}}) : supprimer '{{x}}' de a. Déplacement vers le haut.",
     "editDistanceBacktrackInsert": "Remontée en ({{i}}, {{j}}) : insérer '{{y}}' de b. Déplacement vers la gauche.",
     "editDistanceDone": "Terminé : la distance d’édition vaut {{value}}. Chaque case a été remplie une fois, le travail est donc en O(mn).",
+    "knapsackStart": "Sac à dos 0/1 : choisir parmi {{n}} objets, chacun pris au plus une fois, pour la plus grande valeur avec un poids total ≤ W = {{capacity}}.",
+    "knapsackBase": "Cas de base : dp[0][w] = 0 (aucun objet) et dp[i][0] = 0 (aucune capacité).",
+    "knapsackReadSkipOnly": "L’objet {{i}} pèse {{weight}} > w = {{w}}, il ne peut pas être pris. Lire la case du dessus : laisser ↑ {{skip}}.",
+    "knapsackReadChoice": "L’objet {{i}} (poids {{weight}}, valeur {{value}}) tient dans w = {{w}}. Lire laisser ↑ {{skip}} et prendre = {{value}} + dp[{{i}} − 1][{{w}} − {{weight}}] = {{value}} + {{prev}}.",
+    "knapsackWrite": "dp[{{i}}][{{w}}] = {{formula}} = {{value}}.",
+    "knapsackBacktrackTake": "Remontée en ({{i}}, {{w}}) : {{value}} ≠ {{above}} au-dessus, l’objet {{i}} a donc été pris. Déplacement vers le haut et de {{weight}} vers la gauche.",
+    "knapsackBacktrackSkip": "Remontée en ({{i}}, {{w}}) : {{value}} = {{above}} au-dessus, l’objet {{i}} a donc été laissé. Déplacement vers le haut.",
+    "knapsackDone": "Terminé : la meilleure valeur est {{value}} (objets : {{items}}). Chaque case a été remplie une fois, le travail est donc en O(nW).",
     "blocksDpRead": "Lecture de dp[{{index}}] = {{value}}",
     "blocksDpWrite": "Écriture de {{value}} dans dp[{{index}}]"
   },
@@ -1609,7 +1632,7 @@
       "dynamicProgramming": {
         "title": "Programmation dynamique",
         "description": "Regardez une table de programmation dynamique se remplir case par case et voyez de quelles cases précédentes chaque nouvelle valeur est construite.",
-        "algorithms": "Fibonacci, rendu de monnaie, plus longue sous-séquence commune, distance d’édition"
+        "algorithms": "Fibonacci, rendu de monnaie, plus longue sous-séquence commune, distance d’édition, sac à dos 0/1"
       }
     },
     "features": {
@@ -1904,7 +1927,8 @@
     "fibonacci": "Le premier problème de programmation dynamique : transformer une récurrence en une table remplie une seule fois, de gauche à droite.",
     "coinChange": "Le moins de pièces pour un montant : chaque case prend la meilleure de plusieurs cases précédentes, une par pièce.",
     "lcs": "Deux chaînes sur les axes d’une table 2D, remplie case par case, puis parcourue depuis le coin pour lire les lettres communes.",
-    "editDistance": "La même table à deux chaînes que la LCS, mais chaque case compte des modifications : garder, remplacer, supprimer ou insérer."
+    "editDistance": "La même table à deux chaînes que la LCS, mais chaque case compte des modifications : garder, remplacer, supprimer ou insérer.",
+    "knapsack": "Les objets en lignes et les capacités en colonnes : chaque case laisse ou prend un objet, puis une remontée depuis le coin liste ce qui a été emporté."
   },
   "algorithmTips": {
     "aStar": "La réponse à donner pour les questions de recherche de chemin en entretien. La citer montre que vous connaissez plus que le BFS.",
@@ -1955,7 +1979,8 @@
     "fibonacci": "Fibonacci. On attend de vous que vous passiez d’une récursion en O(2^n) à une table en O(n), puis à deux variables.",
     "coinChange": "Rendu de monnaie. Montrez pourquoi l’algorithme glouton échoue (pièces 1, 3, 4 et montant 6), puis écrivez la table en O(n · amount).",
     "lcs": "LCS. Dessinez la table 2D, expliquez les cas égal et différent, puis remontez depuis le coin pour retrouver la chaîne.",
-    "editDistance": "Distance d’édition. Nommez les trois opérations derrière les trois cases voisines, puis citez l’astuce des deux lignes en espace O(min(m, n))."
+    "editDistance": "Distance d’édition. Nommez les trois opérations derrière les trois cases voisines, puis citez l’astuce des deux lignes en espace O(min(m, n)).",
+    "knapsack": "Sac à dos 0/1. Montrez les cases laisser et prendre, expliquez pourquoi prendre lit la ligne du dessus (chaque objet une fois), puis citez la version à une ligne en O(W) qui parcourt w à rebours."
   },
   "a11y": {
     "loadingPage": "Chargement de la page",

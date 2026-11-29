@@ -347,7 +347,13 @@ export const CATEGORY_CONFIG = {
       optionLabelPrefix: 'settings.sizePresets',
       options: [DP_SIZES.SMALL, DP_SIZES.MEDIUM, DP_SIZES.LARGE],
     },
-    algorithmKeys: ['fibonacci', 'coinChange', 'lcs', 'editDistance'],
+    algorithmKeys: [
+      'fibonacci',
+      'coinChange',
+      'lcs',
+      'editDistance',
+      'knapsack',
+    ],
     groupDefs: [
       {
         labelKey: 'algorithmGroups.oneDimensionalDp',
@@ -355,7 +361,7 @@ export const CATEGORY_CONFIG = {
       },
       {
         labelKey: 'algorithmGroups.twoDimensionalDp',
-        algorithms: ['lcs', 'editDistance'],
+        algorithms: ['lcs', 'editDistance', 'knapsack'],
       },
     ],
   },

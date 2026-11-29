@@ -779,4 +779,17 @@ Uses only O(1) extra space; restores original tree links after the walk.`,
         dp[i][j] ← 1 + min(dp[i - 1][j - 1], dp[i - 1][j], dp[i][j - 1])
 
   RETURN dp[m][n]`,
+
+  knapsack: `FUNCTION Knapsack(weights, values, W):
+  n ← number of items
+  dp ← (n + 1) × (W + 1) table filled with 0
+
+  FOR i FROM 1 TO n:
+    FOR w FROM 1 TO W:
+      IF weights[i] > w:
+        dp[i][w] ← dp[i - 1][w]
+      ELSE:
+        dp[i][w] ← max(dp[i - 1][w], values[i] + dp[i - 1][w - weights[i]])
+
+  RETURN dp[n][W]`,
 };

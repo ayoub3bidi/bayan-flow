@@ -276,6 +276,14 @@ export const ALGORITHM_STEPS = {
   EDIT_DISTANCE_BACKTRACK_DELETE: 'editDistanceBacktrackDelete',
   EDIT_DISTANCE_BACKTRACK_INSERT: 'editDistanceBacktrackInsert',
   EDIT_DISTANCE_DONE: 'editDistanceDone',
+  KNAPSACK_START: 'knapsackStart',
+  KNAPSACK_BASE: 'knapsackBase',
+  KNAPSACK_READ_SKIP_ONLY: 'knapsackReadSkipOnly',
+  KNAPSACK_READ_CHOICE: 'knapsackReadChoice',
+  KNAPSACK_WRITE: 'knapsackWrite',
+  KNAPSACK_BACKTRACK_TAKE: 'knapsackBacktrackTake',
+  KNAPSACK_BACKTRACK_SKIP: 'knapsackBacktrackSkip',
+  KNAPSACK_DONE: 'knapsackDone',
 
   // Pathfinding
   EXPLORING: 'exploring',
