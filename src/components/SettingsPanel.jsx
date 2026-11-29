@@ -472,6 +472,7 @@ function SettingsPanel({
                 type="button"
                 onClick={() => !isPlaying && onSizeChange(optionValue)}
                 disabled={isPlaying}
+                aria-pressed={sizeValue === optionValue}
                 className={`flex-1 px-3 py-2 min-h-[44px] text-xs font-medium rounded-lg transition-all duration-200 disabled:cursor-not-allowed touch-manipulation ${
                   sizeValue === optionValue
                     ? 'bg-theme-primary-consistent text-white shadow-md'

@@ -158,6 +158,14 @@ describe('SettingsPanel', () => {
     );
 
     expect(screen.getByText('Problem size')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Medium' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+    expect(screen.getByRole('button', { name: 'Large' })).toHaveAttribute(
+      'aria-pressed',
+      'false'
+    );
     fireEvent.click(screen.getByRole('button', { name: 'Large' }));
     expect(onDpSizeChange).toHaveBeenCalledWith('large');
   });
