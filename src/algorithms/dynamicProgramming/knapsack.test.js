@@ -105,6 +105,17 @@ describe('knapsack steps', () => {
     ]);
   });
 
+  it('names the source cell when a write copies the cell above', () => {
+    // Item 2 weighs 3, so at w = 1 it doesn't fit and dp[2][1] copies dp[1][1].
+    const copy = steps.find(
+      s =>
+        s.description.key === 'algorithmSteps.knapsackWrite' &&
+        s.description.params.i === 2 &&
+        s.description.params.w === 1
+    );
+    expect(copy.description.params.formula).toBe('dp[1][1]');
+  });
+
   it('fills the same table as knapsackPure', () => {
     const filled = steps.findLast(step => states(step, 'updated').length > 0);
     expect(filled.matrix.cells).toEqual(table.map(row => row.map(String)));

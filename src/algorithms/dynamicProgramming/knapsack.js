@@ -172,7 +172,7 @@ export function knapsack({ weights, values, capacity }) {
       const skip = table[i - 1][w];
       let formula;
       if (wt > w) {
-        formula = String(skip);
+        formula = `dp[${i - 1}][${w}]`;
         push(
           states,
           getAlgorithmDescription(ALGORITHM_STEPS.KNAPSACK_READ_SKIP_ONLY, {

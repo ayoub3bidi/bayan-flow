@@ -109,6 +109,16 @@ describe('editDistance steps', () => {
     ]);
   });
 
+  it('names the diagonal cell when a match copies it', () => {
+    const copy = steps.find(
+      s =>
+        s.description.key === 'algorithmSteps.editDistanceWrite' &&
+        s.description.params.i === 1 &&
+        s.description.params.j === 2
+    );
+    expect(copy.description.params.formula).toBe('dp[0][1]');
+  });
+
   it('fills the same table as editDistancePure', () => {
     const filled = steps.findLast(step => states(step, 'updated').length > 0);
     expect(filled.matrix.cells).toEqual(table.map(row => row.map(String)));

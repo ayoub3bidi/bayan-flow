@@ -147,7 +147,7 @@ export function editDistance({ a, b }) {
       const diag = table[i - 1][j - 1];
       let formula;
       if (a[i - 1] === b[j - 1]) {
-        formula = String(diag);
+        formula = `dp[${i - 1}][${j - 1}]`;
         push(
           states,
           getAlgorithmDescription(ALGORITHM_STEPS.EDIT_DISTANCE_READ_MATCH, {
