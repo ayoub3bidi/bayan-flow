@@ -6,7 +6,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Play, Hand, Lightbulb } from '@phosphor-icons/react';
+import { Play, Hand, Lightbulb, LockSimple } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import { getChromeTransition, ENTER_Y } from '../motion/chromeMotion';
 import {
@@ -57,6 +57,7 @@ function SettingsPanel({
   onDpSizeChange,
   stringSize,
   onStringSizeChange,
+  onCustomInputRequest,
   selectedGraphScenario,
   onGraphScenarioChange,
   graphScenarioOptions = [],
@@ -458,6 +459,23 @@ function SettingsPanel({
           </div>
         </div>
       )}
+
+      {algorithmType === ALGORITHM_TYPES.STRING_ALGORITHMS &&
+      onCustomInputRequest ? (
+        <button
+          type="button"
+          onClick={onCustomInputRequest}
+          className="flex w-full min-h-[44px] items-center justify-between gap-2 rounded-lg border border-dashed border-[var(--color-border-strong)] px-3 py-2 text-start text-xs font-medium text-text-secondary transition-colors hover:bg-surface-elevated hover:text-text-primary touch-manipulation"
+        >
+          <span className="flex items-center gap-2">
+            <LockSimple size={16} weight="bold" aria-hidden />
+            {t('settings.customTextInput')}
+          </span>
+          <span className="shrink-0 whitespace-nowrap rounded-full border border-amber-500/40 px-1.5 py-px text-[10px] font-semibold leading-tight text-amber-600 dark:text-amber-400">
+            {t('settings.proComingSoonBadge')}
+          </span>
+        </button>
+      ) : null}
     </motion.div>
   );
 }

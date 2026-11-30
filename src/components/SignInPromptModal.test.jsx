@@ -50,6 +50,21 @@ describe('SignInPromptModal', () => {
     });
   });
 
+  it('points the custom input gate to the Pro waitlist instead of sign-in', () => {
+    const onClose = vi.fn();
+    renderWithI18n(
+      <SignInPromptModal feature="custom_input" isOpen onClose={onClose} />
+    );
+    expect(
+      screen.getByRole('heading', { name: 'Use your own text and pattern' })
+    ).toBeInTheDocument();
+    const cta = screen.getByRole('link', { name: 'Join the Pro waitlist' });
+    expect(cta).toHaveAttribute('href', '/pro?source=app');
+    expect(
+      screen.queryByRole('button', { name: 'Sign in with Google' })
+    ).toBeNull();
+  });
+
   it('renders custom gate copy for algorithm_lock with metadata', () => {
     renderWithI18n(
       <SignInPromptModal

@@ -140,6 +140,30 @@ describe('SettingsPanel', () => {
     expect(dp).toHaveClass('col-span-2');
   });
 
+  it('offers custom text as a locked Pro entry point for string algorithms only', () => {
+    const onCustomInputRequest = vi.fn();
+    const { rerender } = renderWithI18n(
+      <SettingsPanel
+        {...getBaseProps({
+          algorithmType: 'stringAlgorithms',
+          selectedAlgorithm: 'kmp',
+          onCustomInputRequest,
+        })}
+      />
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Use your own text/ }));
+    expect(onCustomInputRequest).toHaveBeenCalledTimes(1);
+
+    rerender(
+      <SettingsPanel
+        {...getBaseProps({ algorithmType: 'sorting', onCustomInputRequest })}
+      />
+    );
+    expect(
+      screen.queryByRole('button', { name: /Use your own text/ })
+    ).toBeNull();
+  });
+
   it('shows named text-length presets for string algorithms', () => {
     const onStringSizeChange = vi.fn();
     renderWithI18n(

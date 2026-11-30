@@ -891,6 +891,7 @@ function App() {
     onDpSizeChange: setDpSize,
     stringSize,
     onStringSizeChange: setStringSize,
+    onCustomInputRequest: () => openGatedFeature('custom_input'),
     selectedGraphScenario,
     onGraphScenarioChange: setSelectedGraphScenario,
     graphScenarioOptions: graphAlgorithmVisualization.scenarioOptions,

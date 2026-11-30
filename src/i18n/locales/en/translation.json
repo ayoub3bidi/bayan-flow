@@ -88,7 +88,7 @@
     "features": {
       "customInput": {
         "title": "Custom algorithm inputs",
-        "body": "Bring your own arrays, graphs, trees, and grids into guided visualizations."
+        "body": "Bring your own arrays, graphs, trees, grids, texts, and DP problems into guided visualizations."
       },
       "comparison": {
         "title": "Side-by-side comparison mode",
@@ -190,7 +190,9 @@
       "medium": "Medium",
       "large": "Large"
     },
-    "stringInputSize": "Text length"
+    "stringInputSize": "Text length",
+    "customTextInput": "Use your own text",
+    "proComingSoonBadge": "Pro · coming soon"
   },
   "modes": {
     "sorting": "Sorting",
@@ -1872,7 +1874,10 @@
     "session_limit": "Continue Learning",
     "session_limit_description": "You've explored {{limit}} visualizations. Sign in to continue with unlimited access.",
     "favorite": "Favorite Algorithms",
-    "favorite_description": "Sign in to star algorithms and jump back to them quickly from your favorites list."
+    "favorite_description": "Sign in to star algorithms and jump back to them quickly from your favorites list.",
+    "custom_input": "Use your own text and pattern",
+    "custom_input_description": "Searching your own text, or your own input for any algorithm, is part of Bayan Flow Pro, which is coming soon. Join the waitlist to hear when it launches.",
+    "joinWaitlist": "Join the Pro waitlist"
   },
   "algorithmUses": {
     "aStar": "Used in nearly every video game for pathfinding, plus robot and autonomous vehicle navigation.",

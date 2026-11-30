@@ -88,7 +88,7 @@
     "features": {
       "customInput": {
         "title": "Entrées personnalisées",
-        "body": "Importez vos tableaux, graphes, arbres et grilles dans des visualisations guidées."
+        "body": "Importez vos tableaux, graphes, arbres, grilles, textes et problèmes de programmation dynamique dans des visualisations guidées."
       },
       "comparison": {
         "title": "Comparaison côte à côte",
@@ -190,7 +190,9 @@
       "medium": "Moyen",
       "large": "Grand"
     },
-    "stringInputSize": "Longueur du texte"
+    "stringInputSize": "Longueur du texte",
+    "customTextInput": "Utiliser votre propre texte",
+    "proComingSoonBadge": "Pro · bientôt"
   },
   "modes": {
     "sorting": "Tri",
@@ -1945,7 +1947,10 @@
     "session_limit": "Continuer à apprendre",
     "session_limit_description": "Vous avez exploré {{limit}} visualisations. Connectez-vous pour continuer avec un accès illimité.",
     "favorite": "Algorithmes favoris",
-    "favorite_description": "Connectez-vous pour marquer des algorithmes et y revenir rapidement depuis vos favoris."
+    "favorite_description": "Connectez-vous pour marquer des algorithmes et y revenir rapidement depuis vos favoris.",
+    "custom_input": "Utilisez votre propre texte et motif",
+    "custom_input_description": "Chercher dans votre propre texte, ou utiliser vos propres données pour n’importe quel algorithme, fera partie de Bayan Flow Pro, bientôt disponible. Rejoignez la liste d’attente pour être prévenu du lancement.",
+    "joinWaitlist": "Rejoindre la liste d’attente Pro"
   },
   "algorithmUses": {
     "aStar": "Utilisé dans presque tous les jeux vidéo pour la recherche de chemin, ainsi que pour la navigation des robots et des véhicules autonomes.",
