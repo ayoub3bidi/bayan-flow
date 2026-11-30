@@ -32,6 +32,7 @@ const kmp = program({
     set('m', listLen('pattern')),
     // Phase 1: lps[i] = length of the longest border of pattern[0..i].
     set('lps', zeros('m')),
+    listSet('lps', 0, 0),
     set('k', 0),
     set('i', 1),
     whileLoop(cmp('i', '<', 'm'), [

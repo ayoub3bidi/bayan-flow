@@ -89,8 +89,19 @@ describe('kmp steps', () => {
 
   it('jumps by the LPS value on a mismatch instead of restarting', () => {
     const steps = kmp({ text: 'ABABCABAB', pattern: 'ABAB' });
-    const shift = steps.find(step => keyOf(step) === ALGORITHM_STEPS.KMP_SHIFT);
-    expect(shift.description.params).toMatchObject({ j: 2, value: 0 });
+    const restart = steps.find(
+      step => keyOf(step) === ALGORITHM_STEPS.KMP_SHIFT_RESTART
+    );
+    expect(restart.description.params).toMatchObject({ j: 2, value: 0 });
+    const shift = kmp({ text: 'ABABAC', pattern: 'ABAC' }).find(
+      step => keyOf(step) === ALGORITHM_STEPS.KMP_SHIFT
+    );
+    expect(shift.description.params).toMatchObject({
+      j: 3,
+      value: 1,
+      skipped: 2,
+    });
+    expect(shift.strip.offset).toBe(2);
     const afterFound = steps.find(
       step => keyOf(step) === ALGORITHM_STEPS.KMP_SHIFT_AFTER_FOUND
     );

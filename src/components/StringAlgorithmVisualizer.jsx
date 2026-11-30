@@ -111,7 +111,7 @@ function StringAlgorithmVisualizer({
         {badgeItems.map(badge => (
           <span
             key={badge.id}
-            dir="ltr"
+            dir="auto"
             className="inline-flex items-center rounded-full border border-gray-300 bg-surface-elevated px-3 py-1 text-xs font-mono font-semibold text-text-primary shadow-sm"
           >
             {resolveStepDescription(badge.text)}

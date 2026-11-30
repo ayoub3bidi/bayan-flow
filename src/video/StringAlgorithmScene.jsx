@@ -108,6 +108,8 @@ function StringAlgorithmSceneInner({
                 fontSize: 21,
                 fontWeight: 800,
                 whiteSpace: 'nowrap',
+                // Arabic phase text reads RTL, `matches = […]` LTR.
+                unicodeBidi: 'plaintext',
               }}
             >
               {resolveStepDescription(badge.text, lng)}

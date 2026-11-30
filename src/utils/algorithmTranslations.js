@@ -310,6 +310,7 @@ export const ALGORITHM_STEPS = {
   KMP_MATCH: 'kmpMatch',
   KMP_MISMATCH: 'kmpMismatch',
   KMP_SHIFT: 'kmpShift',
+  KMP_SHIFT_RESTART: 'kmpShiftRestart',
   KMP_FOUND: 'kmpFound',
   KMP_SHIFT_AFTER_FOUND: 'kmpShiftAfterFound',
   KMP_DONE: 'kmpDone',

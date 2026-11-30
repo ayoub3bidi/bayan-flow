@@ -329,12 +329,15 @@ export function kmp({ text, pattern }) {
         j,
         ...searchRows(i, j),
         helperStates,
-        description: getAlgorithmDescription(ALGORITHM_STEPS.KMP_SHIFT, {
-          j: from,
-          prev: from - 1,
-          value: j,
-          skipped: from - j,
-        }),
+        description: getAlgorithmDescription(
+          j > 0 ? ALGORITHM_STEPS.KMP_SHIFT : ALGORITHM_STEPS.KMP_SHIFT_RESTART,
+          {
+            j: from,
+            prev: from - 1,
+            value: j,
+            skipped: from - j,
+          }
+        ),
       });
     } else {
       i += 1;
