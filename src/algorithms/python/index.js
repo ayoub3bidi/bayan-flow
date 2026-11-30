@@ -56,6 +56,7 @@ import editDistancePython from './edit_distance.py?raw';
 import knapsackPython from './knapsack.py?raw';
 import lisPython from './longest_increasing_subsequence.py?raw';
 import kmpPython from './kmp_search.py?raw';
+import rabinKarpPython from './rabin_karp_search.py?raw';
 
 export const pythonAlgorithms = {
   bubbleSort: bubbleSortPython,
@@ -110,6 +111,7 @@ export const pythonAlgorithms = {
   knapsack: knapsackPython,
   lis: lisPython,
   kmp: kmpPython,
+  rabinKarp: rabinKarpPython,
 };
 
 export const algorithmDisplayNames = {
@@ -165,6 +167,7 @@ export const algorithmDisplayNames = {
   knapsack: '0/1 Knapsack',
   lis: 'Longest Increasing Subsequence',
   kmp: 'Knuth-Morris-Pratt (KMP)',
+  rabinKarp: 'Rabin-Karp',
 };
 
 export function getPythonCode(algorithmName) {

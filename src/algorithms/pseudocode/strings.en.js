@@ -832,4 +832,21 @@ Uses only O(1) extra space; restores original tree links after the walk.`,
       j ← lps[j - 1]
 
   RETURN matches`,
+
+  rabinKarp: `FUNCTION RabinKarpSearch(text, pattern):
+  n ← length of text
+  m ← length of pattern
+  B ← 10
+  Q ← 13
+  high ← B^(m - 1) mod Q
+  p ← hash of pattern
+  h ← hash of text[0..m - 1]
+  matches ← empty list
+  FOR s FROM 0 TO n - m:
+    IF h = p AND text[s..s + m - 1] = pattern:
+      append s to matches
+    IF s < n - m:
+      h ← ((h - text[s] × high) × B + text[s + m]) mod Q
+
+  RETURN matches`,
 };

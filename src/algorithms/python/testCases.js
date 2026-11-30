@@ -941,6 +941,45 @@ const IDA_STAR_TEST_CASES = [
   },
 ];
 
+const RABIN_KARP_TEST_CASES = [
+  {
+    id: 'rabin-karp-two-matches',
+    name: 'Two matches: "ABABCABAB" and "ABAB"',
+    input: '("ABABCABAB", "ABAB")',
+    expected: '[0, 5]',
+  },
+  {
+    id: 'rabin-karp-overlapping',
+    name: 'Overlapping matches: "AAAA" and "AA"',
+    input: '("AAAA", "AA")',
+    expected: '[0, 1, 2]',
+  },
+  {
+    id: 'rabin-karp-false-hash-match',
+    name: 'False hash match: "CCC" shares the hash of "AAB"',
+    input: '("CCCBAAB", "AAB")',
+    expected: '[4]',
+  },
+  {
+    id: 'rabin-karp-no-match',
+    name: 'No match',
+    input: '("ABCABC", "CBA")',
+    expected: '[]',
+  },
+  {
+    id: 'rabin-karp-whole-text',
+    name: 'Pattern equals the text',
+    input: '("ABC", "ABC")',
+    expected: '[0]',
+  },
+  {
+    id: 'rabin-karp-pattern-longer',
+    name: 'Pattern longer than the text',
+    input: '("AB", "ABC")',
+    expected: '[]',
+  },
+];
+
 /** Map algorithm key -> { functionName, testCases } */
 const KMP_TEST_CASES = [
   {
@@ -1165,6 +1204,10 @@ export const algorithmTestCases = {
   kmp: {
     functionName: 'kmp_search',
     testCases: KMP_TEST_CASES,
+  },
+  rabinKarp: {
+    functionName: 'rabin_karp_search',
+    testCases: RABIN_KARP_TEST_CASES,
   },
   levelOrderTraversal: {
     functionName: 'level_order_traversal',
