@@ -20,9 +20,9 @@
 - Engines: Node `>=24.11.1`, pnpm `>=8.15.9` (CI uses pnpm 9)
 - Contribution flow: PRs target `develop`, not `main`; PRs to `main` are gated by `.github/workflows/ensure-pr-source-develop.yml`
 - Algorithm inventory: **52** algorithms across **7** categories (14 sorting, 9 pathfinding, 9 searching, 6 tree traversal, 7 graph algorithms, 6 dynamic programming, 1 string)
-- Python parity: **51** `.py` files under `src/algorithms/python/` (one per algorithm)
+- Python parity: **52** `.py` files under `src/algorithms/python/` (one per algorithm)
 - Test surface: **200** test files (~**2,540** tests, per `pnpm vitest run`)
-- Source surface: **280** non-test `*.js` / `*.jsx` files under `src/`, **51** Python files under `src/algorithms/python/`, **1** `src/index.css`
+- Source surface: **289** non-test `*.js` / `*.jsx` files under `src/`, **52** Python files under `src/algorithms/python/`, **1** `src/index.css`
 - Path alias: `@/` → `src/` (Vite + Vitest)
 
 ## Source Of Truth

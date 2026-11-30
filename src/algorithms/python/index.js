@@ -55,6 +55,7 @@ import lcsPython from './lcs.py?raw';
 import editDistancePython from './edit_distance.py?raw';
 import knapsackPython from './knapsack.py?raw';
 import lisPython from './longest_increasing_subsequence.py?raw';
+import kmpPython from './kmp_search.py?raw';
 
 export const pythonAlgorithms = {
   bubbleSort: bubbleSortPython,
@@ -108,6 +109,7 @@ export const pythonAlgorithms = {
   editDistance: editDistancePython,
   knapsack: knapsackPython,
   lis: lisPython,
+  kmp: kmpPython,
 };
 
 export const algorithmDisplayNames = {
@@ -162,6 +164,7 @@ export const algorithmDisplayNames = {
   editDistance: 'Edit Distance (Levenshtein)',
   knapsack: '0/1 Knapsack',
   lis: 'Longest Increasing Subsequence',
+  kmp: 'Knuth-Morris-Pratt (KMP)',
 };
 
 export function getPythonCode(algorithmName) {

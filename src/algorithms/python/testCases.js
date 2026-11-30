@@ -942,6 +942,45 @@ const IDA_STAR_TEST_CASES = [
 ];
 
 /** Map algorithm key -> { functionName, testCases } */
+const KMP_TEST_CASES = [
+  {
+    id: 'kmp-two-matches',
+    name: 'Two matches: "ABABCABAB" and "ABAB"',
+    input: '("ABABCABAB", "ABAB")',
+    expected: '[0, 5]',
+  },
+  {
+    id: 'kmp-overlapping',
+    name: 'Overlapping matches: "AAAA" and "AA"',
+    input: '("AAAA", "AA")',
+    expected: '[0, 1, 2]',
+  },
+  {
+    id: 'kmp-no-match',
+    name: 'No match',
+    input: '("ABCABC", "CBA")',
+    expected: '[]',
+  },
+  {
+    id: 'kmp-whole-text',
+    name: 'Pattern equals the text',
+    input: '("ABC", "ABC")',
+    expected: '[0]',
+  },
+  {
+    id: 'kmp-pattern-longer',
+    name: 'Pattern longer than the text',
+    input: '("AB", "ABC")',
+    expected: '[]',
+  },
+  {
+    id: 'kmp-fallback',
+    name: 'Needs LPS fallbacks: "AABAACAADAABAABA" and "AABA"',
+    input: '("AABAACAADAABAABA", "AABA")',
+    expected: '[0, 9, 12]',
+  },
+];
+
 export const algorithmTestCases = {
   bubbleSort: {
     functionName: 'bubble_sort',
@@ -1122,6 +1161,10 @@ export const algorithmTestCases = {
   lis: {
     functionName: 'longest_increasing_subsequence',
     testCases: LIS_TEST_CASES,
+  },
+  kmp: {
+    functionName: 'kmp_search',
+    testCases: KMP_TEST_CASES,
   },
   levelOrderTraversal: {
     functionName: 'level_order_traversal',

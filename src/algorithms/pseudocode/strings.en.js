@@ -803,4 +803,33 @@ Uses only O(1) extra space; restores original tree links after the walk.`,
         dp[i] ← dp[j] + 1
 
   RETURN maximum of dp`,
+
+  kmp: `FUNCTION KMPSearch(text, pattern):
+  n ← length of text
+  m ← length of pattern
+  lps ← array of size m filled with 0
+  len ← 0
+  i ← 1
+  WHILE i < m:
+    IF pattern[i] = pattern[len]:
+      len ← len + 1
+      lps[i] ← len
+      i ← i + 1
+    ELSE IF len > 0:
+      len ← lps[len - 1]
+    ELSE:
+      i ← i + 1
+
+  matches ← empty list
+  j ← 0
+  FOR i FROM 0 TO n - 1:
+    WHILE j > 0 AND text[i] ≠ pattern[j]:
+      j ← lps[j - 1]
+    IF text[i] = pattern[j]:
+      j ← j + 1
+    IF j = m:
+      append i - m + 1 to matches
+      j ← lps[j - 1]
+
+  RETURN matches`,
 };

@@ -15,7 +15,7 @@
 - Version: `0.5.0` in `package.json` — **52 algorithms** across **7 categories** (14 sorting, 9 pathfinding, 9 searching, 6 tree traversal, 7 graph, 6 dynamic programming, 1 string); optional Google sign-in when Supabase env vars are set
 - **PRs target `develop`**, not `main` (gated by `ensure-pr-source-develop.yml`)
 - **Tests**: 200 test files (~2,540 tests)
-- **Source**: 280 JS/JSX non-test files, 51 Python (one `.py` per algorithm), 1 `.css`
+- **Source**: 289 JS/JSX non-test files, 52 Python (one `.py` per algorithm), 1 `.css`
 - **Supabase**: `eu-central-1` region, Postgres 17; 14 migrations — public tables `profiles`, `favorite_algorithms`, `algorithm_notes`, `waitlist`, `keepalive` + abuse tables `banned_ips`, `trusted_ips`, `signup_events`, `signup_pending` (RLS on, no policies = service-role only); 6 edge functions (`before-signup`, `post-signup`, `platform-access`, `delete-account`, `waitlist-welcome`, `sync-contacts`); `keep-supabase-alive.yml` prevents free-tier pausing
 
 ## Routes
