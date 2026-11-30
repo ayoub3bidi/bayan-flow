@@ -186,6 +186,7 @@ describe('soundManager', () => {
       { kind: SOUND_EVENT_KINDS.COMPONENT_COMPLETE, synth: 'polySynth' },
       { kind: SOUND_EVENT_KINDS.FRONTIER, synth: 'kalimbaSynth' },
       { kind: SOUND_EVENT_KINDS.PATTERN_SHIFT, synth: 'softSynth' },
+      { kind: SOUND_EVENT_KINDS.HASH_COLLISION, synth: 'softSynth' },
     ];
 
     for (const { kind, synth, value } of cases) {

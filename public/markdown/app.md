@@ -1,6 +1,6 @@
 # Algorithm Visualizer
 
-> Interactive step-by-step visualization of 52 algorithms across seven categories.
+> Interactive step-by-step visualization of 53 algorithms across seven categories.
 
 ## How It Works
 
@@ -26,7 +26,7 @@
 - **Tree Traversal**: Inorder, Preorder, Postorder, Level-order, Zigzag Level-order, Morris
 - **Graph**: Topological Sort (DFS), Kahn, Kruskal, Prim, Tarjan, Kosaraju, Floyd-Warshall
 - **Dynamic Programming**: Fibonacci, Coin Change, Longest Common Subsequence, Edit Distance, 0/1 Knapsack, Longest Increasing Subsequence
-- **String Algorithms**: Knuth-Morris-Pratt (KMP)
+- **String Algorithms**: Knuth-Morris-Pratt (KMP), Rabin-Karp
 
 ## Agent Integration
 

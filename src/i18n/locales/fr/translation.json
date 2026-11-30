@@ -313,7 +313,8 @@
       "editDistance": "Démarrage de la distance d’édition (Levenshtein)",
       "knapsack": "Démarrage du sac à dos 0/1",
       "lis": "Démarrage de la plus longue sous-séquence croissante",
-      "kmp": "Démarrage de la recherche KMP"
+      "kmp": "Démarrage de la recherche KMP",
+      "rabinKarp": "Démarrage de la recherche Rabin-Karp"
     },
     "dynamicProgramming": {
       "fibonacci": "Fibonacci (tabulation)",
@@ -324,7 +325,8 @@
       "lis": "Plus longue sous-séquence croissante"
     },
     "stringAlgorithms": {
-      "kmp": "Knuth-Morris-Pratt (KMP)"
+      "kmp": "Knuth-Morris-Pratt (KMP)",
+      "rabinKarp": "Rabin-Karp"
     }
   },
   "complexity": {
@@ -379,7 +381,8 @@
     "editDistance": "O(mn)",
     "knapsack": "O(nW)",
     "lis": "O(n²)",
-    "kmp": "O(n + m)"
+    "kmp": "O(n + m)",
+    "rabinKarp": "O(n + m)"
   },
   "gridSizes": {
     "small": "Petit (15×15)",
@@ -1184,6 +1187,18 @@
         "facts_1": "La table LPS s’appelle aussi fonction d’échec ou fonction préfixe.",
         "facts_2": "Boyer-Moore a été publié la même année, en 1977, et va souvent plus vite en pratique sur les grands alphabets.",
         "facts_3": "Pour une chaîne de longueur n, n − LPS[n−1] est la longueur de sa plus petite période."
+      },
+      "rabinKarp": {
+        "history": "Richard M. Karp et Michael O. Rabin ont publié l’algorithme en 1987 dans l’IBM Journal of Research and Development, sous le titre « Efficient randomized pattern-matching algorithms ». Leur version tire le modulo premier au hasard, si bien qu’aucun texte fixé à l’avance ne peut provoquer beaucoup de fausses correspondances.",
+        "intuition": "Comparer une fenêtre entière au motif coûte m étapes, alors que comparer deux nombres n’en coûte qu’une. On donne à chaque fenêtre un hachage, un nombre calculé à partir de ses caractères. Un même texte donne toujours le même hachage : une fenêtre dont le hachage diffère peut donc être écartée aussitôt. Avancer d’un cran retire un seul caractère et en ajoute un autre, donc le hachage suivant se déduit du précédent en O(1) au lieu d’être recalculé.",
+        "realWorldUses_0": "Détection de plagiat en hachant des morceaux de documents de longueur fixe",
+        "realWorldUses_1": "Recherche de nombreux motifs de même longueur en un seul passage",
+        "realWorldUses_2": "Comparaison de sous-chaînes en O(1) avec des hachages de préfixes en programmation compétitive",
+        "realWorldUses_3": "Repérage des blocs dupliqués dans les fichiers et les sauvegardes par découpage à hachage roulant",
+        "facts_0": "Les deux auteurs ont reçu le prix Turing : Rabin en 1976 et Karp en 1985.",
+        "facts_1": "Avec un modulo q bien choisi, une fenêtre différente du motif n’a le même hachage qu’environ une fois sur q.",
+        "facts_2": "rsync utilise une somme de contrôle roulante fondée sur la même idée pour retrouver les blocs communs à deux fichiers.",
+        "facts_3": "Ici les lettres sont des chiffres (A = 1, B = 2, C = 3) en base 10 et le modulo vaut 13 : le hachage est la fenêtre lue comme un nombre, modulo 13."
       }
     }
   },
@@ -1309,7 +1324,8 @@
       "match": "Caractères identiques",
       "mismatch": "Différence",
       "found": "Occurrence trouvée",
-      "dependency": "Valeur LPS utilisée pour le saut"
+      "dependency": "Valeur LPS utilisée pour le saut",
+      "collision": "Fausse correspondance de hachage"
     }
   },
   "visualization": {
@@ -1636,10 +1652,21 @@
     "kmpShiftAfterFound": "On continue avec LPS[{{prev}}] = {{value}} : les {{value}} derniers caractères peuvent commencer l’occurrence suivante, donc aucun chevauchement n’est manqué.",
     "kmpDone": "Terminé : occurrences en {{matches}} ({{count}} au total). Le pointeur du texte n’a jamais reculé, donc le travail est en O(n + m).",
     "kmpNotFound": "Terminé : « {{pattern}} » n’apparaît pas dans le texte. Le pointeur du texte n’a jamais reculé, donc le travail est en O(n + m).",
+    "rabinKarpStart": "On lit chaque lettre comme un chiffre (A = 1, B = 2, C = 3) : « {{pattern}} » devient {{digits}}, et {{digits}} mod {{mod}} = {{hash}}. C’est le hachage du motif ; chaque fenêtre du texte reçoit le sien de la même façon.",
+    "rabinKarpFirstSkip": "Fenêtre 0 « {{window}} » : {{digits}} mod {{mod}} = {{hash}} ≠ {{patternHash}}. Les hachages diffèrent, elle ne peut donc pas correspondre et aucun caractère n’est comparé.",
+    "rabinKarpFirstHit": "Fenêtre 0 « {{window}} » : {{digits}} mod {{mod}} = {{hash}}, comme le hachage du motif. On vérifie ses caractères.",
+    "rabinKarpRollSkip": "On fait rouler le hachage : on retire '{{out}}', on ajoute '{{in}}'. La fenêtre {{s}} « {{window}} » a pour hachage {{hash}} ≠ {{patternHash}} : on la passe sans lire ses caractères.",
+    "rabinKarpRollHit": "On fait rouler le hachage : on retire '{{out}}', on ajoute '{{in}}'. La fenêtre {{s}} « {{window}} » a pour hachage {{hash}}, comme le motif. On vérifie ses caractères.",
+    "rabinKarpVerifyMatch": "T[{{i}}] = P[{{j}}] = '{{a}}' : toujours égaux.",
+    "rabinKarpFalseMatch": "T[{{i}}] = '{{a}}' ≠ P[{{j}}] = '{{b}}' : fausse correspondance de hachage. La fenêtre {{s}} a le même hachage {{hash}} que le motif mais un texte différent ; c’est pourquoi chaque égalité de hachage est vérifiée.",
+    "rabinKarpFound": "Occurrence à l’indice {{index}} : T[{{index}}..{{end}}] est égal au motif.",
+    "rabinKarpDone": "Terminé : occurrences en {{matches}} ({{count}} au total). Fausses correspondances de hachage : {{falseHits}}. Les caractères n’ont été lus que là où les hachages étaient égaux, O(n + m) en moyenne.",
+    "rabinKarpNotFound": "Terminé : « {{pattern}} » n’apparaît pas dans le texte. Fausses correspondances de hachage : {{falseHits}}. Les caractères n’ont été lus que là où les hachages étaient égaux, O(n + m) en moyenne.",
     "blocksStringMatch": "{{left}} = '{{a}}' et {{right}} = '{{b}}' sont identiques.",
     "blocksStringMismatch": "{{left}} = '{{a}}' et {{right}} = '{{b}}' diffèrent.",
     "blocksStringLpsRead": "Lecture de lps[{{index}}] = {{value}} : le motif peut sauter.",
-    "blocksStringLpsWrite": "Écriture de {{value}} dans lps[{{index}}]"
+    "blocksStringLpsWrite": "Écriture de {{value}} dans lps[{{index}}]",
+    "blocksStringHashWrite": "Écriture de {{value}} dans hashes[{{index}}]"
   },
   "landing": {
     "hero": {
@@ -1652,7 +1679,7 @@
       "ariaLabel": "Points forts du produit",
       "items": {
         "algorithms": {
-          "value": "52 algorithmes",
+          "value": "53 algorithmes",
           "label": "Sur sept catégories"
         },
         "locales": {
@@ -1707,7 +1734,7 @@
       "stringAlgorithms": {
         "title": "Algorithmes sur les chaînes",
         "description": "Faites glisser un motif le long d’un texte et voyez la table qui décide jusqu’où il peut sauter après chaque différence.",
-        "algorithms": "Knuth-Morris-Pratt (KMP)"
+        "algorithms": "Knuth-Morris-Pratt (KMP), Rabin-Karp"
       }
     },
     "features": {
@@ -1724,7 +1751,7 @@
       },
       "blocks": {
         "title": "Construisez avec des blocs",
-        "description": "Assemblez des blocs pour construire n'importe lequel des 52 algorithmes, puis regardez votre propre programme s'exécuter dans le visualiseur, étape par étape.",
+        "description": "Assemblez des blocs pour construire n'importe lequel des 53 algorithmes, puis regardez votre propre programme s'exécuter dans le visualiseur, étape par étape.",
         "badge": "Nouveau"
       },
       "sound": {
@@ -1770,7 +1797,7 @@
         "customization": "Personnalisable : ajustez la taille du tableau (5-100) ou de la grille (15×15 à 35×35)",
         "pythonCode": "Python Interactif",
         "blocks": "Programmation par blocs",
-        "blocksFree": "Bac à sable pour les 52 algorithmes",
+        "blocksFree": "Bac à sable pour les 53 algorithmes",
         "blocksPro": "Programmes enregistrés et partageables, défis personnalisés",
         "sound": "Son Interactif",
         "fullscreen": "Mode plein écran",
@@ -1948,7 +1975,7 @@
     "sound": "Son",
     "fullscreen": "Mode plein écran",
     "algorithm_lock": "Débloquer {{algorithmName}}",
-    "algorithm_lock_description": "Connectez-vous pour accéder aux 52 algorithmes répartis dans 7 catégories.",
+    "algorithm_lock_description": "Connectez-vous pour accéder aux 53 algorithmes répartis dans 7 catégories.",
     "session_limit": "Continuer à apprendre",
     "session_limit_description": "Vous avez exploré {{limit}} visualisations. Connectez-vous pour continuer avec un accès illimité.",
     "favorite": "Algorithmes favoris",
@@ -2009,7 +2036,8 @@
     "editDistance": "La même table à deux chaînes que la LCS, mais chaque case compte des modifications : garder, remplacer, supprimer ou insérer.",
     "knapsack": "Les objets en lignes et les capacités en colonnes : chaque case laisse ou prend un objet, puis une remontée depuis le coin liste ce qui a été emporté.",
     "lis": "Le tableau est placé au-dessus d’une seule ligne dp : chaque case parcourt les valeurs précédentes, puis une remontée extrait la plus longue suite croissante.",
-    "kmp": "Recherche de motif en temps linéaire : après une différence, le motif saute grâce à ce qu’il a déjà reconnu au lieu de tout recommencer."
+    "kmp": "Recherche de motif en temps linéaire : après une différence, le motif saute grâce à ce qu’il a déjà reconnu au lieu de tout recommencer.",
+    "rabinKarp": "Recherche de motif par hachage : on compare un nombre par fenêtre du texte, et on ne lit les caractères que s’il est égal à celui du motif."
   },
   "algorithmTips": {
     "aStar": "La réponse à donner pour les questions de recherche de chemin en entretien. La citer montre que vous connaissez plus que le BFS.",
@@ -2063,7 +2091,8 @@
     "editDistance": "Distance d’édition. Nommez les trois opérations derrière les trois cases voisines, puis citez l’astuce des deux lignes en espace O(min(m, n)).",
     "knapsack": "Sac à dos 0/1. Montrez les cases laisser et prendre, expliquez pourquoi prendre lit la ligne du dessus (chaque objet une fois), puis citez la version à une ligne en O(W) qui parcourt w à rebours.",
     "lis": "LIS. Construisez d’abord la table en O(n²) et expliquez pourquoi dp[i] signifie « se terminant en i », puis citez la version en O(n log n) qui cherche par dichotomie les plus petites fins.",
-    "kmp": "KMP. Sachez construire la table LPS (fonction préfixe) à la main et expliquer pourquoi le pointeur du texte ne recule jamais."
+    "kmp": "KMP. Sachez construire la table LPS (fonction préfixe) à la main et expliquer pourquoi le pointeur du texte ne recule jamais.",
+    "rabinKarp": "Rabin-Karp. Sachez faire rouler un hachage à la main (retirer le caractère de gauche, ajouter celui de droite) et expliquer pourquoi une égalité de hachage doit encore être vérifiée."
   },
   "a11y": {
     "loadingPage": "Chargement de la page",
@@ -2238,7 +2267,7 @@
     "BF_CELL_SET": "%1 [ %2 ][ %3 ] = %4",
     "BF_CELL_SET_TOOLTIP": "Écrire une case d’une table (une distance ou une valeur dp). La case est mise à jour dans le tableau.",
     "BF_DEFINE_STRING": "définir %1",
-    "BF_DEFINE_STRING_TOOLTIP": "Votre fonction de recherche dans une chaîne. Les lectures de text[i] et pattern[j], ainsi que les lectures et écritures de lps[k], s’affichent sur la bande ; renvoyez la liste des positions trouvées.",
+    "BF_DEFINE_STRING_TOOLTIP": "Votre fonction de recherche dans une chaîne. Les lectures de text[i] et pattern[j], ainsi que les lectures et écritures de lps[k] ou hashes[s], s’affichent sur la bande ; renvoyez la liste des positions trouvées.",
     "BF_DEFINE_DP": "définir %1",
     "BF_DEFINE_DP_TOOLTIP": "Votre fonction de programmation dynamique. Remplissez la table dp case par case puis renvoyez la réponse ; les lectures et écritures de dp[i] ou dp[i][j] s’affichent dans la table."
   }

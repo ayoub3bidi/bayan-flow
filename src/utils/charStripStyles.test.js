@@ -6,16 +6,29 @@
 
 import { describe, expect, it } from 'vitest';
 import {
-  CHAR_STRIP_LEGEND_STATES,
   getCharStripCellStyle,
+  getCharStripLegendStates,
 } from './charStripStyles.js';
 
 describe('getCharStripCellStyle', () => {
-  it('gives every legend state its own fill', () => {
-    const fills = CHAR_STRIP_LEGEND_STATES.map(
-      state => getCharStripCellStyle(state).fill
-    );
-    expect(new Set(fills).size).toBe(fills.length);
+  it.each(['kmp', 'rabinKarp'])(
+    'gives every %s legend state its own fill',
+    algorithm => {
+      const fills = getCharStripLegendStates(algorithm).map(
+        state => getCharStripCellStyle(state).fill
+      );
+      expect(new Set(fills).size).toBe(fills.length);
+    }
+  );
+
+  it('picks the legend for the helper row each algorithm uses', () => {
+    expect(getCharStripLegendStates('kmp')).toContain('dependency');
+    expect(getCharStripLegendStates('rabinKarp')).toContain('collision');
+    expect(getCharStripLegendStates('unknown')).toEqual([
+      'match',
+      'mismatch',
+      'found',
+    ]);
   });
 
   it('falls back to the given default colours and fades dim cells', () => {

@@ -4,6 +4,8 @@
  * See LICENSE for details.
  */
 
+import { countFalseHashMatches } from './rabinKarp.js';
+
 /** Text and pattern lengths per size preset; readable at 390px with the strip's window. */
 export const STRING_LENGTHS_BY_SIZE = Object.freeze({
   small: { textLength: 12, patternLength: 3 },
@@ -55,4 +57,24 @@ export function generateStringInput(
     for (let c = 0; c < patternLength; c += 1) text[start + c] = pattern[c];
   }
   return { text: text.join(''), pattern };
+}
+
+/**
+ * Like `generateStringInput`, but retried until the text has one or two false
+ * hash matches (windows sharing the pattern's hash), the case Rabin-Karp is
+ * about. Falls back to the first try with any, then to the last try.
+ *
+ * @param {{ textLength: number, patternLength: number }} lengths
+ * @param {() => number} [rng]
+ */
+export function generateRabinKarpInput(lengths, rng = Math.random) {
+  let fallback = null;
+  let input = null;
+  for (let attempt = 0; attempt < 30; attempt += 1) {
+    input = generateStringInput(lengths, rng);
+    const falseHits = countFalseHashMatches(input.text, input.pattern);
+    if (falseHits >= 1 && falseHits <= 2) return input;
+    if (falseHits > 0) fallback ??= input;
+  }
+  return fallback ?? input;
 }

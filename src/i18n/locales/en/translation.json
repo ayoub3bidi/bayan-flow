@@ -313,7 +313,8 @@
       "editDistance": "Starting edit distance (Levenshtein)",
       "knapsack": "Starting 0/1 knapsack",
       "lis": "Starting longest increasing subsequence",
-      "kmp": "Starting KMP search"
+      "kmp": "Starting KMP search",
+      "rabinKarp": "Starting Rabin-Karp search"
     },
     "dynamicProgramming": {
       "fibonacci": "Fibonacci (Tabulation)",
@@ -324,7 +325,8 @@
       "lis": "Longest Increasing Subsequence"
     },
     "stringAlgorithms": {
-      "kmp": "Knuth-Morris-Pratt (KMP)"
+      "kmp": "Knuth-Morris-Pratt (KMP)",
+      "rabinKarp": "Rabin-Karp"
     }
   },
   "complexity": {
@@ -379,7 +381,8 @@
     "editDistance": "O(mn)",
     "knapsack": "O(nW)",
     "lis": "O(n²)",
-    "kmp": "O(n + m)"
+    "kmp": "O(n + m)",
+    "rabinKarp": "O(n + m)"
   },
   "gridSizes": {
     "small": "Small (15×15)",
@@ -1184,6 +1187,18 @@
         "facts_1": "The LPS table is also called the failure function or the prefix function.",
         "facts_2": "Boyer-Moore was published the same year, 1977, and is often faster in practice on large alphabets.",
         "facts_3": "For a string of length n, n − LPS[n−1] is the length of its shortest period."
+      },
+      "rabinKarp": {
+        "history": "Richard M. Karp and Michael O. Rabin published the algorithm in 1987 in the IBM Journal of Research and Development, as “Efficient randomized pattern-matching algorithms”. Their version picks the prime modulus at random, so no fixed text can be built to cause many false hash matches.",
+        "intuition": "Comparing a whole window with the pattern costs m steps, but comparing two numbers costs one. Give every window a hash, a number computed from its characters. Equal text always gives equal hashes, so a window whose hash differs can be skipped at once. Moving one place right only drops one character and adds another, so the next hash is rolled from the previous one in O(1) instead of being recomputed.",
+        "realWorldUses_0": "Plagiarism detection by hashing fixed-length chunks of documents",
+        "realWorldUses_1": "Searching for many patterns of the same length in one pass",
+        "realWorldUses_2": "Comparing substrings in O(1) with prefix hashes in competitive programming",
+        "realWorldUses_3": "Finding duplicate blocks in files and backups with rolling-hash chunking",
+        "facts_0": "Both authors won the Turing Award: Rabin in 1976 and Karp in 1985.",
+        "facts_1": "With a modulus q chosen well, a window that differs from the pattern shares its hash only about once in q tries.",
+        "facts_2": "rsync uses a rolling checksum built on the same idea to find matching blocks between two files.",
+        "facts_3": "Here letters are digits (A = 1, B = 2, C = 3) in base 10 and the modulus is 13, so the hash is the window read as a number, mod 13."
       }
     }
   },
@@ -1309,7 +1324,8 @@
       "match": "Matching characters",
       "mismatch": "Mismatch",
       "found": "Occurrence found",
-      "dependency": "LPS value used for the jump"
+      "dependency": "LPS value used for the jump",
+      "collision": "False hash match"
     }
   },
   "visualization": {
@@ -1635,10 +1651,21 @@
     "kmpShiftAfterFound": "Keep going with LPS[{{prev}}] = {{value}}: the last {{value}} characters can start the next match, so overlapping matches are not missed.",
     "kmpDone": "Done: matches at {{matches}} ({{count}} in total). The text pointer never moved back, so the work is O(n + m).",
     "kmpNotFound": "Done: \"{{pattern}}\" does not occur in the text. The text pointer never moved back, so the work is O(n + m).",
+    "rabinKarpStart": "Read each letter as a digit (A = 1, B = 2, C = 3): \"{{pattern}}\" becomes {{digits}}, and {{digits}} mod {{mod}} = {{hash}}. That is the pattern’s hash; every text window gets one the same way.",
+    "rabinKarpFirstSkip": "Window 0 \"{{window}}\": {{digits}} mod {{mod}} = {{hash}} ≠ {{patternHash}}. The hashes differ, so it can’t match and no characters are compared.",
+    "rabinKarpFirstHit": "Window 0 \"{{window}}\": {{digits}} mod {{mod}} = {{hash}}, the same as the pattern’s hash. Check its characters.",
+    "rabinKarpRollSkip": "Roll the hash: drop '{{out}}', add '{{in}}'. Window {{s}} \"{{window}}\" has hash {{hash}} ≠ {{patternHash}}, so it is skipped without reading its characters.",
+    "rabinKarpRollHit": "Roll the hash: drop '{{out}}', add '{{in}}'. Window {{s}} \"{{window}}\" has hash {{hash}}, the same as the pattern’s. Check its characters.",
+    "rabinKarpVerifyMatch": "T[{{i}}] = P[{{j}}] = '{{a}}': still equal.",
+    "rabinKarpFalseMatch": "T[{{i}}] = '{{a}}' ≠ P[{{j}}] = '{{b}}': a false hash match. Window {{s}} shares hash {{hash}} with the pattern but holds different text, which is why every hash match is checked.",
+    "rabinKarpFound": "Match at index {{index}}: T[{{index}}..{{end}}] equals the pattern.",
+    "rabinKarpDone": "Done: matches at {{matches}} ({{count}} in total). False hash matches: {{falseHits}}. Characters were only read where the hashes agreed, O(n + m) on average.",
+    "rabinKarpNotFound": "Done: \"{{pattern}}\" does not occur in the text. False hash matches: {{falseHits}}. Characters were only read where the hashes agreed, O(n + m) on average.",
     "blocksStringMatch": "{{left}} = '{{a}}' and {{right}} = '{{b}}' match.",
     "blocksStringMismatch": "{{left}} = '{{a}}' and {{right}} = '{{b}}' differ.",
     "blocksStringLpsRead": "Reading lps[{{index}}] = {{value}}: the pattern can jump.",
-    "blocksStringLpsWrite": "Writing {{value}} into lps[{{index}}]"
+    "blocksStringLpsWrite": "Writing {{value}} into lps[{{index}}]",
+    "blocksStringHashWrite": "Writing {{value}} into hashes[{{index}}]"
   },
   "landing": {
     "hero": {
@@ -1651,7 +1678,7 @@
       "ariaLabel": "Product highlights",
       "items": {
         "algorithms": {
-          "value": "52 algorithms",
+          "value": "53 algorithms",
           "label": "Across seven categories"
         },
         "locales": {
@@ -1706,7 +1733,7 @@
       "stringAlgorithms": {
         "title": "String Algorithms",
         "description": "Slide a pattern along a text and see the table that decides how far it can jump after each mismatch.",
-        "algorithms": "Knuth-Morris-Pratt (KMP)"
+        "algorithms": "Knuth-Morris-Pratt (KMP), Rabin-Karp"
       }
     },
     "features": {
@@ -1723,7 +1750,7 @@
       },
       "blocks": {
         "title": "Build It With Blocks",
-        "description": "Snap blocks together to build any of the 52 algorithms, then watch your own program run in the visualizer, step by step.",
+        "description": "Snap blocks together to build any of the 53 algorithms, then watch your own program run in the visualizer, step by step.",
         "badge": "New"
       },
       "sound": {
@@ -1769,7 +1796,7 @@
         "customization": "Customizable: Adjust Array Size (5-100) or Grid Size (15×15 to 35×35)",
         "pythonCode": "Interactive Python Online Editor",
         "blocks": "Block-Based Coding",
-        "blocksFree": "Playground for All 52 Algorithms",
+        "blocksFree": "Playground for All 53 Algorithms",
         "blocksPro": "Saved & Shareable Programs, Custom Challenges",
         "sound": "Interactive Sound",
         "fullscreen": "Full Screen Mode",
@@ -1875,7 +1902,7 @@
     "sound": "Sound",
     "fullscreen": "Fullscreen Mode",
     "algorithm_lock": "Unlock {{algorithmName}}",
-    "algorithm_lock_description": "Sign in to access all 52 algorithms across 7 categories.",
+    "algorithm_lock_description": "Sign in to access all 53 algorithms across 7 categories.",
     "session_limit": "Continue Learning",
     "session_limit_description": "You've explored {{limit}} visualizations. Sign in to continue with unlimited access.",
     "favorite": "Favorite Algorithms",
@@ -1936,7 +1963,8 @@
     "editDistance": "The same two-string table as LCS, but each cell counts edits: keep, substitute, delete or insert.",
     "knapsack": "Items on the rows and capacities on the columns: each cell skips or takes one item, then a walk back from the corner lists what was packed.",
     "lis": "The array sits above a single dp row: each cell scans the earlier values, then a walk back picks out the longest rising run.",
-    "kmp": "Linear-time pattern search: after a mismatch, the pattern jumps using what it has already matched instead of starting over."
+    "kmp": "Linear-time pattern search: after a mismatch, the pattern jumps using what it has already matched instead of starting over.",
+    "rabinKarp": "Pattern search by hashing: compare a number per text window, and read characters only when it equals the pattern’s."
   },
   "algorithmTips": {
     "aStar": "A go-to answer for pathfinding interview questions. Mention it to show you know more than BFS.",
@@ -1990,7 +2018,8 @@
     "editDistance": "Edit Distance. Name the three operations behind the three neighbour cells, then mention the two-row O(min(m, n)) space trick.",
     "knapsack": "0/1 Knapsack. Point at the skip and take cells, explain why take reads the row above (each item once), then mention the one-row O(W) version that loops w downwards.",
     "lis": "LIS. Build the O(n²) table first and explain why dp[i] means \"ending at i\", then mention the O(n log n) version that binary-searches the smallest tails.",
-    "kmp": "KMP. Be ready to build the LPS table (prefix function) by hand and to explain why the text pointer never moves back."
+    "kmp": "KMP. Be ready to build the LPS table (prefix function) by hand and to explain why the text pointer never moves back.",
+    "rabinKarp": "Rabin-Karp. Be ready to roll a hash by hand (drop the left character, add the right one) and to explain why a hash match still has to be checked."
   },
   "a11y": {
     "loadingPage": "Loading page",
@@ -2165,7 +2194,7 @@
     "BF_CELL_SET": "%1 [ %2 ][ %3 ] = %4",
     "BF_CELL_SET_TOOLTIP": "Write one cell of a table (a distance, or a dp value). The cell is updated in the table.",
     "BF_DEFINE_STRING": "define %1",
-    "BF_DEFINE_STRING_TOOLTIP": "Your string search function. Reads of text[i] and pattern[j], and reads and writes of lps[k], show on the strip; return the list of match positions.",
+    "BF_DEFINE_STRING_TOOLTIP": "Your string search function. Reads of text[i] and pattern[j], and reads and writes of lps[k] or hashes[s], show on the strip; return the list of match positions.",
     "BF_DEFINE_DP": "define %1",
     "BF_DEFINE_DP_TOOLTIP": "Your dynamic programming function. Fill the table dp cell by cell and return the answer; reads and writes of dp[i] or dp[i][j] show in the table."
   }

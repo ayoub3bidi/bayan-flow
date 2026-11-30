@@ -3,14 +3,14 @@
     "name": "Bayan Flow",
     "version": "0.5.0"
   },
-  "description": "Interactive algorithm visualizer | 52 algorithms across sorting, pathfinding, searching, tree traversal, graph, dynamic programming, and string matching categories with step-by-step animation, Python code editing, and complexity analysis.",
+  "description": "Interactive algorithm visualizer | 53 algorithms across sorting, pathfinding, searching, tree traversal, graph, dynamic programming, and string matching categories with step-by-step animation, Python code editing, and complexity analysis.",
   "endpoint": "/mcp",
   "homepageUrl": "https://bayanflow.com",
   "capabilities": {
     "tools": [
       {
         "name": "bayan_flow_info",
-        "description": "Get information about Bayan Flow, an interactive algorithm visualizer with 52 algorithms across sorting, pathfinding, searching, tree traversal, graph, dynamic programming, and string matching categories. Optionally filter by category name.",
+        "description": "Get information about Bayan Flow, an interactive algorithm visualizer with 53 algorithms across sorting, pathfinding, searching, tree traversal, graph, dynamic programming, and string matching categories. Optionally filter by category name.",
         "inputSchema": {
           "type": "object",
           "properties": {
@@ -38,7 +38,7 @@
     "resources": [
       {
         "name": "algorithm_catalog",
-        "description": "Full catalog of 52 algorithms with descriptions and complexity."
+        "description": "Full catalog of 53 algorithms with descriptions and complexity."
       }
     ]
   }

@@ -13,8 +13,8 @@ import {
   getCharStripWindowStart,
 } from '../utils/charStripLayout.js';
 import {
-  CHAR_STRIP_LEGEND_STATES,
   getCharStripCellStyle,
+  getCharStripLegendStates,
 } from '../utils/charStripStyles.js';
 import { useMediaQuery } from '../hooks/useMediaQuery.js';
 import ComplexityPanel from './ComplexityPanel';
@@ -100,7 +100,7 @@ function StringAlgorithmVisualizer({
   return (
     <div className="w-full h-full rounded-xl shadow-2xl overflow-hidden relative bg-surface flex flex-col px-3 pb-24 pt-4 sm:px-5 sm:pb-28 sm:pt-6">
       <AutoHidingLegend
-        legendItems={CHAR_STRIP_LEGEND_STATES.map(state => ({
+        legendItems={getCharStripLegendStates(algorithm).map(state => ({
           state,
           label: t(`legend.stringAlgorithms.${state}`),
           color: getCharStripCellStyle(state).fill,

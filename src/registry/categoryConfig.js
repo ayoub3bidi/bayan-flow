@@ -392,11 +392,11 @@ export const CATEGORY_CONFIG = {
       optionLabelPrefix: 'settings.sizePresets',
       options: [STRING_SIZES.SMALL, STRING_SIZES.MEDIUM, STRING_SIZES.LARGE],
     },
-    algorithmKeys: ['kmp'],
+    algorithmKeys: ['kmp', 'rabinKarp'],
     groupDefs: [
       {
         labelKey: 'algorithmGroups.singlePatternMatching',
-        algorithms: ['kmp'],
+        algorithms: ['kmp', 'rabinKarp'],
       },
     ],
   },

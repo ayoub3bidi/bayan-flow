@@ -104,7 +104,7 @@ const constantsMockValue = {
   },
   DP_SIZES: { SMALL: 'small', MEDIUM: 'medium', LARGE: 'large' },
   DEFAULT_DP_SIZE: 'medium',
-  STRING_ALGORITHMS: { KMP: 'kmp' },
+  STRING_ALGORITHMS: { KMP: 'kmp', RABIN_KARP: 'rabinKarp' },
   STRING_SIZES: { SMALL: 'small', MEDIUM: 'medium', LARGE: 'large' },
   DEFAULT_STRING_SIZE: 'medium',
   SORT_ORDERS: {
@@ -274,6 +274,15 @@ const constantsMockValue = {
         worst: 'O(n + m)',
       },
       spaceComplexity: 'O(m)',
+    },
+    rabinKarp: {
+      name: 'Rabin-Karp',
+      timeComplexity: {
+        best: 'O(n + m)',
+        average: 'O(n + m)',
+        worst: 'O(nm)',
+      },
+      spaceComplexity: 'O(1)',
     },
   },
   COMPLEXITY_FUNCTIONS: {},

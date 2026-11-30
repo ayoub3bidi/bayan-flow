@@ -15,7 +15,10 @@ import { writeFileSync, mkdirSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { TONE_INSTRUMENT_PRESETS } from '../src/utils/toneInstrumentPresets.js';
-import { getCompareFrequency, getPivotFrequency } from '../src/utils/soundFrequencies.js';
+import {
+  getCompareFrequency,
+  getPivotFrequency,
+} from '../src/utils/soundFrequencies.js';
 import { SOUND_EVENT_KINDS } from '../src/utils/soundEvents.js';
 import {
   MILESTONE_CHORDS,
@@ -124,7 +127,10 @@ const base64ByName = await page.evaluate(
       let off = 44;
       for (let i = 0; i < length; i++) {
         for (let ch = 0; ch < numChannels; ch++) {
-          const s = Math.max(-1, Math.min(1, audioBuffer.getChannelData(ch)[i]));
+          const s = Math.max(
+            -1,
+            Math.min(1, audioBuffer.getChannelData(ch)[i])
+          );
           view.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7fff, true);
           off += 2;
         }
@@ -267,6 +273,13 @@ const base64ByName = await page.evaluate(
       const s = connectToBus(new Tone.Synth(presets.softSynth), bus);
       s.triggerAttackRelease('C4', '32n', 0.02);
       s.triggerAttackRelease('G4', '16n', 0.09);
+    }, 0.5);
+
+    results[SOUND_EVENT_KINDS.HASH_COLLISION] = await toB64(async () => {
+      const bus = await createOfflineBus();
+      const s = connectToBus(new Tone.Synth(presets.softSynth), bus);
+      s.triggerAttackRelease('E4', '32n', 0.02);
+      s.triggerAttackRelease('D#4', '16n', 0.11);
     }, 0.5);
 
     results[SOUND_EVENT_KINDS.COMPONENT_COMPLETE] = await toB64(async () => {

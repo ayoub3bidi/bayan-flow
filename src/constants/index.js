@@ -94,6 +94,7 @@ export const GRAPH_ALGORITHMS = {
 
 export const STRING_ALGORITHMS = {
   KMP: 'kmp',
+  RABIN_KARP: 'rabinKarp',
 };
 
 export const DYNAMIC_PROGRAMMING_ALGORITHMS = {
@@ -971,6 +972,23 @@ export const STRING_ALGORITHM_COMPLEXITY = {
       'Detecting a repeated period in a string with the LPS table',
     ],
   },
+  rabinKarp: {
+    name: 'Rabin-Karp',
+    timeComplexity: {
+      best: 'O(n + m)',
+      average: 'O(n + m)',
+      worst: 'O(nm)',
+    },
+    spaceComplexity: 'O(1)',
+    description:
+      "Rabin-Karp gives the pattern and every text window a number, a hash, and only compares characters when the two hashes are equal. The next window's hash is rolled from the previous one in O(1): drop the leftmost character, add the new one. On average few windows need a check, so the work is O(n + m); if many windows share the pattern's hash (false hash matches), each one is checked and the worst case is O(nm).",
+    useCases: [
+      'Plagiarism detection by hashing fixed-length chunks of documents',
+      'Searching for many patterns of the same length at once',
+      'Substring comparisons in O(1) with prefix hashes in competitive programming',
+      'Finding duplicate blocks in files and backups (rolling-hash chunking)',
+    ],
+  },
 };
 
 export const COMPLEXITY_FUNCTIONS = {
@@ -999,6 +1017,7 @@ export const COMPLEXITY_FUNCTIONS = {
   'O(mn)': n => n * n, // Approximation: two strings of length n
   'O(nW)': n => n * n, // Approximation: n items × a capacity that grows with the input
   'O(n + m)': n => n + n / 4, // Approximation: a pattern about a quarter of the text
+  'O(nm)': n => (n * n) / 4, // Approximation: a pattern about a quarter of the text
   'O(m)': n => n / 4, // Approximation: a pattern about a quarter of the text
 };
 

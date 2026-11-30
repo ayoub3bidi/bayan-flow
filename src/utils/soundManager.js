@@ -396,6 +396,19 @@ class SoundManager {
     });
   }
 
+  // A falling semitone: the hashes agreed but the text did not.
+  playHashCollision() {
+    const palette = this.getPalette();
+    this.runWhenReady(() => {
+      const synth = this.resolveInstrument(palette.matrixConsiderInstrument);
+      const now = _Tone.now();
+      this.withTemporaryVolume(synth, palette.microVolumeDb, () => {
+        synth.triggerAttackRelease('E4', '32n', now);
+        synth.triggerAttackRelease('D#4', '16n', now + 0.09);
+      });
+    });
+  }
+
   playComponentComplete() {
     const palette = this.getPalette();
     const chord = this.resolveChord('componentComplete');
@@ -462,6 +475,9 @@ class SoundManager {
         break;
       case SOUND_EVENT_KINDS.PATTERN_SHIFT:
         this.playPatternShift();
+        break;
+      case SOUND_EVENT_KINDS.HASH_COLLISION:
+        this.playHashCollision();
         break;
       default:
         break;

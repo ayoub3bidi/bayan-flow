@@ -11,18 +11,24 @@ const CHAR_STRIP_STYLES = Object.freeze({
   mismatch: { fill: '#fecaca', textColor: '#991b1b' },
   // A full occurrence of the pattern.
   found: { fill: '#fde68a', textColor: '#92400e' },
+  // Rabin-Karp: equal hashes, different text.
+  collision: { fill: '#c4b5fd', textColor: '#4c1d95' },
   // Helper cells: the one being written, and the one a fallback reads.
   current: { fill: '#fed7aa', textColor: '#9a3412' },
   dependency: { fill: '#e9d5ff', textColor: '#6b21a8' },
   updated: { fill: '#bbf7d0', textColor: '#166534' },
 });
 
-export const CHAR_STRIP_LEGEND_STATES = Object.freeze([
-  'match',
-  'mismatch',
-  'found',
-  'dependency',
-]);
+const BASE_LEGEND = ['match', 'mismatch', 'found'];
+const LEGEND_STATES_BY_ALGORITHM = Object.freeze({
+  kmp: [...BASE_LEGEND, 'dependency'],
+  rabinKarp: [...BASE_LEGEND, 'collision'],
+});
+
+/** Legend states for a string algorithm (its helper row decides the extra one). */
+export function getCharStripLegendStates(algorithm) {
+  return LEGEND_STATES_BY_ALGORITHM[algorithm] ?? BASE_LEGEND;
+}
 
 /**
  * @param {string} state

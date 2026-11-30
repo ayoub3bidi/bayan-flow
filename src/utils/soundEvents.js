@@ -34,6 +34,8 @@ export const SOUND_EVENT_KINDS = {
   PASS_COMPLETE: 'passComplete',
   // The pattern jumps along the text (string algorithms).
   PATTERN_SHIFT: 'patternShift',
+  // Equal hashes but different text (Rabin-Karp).
+  HASH_COLLISION: 'hashCollision',
 };
 
 const SCC_ALGORITHMS = new Set(['tarjanAlgorithm', 'kosarajuAlgorithm']);
@@ -331,6 +333,9 @@ function buildStringAlgorithmEvents(step, stepIndex, totalSteps) {
   if (patternStates.length && patternStates.every(s => s === 'found')) {
     return [{ kind: SOUND_EVENT_KINDS.TARGET_FOUND }];
   }
+  if (patternStates.includes('collision')) {
+    return [{ kind: SOUND_EVENT_KINDS.HASH_COLLISION }];
+  }
   const helperStates = strip.helper?.states ?? [];
   if (helperStates.includes('dependency')) {
     return [{ kind: SOUND_EVENT_KINDS.PATTERN_SHIFT }];
@@ -338,12 +343,19 @@ function buildStringAlgorithmEvents(step, stepIndex, totalSteps) {
   if (helperStates.includes('updated')) {
     return [{ kind: SOUND_EVENT_KINDS.MATRIX_UPDATE }];
   }
+  // Rabin-Karp: the window hash differs, so the pattern moves on.
+  if (helperStates.includes('current')) {
+    return [{ kind: SOUND_EVENT_KINDS.PATTERN_SHIFT }];
+  }
   const pointer = strip.pointers?.find(p => p.row === 'pattern');
   const state = pointer ? patternStates[pointer.index] : undefined;
   if (state === 'match' || state === 'mismatch') {
     // Pitch climbs with the matched prefix; a mismatch drops low.
     const value = state === 'match' ? 20 + pointer.index * 15 : 10;
     return [{ kind: SOUND_EVENT_KINDS.COMPARE, value }];
+  }
+  if (helperStates.includes('match')) {
+    return [{ kind: SOUND_EVENT_KINDS.COMPARE, value: 60 }];
   }
   return [];
 }

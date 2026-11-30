@@ -142,7 +142,7 @@ describe('ProPreview', () => {
       expect(screen.getByText('Study Notes')).toBeInTheDocument();
       expect(screen.getByText('Block-Based Coding')).toBeInTheDocument();
       expect(
-        screen.getByText('Playground for All 52 Algorithms')
+        screen.getByText('Playground for All 53 Algorithms')
       ).toBeInTheDocument();
       expect(
         screen.getByText('Saved & Shareable Programs, Custom Challenges')

@@ -6,35 +6,41 @@
 
 import { DEFAULT_STRING_SIZE, STRING_SIZES } from '../../constants/index.js';
 import { computeLpsPure, kmp, kmpPure } from './kmp.js';
+import { rabinKarp, rabinKarpPure } from './rabinKarp.js';
 import {
   STRING_LENGTHS_BY_SIZE,
+  generateRabinKarpInput,
   generateStringInput,
 } from './generateStringInput.js';
 
-export { computeLpsPure, kmp, kmpPure };
+export { computeLpsPure, kmp, kmpPure, rabinKarp, rabinKarpPure };
 
 export const stringAlgorithms = {
   kmp,
+  rabinKarp,
 };
 
 export const pureStringAlgorithms = {
   kmp: kmpPure,
+  rabinKarp: rabinKarpPure,
 };
 
 /**
- * Builds a text and a pattern for a size preset.
- * shortcut: every string algorithm shares one input shape, so the key is ignored; branch on it if Aho-Corasick needs several patterns.
- * @param {string} _algorithmKey
+ * Builds a text and a pattern for a size preset. Rabin-Karp gets one with a
+ * false hash match planted when possible.
+ * @param {string} algorithmKey
  * @param {string} [size]
  * @param {() => number} [rng]
  */
 export function createStringInput(
-  _algorithmKey,
+  algorithmKey,
   size = DEFAULT_STRING_SIZE,
   rng = Math.random
 ) {
   const preset = Object.values(STRING_SIZES).includes(size)
     ? size
     : DEFAULT_STRING_SIZE;
-  return generateStringInput(STRING_LENGTHS_BY_SIZE[preset], rng);
+  const generate =
+    algorithmKey === 'rabinKarp' ? generateRabinKarpInput : generateStringInput;
+  return generate(STRING_LENGTHS_BY_SIZE[preset], rng);
 }
