@@ -4,21 +4,28 @@
  * See LICENSE for details.
  *
  * String algorithm starters: the inputs are named `text` and `pattern` and the
- * helper table `lps`. Their reads (and writes of `lps`) show on the strip.
+ * helper table `lps` (KMP) or `hashes` (Rabin-Karp). Their reads (and writes
+ * of the table) show on the strip.
  */
 
 import {
+  and,
   append,
   at,
   cmp,
+  getOr,
   ifThen,
   list,
   listLen,
   listSet,
+  mod,
+  newDict,
   op,
   program,
+  relax,
   ret,
   set,
+  text,
   whileLoop,
   zeros,
 } from './builders.js';
@@ -80,4 +87,89 @@ const kmp = program({
   ],
 });
 
-export const STRING_STARTERS = { kmp };
+// Letter value as a digit (A = 1, B = 2, C = 3); the inputs only use A–C.
+const digitOf = char => getOr('digit', char, 0);
+
+const rabinKarp = program({
+  variables: [
+    'text',
+    'pattern',
+    'n',
+    'm',
+    'digit',
+    'high',
+    'k',
+    'p',
+    'h',
+    'hashes',
+    'matches',
+    's',
+    'j',
+  ],
+  kind: 'string',
+  signature: 'rabin_karp_search(text, pattern)',
+  main: [
+    set('n', listLen('text')),
+    set('m', listLen('pattern')),
+    set('digit', newDict()),
+    relax('digit', text('A'), 1),
+    relax('digit', text('B'), 2),
+    relax('digit', text('C'), 3),
+    // high = 10^(m-1) mod 13: the weight of the window's leftmost letter.
+    set('high', 1),
+    set('k', 1),
+    whileLoop(cmp('k', '<', 'm'), [
+      set('high', mod(op('high', '*', 10), 13)),
+      set('k', op('k', '+', 1)),
+    ]),
+    // Hash the pattern and the first window.
+    set('p', 0),
+    set('h', 0),
+    set('k', 0),
+    whileLoop(cmp('k', '<', 'm'), [
+      set('p', mod(op(op('p', '*', 10), '+', digitOf(at('pattern', 'k'))), 13)),
+      set('h', mod(op(op('h', '*', 10), '+', digitOf(at('text', 'k'))), 13)),
+      set('k', op('k', '+', 1)),
+    ]),
+    set('hashes', zeros(op(op('n', '-', 'm'), '+', 1))),
+    set('matches', list()),
+    set('s', 0),
+    whileLoop(cmp('s', '<=', op('n', '-', 'm')), [
+      listSet('hashes', 's', 'h'),
+      // Equal hashes may still be different text: check every character.
+      ifThen(cmp('h', '==', 'p'), [
+        set('j', 0),
+        whileLoop(
+          and(
+            cmp('j', '<', 'm'),
+            cmp(at('text', op('s', '+', 'j')), '==', at('pattern', 'j'))
+          ),
+          [set('j', op('j', '+', 1))]
+        ),
+        ifThen(cmp('j', '==', 'm'), [append('matches', 's')]),
+      ]),
+      // Roll: drop text[s], add text[s + m].
+      ifThen(cmp('s', '<', op('n', '-', 'm')), [
+        set(
+          'h',
+          mod(
+            op(
+              op(
+                op('h', '-', op(digitOf(at('text', 's')), '*', 'high')),
+                '*',
+                10
+              ),
+              '+',
+              digitOf(at('text', op('s', '+', 'm')))
+            ),
+            13
+          )
+        ),
+      ]),
+      set('s', op('s', '+', 1)),
+    ]),
+    ret('matches'),
+  ],
+});
+
+export const STRING_STARTERS = { kmp, rabinKarp };

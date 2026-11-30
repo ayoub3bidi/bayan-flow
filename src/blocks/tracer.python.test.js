@@ -215,11 +215,13 @@ function starterCases() {
   );
   for (const preset of Object.values(STRING_SIZES)) {
     for (let k = 0; k < 4; k += 1) {
-      cases.push({
-        key: 'kmp',
-        input: createStringInput('kmp', preset, rng),
-        judge: 'string',
-      });
+      for (const key of ['kmp', 'rabinKarp']) {
+        cases.push({
+          key,
+          input: createStringInput(key, preset, rng),
+          judge: 'string',
+        });
+      }
     }
   }
   // Overlaps, no match, the whole text, LPS fallbacks.
@@ -230,6 +232,27 @@ function starterCases() {
     {
       key: 'kmp',
       input: { text: 'AABAACAADAABAABA', pattern: 'AABA' },
+      judge: 'string',
+    },
+    // Overlaps, no match, the whole text, a false hash match ("CCC" ~ "AAB").
+    {
+      key: 'rabinKarp',
+      input: { text: 'AAAA', pattern: 'AA' },
+      judge: 'string',
+    },
+    {
+      key: 'rabinKarp',
+      input: { text: 'ABCABC', pattern: 'CBA' },
+      judge: 'string',
+    },
+    {
+      key: 'rabinKarp',
+      input: { text: 'ABC', pattern: 'ABC' },
+      judge: 'string',
+    },
+    {
+      key: 'rabinKarp',
+      input: { text: 'CCCBAAB', pattern: 'AAB' },
       judge: 'string',
     }
   );
@@ -364,8 +387,8 @@ describe.skipIf(!hasPython3)('Blocks tracer under python3', () => {
       .filter(Boolean);
 
     expect(failures).toEqual([]);
-    // All 52 algorithms (more cases: one per graph scenario).
-    expect(new Set(cases.map(c => c.key)).size).toBe(52);
+    // All 53 algorithms (more cases: one per graph scenario).
+    expect(new Set(cases.map(c => c.key)).size).toBe(53);
   });
 
   it('reports runaway loops, recursion and the event cap', () => {

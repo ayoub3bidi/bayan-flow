@@ -19,10 +19,10 @@
 - Python execution: Pyodide `0.27.5` loaded client-side in a worker
 - Engines: Node `>=24.11.1`, pnpm `>=8.15.9` (CI uses pnpm 9)
 - Contribution flow: PRs target `develop`, not `main`; PRs to `main` are gated by `.github/workflows/ensure-pr-source-develop.yml`
-- Algorithm inventory: **52** algorithms across **7** categories (14 sorting, 9 pathfinding, 9 searching, 6 tree traversal, 7 graph algorithms, 6 dynamic programming, 1 string)
-- Python parity: **52** `.py` files under `src/algorithms/python/` (one per algorithm)
-- Test surface: **209** test files (~**2,630** tests, per `pnpm vitest run`)
-- Source surface: **290** non-test `*.js` / `*.jsx` files under `src/`, **52** Python files under `src/algorithms/python/`, **1** `src/index.css`
+- Algorithm inventory: **53** algorithms across **7** categories (14 sorting, 9 pathfinding, 9 searching, 6 tree traversal, 7 graph algorithms, 6 dynamic programming, 2 string)
+- Python parity: **53** `.py` files under `src/algorithms/python/` (one per algorithm)
+- Test surface: **210** test files (~**2,650** tests, per `pnpm vitest run`)
+- Source surface: **291** non-test `*.js` / `*.jsx` files under `src/`, **53** Python files under `src/algorithms/python/`, **1** `src/index.css`
 - Path alias: `@/` → `src/` (Vite + Vitest)
 
 ## Source Of Truth
@@ -80,7 +80,7 @@
 - i18n: English, French, Arabic with RTL (`rtlManager`, `LanguageSwitcher`); Arabic UI font IBM Plex Sans Arabic (`@fontsource/ibm-plex-sans-arabic`, Arabic subsets imported in `src/main.jsx`)
 - Optional visualization sound (Tone.js); persisted in `localStorage` under `bayan-flow:sound-enabled`
 - Code panel (lazy): Python + pseudocode tabs in one panel (`PythonCodePanel`), Monaco editor, Pyodide worker execution, editable custom test cases, predefined tests (`TestCasesPanel`, `OutputConsole`)
-- Blocks tab (#234): the code panel has **Pseudocode | Python | Blocks** tabs; the Blocks tab exists only at ≥1280px. It opens on the **complete** program for the algorithm (a playground: no challenges, no solution button) for **all 52 algorithms**: 14 sorts, the 7 array searches, DFS / BFS-graph, 9 pathfinding, 6 tree traversals, the 7 Graph algorithms, the 6 DP problems (Fibonacci, Coin Change, LCS, Edit Distance, 0/1 Knapsack, LIS) and KMP (`src/blocks/starters/`). String programs (`bf_define_string`, kind `string`) run on the visualizer's `stringContext` as `(text, pattern)`; their executed form traces reads of `text` / `pattern` and reads and writes of `lps` (`__bf.sget` / `__bf.sset`), and `buildStringProgramSteps` pairs the reads into LPS and search comparisons on the strip, passing when the returned list equals `kmpPure`. An algorithm without a starter (future categories) shows the tab muted with a "Soon" badge and a "Blocks coming soon for this algorithm" empty state (not docked). Blocks sit beside read-only generated Python at ≥1600px and above it at 1280–1599px. Run records the program's steps in the Pyodide worker and they play in the sorting, searching, pathfinding, tree or graph visualizer (the distance matrix for Floyd-Warshall) with the producing block and Python line highlighted. Searches run on the visualizer's array and `targetValue`; pathfinding programs run on the visualizer's grid, start and end; tree programs run on the visualizer's tree (`treeContext` from `useTreeTraversalVisualization`); graph programs run on the visualizer's graph (`graphContext` from `useGraphAlgorithmVisualization`, or from `useSearchingVisualization` for DFS / BFS-graph). Toolbar: **Reset** (back to the starter; the first click arms it as "Click again to reset" for 3s, the second resets, since it can't be undone) only; the Python tab is one click away. The workspace persists under `bayan-flow:blocks-workspace:v2:<algo>`. The Python tab is unchanged (editor, Run, Reset, test cases)
+- Blocks tab (#234): the code panel has **Pseudocode | Python | Blocks** tabs; the Blocks tab exists only at ≥1280px. It opens on the **complete** program for the algorithm (a playground: no challenges, no solution button) for **all 53 algorithms**: 14 sorts, the 7 array searches, DFS / BFS-graph, 9 pathfinding, 6 tree traversals, the 7 Graph algorithms, the 6 DP problems (Fibonacci, Coin Change, LCS, Edit Distance, 0/1 Knapsack, LIS), KMP and Rabin-Karp (`src/blocks/starters/`). String programs (`bf_define_string`, kind `string`) run on the visualizer's `stringContext` as `(text, pattern)`; their executed form traces reads of `text` / `pattern` and reads and writes of `lps` / `hashes` (`__bf.sget` / `__bf.sset`), and `buildStringProgramSteps` pairs the reads into LPS and search comparisons on the strip, passing when the returned list equals `kmpPure`. `rabin_karp_search` goes to `buildRabinKarpProgramSteps`: `hashes[s]` writes fill the hash row, reads before the first write (hashing) and unpaired text reads (rolling) are skipped, and a text/pattern read pair is a character check (a mismatch in a window whose hash equals the pattern's is a `collision`). An algorithm without a starter (future categories) shows the tab muted with a "Soon" badge and a "Blocks coming soon for this algorithm" empty state (not docked). Blocks sit beside read-only generated Python at ≥1600px and above it at 1280–1599px. Run records the program's steps in the Pyodide worker and they play in the sorting, searching, pathfinding, tree or graph visualizer (the distance matrix for Floyd-Warshall) with the producing block and Python line highlighted. Searches run on the visualizer's array and `targetValue`; pathfinding programs run on the visualizer's grid, start and end; tree programs run on the visualizer's tree (`treeContext` from `useTreeTraversalVisualization`); graph programs run on the visualizer's graph (`graphContext` from `useGraphAlgorithmVisualization`, or from `useSearchingVisualization` for DFS / BFS-graph). Toolbar: **Reset** (back to the starter; the first click arms it as "Click again to reset" for 3s, the second resets, since it can't be undone) only; the Python tab is one click away. The workspace persists under `bayan-flow:blocks-workspace:v2:<algo>`. The Python tab is unchanged (editor, Run, Reset, test cases)
 - Algorithm insight panel with history, intuition, facts, optional YouTube embed (`AlgorithmInsightPanel`, `InsightFloatingActionButton`)
 - Pseudocode: localized strings and syntax highlighting inside `PythonCodePanel` (`pseudocodeHighlight.js`, `pseudocode/localize.js`) — not a separate overlay
 - Auto-hiding color legend on visualizers (`AutoHidingLegend`)
@@ -265,7 +265,7 @@ Migrations: `20260710140000_pro_waitlist.sql`, `20260710150000_pro_waitlist_attr
 - `src/video/VideoWatermarkOverlay.jsx`
 - `src/video/exportLanguage.js`, `src/video/videoExportTheme.js`, `src/video/constants.js`
 - `src/video/audio/buildExportSoundCues.js`, `src/video/audio/exportAudioAssets.js`, `src/video/audio/mixExportAudio.js`
-- Static export SFX: `public/video-export/sfx/` — 19 pre-rendered WAV files (regenerated via `pnpm run generate:export-sfx`)
+- Static export SFX: `public/video-export/sfx/` — 20 pre-rendered WAV files (regenerated via `pnpm run generate:export-sfx`)
 
 ### Python and pseudocode
 
@@ -311,7 +311,7 @@ Migrations: `20260710140000_pro_waitlist.sql`, `20260710150000_pro_waitlist_attr
 - `public/manifest.json`, `public/sitemap.xml`, `public/robots.txt`, `public/logo.svg`
 - `public/_headers` — security headers, cache rules, and `workers.dev` noindex for Cloudflare Workers static assets
 - `public/ui/sfx/` — interactive UI one-shot sounds (e.g. theme toggle); loaded via Web Audio in `src/utils/themeSwitchSound.js`
-- `public/video-export/sfx/` — 19 pre-rendered Remotion export WAV files (see Export sound contract)
+- `public/video-export/sfx/` — 20 pre-rendered Remotion export WAV files (see Export sound contract)
 - `public/blockly-media/` — Blockly sprites/cursors vendored from `blockly@13.4.0` (no `.mp3`), plus Blockly's Apache-2.0 `LICENSE`; referenced via `media: '/blockly-media/'`
 
 ### Build, CI, and repo config
@@ -392,12 +392,13 @@ Migrations: `20260710140000_pro_waitlist.sql`, `20260710150000_pro_waitlist_attr
 
 ### String Algorithms Contract
 
-- Algorithms live in `src/algorithms/stringAlgorithms/` (steps fn + `*Pure`); `createStringInput(key, size, rng)` draws a text over `ABC` with a bordered pattern planted once or twice (at least one match).
+- Algorithms live in `src/algorithms/stringAlgorithms/` (steps fn + `*Pure`); `createStringInput(key, size, rng)` draws a text over `ABC` with a bordered pattern planted once or twice (at least one match); for `rabinKarp` it retries (≤30 draws, same `rng`) until the text has 1–2 false hash matches.
 - `sizeBinding: 'string'` with `stringSize` in `VisualizerApp`: presets `STRING_SIZES` (`small` / `medium` / `large`, default `medium`) map to text 12 / 18 / 24 and pattern 3 / 4 / 5.
-- Step shape: `{ strip: { phase, labels?, text, textStates, pattern, patternStates, offset, helper: { label, values, states, align? }, pointers: [{ id, row: 'text' | 'pattern', index }] }, description, graphArtifacts: { badges } }`. `offset` is the text index under `pattern[0]`; `helper.align: 'text'` pins the helper row to the top row (KMP's LPS phase), otherwise it slides with the pattern. Cell states: `default`, `comparing`, `match`, `mismatch`, `found`, `dim`; helper cells `current`, `dependency`, `updated`.
+- Step shape: `{ strip: { phase, labels?, text, textStates, pattern, patternStates, offset, helper: { label, values, states, align? }, pointers: [{ id, row: 'text' | 'pattern', index }] }, description, graphArtifacts: { badges } }`. `offset` is the text index under `pattern[0]`; `helper.align: 'text'` pins the helper row to the top row (KMP's LPS phase), otherwise it slides with the pattern. Cell states: `default`, `comparing`, `match`, `mismatch`, `found`, `collision` (Rabin-Karp false hash match), `dim`; helper cells `current`, `dependency`, `updated`. The legend is per algorithm (`getCharStripLegendStates`).
 - KMP runs two phases: `preprocess` (top row = pattern, sliding row = its prefix at `i − len`, LPS filled in place) then `search`.
+- Rabin-Karp hashes with A = 1, B = 2, C = 3 in base 10 mod 13 (`RABIN_KARP_BASE` / `RABIN_KARP_MOD`, same in `rabin_karp_search.py`), so a hash is the window read as digits, mod 13. Its helper row is `hash`, `align: 'text'`, one cell per window (`null` until rolled); the current window's cell is `current` (hash differs, skip) or `match` (equal, check characters), and lasting marks are `found` / `collision`. `hash(P)` and `matches` are badges.
 - Render: `CharStripSvg` (one SVG body) inside `StringAlgorithmVisualizer` (framer-motion slide) and `StringAlgorithmScene` (Remotion, slides over the first 30% of a step). `charStripLayout.js` shows a window of the text when cells would drop below `minCell` (phones). The strip is `dir="ltr"`; generated text is Latin only (Arabic glyphs can't be split into cells).
-- Sound is derived from strip states in `soundEvents.js`: helper `dependency` (a jump) → `patternShift` (`patternShift.wav`; regenerating rewrites every WAV with tiny non-deterministic differences, so commit only the new file), helper `updated` → `matrixUpdate`, compared cell → `compare` (pitch rises with the matched prefix), all-`found` pattern → `targetFound`, final step → `complete` / `noResult`.
+- Sound is derived from strip states in `soundEvents.js`: helper `dependency` (a jump) → `patternShift` (`patternShift.wav`; regenerating rewrites every WAV with tiny non-deterministic differences, so commit only the new file), helper `updated` → `matrixUpdate`, `collision` on the pattern row → `hashCollision` (`hashCollision.wav`), helper `current` (Rabin-Karp skip) → `patternShift`, compared cell → `compare` (pitch rises with the matched prefix), helper `match` without a pointer (equal hashes) → `compare`, all-`found` pattern → `targetFound`, final step → `complete` / `noResult`.
 
 ### Pathfinding Contract
 
@@ -481,7 +482,7 @@ Migrations: `20260710140000_pro_waitlist.sql`, `20260710150000_pro_waitlist_attr
 
 - Sound enable/disable UI lives in `src/components/ControlPanel.jsx`.
 - Persisted sound preference and shared sound toggle state live in `src/pages/VisualizerApp.jsx` (`bayan-flow:sound-enabled`).
-- Semantic sound event derivation lives in `src/utils/soundEvents.js` (`SOUND_EVENT_KINDS`: compare, swap, pivot, complete, visit, frontier, targetFound, pathFound, noResult, edgeConsider, edgeSelect, cycle, matrixConsider, matrixUpdate, componentComplete, passComplete).
+- Semantic sound event derivation lives in `src/utils/soundEvents.js` (`SOUND_EVENT_KINDS`: compare, swap, pivot, complete, visit, frontier, targetFound, pathFound, noResult, edgeConsider, edgeSelect, cycle, matrixConsider, matrixUpdate, componentComplete, passComplete, patternShift, hashCollision).
 - Actual Tone.js playback state lives in the singleton `soundManager`, routed through `createMasterChain()` and category-specific palettes/chords from `categoryPalettes.js`.
 - Pentatonic note selection for melodic micro-events uses `scaleQuantizer.js`.
 - If you touch sound UX, keep the enabled state synchronized with `soundManager.getIsEnabled()` and local storage.

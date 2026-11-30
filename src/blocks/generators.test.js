@@ -55,6 +55,22 @@ describe('generateProgram', () => {
     expect(program.execCode).not.toMatch(/@@bf|= None/);
   });
 
+  it('traces text, pattern and hashes in a Rabin-Karp program', () => {
+    const program = generateProgram(
+      load(getBlocksStarter('rabinKarp').workspace)
+    );
+    expect(program.kind).toBe('string');
+    expect(program.functionName).toBe('rabin_karp_search');
+    expect(program.execCode).toMatch(
+      /__bf\.sset\(hashes, s, h, 'hashes', '[^']+'\)/
+    );
+    expect(program.execCode).toMatch(
+      /__bf\.sget\(pattern, j, 'pattern', '[^']+'\)/
+    );
+    expect(program.displayCode).toContain('hashes[s] = h');
+    expect(program.displayCode).not.toMatch(/__bf/);
+  });
+
   it('traces text, pattern and lps in a string program, and keeps display code plain', () => {
     const program = generateProgram(load(getBlocksStarter('kmp').workspace));
     expect(program.kind).toBe('string');

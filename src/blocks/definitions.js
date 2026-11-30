@@ -170,7 +170,7 @@ export const DEFAULT_BLOCK_MESSAGES = {
     'Your graph function. Nodes are named by their labels (A, B, …); return the answer the algorithm asks for.',
   BF_DEFINE_STRING: 'define %1',
   BF_DEFINE_STRING_TOOLTIP:
-    'Your string search function. Reads of text[i] and pattern[j], and reads and writes of lps[k], show on the strip; return the list of match positions.',
+    'Your string search function. Reads of text[i] and pattern[j], and reads and writes of lps[k] or hashes[s], show on the strip; return the list of match positions.',
   BF_DEFINE_DP: 'define %1',
   BF_DEFINE_DP_TOOLTIP:
     'Your dynamic programming function. Fill the table dp cell by cell and return the answer; reads and writes of dp[i] or dp[i][j] show in the table.',

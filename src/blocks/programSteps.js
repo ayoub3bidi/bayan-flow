@@ -46,6 +46,11 @@ import {
 } from '../algorithms/dynamicProgramming/knapsack.js';
 import { lisPure, makeLisStep } from '../algorithms/dynamicProgramming/lis.js';
 import { kmpPure } from '../algorithms/stringAlgorithms/kmp.js';
+import {
+  countFalseHashMatches,
+  hashPure,
+  rabinKarpPure,
+} from '../algorithms/stringAlgorithms/rabinKarp.js';
 import { isNodeLinkSearchingAlgorithm } from '../registry/searchingSubstrate.js';
 import {
   describeText,
@@ -1812,6 +1817,14 @@ export function buildStringProgramSteps(
   returned,
   functionName = 'kmp_search'
 ) {
+  if (functionName === 'rabin_karp_search') {
+    return buildRabinKarpProgramSteps(
+      events,
+      { text, pattern },
+      returned,
+      functionName
+    );
+  }
   const T = [...text];
   const P = [...pattern];
   const n = T.length;
@@ -1974,6 +1987,198 @@ export function buildStringProgramSteps(
             matches: listText(expected),
           })
         : getAlgorithmDescription(ALGORITHM_STEPS.KMP_NOT_FOUND, { pattern })
+      : getAlgorithmDescription(ALGORITHM_STEPS.BLOCKS_GRAPH_WRONG, {
+          got,
+          expected: listText(expected),
+        }),
+  });
+
+  return { steps, solved, got, expected: listText(expected) };
+}
+
+/**
+ * Strip steps for a Rabin-Karp block program: each write of `hashes[s]` fills
+ * the hash row under window s, and a read of `text[i]` paired with
+ * `pattern[j]` is a character check. Reads made while hashing (before the
+ * first `hashes` write, or when rolling) are not comparisons and are skipped.
+ * @param {Array<{ kind: string, name?: string, i: number, value: unknown, blockId: string }>} events
+ * @param {{ text: string, pattern: string }} input
+ * @param {unknown} returned
+ * @param {string} [functionName]
+ */
+export function buildRabinKarpProgramSteps(
+  events,
+  { text, pattern },
+  returned,
+  functionName = 'rabin_karp_search'
+) {
+  const T = [...text];
+  const P = [...pattern];
+  const n = T.length;
+  const m = P.length;
+  const windows = m > 0 && m <= n ? n - m + 1 : 0;
+  const patternHash = hashPure(P);
+  const hashes = Array(windows).fill(null);
+  // Lasting marks on the hash row: a found match or a false hash match.
+  const marks = fillStates(windows);
+  const steps = [];
+  let offset = 0;
+  let current = null;
+  let hashing = true;
+  let pendingText = null;
+  const clampOffset = value => Math.max(0, Math.min(value, Math.max(0, n - m)));
+  const push = ({
+    textStates,
+    patternStates,
+    helperStates,
+    pointers = [],
+    description,
+    blockId = null,
+  }) =>
+    steps.push({
+      strip: {
+        phase: 'search',
+        text: T,
+        textStates: textStates ?? fillStates(n),
+        pattern: P,
+        patternStates: patternStates ?? fillStates(m),
+        offset,
+        helper: {
+          label: 'hash',
+          align: 'text',
+          values: [...hashes],
+          states: helperStates ?? [...marks],
+        },
+        pointers,
+      },
+      description,
+      graphArtifacts: {
+        badges: [{ id: 'patternHash', text: `hash(P) = ${patternHash}` }],
+      },
+      blockId,
+    });
+
+  push({
+    description: getAlgorithmDescription(ALGORITHM_STEPS.STARTING, {
+      algorithm: functionName,
+    }),
+  });
+
+  for (const event of events) {
+    const { kind, name, i, blockId } = event;
+    if (!Number.isInteger(i)) continue;
+    if (name === 'hashes' && kind === 'write') {
+      if (i < 0 || i >= windows) continue;
+      hashing = false;
+      pendingText = null;
+      current = i;
+      hashes[i] = event.value;
+      offset = clampOffset(i);
+      const textStates = fillStates(n);
+      for (let k = i; k < i + m; k += 1) textStates[k] = 'comparing';
+      const helperStates = [...marks];
+      helperStates[i] = event.value === patternHash ? 'match' : 'current';
+      push({
+        textStates,
+        helperStates,
+        description: getAlgorithmDescription(
+          ALGORITHM_STEPS.BLOCKS_STRING_HASH_WRITE,
+          { index: i, value: event.value }
+        ),
+        blockId,
+      });
+      continue;
+    }
+    if (hashing || kind !== 'read') continue;
+    if (name === 'text') {
+      // Rolling reads come in text/text pairs; only the latest one can pair up.
+      pendingText = i >= 0 && i < n ? event : null;
+      continue;
+    }
+    if (name !== 'pattern' || !pendingText || i < 0 || i >= m) continue;
+    const t = pendingText;
+    pendingText = null;
+    offset = clampOffset(t.i - i);
+    const a = T[t.i];
+    const b = P[i];
+    const same = a === b;
+    const textStates = fillStates(n);
+    const patternStates = fillStates(m);
+    for (let k = 0; k < i; k += 1) {
+      if (t.i - i + k >= 0) textStates[t.i - i + k] = 'match';
+      patternStates[k] = 'match';
+    }
+    textStates[t.i] = same ? 'match' : 'mismatch';
+    patternStates[i] = same ? 'match' : 'mismatch';
+    const window = t.i - i;
+    const falseHit =
+      !same && window === current && hashes[window] === patternHash;
+    if (falseHit) {
+      marks[window] = 'collision';
+      for (let k = 0; k < m; k += 1) {
+        if (patternStates[k] !== 'mismatch') patternStates[k] = 'collision';
+      }
+    }
+    const pointers = [
+      { id: 'i', row: 'text', index: t.i },
+      { id: 'j', row: 'pattern', index: i },
+    ];
+    push({
+      textStates,
+      patternStates,
+      pointers,
+      description: getAlgorithmDescription(
+        same
+          ? ALGORITHM_STEPS.BLOCKS_STRING_MATCH
+          : ALGORITHM_STEPS.BLOCKS_STRING_MISMATCH,
+        { left: `text[${t.i}]`, right: `pattern[${i}]`, a, b }
+      ),
+      blockId,
+    });
+    if (same && i === m - 1 && window === current) {
+      marks[window] = 'found';
+      push({
+        textStates: fillStates(n),
+        patternStates: fillStates(m, 'found'),
+        description: getAlgorithmDescription(ALGORITHM_STEPS.RABIN_KARP_FOUND, {
+          index: window,
+          end: window + m - 1,
+        }),
+        blockId,
+      });
+    }
+  }
+
+  const expected = rabinKarpPure(text, pattern);
+  const solved =
+    Array.isArray(returned) &&
+    returned.length === expected.length &&
+    returned.every((value, index) => value === expected[index]);
+  const got = Array.isArray(returned)
+    ? listText(returned)
+    : String(returned ?? 'None');
+  const textStates = fillStates(n, solved ? 'default' : 'dim');
+  if (solved) {
+    for (const start of expected) {
+      for (let k = start; k < start + m; k += 1) textStates[k] = 'found';
+    }
+  }
+  offset = solved && expected.length ? expected.at(-1) : 0;
+  const falseHits = countFalseHashMatches(text, pattern);
+  push({
+    textStates,
+    patternStates: fillStates(m, solved && expected.length ? 'found' : 'dim'),
+    description: solved
+      ? expected.length
+        ? getAlgorithmDescription(ALGORITHM_STEPS.RABIN_KARP_DONE, {
+            count: expected.length,
+            matches: listText(expected),
+            falseHits,
+          })
+        : getAlgorithmDescription(ALGORITHM_STEPS.RABIN_KARP_NOT_FOUND, {
+            pattern,
+            falseHits,
+          })
       : getAlgorithmDescription(ALGORITHM_STEPS.BLOCKS_GRAPH_WRONG, {
           got,
           expected: listText(expected),

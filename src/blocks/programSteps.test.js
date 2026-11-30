@@ -15,6 +15,7 @@ import {
   buildMatrixProgramSteps,
   buildDpProgramSteps,
   buildStringProgramSteps,
+  buildRabinKarpProgramSteps,
   dpProgramArgs,
   graphNodeNames,
   graphToArgs,
@@ -1287,5 +1288,79 @@ describe('buildStringProgramSteps', () => {
     expect(stepText(wrong.steps.at(-1).description)).toContain(
       'Expected: [0, 2]'
     );
+  });
+});
+
+describe('buildRabinKarpProgramSteps', () => {
+  // "CCC" and "AAB" share hash 8, so window 0 is a false hash match.
+  const input = { text: 'CCCBAAB', pattern: 'AAB' };
+  const read = (name, i, value) => ({
+    kind: 'read',
+    name,
+    i,
+    value,
+    blockId: 'b',
+  });
+  const write = (i, value) => ({
+    kind: 'write',
+    name: 'hashes',
+    i,
+    value,
+    blockId: 'w',
+  });
+  const events = [
+    // Hashing reads: not comparisons.
+    read('pattern', 0, 'A'),
+    read('text', 0, 'C'),
+    write(0, 8),
+    read('text', 0, 'C'),
+    read('pattern', 0, 'A'),
+    read('text', 0, 'C'),
+    read('text', 3, 'B'),
+    write(1, 7),
+    write(2, 9),
+    write(3, 3),
+    write(4, 8),
+    read('text', 4, 'A'),
+    read('pattern', 0, 'A'),
+    read('text', 5, 'A'),
+    read('pattern', 1, 'A'),
+    read('text', 6, 'B'),
+    read('pattern', 2, 'B'),
+  ];
+
+  it('fills the hash row and marks the false hash match and the match', () => {
+    const { steps } = buildStringProgramSteps(
+      events,
+      input,
+      [4],
+      'rabin_karp_search'
+    );
+    const hashSteps = steps.filter(
+      step => step.description.key === 'algorithmSteps.blocksStringHashWrite'
+    );
+    expect(hashSteps).toHaveLength(5);
+    expect(hashSteps[0].strip.helper.states[0]).toBe('match');
+    expect(hashSteps[1].strip.helper.states[1]).toBe('current');
+    const falseHit = steps.find(step =>
+      step.strip.patternStates.includes('collision')
+    );
+    expect(falseHit.strip.patternStates[0]).toBe('mismatch');
+    expect(falseHit.strip.helper.states[0]).toBe('collision');
+    const found = steps.find(step =>
+      step.strip.patternStates.every(state => state === 'found')
+    );
+    expect(found.strip.helper.states[4]).toBe('found');
+    // Hashing and rolling reads never became comparisons.
+    const compares = steps.filter(step => step.strip.pointers.length);
+    expect(compares).toHaveLength(4);
+  });
+
+  it('passes the right match list and reports a wrong one', () => {
+    expect(buildRabinKarpProgramSteps(events, input, [4]).solved).toBe(true);
+    const wrong = buildRabinKarpProgramSteps(events, input, [0, 4]);
+    expect(wrong.solved).toBe(false);
+    expect(wrong.expected).toBe('[4]');
+    expect(stepText(wrong.steps.at(-1).description)).toContain('Expected: [4]');
   });
 });
