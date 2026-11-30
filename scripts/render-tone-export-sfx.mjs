@@ -262,6 +262,13 @@ const base64ByName = await page.evaluate(
       kalimba.triggerAttackRelease('E4', '16n', 0.02);
     }, 0.4);
 
+    results[SOUND_EVENT_KINDS.PATTERN_SHIFT] = await toB64(async () => {
+      const bus = await createOfflineBus();
+      const s = connectToBus(new Tone.Synth(presets.softSynth), bus);
+      s.triggerAttackRelease('C4', '32n', 0.02);
+      s.triggerAttackRelease('G4', '16n', 0.09);
+    }, 0.5);
+
     results[SOUND_EVENT_KINDS.COMPONENT_COMPLETE] = await toB64(async () => {
       const bus = await createOfflineBus();
       const p = connectToBus(

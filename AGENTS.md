@@ -53,8 +53,8 @@ When docs drift, trust runtime config:
 - **Dynamic programming:** DP tables reuse the Floyd-Warshall `matrix` step shape and `GraphAlgorithmMatrixVisualizer` / `GraphAlgorithmMatrixScene`; cell states `current` / `dependency` / `updated` / `path`; size is a named preset (`DP_SIZES`, `dpSize`) that each algorithm maps to its own readable limit
 - **Pathfinding:** grid steps; walls/start/end in `usePathfindingVisualization`; grid size uses named presets (`GRID_SIZES.SMALL/MEDIUM/LARGE`)
 - **Tree:** `generateTreeForTraversal()`; `treeNodeCount` 3–31, default 15; BST values assigned inorder
-- **Sound:** semantic events in `soundEvents.js` only (16 kinds in `SOUND_EVENT_KINDS`) — not from localized descriptions; visualization-only (no UI click sounds); uses Tone.js singleton `soundManager` with 5 synths through master chain (gain → filter → compressor → reverb)
-- **Export:** interactive + Remotion parity; `buildExportSoundCues()` from same sound events; WAV assets in `public/video-export/sfx/` (18 pre-rendered files)
+- **Sound:** semantic events in `soundEvents.js` only (17 kinds in `SOUND_EVENT_KINDS`) — not from localized descriptions; visualization-only (no UI click sounds); uses Tone.js singleton `soundManager` with 5 synths through master chain (gain → filter → compressor → reverb)
+- **Export:** interactive + Remotion parity; `buildExportSoundCues()` from same sound events; WAV assets in `public/video-export/sfx/` (19 pre-rendered files)
 - **Feature gating:** Tiered access model — see Auth contracts for Anonymous vs Free tier access; `SignInPromptModal` blocks gated features; `entitlementService.js` is the single authority for all access checks; `src/constants/algorithmEntitlements.js` defines the anonymous-tier algorithm allowlist
 
 ## Visualizer UX

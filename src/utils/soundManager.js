@@ -383,6 +383,19 @@ class SoundManager {
     });
   }
 
+  // Two quick rising notes: the pattern slides ahead.
+  playPatternShift() {
+    const palette = this.getPalette();
+    this.runWhenReady(() => {
+      const synth = this.resolveInstrument(palette.matrixConsiderInstrument);
+      const now = _Tone.now();
+      this.withTemporaryVolume(synth, palette.microVolumeDb, () => {
+        synth.triggerAttackRelease('C4', '32n', now);
+        synth.triggerAttackRelease('G4', '16n', now + 0.07);
+      });
+    });
+  }
+
   playComponentComplete() {
     const palette = this.getPalette();
     const chord = this.resolveChord('componentComplete');
@@ -446,6 +459,9 @@ class SoundManager {
         break;
       case SOUND_EVENT_KINDS.COMPONENT_COMPLETE:
         this.playComponentComplete();
+        break;
+      case SOUND_EVENT_KINDS.PATTERN_SHIFT:
+        this.playPatternShift();
         break;
       default:
         break;

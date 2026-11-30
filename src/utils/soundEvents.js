@@ -32,6 +32,8 @@ export const SOUND_EVENT_KINDS = {
   MATRIX_UPDATE: 'matrixUpdate',
   COMPONENT_COMPLETE: 'componentComplete',
   PASS_COMPLETE: 'passComplete',
+  // The pattern jumps along the text (string algorithms).
+  PATTERN_SHIFT: 'patternShift',
 };
 
 const SCC_ALGORITHMS = new Set(['tarjanAlgorithm', 'kosarajuAlgorithm']);
@@ -331,7 +333,7 @@ function buildStringAlgorithmEvents(step, stepIndex, totalSteps) {
   }
   const helperStates = strip.helper?.states ?? [];
   if (helperStates.includes('dependency')) {
-    return [{ kind: SOUND_EVENT_KINDS.MATRIX_CONSIDER }];
+    return [{ kind: SOUND_EVENT_KINDS.PATTERN_SHIFT }];
   }
   if (helperStates.includes('updated')) {
     return [{ kind: SOUND_EVENT_KINDS.MATRIX_UPDATE }];

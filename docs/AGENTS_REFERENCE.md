@@ -265,7 +265,7 @@ Migrations: `20260710140000_pro_waitlist.sql`, `20260710150000_pro_waitlist_attr
 - `src/video/VideoWatermarkOverlay.jsx`
 - `src/video/exportLanguage.js`, `src/video/videoExportTheme.js`, `src/video/constants.js`
 - `src/video/audio/buildExportSoundCues.js`, `src/video/audio/exportAudioAssets.js`, `src/video/audio/mixExportAudio.js`
-- Static export SFX: `public/video-export/sfx/` — 18 pre-rendered WAV files (regenerated via `pnpm run generate:export-sfx`)
+- Static export SFX: `public/video-export/sfx/` — 19 pre-rendered WAV files (regenerated via `pnpm run generate:export-sfx`)
 
 ### Python and pseudocode
 
@@ -311,7 +311,7 @@ Migrations: `20260710140000_pro_waitlist.sql`, `20260710150000_pro_waitlist_attr
 - `public/manifest.json`, `public/sitemap.xml`, `public/robots.txt`, `public/logo.svg`
 - `public/_headers` — security headers, cache rules, and `workers.dev` noindex for Cloudflare Workers static assets
 - `public/ui/sfx/` — interactive UI one-shot sounds (e.g. theme toggle); loaded via Web Audio in `src/utils/themeSwitchSound.js`
-- `public/video-export/sfx/` — 18 pre-rendered Remotion export WAV files (see Export sound contract)
+- `public/video-export/sfx/` — 19 pre-rendered Remotion export WAV files (see Export sound contract)
 - `public/blockly-media/` — Blockly sprites/cursors vendored from `blockly@13.4.0` (no `.mp3`), plus Blockly's Apache-2.0 `LICENSE`; referenced via `media: '/blockly-media/'`
 
 ### Build, CI, and repo config
@@ -397,7 +397,7 @@ Migrations: `20260710140000_pro_waitlist.sql`, `20260710150000_pro_waitlist_attr
 - Step shape: `{ strip: { phase, labels?, text, textStates, pattern, patternStates, offset, helper: { label, values, states, align? }, pointers: [{ id, row: 'text' | 'pattern', index }] }, description, graphArtifacts: { badges } }`. `offset` is the text index under `pattern[0]`; `helper.align: 'text'` pins the helper row to the top row (KMP's LPS phase), otherwise it slides with the pattern. Cell states: `default`, `comparing`, `match`, `mismatch`, `found`, `dim`; helper cells `current`, `dependency`, `updated`.
 - KMP runs two phases: `preprocess` (top row = pattern, sliding row = its prefix at `i − len`, LPS filled in place) then `search`.
 - Render: `CharStripSvg` (one SVG body) inside `StringAlgorithmVisualizer` (framer-motion slide) and `StringAlgorithmScene` (Remotion, slides over the first 30% of a step). `charStripLayout.js` shows a window of the text when cells would drop below `minCell` (phones). The strip is `dir="ltr"`; generated text is Latin only (Arabic glyphs can't be split into cells).
-- Sound is derived from strip states in `soundEvents.js`: helper `dependency` → `matrixConsider`, helper `updated` → `matrixUpdate`, compared cell → `compare` (pitch rises with the matched prefix), all-`found` pattern → `targetFound`, final step → `complete` / `noResult`.
+- Sound is derived from strip states in `soundEvents.js`: helper `dependency` (a jump) → `patternShift` (`patternShift.wav`; regenerating rewrites every WAV with tiny non-deterministic differences, so commit only the new file), helper `updated` → `matrixUpdate`, compared cell → `compare` (pitch rises with the matched prefix), all-`found` pattern → `targetFound`, final step → `complete` / `noResult`.
 
 ### Pathfinding Contract
 
