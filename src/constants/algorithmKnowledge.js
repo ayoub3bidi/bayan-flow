@@ -341,6 +341,15 @@ export const ALGORITHM_KNOWLEDGE = {
     youtubeVideoId: null,
   },
 
+  // ── String algorithms ─────────────────────────────────────────────────────
+  kmp: {
+    inventor: 'Donald Knuth, Vaughan Pratt and James H. Morris',
+    year: 1977,
+    realWorldUsesCount: 4,
+    factsCount: 4,
+    youtubeVideoId: null,
+  },
+
   // ── Tree traversals ───────────────────────────────────────────────────────
   inorderTraversal: {
     inventor:

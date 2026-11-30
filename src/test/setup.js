@@ -83,6 +83,7 @@ const constantsMockValue = {
     TREE_TRAVERSAL: 'treeTraversal',
     GRAPH_ALGORITHM: 'graphAlgorithm',
     DYNAMIC_PROGRAMMING: 'dynamicProgramming',
+    STRING_ALGORITHMS: 'stringAlgorithms',
   },
   ALGORITHM_TYPE_LIST: [
     'sorting',
@@ -91,6 +92,7 @@ const constantsMockValue = {
     'treeTraversal',
     'graphAlgorithm',
     'dynamicProgramming',
+    'stringAlgorithms',
   ],
   DYNAMIC_PROGRAMMING_ALGORITHMS: {
     FIBONACCI: 'fibonacci',
@@ -102,6 +104,9 @@ const constantsMockValue = {
   },
   DP_SIZES: { SMALL: 'small', MEDIUM: 'medium', LARGE: 'large' },
   DEFAULT_DP_SIZE: 'medium',
+  STRING_ALGORITHMS: { KMP: 'kmp' },
+  STRING_SIZES: { SMALL: 'small', MEDIUM: 'medium', LARGE: 'large' },
+  DEFAULT_STRING_SIZE: 'medium',
   SORT_ORDERS: {
     ASCENDING: 'ascending',
     DESCENDING: 'descending',
@@ -258,6 +263,17 @@ const constantsMockValue = {
       name: 'Longest Increasing Subsequence',
       timeComplexity: { best: 'O(n²)', average: 'O(n²)', worst: 'O(n²)' },
       spaceComplexity: 'O(n)',
+    },
+  },
+  STRING_ALGORITHM_COMPLEXITY: {
+    kmp: {
+      name: 'Knuth-Morris-Pratt (KMP)',
+      timeComplexity: {
+        best: 'O(n + m)',
+        average: 'O(n + m)',
+        worst: 'O(n + m)',
+      },
+      spaceComplexity: 'O(m)',
     },
   },
   COMPLEXITY_FUNCTIONS: {},

@@ -184,13 +184,13 @@
     "removeFavorite": "Retirer {{name}} des favoris",
     "useCases": "Cas d'usage",
     "comingSoonBadge": "Bientôt",
-    "categoryComingSoon": "{{name}} — bientôt disponible",
     "dpInputSize": "Taille du problème",
     "sizePresets": {
       "small": "Petit",
       "medium": "Moyen",
       "large": "Grand"
-    }
+    },
+    "stringInputSize": "Longueur du texte"
   },
   "modes": {
     "sorting": "Tri",
@@ -310,7 +310,8 @@
       "lcs": "Démarrage de la plus longue sous-séquence commune",
       "editDistance": "Démarrage de la distance d’édition (Levenshtein)",
       "knapsack": "Démarrage du sac à dos 0/1",
-      "lis": "Démarrage de la plus longue sous-séquence croissante"
+      "lis": "Démarrage de la plus longue sous-séquence croissante",
+      "kmp": "Démarrage de la recherche KMP"
     },
     "dynamicProgramming": {
       "fibonacci": "Fibonacci (tabulation)",
@@ -319,6 +320,9 @@
       "editDistance": "Distance d’édition (Levenshtein)",
       "knapsack": "Sac à dos 0/1",
       "lis": "Plus longue sous-séquence croissante"
+    },
+    "stringAlgorithms": {
+      "kmp": "Knuth-Morris-Pratt (KMP)"
     }
   },
   "complexity": {
@@ -372,7 +376,8 @@
     "lcs": "O(mn)",
     "editDistance": "O(mn)",
     "knapsack": "O(nW)",
-    "lis": "O(n²)"
+    "lis": "O(n²)",
+    "kmp": "O(n + m)"
   },
   "gridSizes": {
     "small": "Petit (15×15)",
@@ -1165,6 +1170,18 @@
         "facts_1": "Garder la plus petite dernière valeur possible pour chaque longueur et la chercher par dichotomie donne O(n log n), la méthode du tri par patience.",
         "facts_2": "Le théorème d’Erdős–Szekeres affirme que n² + 1 nombres distincts contiennent une sous-suite croissante ou décroissante de longueur n + 1.",
         "facts_3": "Pour une permutation aléatoire de n nombres, la LIS mesure environ 2√n, comme l’ont montré Vershik et Kerov ainsi que Logan et Shepp en 1977."
+      },
+      "kmp": {
+        "history": "Donald Knuth et Vaughan Pratt, et indépendamment James H. Morris, ont trouvé l’algorithme vers 1970 ; tous trois l’ont publié ensemble en 1977 dans le SIAM Journal on Computing. Morris y est arrivé en écrivant un éditeur de texte, où relire le texte après chaque différence était trop lent.",
+        "intuition": "Après une différence avec j caractères reconnus, la méthode naïve décale le motif d’un cran et recommence. KMP connaît déjà ces j caractères : ce sont les j premiers caractères du motif lui-même. LPS[j-1] indique combien d’entre eux forment aussi un préfixe, donc le motif glisse directement vers cet alignement et le pointeur du texte ne recule jamais.",
+        "realWorldUses_0": "La fonction Rechercher des éditeurs de texte et des outils en ligne de commande",
+        "realWorldUses_1": "Repérer des motifs d’ADN dans de longues séquences génomiques",
+        "realWorldUses_2": "Détecter des signatures d’octets dans le trafic réseau",
+        "realWorldUses_3": "Trouver les répétitions et la période d’une chaîne avec la table LPS",
+        "facts_0": "KMP fait au plus 2n comparaisons de caractères pour parcourir un texte de longueur n.",
+        "facts_1": "La table LPS s’appelle aussi fonction d’échec ou fonction préfixe.",
+        "facts_2": "Boyer-Moore a été publié la même année, en 1977, et va souvent plus vite en pratique sur les grands alphabets.",
+        "facts_3": "Pour une chaîne de longueur n, n − LPS[n−1] est la longueur de sa plus petite période."
       }
     }
   },
@@ -1285,6 +1302,12 @@
       "dependency": "Cases lues",
       "updated": "Tout juste écrite",
       "path": "Réponse"
+    },
+    "stringAlgorithms": {
+      "match": "Caractères identiques",
+      "mismatch": "Différence",
+      "found": "Occurrence trouvée",
+      "dependency": "Valeur LPS utilisée pour le saut"
     }
   },
   "visualization": {
@@ -1323,7 +1346,8 @@
     "matrixIntermediateBadge": "Intermédiaire : {{node}}",
     "pathUpdateBadge": "Chemin mis à jour : {{path}}",
     "negativeCycleBadge": "Cycle négatif détecté",
-    "dpTable": "Table de programmation dynamique"
+    "dpTable": "Table de programmation dynamique",
+    "charStrip": "Bande du texte et du motif"
   },
   "languages": {
     "en": "English",
@@ -1593,7 +1617,22 @@
     "lisBacktrackStep": "Remontée : la case antérieure la plus proche avec dp = {{value}} et une valeur plus petite que a[{{from}}] est i = {{i}} (a[{{i}}] = {{x}}).",
     "lisDone": "Terminé : la plus longue sous-séquence croissante a une longueur de {{length}}. Chaque paire (j, i) a été comparée une fois, le travail est donc en O(n²).",
     "blocksDpRead": "Lecture de dp[{{index}}] = {{value}}",
-    "blocksDpWrite": "Écriture de {{value}} dans dp[{{index}}]"
+    "blocksDpWrite": "Écriture de {{value}} dans dp[{{index}}]",
+    "kmpPhaseLps": "Phase 1 : construire LPS",
+    "kmpPhaseSearch": "Phase 2 : rechercher",
+    "kmpLpsStart": "Phase 1 : construire la table LPS de « {{pattern}} ». LPS[i] est la longueur du plus long préfixe propre de P[0..i] qui en est aussi un suffixe. LPS[0] vaut toujours 0.",
+    "kmpLpsMatch": "P[{{i}}] = P[{{len}}] = '{{a}}' : le bord s’allonge, donc LPS[{{i}}] = {{value}}.",
+    "kmpLpsMismatch": "P[{{i}}] = '{{a}}' ≠ P[{{len}}] = '{{b}}' : ce bord ne peut pas s’allonger.",
+    "kmpLpsFallback": "Repli sur le bord plus court suivant : LPS[{{prev}}] = {{value}}. Le préfixe glisse vers la droite et rien n’est comparé à nouveau.",
+    "kmpLpsZero": "P[{{i}}] = '{{a}}' ≠ P[0] = '{{b}}' et il n’y a pas de bord plus court, donc LPS[{{i}}] = 0.",
+    "kmpSearchStart": "Phase 2 : faire glisser le motif (longueur {{m}}) le long du texte (longueur {{n}}). LPS = {{lps}} indique jusqu’où sauter après une différence.",
+    "kmpMatch": "T[{{i}}] = P[{{j}}] = '{{a}}' : identiques, les deux pointeurs avancent.",
+    "kmpMismatch": "T[{{i}}] = '{{a}}' ≠ P[{{j}}] = '{{b}}' : différence.",
+    "kmpShift": "Saut avec LPS[{{prev}}] = {{value}} : ces {{value}} caractères correspondent déjà, donc le motif glisse de {{skipped}} cases et le pointeur du texte ne bouge pas.",
+    "kmpFound": "Occurrence à l’indice {{index}} : T[{{index}}..{{end}}] est égal au motif.",
+    "kmpShiftAfterFound": "On continue avec LPS[{{prev}}] = {{value}} : les {{value}} derniers caractères peuvent commencer l’occurrence suivante, donc aucun chevauchement n’est manqué.",
+    "kmpDone": "Terminé : occurrences en {{matches}} ({{count}} au total). Le pointeur du texte n’a jamais reculé, donc le travail est en O(n + m).",
+    "kmpNotFound": "Terminé : « {{pattern}} » n’apparaît pas dans le texte. Le pointeur du texte n’a jamais reculé, donc le travail est en O(n + m)."
   },
   "landing": {
     "hero": {
@@ -1606,8 +1645,8 @@
       "ariaLabel": "Points forts du produit",
       "items": {
         "algorithms": {
-          "value": "51 algorithmes",
-          "label": "Sur six catégories"
+          "value": "52 algorithmes",
+          "label": "Sur sept catégories"
         },
         "locales": {
           "value": "EN · FR · AR",
@@ -1657,6 +1696,11 @@
         "title": "Programmation dynamique",
         "description": "Regardez une table de programmation dynamique se remplir case par case et voyez de quelles cases précédentes chaque nouvelle valeur est construite.",
         "algorithms": "Fibonacci, rendu de monnaie, plus longue sous-séquence commune, distance d’édition, sac à dos 0/1, plus longue sous-séquence croissante"
+      },
+      "stringAlgorithms": {
+        "title": "Algorithmes sur les chaînes",
+        "description": "Faites glisser un motif le long d’un texte et voyez la table qui décide jusqu’où il peut sauter après chaque différence.",
+        "algorithms": "Knuth-Morris-Pratt (KMP)"
       }
     },
     "features": {
@@ -1673,7 +1717,7 @@
       },
       "blocks": {
         "title": "Construisez avec des blocs",
-        "description": "Assemblez des blocs pour construire n'importe lequel des 51 algorithmes, puis regardez votre propre programme s'exécuter dans le visualiseur, étape par étape.",
+        "description": "Assemblez des blocs pour construire n'importe lequel des 52 algorithmes, puis regardez votre propre programme s'exécuter dans le visualiseur, étape par étape.",
         "badge": "Nouveau"
       },
       "sound": {
@@ -1719,7 +1763,7 @@
         "customization": "Personnalisable : ajustez la taille du tableau (5-100) ou de la grille (15×15 à 35×35)",
         "pythonCode": "Python Interactif",
         "blocks": "Programmation par blocs",
-        "blocksFree": "Bac à sable pour les 51 algorithmes",
+        "blocksFree": "Bac à sable pour les 52 algorithmes",
         "blocksPro": "Programmes enregistrés et partageables, défis personnalisés",
         "sound": "Son Interactif",
         "fullscreen": "Mode plein écran",
@@ -1794,7 +1838,8 @@
     "stronglyConnectedComponents": "Composantes fortement connexes",
     "allPairsShortestPath": "Plus court chemin tous couples",
     "oneDimensionalDp": "Tables à une dimension",
-    "twoDimensionalDp": "Tables à deux dimensions"
+    "twoDimensionalDp": "Tables à deux dimensions",
+    "singlePatternMatching": "Motif unique"
   },
   "roadmap": {
     "hero": {
@@ -1896,7 +1941,7 @@
     "sound": "Son",
     "fullscreen": "Mode plein écran",
     "algorithm_lock": "Débloquer {{algorithmName}}",
-    "algorithm_lock_description": "Connectez-vous pour accéder aux 51 algorithmes répartis dans 6 catégories.",
+    "algorithm_lock_description": "Connectez-vous pour accéder aux 52 algorithmes répartis dans 7 catégories.",
     "session_limit": "Continuer à apprendre",
     "session_limit_description": "Vous avez exploré {{limit}} visualisations. Connectez-vous pour continuer avec un accès illimité.",
     "favorite": "Algorithmes favoris",
@@ -1953,7 +1998,8 @@
     "lcs": "Deux chaînes sur les axes d’une table 2D, remplie case par case, puis parcourue depuis le coin pour lire les lettres communes.",
     "editDistance": "La même table à deux chaînes que la LCS, mais chaque case compte des modifications : garder, remplacer, supprimer ou insérer.",
     "knapsack": "Les objets en lignes et les capacités en colonnes : chaque case laisse ou prend un objet, puis une remontée depuis le coin liste ce qui a été emporté.",
-    "lis": "Le tableau est placé au-dessus d’une seule ligne dp : chaque case parcourt les valeurs précédentes, puis une remontée extrait la plus longue suite croissante."
+    "lis": "Le tableau est placé au-dessus d’une seule ligne dp : chaque case parcourt les valeurs précédentes, puis une remontée extrait la plus longue suite croissante.",
+    "kmp": "Recherche de motif en temps linéaire : après une différence, le motif saute grâce à ce qu’il a déjà reconnu au lieu de tout recommencer."
   },
   "algorithmTips": {
     "aStar": "La réponse à donner pour les questions de recherche de chemin en entretien. La citer montre que vous connaissez plus que le BFS.",
@@ -2006,7 +2052,8 @@
     "lcs": "LCS. Dessinez la table 2D, expliquez les cas égal et différent, puis remontez depuis le coin pour retrouver la chaîne.",
     "editDistance": "Distance d’édition. Nommez les trois opérations derrière les trois cases voisines, puis citez l’astuce des deux lignes en espace O(min(m, n)).",
     "knapsack": "Sac à dos 0/1. Montrez les cases laisser et prendre, expliquez pourquoi prendre lit la ligne du dessus (chaque objet une fois), puis citez la version à une ligne en O(W) qui parcourt w à rebours.",
-    "lis": "LIS. Construisez d’abord la table en O(n²) et expliquez pourquoi dp[i] signifie « se terminant en i », puis citez la version en O(n log n) qui cherche par dichotomie les plus petites fins."
+    "lis": "LIS. Construisez d’abord la table en O(n²) et expliquez pourquoi dp[i] signifie « se terminant en i », puis citez la version en O(n log n) qui cherche par dichotomie les plus petites fins.",
+    "kmp": "KMP. Sachez construire la table LPS (fonction préfixe) à la main et expliquer pourquoi le pointeur du texte ne recule jamais."
   },
   "a11y": {
     "loadingPage": "Chargement de la page",

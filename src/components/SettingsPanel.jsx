@@ -6,7 +6,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Play, Hand, Lightbulb, TextAa } from '@phosphor-icons/react';
+import { Play, Hand, Lightbulb } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import { getChromeTransition, ENTER_Y } from '../motion/chromeMotion';
 import {
@@ -24,9 +24,6 @@ import { isNodeLinkSearchingAlgorithm } from '../registry/searchingSubstrate';
 import AlgorithmDropdown from './AlgorithmDropdown';
 import FavoritesDropdown from './FavoritesDropdown';
 import GraphScenarioDropdown from './GraphScenarioDropdown';
-
-// Teaser tiles for the next categories (0.6.0); not part of ALGORITHM_TYPES so registries stay untouched.
-const UPCOMING_CATEGORIES = [{ key: 'stringAlgorithms', icon: TextAa }];
 
 const TILE_BASE_CLASS =
   'relative flex min-h-[4.5rem] flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-center transition-all duration-200 touch-manipulation';
@@ -58,6 +55,8 @@ function SettingsPanel({
   onGraphNodeCountChange,
   dpSize,
   onDpSizeChange,
+  stringSize,
+  onStringSizeChange,
   selectedGraphScenario,
   onGraphScenarioChange,
   graphScenarioOptions = [],
@@ -97,7 +96,7 @@ function SettingsPanel({
   const showTip =
     algorithmTip === selectedAlgorithm && Boolean(algorithmTipText);
 
-  const tileCount = ALGORITHM_TYPE_LIST.length + UPCOMING_CATEGORIES.length;
+  const tileCount = ALGORITHM_TYPE_LIST.length;
   const categoryConfig = CATEGORY_CONFIG[algorithmType];
   const graphNodeCountRange =
     getGraphAlgorithmNodeCountRange(selectedAlgorithm);
@@ -148,7 +147,9 @@ function SettingsPanel({
             ? graphNodeCount
             : effectiveSizeBinding === 'dp'
               ? dpSize
-              : gridSize;
+              : effectiveSizeBinding === 'string'
+                ? stringSize
+                : gridSize;
   const onSizeChange =
     effectiveSizeBinding === 'array'
       ? onArraySizeChange
@@ -160,7 +161,9 @@ function SettingsPanel({
             ? onGraphNodeCountChange
             : effectiveSizeBinding === 'dp'
               ? onDpSizeChange
-              : onGridSizeChange;
+              : effectiveSizeBinding === 'string'
+                ? onStringSizeChange
+                : onGridSizeChange;
 
   const currentSpeedIndex = Math.max(
     0,
@@ -242,38 +245,6 @@ function SettingsPanel({
                 />
                 <span className="line-clamp-2 text-xs leading-snug font-semibold">
                   {t(cfg.i18nTabKey)}
-                </span>
-              </button>
-            );
-          })}
-          {UPCOMING_CATEGORIES.map((upcoming, i) => {
-            const { key } = upcoming;
-            const Icon = upcoming.icon;
-            const name = t(`modes.${key}`);
-            const label = t('settings.categoryComingSoon', { name });
-            return (
-              <button
-                key={key}
-                type="button"
-                disabled
-                aria-label={label}
-                title={label}
-                className={`${TILE_BASE_CLASS} ${getTileSpanClass(
-                  ALGORITHM_TYPE_LIST.length + i,
-                  tileCount
-                )} cursor-not-allowed border border-dashed border-[var(--color-border-strong)] bg-transparent text-text-tertiary`}
-              >
-                <span className="absolute -top-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-amber-500/40 bg-surface px-1.5 py-px text-[10px] font-semibold leading-tight text-amber-600 dark:text-amber-400">
-                  {t('settings.comingSoonBadge')}
-                </span>
-                <Icon
-                  size={22}
-                  weight="bold"
-                  className="shrink-0"
-                  aria-hidden
-                />
-                <span className="line-clamp-2 text-xs leading-snug font-semibold">
-                  {name}
                 </span>
               </button>
             );

@@ -12,7 +12,7 @@
 - Hosting: **Cloudflare Workers** (static SPA via `wrangler.jsonc`) — CI deploys through `.github/workflows/deploy-cloudflare.yml`
 - Tooling: React 19, Vite 7 (`rolldown-vite`), Tailwind 4, Vitest 3, Remotion 4, i18next `^25.7.1` (en/fr/ar RTL), Pyodide `0.27.5` in worker, Tone.js `^15.1.22`, DiceBear `^10.3.0`, Phosphor Icons, Monaco Editor, Framer Motion, Playwright (SFX generation only)
 - Engines: Node `>=24.11.1`, pnpm `>=8.15.9` · alias `@/` → `src/`
-- Version: `0.5.0` in `package.json` — **51 algorithms** across **6 categories** (14 sorting, 9 pathfinding, 9 searching, 6 tree traversal, 7 graph, 6 dynamic programming); optional Google sign-in when Supabase env vars are set
+- Version: `0.5.0` in `package.json` — **52 algorithms** across **7 categories** (14 sorting, 9 pathfinding, 9 searching, 6 tree traversal, 7 graph, 6 dynamic programming, 1 string); optional Google sign-in when Supabase env vars are set
 - **PRs target `develop`**, not `main` (gated by `ensure-pr-source-develop.yml`)
 - **Tests**: 200 test files (~2,540 tests)
 - **Source**: 280 JS/JSX non-test files, 51 Python (one `.py` per algorithm), 1 `.css`
@@ -116,14 +116,14 @@ See reference doc for full checklists (JS, Python, pseudocode, sound, insight, t
 - **Session** — `getSession()`, `onAuthStateChange()`; `AuthProvider` in `src/main.jsx`; request-dedup via `requestRef`
 - **Tiered access model** — Anonymous (no account) gets limited access to drive sign-in conversion; Free account (Google sign-in) unlocks the full platform
 - **Anonymous tier (no account):**
-  - 20 of 51 algorithms (curated starter set across all 6 categories; see `src/constants/algorithmEntitlements.js`)
+  - 21 of 52 algorithms (curated starter set across all 7 categories; see `src/constants/algorithmEntitlements.js`)
   - 12 full runs per browser (localStorage counter `anon_viz_count`, cleared on sign-in), then `session_limit` sign-in gate
   - A run = one generated `steps` array, counted once in `VisualizerApp` `consumeRunIfNeeded()` on the first play, manual step-forward, or timeline seek; pause/resume, step-back, and replay of the same steps are free. Any new way to advance a visualization must go through that helper
   - During the trial everything interactive works: manual stepping, all speeds, category controls (grid size, sort order, node counts, graph scenarios), timeline scrub, complexity panel
   - No Code Panel, Insight Panel, Video Export, Sound, Fullscreen, or Favorites
   - Every sign-in gate fires `upgrade_modal_viewed` with `trigger` = gate name (via `openGatedFeature`)
 - **Free tier (Google sign-in):**
-  - All 51 algorithms, unlimited visualizations
+  - All 52 algorithms, unlimited visualizations
   - Manual controls, all 5 speed presets
   - Full complexity panel access, all category-specific controls
   - Code Panel, Insight Panel (with My Notes tab), Sound, Fullscreen

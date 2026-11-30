@@ -312,6 +312,40 @@ function buildDynamicProgrammingEvents(step, stepIndex, totalSteps) {
   return [];
 }
 
+function buildStringAlgorithmEvents(step, stepIndex, totalSteps) {
+  const explicitEvents = explicitSoundEvents(step);
+  if (explicitEvents) return explicitEvents;
+  const strip = step.strip;
+  if (!strip) return [];
+  if (isFinalStep(stepIndex, totalSteps)) {
+    const found = strip.textStates?.includes('found');
+    return [
+      {
+        kind: found ? SOUND_EVENT_KINDS.COMPLETE : SOUND_EVENT_KINDS.NO_RESULT,
+      },
+    ];
+  }
+  const patternStates = strip.patternStates ?? [];
+  if (patternStates.length && patternStates.every(s => s === 'found')) {
+    return [{ kind: SOUND_EVENT_KINDS.TARGET_FOUND }];
+  }
+  const helperStates = strip.helper?.states ?? [];
+  if (helperStates.includes('dependency')) {
+    return [{ kind: SOUND_EVENT_KINDS.MATRIX_CONSIDER }];
+  }
+  if (helperStates.includes('updated')) {
+    return [{ kind: SOUND_EVENT_KINDS.MATRIX_UPDATE }];
+  }
+  const pointer = strip.pointers?.find(p => p.row === 'pattern');
+  const state = pointer ? patternStates[pointer.index] : undefined;
+  if (state === 'match' || state === 'mismatch') {
+    // Pitch climbs with the matched prefix; a mismatch drops low.
+    const value = state === 'match' ? 20 + pointer.index * 15 : 10;
+    return [{ kind: SOUND_EVENT_KINDS.COMPARE, value }];
+  }
+  return [];
+}
+
 export function getSoundEventsForStep({
   algorithmType,
   algorithmKey = '',
@@ -339,6 +373,9 @@ export function getSoundEventsForStep({
   }
   if (algorithmType === ALGORITHM_TYPES.DYNAMIC_PROGRAMMING) {
     return buildDynamicProgrammingEvents(step, stepIndex, totalSteps);
+  }
+  if (algorithmType === ALGORITHM_TYPES.STRING_ALGORITHMS) {
+    return buildStringAlgorithmEvents(step, stepIndex, totalSteps);
   }
 
   return [];

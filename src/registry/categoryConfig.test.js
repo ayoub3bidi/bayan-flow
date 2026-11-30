@@ -56,7 +56,7 @@ describe('CATEGORY_CONFIG', () => {
         });
 
         it('has a supported sizeBinding', () => {
-          expect(['array', 'grid', 'tree', 'graph', 'dp']).toContain(
+          expect(['array', 'grid', 'tree', 'graph', 'dp', 'string']).toContain(
             CATEGORY_CONFIG[type].sizeBinding
           );
         });
@@ -69,6 +69,7 @@ describe('CATEGORY_CONFIG', () => {
             'treeTraversal',
             'graphAlgorithm',
             'dynamicProgramming',
+            'stringAlgorithms',
           ]).toContain(CATEGORY_CONFIG[type].complexityDataset);
         });
       });

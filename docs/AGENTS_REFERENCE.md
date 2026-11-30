@@ -19,7 +19,7 @@
 - Python execution: Pyodide `0.27.5` loaded client-side in a worker
 - Engines: Node `>=24.11.1`, pnpm `>=8.15.9` (CI uses pnpm 9)
 - Contribution flow: PRs target `develop`, not `main`; PRs to `main` are gated by `.github/workflows/ensure-pr-source-develop.yml`
-- Algorithm inventory: **51** algorithms across **6** categories (14 sorting, 9 pathfinding, 9 searching, 6 tree traversal, 7 graph algorithms, 6 dynamic programming)
+- Algorithm inventory: **52** algorithms across **7** categories (14 sorting, 9 pathfinding, 9 searching, 6 tree traversal, 7 graph algorithms, 6 dynamic programming, 1 string)
 - Python parity: **51** `.py` files under `src/algorithms/python/` (one per algorithm)
 - Test surface: **200** test files (~**2,540** tests, per `pnpm vitest run`)
 - Source surface: **280** non-test `*.js` / `*.jsx` files under `src/`, **51** Python files under `src/algorithms/python/`, **1** `src/index.css`
@@ -66,8 +66,10 @@
   - `inorderTraversal`, `preorderTraversal`, `postorderTraversal`, `levelOrderTraversal`, `zigzagLevelOrderTraversal`, `morrisTraversal`
 - Graph algorithms (7):
   - `topologicalSort`, `kahnAlgorithm`, `kruskalAlgorithm`, `primAlgorithm`, `tarjanAlgorithm`, `kosarajuAlgorithm`, `floydWarshallAlgorithm`
-- Dynamic programming algorithms (1 of the 6 planned in #235):
-  - `fibonacci`
+- Dynamic programming algorithms (6):
+  - `fibonacci`, `coinChange`, `lcs`, `editDistance`, `knapsack`, `lis`
+- String algorithms (1 of the 5 planned in #236):
+  - `kmp`
 
 ### Shared product features
 
@@ -387,6 +389,15 @@ Migrations: `20260710140000_pro_waitlist.sql`, `20260710150000_pro_waitlist_attr
 - Interactive: `DynamicProgrammingVisualizer` → `GraphAlgorithmMatrixVisualizer` (corner `matrix.cornerLabel ?? 'i'`, legend); below 640px, tables of 1–2 rows wider than 7 columns wrap into 7-column chunks under an index row (`wrapTableRow`). LIS is a 2-row strip (`a[i]` above `dp[i]`) whose highlights cover both rows of a column; its backtrack steps to the nearest earlier column with dp one smaller and a smaller value. Export: `GraphAlgorithmMatrixScene` (prefers `matrix.cornerLabel` over its `cornerLabel` prop). 2D tables (LCS, Edit Distance) put the strings on the axes with `cornerLabel: 'a \\ b'` and backtrack with `path` cells (Edit Distance adds a `script` badge: `A` keep, `A→B` substitute, `−A` delete, `+B` insert); 0/1 Knapsack puts items on the rows and capacities 0..W on the columns (`cornerLabel: 'i \\ w'`), shows `w`, `v` and `W` as badges, reads skip (above) and take (above, weight to the left) as `dependency`, and backtracks to an `items = {…}` badge; backtrack steps carry no `updated` cell so they play `matrixConsider`. The table frame is `dir="ltr"` in Arabic.
 - Sound: `dependency` / `current` → `matrixConsider`, `updated` → `matrixUpdate`, final `path` step → `complete` (no new WAVs).
 - `hasDataRefresh` is a function of the key: false only for `FIXED_INPUT_DP_ALGORITHMS` (Fibonacci); Coin Change, LCS, Edit Distance, 0/1 Knapsack and LIS draw a new random input.
+
+### String Algorithms Contract
+
+- Algorithms live in `src/algorithms/stringAlgorithms/` (steps fn + `*Pure`); `createStringInput(key, size, rng)` draws a text over `ABC` with a bordered pattern planted once or twice (at least one match).
+- `sizeBinding: 'string'` with `stringSize` in `VisualizerApp`: presets `STRING_SIZES` (`small` / `medium` / `large`, default `medium`) map to text 12 / 18 / 24 and pattern 3 / 4 / 5.
+- Step shape: `{ strip: { phase, labels?, text, textStates, pattern, patternStates, offset, helper: { label, values, states, align? }, pointers: [{ id, row: 'text' | 'pattern', index }] }, description, graphArtifacts: { badges } }`. `offset` is the text index under `pattern[0]`; `helper.align: 'text'` pins the helper row to the top row (KMP's LPS phase), otherwise it slides with the pattern. Cell states: `default`, `comparing`, `match`, `mismatch`, `found`, `dim`; helper cells `current`, `dependency`, `updated`.
+- KMP runs two phases: `preprocess` (top row = pattern, sliding row = its prefix at `i − len`, LPS filled in place) then `search`.
+- Render: `CharStripSvg` (one SVG body) inside `StringAlgorithmVisualizer` (framer-motion slide) and `StringAlgorithmScene` (Remotion, slides over the first 30% of a step). `charStripLayout.js` shows a window of the text when cells would drop below `minCell` (phones). The strip is `dir="ltr"`; generated text is Latin only (Arabic glyphs can't be split into cells).
+- Sound is derived from strip states in `soundEvents.js`: helper `dependency` → `matrixConsider`, helper `updated` → `matrixUpdate`, compared cell → `compare` (pitch rises with the matched prefix), all-`found` pattern → `targetFound`, final step → `complete` / `noResult`.
 
 ### Pathfinding Contract
 

@@ -11,6 +11,7 @@ export const ALGORITHM_TYPES = {
   TREE_TRAVERSAL: 'treeTraversal',
   GRAPH_ALGORITHM: 'graphAlgorithm',
   DYNAMIC_PROGRAMMING: 'dynamicProgramming',
+  STRING_ALGORITHMS: 'stringAlgorithms',
 };
 
 // Ordered list for UI tab rendering and registry iteration.
@@ -89,6 +90,10 @@ export const GRAPH_ALGORITHMS = {
   TARJAN_ALGORITHM: 'tarjanAlgorithm',
   KOSARAJU_ALGORITHM: 'kosarajuAlgorithm',
   FLOYD_WARSHALL_ALGORITHM: 'floydWarshallAlgorithm',
+};
+
+export const STRING_ALGORITHMS = {
+  KMP: 'kmp',
 };
 
 export const DYNAMIC_PROGRAMMING_ALGORITHMS = {
@@ -237,6 +242,15 @@ export const DP_SIZES = {
 };
 
 export const DEFAULT_DP_SIZE = DP_SIZES.MEDIUM;
+
+/** Text length presets for string algorithms (12 / 18 / 24 characters). */
+export const STRING_SIZES = {
+  SMALL: 'small',
+  MEDIUM: 'medium',
+  LARGE: 'large',
+};
+
+export const DEFAULT_STRING_SIZE = STRING_SIZES.MEDIUM;
 
 export const VISUALIZATION_MODES = {
   AUTOPLAY: 'autoplay',
@@ -939,6 +953,26 @@ export const DYNAMIC_PROGRAMMING_COMPLEXITY = {
   },
 };
 
+export const STRING_ALGORITHM_COMPLEXITY = {
+  kmp: {
+    name: 'Knuth-Morris-Pratt (KMP)',
+    timeComplexity: {
+      best: 'O(n + m)',
+      average: 'O(n + m)',
+      worst: 'O(n + m)',
+    },
+    spaceComplexity: 'O(m)',
+    description:
+      'KMP first builds the LPS table: for each prefix of the pattern, the length of its longest proper prefix that is also a suffix. While scanning the text it never moves backwards: on a mismatch the pattern slides so that the matched part it already knows lines up again, using LPS. Text characters are read at most twice, so the work is O(n + m) for a text of length n and a pattern of length m.',
+    useCases: [
+      'Search in text editors and command-line tools',
+      'Finding DNA motifs in long genome sequences',
+      'Scanning network streams for byte signatures',
+      'Detecting a repeated period in a string with the LPS table',
+    ],
+  },
+};
+
 export const COMPLEXITY_FUNCTIONS = {
   // eslint-disable-next-line no-unused-vars
   'O(1)': n => 1,
@@ -964,6 +998,8 @@ export const COMPLEXITY_FUNCTIONS = {
   'O(n · amount)': n => n * n, // Approximation: n coins × an amount that grows with the input
   'O(mn)': n => n * n, // Approximation: two strings of length n
   'O(nW)': n => n * n, // Approximation: n items × a capacity that grows with the input
+  'O(n + m)': n => n + n / 4, // Approximation: a pattern about a quarter of the text
+  'O(m)': n => n / 4, // Approximation: a pattern about a quarter of the text
 };
 
 export const DEFAULT_ARRAY_SIZE = 20;

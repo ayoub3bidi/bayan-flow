@@ -85,7 +85,7 @@ Bayan Flow is built as a single-page application (SPA) with multiple routes:
 
 #### **VisualizerApp** (`/app`)
 - Main algorithm visualization interface
-- All **six** categories: sorting, pathfinding, searching, tree traversal, graph algorithms, dynamic programming
+- All **seven** categories: sorting, pathfinding, searching, tree traversal, graph algorithms, dynamic programming, string algorithms
 - Full control panel and settings
 - Python code panel and algorithm insight panel (lazy-loaded overlays)
 - Complexity analysis shown inside each visualizer after completion
@@ -138,7 +138,7 @@ Runtime behavior is driven by synchronized registries. Treat these as the source
 
 **Shared playback:** `useVisualization` owns step navigation and sound emission; category hooks supply `executeStep` and domain state.
 
-**Merged lookup:** `useCategoryVisualizations()` exposes all six controllers keyed by `ALGORITHM_TYPES`.
+**Merged lookup:** `useCategoryVisualizations()` exposes all seven controllers keyed by `ALGORITHM_TYPES`.
 
 ## Component Hierarchy
 
@@ -226,7 +226,7 @@ Roadmap
 - Export video button (triggers orientation selection flow)
 
 #### **SettingsPanel** (Configuration)
-- Category tabs for all six modes
+- Category tabs for all seven modes
 - **AlgorithmDropdown**: grouped algorithm selection (`useAlgorithmConfig`)
 - **GraphScenarioDropdown**: preset scenarios for supported graph algorithms
 - Control mode toggle (manual/autoplay)
@@ -241,7 +241,7 @@ Roadmap
 Sound toggle lives in **ControlPanel** (not SettingsPanel).
 
 #### **Config Layer** (`src/config/`)
-- **useAlgorithmConfig**: Returns algorithm lists and groups for all six categories (from `CATEGORY_CONFIG`, i18n-aware)
+- **useAlgorithmConfig**: Returns algorithm lists and groups for all seven categories (from `CATEGORY_CONFIG`, i18n-aware)
 - **useSettingsConfig**: Returns `gridSizeOptions`, `speedOptions` from constants
 
 #### **PythonCodePanel** (Interactive Code & Testing)

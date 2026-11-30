@@ -304,7 +304,7 @@ Algorithm and settings configuration is centralized in `src/config/`:
 
 ```javascript
 // algorithmConfig.js - useAlgorithmConfig()
-// Returns (from CATEGORY_CONFIG + i18n): algorithm lists and groups for all six categories
+// Returns (from CATEGORY_CONFIG + i18n): algorithm lists and groups for all seven categories
 // sorting, pathfinding, searching, treeTraversal, graphAlgorithm, dynamicProgramming
 
 // settingsConfig.js - useSettingsConfig()

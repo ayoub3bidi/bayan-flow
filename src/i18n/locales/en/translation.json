@@ -184,13 +184,13 @@
     "removeFavorite": "Remove {{name}} from favorites",
     "useCases": "Use cases",
     "comingSoonBadge": "Soon",
-    "categoryComingSoon": "{{name}} — coming soon",
     "dpInputSize": "Problem size",
     "sizePresets": {
       "small": "Small",
       "medium": "Medium",
       "large": "Large"
-    }
+    },
+    "stringInputSize": "Text length"
   },
   "modes": {
     "sorting": "Sorting",
@@ -310,7 +310,8 @@
       "lcs": "Starting longest common subsequence",
       "editDistance": "Starting edit distance (Levenshtein)",
       "knapsack": "Starting 0/1 knapsack",
-      "lis": "Starting longest increasing subsequence"
+      "lis": "Starting longest increasing subsequence",
+      "kmp": "Starting KMP search"
     },
     "dynamicProgramming": {
       "fibonacci": "Fibonacci (Tabulation)",
@@ -319,6 +320,9 @@
       "editDistance": "Edit Distance (Levenshtein)",
       "knapsack": "0/1 Knapsack",
       "lis": "Longest Increasing Subsequence"
+    },
+    "stringAlgorithms": {
+      "kmp": "Knuth-Morris-Pratt (KMP)"
     }
   },
   "complexity": {
@@ -372,7 +376,8 @@
     "lcs": "O(mn)",
     "editDistance": "O(mn)",
     "knapsack": "O(nW)",
-    "lis": "O(n²)"
+    "lis": "O(n²)",
+    "kmp": "O(n + m)"
   },
   "gridSizes": {
     "small": "Small (15×15)",
@@ -1165,6 +1170,18 @@
         "facts_1": "Keeping the smallest possible last value for each length and binary-searching it gives O(n log n), the method behind patience sorting.",
         "facts_2": "The Erdős–Szekeres theorem says any n² + 1 distinct numbers contain an increasing or a decreasing subsequence of length n + 1.",
         "facts_3": "For a random permutation of n numbers the LIS has length about 2√n, shown by Vershik and Kerov and by Logan and Shepp in 1977."
+      },
+      "kmp": {
+        "history": "Donald Knuth and Vaughan Pratt, and independently James H. Morris, found the algorithm around 1970; the three published it together in 1977 in the SIAM Journal on Computing. Morris came to it while writing a text editor, where re-reading the text after every mismatch was too slow.",
+        "intuition": "After a mismatch with j characters matched, the naive method moves the pattern one step and starts over. KMP already knows those j characters: they are the first j characters of the pattern itself. LPS[j-1] says how many of them are also a prefix, so the pattern slides straight to that alignment and the text pointer never goes back.",
+        "realWorldUses_0": "Find in text editors and command-line search tools",
+        "realWorldUses_1": "Locating DNA motifs in long genome sequences",
+        "realWorldUses_2": "Matching byte signatures in network traffic",
+        "realWorldUses_3": "Detecting repeats and periods in strings with the LPS table",
+        "facts_0": "KMP makes at most 2n character comparisons while scanning a text of length n.",
+        "facts_1": "The LPS table is also called the failure function or the prefix function.",
+        "facts_2": "Boyer-Moore was published the same year, 1977, and is often faster in practice on large alphabets.",
+        "facts_3": "For a string of length n, n − LPS[n−1] is the length of its shortest period."
       }
     }
   },
@@ -1285,6 +1302,12 @@
       "dependency": "Cells it reads",
       "updated": "Just written",
       "path": "Answer"
+    },
+    "stringAlgorithms": {
+      "match": "Matching characters",
+      "mismatch": "Mismatch",
+      "found": "Occurrence found",
+      "dependency": "LPS value used for the jump"
     }
   },
   "visualization": {
@@ -1323,7 +1346,8 @@
     "matrixIntermediateBadge": "Intermediate: {{node}}",
     "pathUpdateBadge": "Updated path: {{path}}",
     "negativeCycleBadge": "Negative cycle detected",
-    "dpTable": "Dynamic programming table"
+    "dpTable": "Dynamic programming table",
+    "charStrip": "Text and pattern strip"
   },
   "languages": {
     "en": "English",
@@ -1592,7 +1616,22 @@
     "lisBacktrackStep": "Backtrack: the nearest earlier cell with dp = {{value}} and a smaller value than a[{{from}}] is i = {{i}} (a[{{i}}] = {{x}}).",
     "lisDone": "Done: the longest increasing subsequence has length {{length}}. Every pair (j, i) was compared once, so the work is O(n²).",
     "blocksDpRead": "Reading dp[{{index}}] = {{value}}",
-    "blocksDpWrite": "Writing {{value}} into dp[{{index}}]"
+    "blocksDpWrite": "Writing {{value}} into dp[{{index}}]",
+    "kmpPhaseLps": "Phase 1: build LPS",
+    "kmpPhaseSearch": "Phase 2: search",
+    "kmpLpsStart": "Phase 1: build the LPS table of \"{{pattern}}\". LPS[i] is the length of the longest proper prefix of P[0..i] that is also a suffix of it. LPS[0] is always 0.",
+    "kmpLpsMatch": "P[{{i}}] = P[{{len}}] = '{{a}}': the border grows, so LPS[{{i}}] = {{value}}.",
+    "kmpLpsMismatch": "P[{{i}}] = '{{a}}' ≠ P[{{len}}] = '{{b}}': this border can't be extended.",
+    "kmpLpsFallback": "Fall back to the next shorter border: LPS[{{prev}}] = {{value}}. The prefix slides right and nothing is compared again.",
+    "kmpLpsZero": "P[{{i}}] = '{{a}}' ≠ P[0] = '{{b}}' and there is no shorter border, so LPS[{{i}}] = 0.",
+    "kmpSearchStart": "Phase 2: slide the pattern (length {{m}}) along the text (length {{n}}). LPS = {{lps}} says how far to jump after a mismatch.",
+    "kmpMatch": "T[{{i}}] = P[{{j}}] = '{{a}}': match, both pointers move right.",
+    "kmpMismatch": "T[{{i}}] = '{{a}}' ≠ P[{{j}}] = '{{b}}': mismatch.",
+    "kmpShift": "Jump with LPS[{{prev}}] = {{value}}: those {{value}} characters already match, so the pattern slides {{skipped}} places and the text pointer stays put.",
+    "kmpFound": "Match at index {{index}}: T[{{index}}..{{end}}] equals the pattern.",
+    "kmpShiftAfterFound": "Keep going with LPS[{{prev}}] = {{value}}: the last {{value}} characters can start the next match, so overlapping matches are not missed.",
+    "kmpDone": "Done: matches at {{matches}} ({{count}} in total). The text pointer never moved back, so the work is O(n + m).",
+    "kmpNotFound": "Done: \"{{pattern}}\" does not occur in the text. The text pointer never moved back, so the work is O(n + m)."
   },
   "landing": {
     "hero": {
@@ -1605,8 +1644,8 @@
       "ariaLabel": "Product highlights",
       "items": {
         "algorithms": {
-          "value": "51 algorithms",
-          "label": "Across six categories"
+          "value": "52 algorithms",
+          "label": "Across seven categories"
         },
         "locales": {
           "value": "EN · FR · AR",
@@ -1656,6 +1695,11 @@
         "title": "Dynamic Programming",
         "description": "Watch a DP table fill cell by cell and see which earlier cells each new value is built from.",
         "algorithms": "Fibonacci, Coin Change, Longest Common Subsequence, Edit Distance, 0/1 Knapsack, Longest Increasing Subsequence"
+      },
+      "stringAlgorithms": {
+        "title": "String Algorithms",
+        "description": "Slide a pattern along a text and see the table that decides how far it can jump after each mismatch.",
+        "algorithms": "Knuth-Morris-Pratt (KMP)"
       }
     },
     "features": {
@@ -1672,7 +1716,7 @@
       },
       "blocks": {
         "title": "Build It With Blocks",
-        "description": "Snap blocks together to build any of the 51 algorithms, then watch your own program run in the visualizer, step by step.",
+        "description": "Snap blocks together to build any of the 52 algorithms, then watch your own program run in the visualizer, step by step.",
         "badge": "New"
       },
       "sound": {
@@ -1718,7 +1762,7 @@
         "customization": "Customizable: Adjust Array Size (5-100) or Grid Size (15×15 to 35×35)",
         "pythonCode": "Interactive Python Online Editor",
         "blocks": "Block-Based Coding",
-        "blocksFree": "Playground for All 51 Algorithms",
+        "blocksFree": "Playground for All 52 Algorithms",
         "blocksPro": "Saved & Shareable Programs, Custom Challenges",
         "sound": "Interactive Sound",
         "fullscreen": "Full Screen Mode",
@@ -1793,7 +1837,8 @@
     "stronglyConnectedComponents": "Strongly connected components",
     "allPairsShortestPath": "All-pairs shortest path",
     "oneDimensionalDp": "1D tables",
-    "twoDimensionalDp": "2D tables"
+    "twoDimensionalDp": "2D tables",
+    "singlePatternMatching": "Single pattern"
   },
   "roadmap": {
     "hero": {
@@ -1823,7 +1868,7 @@
     "sound": "Sound",
     "fullscreen": "Fullscreen Mode",
     "algorithm_lock": "Unlock {{algorithmName}}",
-    "algorithm_lock_description": "Sign in to access all 51 algorithms across 6 categories.",
+    "algorithm_lock_description": "Sign in to access all 52 algorithms across 7 categories.",
     "session_limit": "Continue Learning",
     "session_limit_description": "You've explored {{limit}} visualizations. Sign in to continue with unlimited access.",
     "favorite": "Favorite Algorithms",
@@ -1880,7 +1925,8 @@
     "lcs": "Two strings on the axes of a 2D table, filled cell by cell, then walked back from the corner to spell the shared letters.",
     "editDistance": "The same two-string table as LCS, but each cell counts edits: keep, substitute, delete or insert.",
     "knapsack": "Items on the rows and capacities on the columns: each cell skips or takes one item, then a walk back from the corner lists what was packed.",
-    "lis": "The array sits above a single dp row: each cell scans the earlier values, then a walk back picks out the longest rising run."
+    "lis": "The array sits above a single dp row: each cell scans the earlier values, then a walk back picks out the longest rising run.",
+    "kmp": "Linear-time pattern search: after a mismatch, the pattern jumps using what it has already matched instead of starting over."
   },
   "algorithmTips": {
     "aStar": "A go-to answer for pathfinding interview questions. Mention it to show you know more than BFS.",
@@ -1933,7 +1979,8 @@
     "lcs": "LCS. Draw the 2D table, explain the match and mismatch cases, then backtrack from the corner to recover the string.",
     "editDistance": "Edit Distance. Name the three operations behind the three neighbour cells, then mention the two-row O(min(m, n)) space trick.",
     "knapsack": "0/1 Knapsack. Point at the skip and take cells, explain why take reads the row above (each item once), then mention the one-row O(W) version that loops w downwards.",
-    "lis": "LIS. Build the O(n²) table first and explain why dp[i] means \"ending at i\", then mention the O(n log n) version that binary-searches the smallest tails."
+    "lis": "LIS. Build the O(n²) table first and explain why dp[i] means \"ending at i\", then mention the O(n log n) version that binary-searches the smallest tails.",
+    "kmp": "KMP. Be ready to build the LPS table (prefix function) by hand and to explain why the text pointer never moves back."
   },
   "a11y": {
     "loadingPage": "Loading page",

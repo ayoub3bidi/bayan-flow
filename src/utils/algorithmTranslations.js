@@ -294,6 +294,23 @@ export const ALGORITHM_STEPS = {
   LIS_BACKTRACK_STEP: 'lisBacktrackStep',
   LIS_DONE: 'lisDone',
 
+  // String algorithms
+  KMP_PHASE_LPS: 'kmpPhaseLps',
+  KMP_PHASE_SEARCH: 'kmpPhaseSearch',
+  KMP_LPS_START: 'kmpLpsStart',
+  KMP_LPS_MATCH: 'kmpLpsMatch',
+  KMP_LPS_MISMATCH: 'kmpLpsMismatch',
+  KMP_LPS_FALLBACK: 'kmpLpsFallback',
+  KMP_LPS_ZERO: 'kmpLpsZero',
+  KMP_SEARCH_START: 'kmpSearchStart',
+  KMP_MATCH: 'kmpMatch',
+  KMP_MISMATCH: 'kmpMismatch',
+  KMP_SHIFT: 'kmpShift',
+  KMP_FOUND: 'kmpFound',
+  KMP_SHIFT_AFTER_FOUND: 'kmpShiftAfterFound',
+  KMP_DONE: 'kmpDone',
+  KMP_NOT_FOUND: 'kmpNotFound',
+
   // Pathfinding
   EXPLORING: 'exploring',
   EXPLORING_FORWARD: 'exploringForward',

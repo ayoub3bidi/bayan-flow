@@ -120,11 +120,11 @@ export function buildAccountWelcomeEmail(firstName: string): {
 
   const bodyHtml = `
 <p style="margin-top:0;margin-right:0;margin-bottom:16px;margin-left:0;color:${TEXT};font-family:${FONT};font-size:1rem;line-height:1.6;">Hi ${escapeHtml(name)},</p>
-<p style="margin-top:0;margin-right:0;margin-bottom:16px;margin-left:0;color:${TEXT};font-family:${FONT};font-size:1rem;line-height:1.6;">Welcome to Bayan Flow! You now have access to <strong>51 interactive algorithm visualizations</strong> across 6 categories.</p>
+<p style="margin-top:0;margin-right:0;margin-bottom:16px;margin-left:0;color:${TEXT};font-family:${FONT};font-size:1rem;line-height:1.6;">Welcome to Bayan Flow! You now have access to <strong>52 interactive algorithm visualizations</strong> across 7 categories.</p>
 <p style="margin-top:0;margin-right:0;margin-bottom:8px;margin-left:0;color:${TEXT};font-family:${FONT};font-size:1rem;line-height:1.6;">Here is what you can do:</p>
 <table width="100%" cellpadding="0" cellspacing="0" border="0">
 <tr><td style="padding-top:8px;padding-bottom:8px;color:${TEXT};font-family:${FONT};font-size:0.875rem;line-height:1.5;">- Watch algorithms step-by-step with autoplay</td></tr>
-<tr><td style="padding-top:8px;padding-bottom:8px;color:${TEXT};font-family:${FONT};font-size:0.875rem;line-height:1.5;">- Explore Sorting, Pathfinding, Searching, Trees, Graphs and Dynamic Programming</td></tr>
+<tr><td style="padding-top:8px;padding-bottom:8px;color:${TEXT};font-family:${FONT};font-size:0.875rem;line-height:1.5;">- Explore Sorting, Pathfinding, Searching, Trees, Graphs, Dynamic Programming and String Matching</td></tr>
 <tr><td style="padding-top:8px;padding-bottom:8px;color:${TEXT};font-family:${FONT};font-size:0.875rem;line-height:1.5;">- View time and space complexity for each algorithm</td></tr>
 <tr><td style="padding-top:8px;padding-bottom:8px;color:${TEXT};font-family:${FONT};font-size:0.875rem;line-height:1.5;">- Save favorites and personal study notes</td></tr>
 </table>
@@ -138,11 +138,11 @@ ${ctaButton('https://bayanflow.com/app', 'Start Visualizing')}`;
 
   const text = `Hi ${name},
 
-Welcome to Bayan Flow! You now have access to 51 interactive algorithm visualizations across 6 categories.
+Welcome to Bayan Flow! You now have access to 52 interactive algorithm visualizations across 7 categories.
 
 Here is what you can do:
 - Watch algorithms step-by-step with autoplay
-- Explore Sorting, Pathfinding, Searching, Trees, Graphs and Dynamic Programming
+- Explore Sorting, Pathfinding, Searching, Trees, Graphs, Dynamic Programming and String Matching
 - View time and space complexity for each algorithm
 - Save favorites and personal study notes
 

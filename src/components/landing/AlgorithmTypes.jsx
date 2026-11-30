@@ -20,6 +20,7 @@ const ALGORITHM_TYPE_GRADIENTS = {
   treeTraversal: 'from-orange-500 via-amber-500 to-orange-600',
   graphAlgorithm: 'from-sky-500 via-indigo-500 to-slate-700',
   dynamicProgramming: 'from-rose-500 via-fuchsia-500 to-violet-600',
+  stringAlgorithms: 'from-lime-500 via-emerald-500 to-cyan-600',
 };
 
 function AlgorithmTypes() {
@@ -33,7 +34,12 @@ function AlgorithmTypes() {
   };
 
   const getCardSpanClass = (index, count) => {
-    return count === 4 && index === count - 1 ? 'lg:col-span-3' : '';
+    if (index !== count - 1) return '';
+    if (count === 4) return 'lg:col-span-3';
+    // A lone last card: full row on 2 columns, centred on 3.
+    return count % 2 === 1 && count % 3 === 1
+      ? 'md:col-span-2 lg:col-span-1 lg:col-start-2'
+      : '';
   };
 
   const modes = ALGORITHM_TYPE_LIST.map(type => {

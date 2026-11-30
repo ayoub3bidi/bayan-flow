@@ -176,6 +176,15 @@ export const CATEGORY_SOUND_PALETTES = {
     milestoneVolumeDb: 2,
     melodicBaseMidi: 57,
   },
+  // String matching: character comparisons pluck, LPS writes and jumps use the matrix cues.
+  [ALGORITHM_TYPES.STRING_ALGORITHMS]: {
+    ...DEFAULT_PALETTE,
+    matrixConsiderInstrument: 'softSynth',
+    matrixUpdateInstrument: 'kalimbaSynth',
+    accentVolumeDb: 3,
+    milestoneVolumeDb: 2,
+    melodicBaseMidi: 62,
+  },
 };
 
 /**

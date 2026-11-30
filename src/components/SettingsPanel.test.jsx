@@ -28,6 +28,7 @@ vi.mock('../config/algorithmConfig', () => ({
         ],
       },
       dynamicProgramming: { algorithms: [], groups: [] },
+      stringAlgorithms: { algorithms: [], groups: [] },
     },
   }),
 }));
@@ -120,28 +121,41 @@ describe('SettingsPanel', () => {
     ]);
   });
 
-  it('renders the upcoming category as a disabled teaser, last one full width', () => {
+  it('renders String Algorithms as a real category, last one full width', () => {
     const onAlgorithmTypeChange = vi.fn();
     renderWithI18n(
       <SettingsPanel {...getBaseProps({ onAlgorithmTypeChange })} />
     );
 
     const dp = screen.getByRole('button', { name: /Dynamic Programming/ });
-    const strings = screen.getByRole('button', {
-      name: 'String Algorithms — coming soon',
-    });
-    expect(dp).toBeEnabled();
-    expect(strings).toBeDisabled();
-    expect(screen.getAllByText('Soon')).toHaveLength(1);
+    const strings = screen.getByRole('button', { name: /String Algorithms/ });
+    expect(strings).toBeEnabled();
+    expect(screen.queryByText('Soon')).toBeNull();
 
     fireEvent.click(strings);
-    expect(onAlgorithmTypeChange).not.toHaveBeenCalled();
-    fireEvent.click(dp);
-    expect(onAlgorithmTypeChange).toHaveBeenCalledWith('dynamicProgramming');
+    expect(onAlgorithmTypeChange).toHaveBeenCalledWith('stringAlgorithms');
 
     // 7 tiles on a 3-per-row grid: the 7th stretches across the last row.
     expect(strings).toHaveClass('col-span-6');
     expect(dp).toHaveClass('col-span-2');
+  });
+
+  it('shows named text-length presets for string algorithms', () => {
+    const onStringSizeChange = vi.fn();
+    renderWithI18n(
+      <SettingsPanel
+        {...getBaseProps({
+          algorithmType: 'stringAlgorithms',
+          selectedAlgorithm: 'kmp',
+          stringSize: 'medium',
+          onStringSizeChange,
+        })}
+      />
+    );
+
+    expect(screen.getByText('Text length')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Large' }));
+    expect(onStringSizeChange).toHaveBeenCalledWith('large');
   });
 
   it('shows named size presets for dynamic programming', () => {

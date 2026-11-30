@@ -1,7 +1,7 @@
 {
   "schemaVersion": "v1",
   "name": "Bayan Flow",
-  "description": "Interactive educational tool for learning algorithms through step-by-step visual animations with clarity (بيان). Features sorting, pathfinding, searching, tree traversal, graph, and dynamic programming algorithms with Python code examples and real-time complexity analysis.",
+  "description": "Interactive educational tool for learning algorithms through step-by-step visual animations with clarity (بيان). Features sorting, pathfinding, searching, tree traversal, graph, dynamic programming, and string matching algorithms with Python code examples and real-time complexity analysis.",
   "url": "https://bayanflow.com",
   "version": "0.5.0",
   "capabilities": ["visualization", "education", "code-execution", "video-export"],
@@ -9,7 +9,7 @@
   "skills": [
     {
       "name": "algorithm-visualization",
-      "description": "Browse and explore interactive algorithm visualizations across sorting, pathfinding, searching, tree traversal, graph, and dynamic programming categories.",
+      "description": "Browse and explore interactive algorithm visualizations across sorting, pathfinding, searching, tree traversal, graph, dynamic programming, and string matching categories.",
       "url": "https://bayanflow.com/app"
     },
     {
