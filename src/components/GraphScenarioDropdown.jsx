@@ -36,7 +36,17 @@ function GraphScenarioDropdown({
   ];
 
   return (
-    <div className="relative" ref={dropdownRef}>
+    <div
+      className="relative"
+      ref={dropdownRef}
+      onKeyDown={event => {
+        if (event.key !== 'Escape' || !isDropdownOpen) return;
+        // Close only the list, not an enclosing settings sheet.
+        event.stopPropagation();
+        setIsDropdownOpen(false);
+        event.currentTarget.querySelector('button')?.focus();
+      }}
+    >
       <button
         type="button"
         onClick={() => !isPlaying && setIsDropdownOpen(!isDropdownOpen)}
