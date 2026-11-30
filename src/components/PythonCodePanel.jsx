@@ -43,6 +43,7 @@ import {
   buildGraphProgramSteps,
   buildMatrixProgramSteps,
   buildDpProgramSteps,
+  buildStringProgramSteps,
   dpProgramArgs,
   graphToArgs,
 } from '../blocks/programSteps';
@@ -73,6 +74,7 @@ const BLOCKS_OUTPUT_KEYS = {
   tree: ['run_tree_ok', 'run_tree_wrong_order'],
   graph: ['run_graph_ok', 'run_graph_wrong'],
   dp: ['run_graph_ok', 'run_graph_wrong'],
+  string: ['run_graph_ok', 'run_graph_wrong'],
 };
 /**
  * Drawer width while the Blocks tab docks beside the visualizer. Always leaves
@@ -145,6 +147,8 @@ function isSameRunInput(run, current) {
     case 'dp':
       // dpContext is memoized: a new input is a new object.
       return run.dp === current.dp;
+    case 'string':
+      return run.str === current.str;
     default: {
       const now = current.array ?? [];
       return (
@@ -178,6 +182,7 @@ const clampBlocksPythonPercent = percent =>
  *   (`generateTreeForTraversal()` output)
  * @param {object|null} [props.currentGraph] - Graph a block graph program runs
  *   on (the graph or graph-search hook's `graphContext`)
+ * @param {{ text: string, pattern: string }|null} [props.currentString] - Input a block string program runs on (the string hook's `stringContext`)
  * @param {object|null} [props.currentDp] - Input a block DP program runs on (the DP hook's `dpContext`)
  * @param {string|null} [props.activeBlockId] - Block behind the playing step
  * @param {(steps: object[]) => void} [props.onProgramSteps] - Play a block program's steps
@@ -194,6 +199,7 @@ function PythonCodePanel({
   currentTree = null,
   currentGraph = null,
   currentDp = null,
+  currentString = null,
   activeBlockId = null,
   onProgramSteps,
   onDockChange,
@@ -569,6 +575,7 @@ function PythonCodePanel({
     if (kind === 'tree' && currentTree?.rootId == null) return;
     if (kind === 'graph' && !currentGraph?.nodes?.length) return;
     if (kind === 'dp' && !currentDp) return;
+    if (kind === 'string' && !currentString) return;
     const array = [...(currentArray ?? [])];
     const target = kind === 'search' ? currentTarget : null;
     runInputRef.current = {
@@ -586,6 +593,7 @@ function PythonCodePanel({
       tree: currentTree,
       graph: currentGraph,
       dp: currentDp,
+      str: currentString,
     };
     let args = [array];
     if (kind === 'search') args = [array, target];
@@ -596,6 +604,7 @@ function PythonCodePanel({
     if (kind === 'tree') args = [treeToDict(currentTree)];
     if (kind === 'graph') args = graphToArgs(currentGraph, algorithm);
     if (kind === 'dp') args = dpProgramArgs(algorithm, currentDp);
+    if (kind === 'string') args = [currentString.text, currentString.pattern];
     setBlocksRun(null);
     runVisualization(program.execCode, args, {
       functionName: program.functionName,
@@ -611,6 +620,7 @@ function PythonCodePanel({
     currentTree,
     currentGraph,
     currentDp,
+    currentString,
     algorithm,
     runVisualization,
   ]);
@@ -639,6 +649,7 @@ function PythonCodePanel({
     tree: currentTree,
     graph: currentGraph,
     dp: currentDp,
+    str: currentString,
   };
 
   useEffect(() => {
@@ -691,6 +702,13 @@ function PythonCodePanel({
         run.functionName,
         Boolean(vizResult.noReturn),
         Boolean(vizResult.returnedNone)
+      );
+    } else if (run.kind === 'string') {
+      built = buildStringProgramSteps(
+        events,
+        run.str,
+        vizResult.finalArray,
+        run.functionName
       );
     } else if (run.kind === 'dp') {
       built = buildDpProgramSteps(

@@ -84,6 +84,22 @@ class _BF:
         arr[i] = value
         self._record("write", arr, i, None, block_id)
 
+    def sget(self, seq, i, name, block_id):
+        # A read of a string program's text, pattern or table, named so the strip can tell them apart.
+        value = seq[i]
+        self._record_named("read", seq, i, name, value, block_id)
+        return value
+
+    def sset(self, seq, i, value, name, block_id):
+        seq[i] = value
+        self._record_named("write", seq, i, name, value, block_id)
+
+    def _record_named(self, kind, seq, i, name, value, block_id):
+        if len(self.events) >= self.max_events:
+            raise BFLimit()
+        shown = value if isinstance(value, (int, float, str)) and not isinstance(value, bool) else None
+        self.events.append({"kind": kind, "name": name, "i": _bf_index(seq, i), "value": _bf_json(shown), "blockId": block_id})
+
     def shuffle(self, arr, block_id):
         random.shuffle(arr)
         self._record("shuffle", arr, None, None, block_id)

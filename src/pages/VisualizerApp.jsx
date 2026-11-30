@@ -1220,6 +1220,7 @@ function App() {
                 : searchingVisualization.graphContext
             }
             currentDp={dynamicProgrammingVisualization.dpContext}
+            currentString={stringAlgorithmVisualization.stringContext}
             activeBlockId={activeBlockId}
             onProgramSteps={handleProgramSteps}
             onDockChange={setCodePanelDockWidth}

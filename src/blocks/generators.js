@@ -96,6 +96,12 @@ class BayanPythonGenerator extends PythonGenerator {
     this.forBlock[BLOCK_TYPES.LIST_GET] = (block, generator) => {
       const list = listOf(block, generator);
       const index = generator.valueToCode(block, 'INDEX', Order.NONE) || '0';
+      if (isTracedStringSeq(generator, list)) {
+        return [
+          `__bf.sget(${list}, ${index}, ${generator.quote_(list)}, ${generator.quote_(block.id)})`,
+          Order.FUNCTION_CALL,
+        ];
+      }
       if (isTracedDpTable(generator, list)) {
         return [
           `__bf.get(${list}, ${index}, ${generator.quote_(block.id)})`,
@@ -206,6 +212,7 @@ class BayanPythonGenerator extends PythonGenerator {
     ];
     this.forBlock[BLOCK_TYPES.DEFINE_GRAPH] = defineGraph;
     this.forBlock[BLOCK_TYPES.DEFINE_DP] = defineDp;
+    this.forBlock[BLOCK_TYPES.DEFINE_STRING] = defineDp;
     this.forBlock[BLOCK_TYPES.GRAPH] = () => ['graph', Order.ATOMIC];
     this.forBlock[BLOCK_TYPES.NODES] = () => ['nodes', Order.ATOMIC];
     this.forBlock[BLOCK_TYPES.EDGES] = () => ['edges', Order.ATOMIC];
@@ -328,6 +335,14 @@ function isTracedDpTable(generator, list) {
   return generator.execMode && generator.traceDpTable && list === 'dp';
 }
 
+/** In string programs exec records reads of `text` / `pattern` and reads and writes of `lps`. */
+const TRACED_STRING_SEQS = new Set(['text', 'pattern', 'lps']);
+function isTracedStringSeq(generator, list) {
+  return (
+    generator.execMode && generator.traceStrings && TRACED_STRING_SEQS.has(list)
+  );
+}
+
 function defineDp(block, generator) {
   const body = generator.statementToCode(block, 'STACK') || generator.PASS;
   return `def ${block.getFieldValue('NAME')}:\n${body}`;
@@ -413,6 +428,9 @@ function listSet(block, generator) {
   const value = generator.valueToCode(block, 'VALUE', Order.NONE) || '0';
   if (isTracedDpTable(generator, list)) {
     return `__bf.set(${list}, ${index}, ${value}, ${generator.quote_(block.id)})\n`;
+  }
+  if (isTracedStringSeq(generator, list)) {
+    return `__bf.sset(${list}, ${index}, ${value}, ${generator.quote_(list)}, ${generator.quote_(block.id)})\n`;
   }
   if (generator.execMode && generator.traceStores) {
     const target = valueOf(generator, block, 'LIST', '[]');
@@ -750,7 +768,7 @@ function generate(generator, workspace, hats) {
 
 /**
  * @param {import('blockly/core').Workspace} workspace
- * @returns {{ kind: 'sort'|'search'|'path'|'tree'|'graph'|'dp', functionName: string,
+ * @returns {{ kind: 'sort'|'search'|'path'|'tree'|'graph'|'dp'|'string', functionName: string,
  *   displayCode: string, execCode: string,
  *   lineBlockIds: (string|null)[], statementIds: Record<string, string> } | null}
  *   null when the workspace has no `define …` block.
@@ -765,6 +783,7 @@ export function generateProgram(workspace) {
       ['tree', hatOf(BLOCK_TYPES.DEFINE_TREE)],
       ['graph', hatOf(BLOCK_TYPES.DEFINE_GRAPH)],
       ['dp', hatOf(BLOCK_TYPES.DEFINE_DP)],
+      ['string', hatOf(BLOCK_TYPES.DEFINE_STRING)],
     ].find(([, found]) => found) ?? [];
   if (!hat) return null;
   const helpers = workspace.getBlocksByType(BLOCK_TYPES.DEFINE_HELPER, true);
@@ -785,6 +804,7 @@ export function generateProgram(workspace) {
   // Sort/search/path/tree builders only know their own events.
   generator.traceStores = kind === 'graph';
   generator.traceDpTable = kind === 'dp';
+  generator.traceStrings = kind === 'string';
   const execCode = generate(generator, workspace, hats);
 
   return {

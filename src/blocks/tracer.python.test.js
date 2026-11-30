@@ -25,7 +25,8 @@ import { TREE_STARTERS } from './starters/tree.js';
 import { GRAPH_STARTERS } from './starters/graph.js';
 import { DYNAMIC_PROGRAMMING_STARTERS } from './starters/dynamicProgramming.js';
 import { createDynamicProgrammingInput } from '../algorithms/dynamicProgramming/index.js';
-import { DP_SIZES } from '../constants/index.js';
+import { createStringInput } from '../algorithms/stringAlgorithms/index.js';
+import { DP_SIZES, STRING_SIZES } from '../constants/index.js';
 import {
   buildProgramSteps,
   buildSearchProgramSteps,
@@ -34,6 +35,7 @@ import {
   buildGraphProgramSteps,
   buildMatrixProgramSteps,
   buildDpProgramSteps,
+  buildStringProgramSteps,
   dpProgramArgs,
   treeToDict,
   graphToArgs,
@@ -211,6 +213,26 @@ function starterCases() {
     { key: 'lis', input: { nums: [] }, judge: 'dp' },
     { key: 'lis', input: { nums: [5, 4, 3, 2, 1] }, judge: 'dp' }
   );
+  for (const preset of Object.values(STRING_SIZES)) {
+    for (let k = 0; k < 4; k += 1) {
+      cases.push({
+        key: 'kmp',
+        input: createStringInput('kmp', preset, rng),
+        judge: 'string',
+      });
+    }
+  }
+  // Overlaps, no match, the whole text, LPS fallbacks.
+  cases.push(
+    { key: 'kmp', input: { text: 'AAAA', pattern: 'AA' }, judge: 'string' },
+    { key: 'kmp', input: { text: 'ABCABC', pattern: 'CBA' }, judge: 'string' },
+    { key: 'kmp', input: { text: 'ABC', pattern: 'ABC' }, judge: 'string' },
+    {
+      key: 'kmp',
+      input: { text: 'AABAACAADAABAABA', pattern: 'AABA' },
+      judge: 'string',
+    }
+  );
   return cases;
 }
 
@@ -226,6 +248,8 @@ function argsFor(testCase) {
       return graphToArgs(testCase.graph, testCase.key);
     case 'dp':
       return dpProgramArgs(testCase.key, testCase.input);
+    case 'string':
+      return [testCase.input.text, testCase.input.pattern];
     default:
       return [[...testCase.array]];
   }
@@ -274,6 +298,13 @@ function judge(testCase, program, result) {
         key,
         testCase.input,
         result.finalArray ?? result.result ?? result.text ?? null,
+        fn
+      ).solved;
+    case 'string':
+      return buildStringProgramSteps(
+        result.events,
+        testCase.input,
+        result.finalArray,
         fn
       ).solved;
     default:
@@ -333,8 +364,8 @@ describe.skipIf(!hasPython3)('Blocks tracer under python3', () => {
       .filter(Boolean);
 
     expect(failures).toEqual([]);
-    // All 51 algorithms (more cases: one per graph scenario).
-    expect(new Set(cases.map(c => c.key)).size).toBe(51);
+    // All 52 algorithms (more cases: one per graph scenario).
+    expect(new Set(cases.map(c => c.key)).size).toBe(52);
   });
 
   it('reports runaway loops, recursion and the event cap', () => {

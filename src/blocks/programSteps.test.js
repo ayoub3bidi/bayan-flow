@@ -14,6 +14,7 @@ import {
   buildGraphProgramSteps,
   buildMatrixProgramSteps,
   buildDpProgramSteps,
+  buildStringProgramSteps,
   dpProgramArgs,
   graphNodeNames,
   graphToArgs,
@@ -1237,5 +1238,54 @@ describe('buildDpProgramSteps', () => {
         expect(expected).toBe('4');
       }
     });
+  });
+});
+
+describe('buildStringProgramSteps', () => {
+  const input = { text: 'ABAB', pattern: 'AB' };
+  const read = (name, i, value) => ({
+    kind: 'read',
+    name,
+    i,
+    value,
+    blockId: 'b',
+  });
+  const events = [
+    read('pattern', 1, 'B'),
+    read('pattern', 0, 'A'),
+    { kind: 'write', name: 'lps', i: 1, value: 0, blockId: 'w' },
+    read('text', 0, 'A'),
+    read('pattern', 0, 'A'),
+    read('text', 1, 'B'),
+    read('pattern', 1, 'B'),
+    read('lps', 1, 0),
+    read('text', 2, 'A'),
+    read('pattern', 0, 'A'),
+  ];
+
+  it('turns paired reads into LPS and search comparisons on the strip', () => {
+    const { steps } = buildStringProgramSteps(events, input, [0, 2]);
+    const lpsCompare = steps[1].strip;
+    expect(lpsCompare.phase).toBe('preprocess');
+    expect(lpsCompare.offset).toBe(1);
+    expect(lpsCompare.patternStates[0]).toBe('mismatch');
+    expect(steps[2].strip.helper.states[1]).toBe('updated');
+    const search = steps.filter(step => step.strip.phase === 'search');
+    expect(search[0].strip.offset).toBe(0);
+    expect(search.at(-2).strip.offset).toBe(2);
+    expect(
+      steps.some(step => step.strip.helper.states.includes('dependency'))
+    ).toBe(true);
+  });
+
+  it('passes the right match list and reports a wrong one', () => {
+    expect(buildStringProgramSteps(events, input, [0, 2]).solved).toBe(true);
+    const wrong = buildStringProgramSteps(events, input, [0]);
+    expect(wrong.solved).toBe(false);
+    expect(wrong.got).toBe('[0]');
+    expect(wrong.expected).toBe('[0, 2]');
+    expect(stepText(wrong.steps.at(-1).description)).toContain(
+      'Expected: [0, 2]'
+    );
   });
 });

@@ -55,6 +55,19 @@ describe('generateProgram', () => {
     expect(program.execCode).not.toMatch(/@@bf|= None/);
   });
 
+  it('traces text, pattern and lps in a string program, and keeps display code plain', () => {
+    const program = generateProgram(load(getBlocksStarter('kmp').workspace));
+    expect(program.kind).toBe('string');
+    expect(program.functionName).toBe('kmp_search');
+    expect(program.execCode).toMatch(/__bf\.sget\(text, i, 'text', '[^']+'\)/);
+    expect(program.execCode).toMatch(
+      /__bf\.sget\(pattern, j, 'pattern', '[^']+'\)/
+    );
+    expect(program.execCode).toMatch(/__bf\.sset\(lps, i, k, 'lps', '[^']+'\)/);
+    expect(program.displayCode).toContain('lps[i] = k');
+    expect(program.displayCode).not.toMatch(/__bf/);
+  });
+
   it('maps each display line to the statement block that produced it', () => {
     const workspace = load(getBlocksStarter('bubbleSort').workspace);
     const program = generateProgram(workspace);

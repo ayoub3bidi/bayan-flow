@@ -1633,7 +1633,11 @@
     "kmpFound": "Match at index {{index}}: T[{{index}}..{{end}}] equals the pattern.",
     "kmpShiftAfterFound": "Keep going with LPS[{{prev}}] = {{value}}: the last {{value}} characters can start the next match, so overlapping matches are not missed.",
     "kmpDone": "Done: matches at {{matches}} ({{count}} in total). The text pointer never moved back, so the work is O(n + m).",
-    "kmpNotFound": "Done: \"{{pattern}}\" does not occur in the text. The text pointer never moved back, so the work is O(n + m)."
+    "kmpNotFound": "Done: \"{{pattern}}\" does not occur in the text. The text pointer never moved back, so the work is O(n + m).",
+    "blocksStringMatch": "{{left}} = '{{a}}' and {{right}} = '{{b}}' match.",
+    "blocksStringMismatch": "{{left}} = '{{a}}' and {{right}} = '{{b}}' differ.",
+    "blocksStringLpsRead": "Reading lps[{{index}}] = {{value}}: the pattern can jump.",
+    "blocksStringLpsWrite": "Writing {{value}} into lps[{{index}}]"
   },
   "landing": {
     "hero": {
@@ -2159,6 +2163,8 @@
     "BF_CELL_GET_TOOLTIP": "Read one cell of a table (a distance, or a dp value). The cell lights up in the table.",
     "BF_CELL_SET": "%1 [ %2 ][ %3 ] = %4",
     "BF_CELL_SET_TOOLTIP": "Write one cell of a table (a distance, or a dp value). The cell is updated in the table.",
+    "BF_DEFINE_STRING": "define %1",
+    "BF_DEFINE_STRING_TOOLTIP": "Your string search function. Reads of text[i] and pattern[j], and reads and writes of lps[k], show on the strip; return the list of match positions.",
     "BF_DEFINE_DP": "define %1",
     "BF_DEFINE_DP_TOOLTIP": "Your dynamic programming function. Fill the table dp cell by cell and return the answer; reads and writes of dp[i] or dp[i][j] show in the table."
   }

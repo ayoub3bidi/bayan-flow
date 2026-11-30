@@ -45,6 +45,7 @@ import {
   makeKnapsackStep,
 } from '../algorithms/dynamicProgramming/knapsack.js';
 import { lisPure, makeLisStep } from '../algorithms/dynamicProgramming/lis.js';
+import { kmpPure } from '../algorithms/stringAlgorithms/kmp.js';
 import { isNodeLinkSearchingAlgorithm } from '../registry/searchingSubstrate.js';
 import {
   describeText,
@@ -1789,4 +1790,195 @@ export function buildDpProgramSteps(
   );
 
   return { steps, solved: verdict.solved, got, expected: verdict.expected };
+}
+
+const fillStates = (length, state = 'default') => Array(length).fill(state);
+const listText = values => `[${values.join(', ')}]`;
+
+/**
+ * Strip steps for a KMP block program from its named reads and writes: a read
+ * of `pattern[i]` paired with `pattern[k]` (before the text is touched) is an
+ * LPS comparison, a read of `text[i]` paired with `pattern[j]` is a search
+ * comparison, and `lps[k]` reads and writes show in the LPS row. The program
+ * passes when it returns every match position.
+ * @param {Array<{ kind: string, name?: string, i: number, value: unknown, blockId: string }>} events
+ * @param {{ text: string, pattern: string }} input - The hook's `stringContext`
+ * @param {unknown} returned - The program's return value
+ * @param {string} [functionName]
+ */
+export function buildStringProgramSteps(
+  events,
+  { text, pattern },
+  returned,
+  functionName = 'kmp_search'
+) {
+  const T = [...text];
+  const P = [...pattern];
+  const n = T.length;
+  const m = P.length;
+  const lps = Array(m).fill(null);
+  const steps = [];
+  let phase = 'preprocess';
+  let offset = Math.min(1, Math.max(0, m - 1));
+  let pointers = [];
+  let pending = [];
+  const rowOf = () => (phase === 'preprocess' ? P : T);
+  const clampOffset = value =>
+    Math.max(0, Math.min(value, Math.max(0, rowOf().length - 1)));
+  const push = ({
+    textStates,
+    patternStates,
+    helperStates,
+    description,
+    blockId = null,
+  }) =>
+    steps.push({
+      strip: {
+        phase,
+        ...(phase === 'preprocess' && { labels: { text: 'P', pattern: 'P' } }),
+        text: rowOf(),
+        textStates: textStates ?? fillStates(rowOf().length),
+        pattern: P,
+        patternStates: patternStates ?? fillStates(m),
+        offset,
+        helper: {
+          label: 'LPS',
+          ...(phase === 'preprocess' && { align: 'text' }),
+          values: [...lps],
+          states: helperStates ?? fillStates(m),
+        },
+        pointers,
+      },
+      description,
+      graphArtifacts: { badges: [] },
+      blockId,
+    });
+
+  push({
+    description: getAlgorithmDescription(ALGORITHM_STEPS.STARTING, {
+      algorithm: functionName,
+    }),
+  });
+
+  const compare = (topIndex, patternIndex, topName, blockId) => {
+    offset = clampOffset(topIndex - patternIndex);
+    pointers = [
+      { id: 'i', row: 'text', index: topIndex },
+      {
+        id: phase === 'preprocess' ? 'k' : 'j',
+        row: 'pattern',
+        index: patternIndex,
+      },
+    ];
+    const a = rowOf()[topIndex];
+    const b = P[patternIndex];
+    const state = a === b ? 'match' : 'mismatch';
+    const textStates = fillStates(rowOf().length);
+    const patternStates = fillStates(m);
+    textStates[topIndex] = state;
+    patternStates[patternIndex] = state;
+    push({
+      textStates,
+      patternStates,
+      description: getAlgorithmDescription(
+        a === b
+          ? ALGORITHM_STEPS.BLOCKS_STRING_MATCH
+          : ALGORITHM_STEPS.BLOCKS_STRING_MISMATCH,
+        {
+          left: `${topName}[${topIndex}]`,
+          right: `pattern[${patternIndex}]`,
+          a,
+          b,
+        }
+      ),
+      blockId,
+    });
+  };
+
+  for (const event of events) {
+    const { kind, name, i, blockId } = event;
+    if (!Number.isInteger(i)) continue;
+    if (name === 'lps') {
+      if (i < 0 || i >= m) continue;
+      const helperStates = fillStates(m);
+      if (kind === 'write') {
+        lps[i] = event.value;
+        helperStates[i] = 'updated';
+      } else {
+        helperStates[i] = 'dependency';
+      }
+      push({
+        helperStates,
+        description: getAlgorithmDescription(
+          kind === 'write'
+            ? ALGORITHM_STEPS.BLOCKS_STRING_LPS_WRITE
+            : ALGORITHM_STEPS.BLOCKS_STRING_LPS_READ,
+          { index: i, value: event.value }
+        ),
+        blockId,
+      });
+      continue;
+    }
+    if (kind !== 'read' || (name !== 'text' && name !== 'pattern')) continue;
+    if (name === 'text' && phase === 'preprocess') {
+      phase = 'search';
+      pending = [];
+      pointers = [];
+      offset = 0;
+    }
+    if (i < 0 || i >= (name === 'text' ? n : m)) continue;
+    pending.push(event);
+    if (phase === 'preprocess') {
+      if (pending.length < 2) continue;
+      // pattern[i] against pattern[k]: the later index is on the top row.
+      const [x, y] = pending;
+      pending = [];
+      compare(Math.max(x.i, y.i), Math.min(x.i, y.i), 'pattern', y.blockId);
+    } else {
+      const t = pending.find(e => e.name === 'text');
+      const p = pending.find(e => e.name === 'pattern');
+      if (!t || !p) {
+        // Keep only the latest read of each name while waiting for its pair.
+        pending = [t, p].filter(Boolean);
+        continue;
+      }
+      pending = [];
+      compare(t.i, p.i, 'text', event.blockId);
+    }
+  }
+
+  const expected = kmpPure(text, pattern);
+  const solved =
+    Array.isArray(returned) &&
+    returned.length === expected.length &&
+    returned.every((value, index) => value === expected[index]);
+  const got = Array.isArray(returned)
+    ? listText(returned)
+    : String(returned ?? 'None');
+  phase = 'search';
+  pointers = [];
+  const textStates = fillStates(n, solved ? 'default' : 'dim');
+  if (solved) {
+    for (const start of expected) {
+      for (let k = start; k < start + m; k += 1) textStates[k] = 'found';
+    }
+  }
+  offset = solved && expected.length ? expected.at(-1) : 0;
+  push({
+    textStates,
+    patternStates: fillStates(m, solved && expected.length ? 'found' : 'dim'),
+    description: solved
+      ? expected.length
+        ? getAlgorithmDescription(ALGORITHM_STEPS.KMP_DONE, {
+            count: expected.length,
+            matches: listText(expected),
+          })
+        : getAlgorithmDescription(ALGORITHM_STEPS.KMP_NOT_FOUND, { pattern })
+      : getAlgorithmDescription(ALGORITHM_STEPS.BLOCKS_GRAPH_WRONG, {
+          got,
+          expected: listText(expected),
+        }),
+  });
+
+  return { steps, solved, got, expected: listText(expected) };
 }

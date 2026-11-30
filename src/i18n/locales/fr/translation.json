@@ -1634,7 +1634,11 @@
     "kmpFound": "Occurrence à l’indice {{index}} : T[{{index}}..{{end}}] est égal au motif.",
     "kmpShiftAfterFound": "On continue avec LPS[{{prev}}] = {{value}} : les {{value}} derniers caractères peuvent commencer l’occurrence suivante, donc aucun chevauchement n’est manqué.",
     "kmpDone": "Terminé : occurrences en {{matches}} ({{count}} au total). Le pointeur du texte n’a jamais reculé, donc le travail est en O(n + m).",
-    "kmpNotFound": "Terminé : « {{pattern}} » n’apparaît pas dans le texte. Le pointeur du texte n’a jamais reculé, donc le travail est en O(n + m)."
+    "kmpNotFound": "Terminé : « {{pattern}} » n’apparaît pas dans le texte. Le pointeur du texte n’a jamais reculé, donc le travail est en O(n + m).",
+    "blocksStringMatch": "{{left}} = '{{a}}' et {{right}} = '{{b}}' sont identiques.",
+    "blocksStringMismatch": "{{left}} = '{{a}}' et {{right}} = '{{b}}' diffèrent.",
+    "blocksStringLpsRead": "Lecture de lps[{{index}}] = {{value}} : le motif peut sauter.",
+    "blocksStringLpsWrite": "Écriture de {{value}} dans lps[{{index}}]"
   },
   "landing": {
     "hero": {
@@ -2232,6 +2236,8 @@
     "BF_CELL_GET_TOOLTIP": "Lire une case d’une table (une distance ou une valeur dp). La case s’allume dans le tableau.",
     "BF_CELL_SET": "%1 [ %2 ][ %3 ] = %4",
     "BF_CELL_SET_TOOLTIP": "Écrire une case d’une table (une distance ou une valeur dp). La case est mise à jour dans le tableau.",
+    "BF_DEFINE_STRING": "définir %1",
+    "BF_DEFINE_STRING_TOOLTIP": "Votre fonction de recherche dans une chaîne. Les lectures de text[i] et pattern[j], ainsi que les lectures et écritures de lps[k], s’affichent sur la bande ; renvoyez la liste des positions trouvées.",
     "BF_DEFINE_DP": "définir %1",
     "BF_DEFINE_DP_TOOLTIP": "Votre fonction de programmation dynamique. Remplissez la table dp case par case puis renvoyez la réponse ; les lectures et écritures de dp[i] ou dp[i][j] s’affichent dans la table."
   }
