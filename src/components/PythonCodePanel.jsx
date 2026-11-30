@@ -23,7 +23,10 @@ import {
 } from '../algorithms/python';
 import { getPseudocodeForLocale } from '../algorithms/pseudocode';
 import { highlightPseudocodeToHtml } from '../utils/pseudocodeHighlight';
-import { getFocusableElements } from '../utils/focusableElements';
+import {
+  getFocusableElements,
+  isInOtherDialog,
+} from '../utils/focusableElements';
 import Editor from '@monaco-editor/react';
 import { useTheme } from '../hooks/useTheme';
 import { usePythonExecution } from '../hooks/usePythonExecution';
@@ -160,12 +163,6 @@ const clampBlocksPythonPercent = percent =>
       Math.min(MAX_BLOCKS_PYTHON_PERCENT, percent)
     )
   );
-
-/** Keys pressed inside another dialog (e.g. the settings drawer) are its own. */
-function isInOtherDialog(event, panel) {
-  const dialog = event.target.closest?.('[role="dialog"]');
-  return Boolean(dialog) && dialog !== panel;
-}
 
 /**
  * @param {Object} props

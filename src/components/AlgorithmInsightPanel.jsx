@@ -12,6 +12,7 @@ import { ALGORITHM_KNOWLEDGE } from '../constants/algorithmKnowledge';
 import YouTubeFacade from './YouTubeFacade';
 import AlgorithmNotesTab from './AlgorithmNotesTab';
 import { useIsBelowLg } from '../hooks/useIsBelowLg';
+import { isInOtherDialog } from '../utils/focusableElements';
 import {
   drawerPanelVariants,
   sheetPanelVariants,
@@ -47,6 +48,7 @@ function AlgorithmInsightPanel({
     /** @type {null | (() => void | Promise<void>)} */ (null)
   );
   const reduceMotion = useReducedMotion();
+  const panelRef = useRef(null);
 
   useEffect(() => {
     if (!isOpen) {
@@ -84,6 +86,17 @@ function AlgorithmInsightPanel({
     setActiveTab('insight');
     onClose();
   }, [onClose]);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleEscape = event => {
+      if (event.key !== 'Escape') return;
+      if (isInOtherDialog(event, panelRef.current)) return;
+      void handleClose();
+    };
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, [isOpen, handleClose]);
 
   const handleTabChange = async nextTab => {
     if (activeTab === 'notes' && nextTab !== 'notes') {
@@ -148,6 +161,7 @@ function AlgorithmInsightPanel({
 
           <motion.div
             key="insight-panel"
+            ref={panelRef}
             className={`
               flex flex-col
               fixed z-50 overflow-hidden overscroll-contain bg-surface shadow-2xl

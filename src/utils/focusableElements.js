@@ -11,3 +11,9 @@ export function getFocusableElements(container) {
     el => !el.closest('[inert]') && el.offsetParent !== null
   );
 }
+
+/** Keys pressed inside another dialog (e.g. the settings drawer) are its own. */
+export function isInOtherDialog(event, panel) {
+  const dialog = event.target.closest?.('[role="dialog"]');
+  return Boolean(dialog) && dialog !== panel;
+}
