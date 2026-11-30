@@ -203,6 +203,15 @@ function App() {
   /** Code panel width while docked beside the visualizer (Blocks/Split), else null. */
   const [codePanelDockWidth, setCodePanelDockWidth] = useState(null);
   const [isInsightPanelOpen, setIsInsightPanelOpen] = useState(false);
+  const insightTriggerRef = useRef(null);
+  const wasInsightPanelOpenRef = useRef(false);
+  useEffect(() => {
+    // The trigger unmounts while the panel is open; refocus it once it's back.
+    if (wasInsightPanelOpenRef.current && !isInsightPanelOpen) {
+      insightTriggerRef.current?.focus();
+    }
+    wasInsightPanelOpenRef.current = isInsightPanelOpen;
+  }, [isInsightPanelOpen]);
   const [isSettingsSheetOpen, setIsSettingsSheetOpen] = useState(false);
   const isBelowLg = useIsBelowLg();
 
@@ -889,6 +898,26 @@ function App() {
       ? getRemainingVisualizations(user)
       : null;
 
+  const openCodePanel = () => {
+    if (isAuthenticated) {
+      trackCodePanelOpened(activeAlgorithmKey);
+      setIsPythonPanelOpen(true);
+    } else {
+      pendingFeatureRef.current = 'code';
+      openGatedFeature('code');
+    }
+  };
+
+  const openInsightPanel = () => {
+    if (isAuthenticated) {
+      trackInsightPanelOpened(activeAlgorithmKey);
+      setIsInsightPanelOpen(true);
+    } else {
+      pendingFeatureRef.current = 'insight';
+      openGatedFeature('insight');
+    }
+  };
+
   const controlPanelProps = {
     isPlaying: visualization.isPlaying,
     isComplete: visualization.isComplete,
@@ -934,6 +963,11 @@ function App() {
       isBelowLg || codePanelDockWidth
         ? () => setIsSettingsSheetOpen(true)
         : undefined,
+    onOpenCode: openCodePanel,
+    onOpenInsight: openInsightPanel,
+    isPanelGated: !isAuthenticated,
+    isPanelDisabled: !activeAlgorithmKey,
+    insightTriggerRef,
   };
 
   // ── Render ─────────────────────────────────────────────────────────────────
@@ -974,7 +1008,12 @@ function App() {
                 />
               </div>
 
-              <ControlPanel {...controlPanelProps} onOpenSettings={undefined} />
+              <ControlPanel
+                {...controlPanelProps}
+                onOpenSettings={undefined}
+                onOpenCode={undefined}
+                onOpenInsight={undefined}
+              />
             </motion.div>
           ) : (
             <motion.div
@@ -1084,28 +1123,13 @@ function App() {
               {!isPythonPanelOpen && !isInsightPanelOpen && (
                 <>
                   <FloatingActionButton
-                    onClick={() => {
-                      if (isAuthenticated) {
-                        trackCodePanelOpened(activeAlgorithmKey);
-                        setIsPythonPanelOpen(true);
-                      } else {
-                        pendingFeatureRef.current = 'code';
-                        openGatedFeature('code');
-                      }
-                    }}
+                    onClick={openCodePanel}
                     disabled={!activeAlgorithmKey}
                     isGated={!isAuthenticated}
                   />
                   <InsightFloatingActionButton
-                    onClick={() => {
-                      if (isAuthenticated) {
-                        trackInsightPanelOpened(activeAlgorithmKey);
-                        setIsInsightPanelOpen(true);
-                      } else {
-                        pendingFeatureRef.current = 'insight';
-                        openGatedFeature('insight');
-                      }
-                    }}
+                    ref={insightTriggerRef}
+                    onClick={openInsightPanel}
                     disabled={!activeAlgorithmKey}
                     label={t('insight_panel.viewInsight')}
                     isGated={!isAuthenticated}

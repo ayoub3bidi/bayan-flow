@@ -28,56 +28,8 @@ function FloatingActionButton({
 
   const enterTransition = getChromeTransition(reduceMotion);
 
-  if (isMobile) {
-    return (
-      <motion.button
-        onClick={onClick}
-        disabled={disabled}
-        className={`
-          flex
-          fixed bottom-44 ${isRTL ? 'left-4' : 'right-4'} z-50
-          w-14 h-14 min-w-[56px] min-h-[56px] bg-blue-600 hover:bg-blue-700 
-          disabled:bg-disabled-bg disabled:cursor-not-allowed
-          text-white rounded-full shadow-lg hover:shadow-xl
-          items-center justify-center
-          transition-all duration-200
-          focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2
-          touch-manipulation
-          ${className}
-        `}
-        initial={reduceMotion ? false : { scale: 0.9, opacity: 0 }}
-        animate={{ scale: 1, opacity: isGated ? 0.6 : 1 }}
-        exit={reduceMotion ? { opacity: 0 } : { scale: 0.9, opacity: 0 }}
-        whileHover={
-          disabled
-            ? {}
-            : {
-                scale: 1.05,
-                ...(isGated ? { opacity: 0.8 } : {}),
-                transition: HOVER_SPRING,
-              }
-        }
-        whileTap={{ scale: disabled ? 1 : 0.95 }}
-        transition={enterTransition}
-        aria-label={t('visualization.viewPythonCode')}
-        title={t('visualization.viewPythonCode')}
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="w-6 h-6"
-          aria-hidden="true"
-        >
-          <polyline points={isRTL ? '8 18 2 12 8 6' : '16 18 22 12 16 6'} />
-          <polyline points={isRTL ? '16 6 22 12 16 18' : '8 6 2 12 8 18'} />
-        </svg>
-      </motion.button>
-    );
-  }
+  // Phones get these buttons in the control bar instead.
+  if (isMobile) return null;
 
   return (
     <motion.button

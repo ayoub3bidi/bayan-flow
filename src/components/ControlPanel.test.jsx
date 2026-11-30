@@ -298,6 +298,41 @@ describe('ControlPanel', () => {
     expect(onOpenSettings).toHaveBeenCalledTimes(1);
   });
 
+  it('shows Code and Insight buttons in the step row on narrow viewports', () => {
+    stubMatchMedia(true);
+    const onOpenCode = vi.fn();
+    const onOpenInsight = vi.fn();
+    renderWithI18n(
+      <ControlPanel {...getBaseProps({ onOpenCode, onOpenInsight })} />
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'View Python code' }));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'View Algorithm Insight' })
+    );
+    expect(onOpenCode).toHaveBeenCalledTimes(1);
+    expect(onOpenInsight).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps Code and Insight out of the control bar on desktop and when unset', () => {
+    stubMatchMedia(false);
+    const { unmount } = renderWithI18n(
+      <ControlPanel
+        {...getBaseProps({ onOpenCode: vi.fn(), onOpenInsight: vi.fn() })}
+      />
+    );
+    expect(
+      screen.queryByRole('button', { name: 'View Python code' })
+    ).not.toBeInTheDocument();
+    unmount();
+
+    stubMatchMedia(true);
+    renderWithI18n(<ControlPanel {...getBaseProps()} />);
+    expect(
+      screen.queryByRole('button', { name: 'View Algorithm Insight' })
+    ).not.toBeInTheDocument();
+  });
+
   it('shows all feature buttons directly on narrow viewports', () => {
     stubMatchMedia(true);
     renderWithI18n(<ControlPanel {...getBaseProps()} />);

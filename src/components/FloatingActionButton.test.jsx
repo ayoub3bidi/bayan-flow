@@ -51,16 +51,13 @@ describe('FloatingActionButton', () => {
     );
   });
 
-  it('renders a mobile button when viewport is below lg', () => {
+  it('renders nothing below lg (the control bar has the button there)', () => {
     stubMatchMedia(true);
-    const mockOnClick = vi.fn();
-    render(<FloatingActionButton onClick={mockOnClick} />);
+    render(<FloatingActionButton onClick={vi.fn()} />);
 
-    const buttons = screen.getAllByRole('button', {
-      name: /view python code/i,
-    });
-    expect(buttons).toHaveLength(1);
-    expect(buttons[0]).toHaveClass('fixed', 'bottom-44', 'right-4', 'z-50');
+    expect(
+      screen.queryByRole('button', { name: /view python code/i })
+    ).not.toBeInTheDocument();
   });
 
   it('calls onClick when clicked', () => {

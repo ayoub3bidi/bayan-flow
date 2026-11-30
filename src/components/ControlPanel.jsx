@@ -21,6 +21,8 @@ import {
   SpeakerHigh,
   SpeakerX,
   Gear,
+  Code,
+  Lightbulb,
   Hand,
   ChartBar,
   SquaresFour,
@@ -78,6 +80,11 @@ function ControlPanel({
   onToggleSound,
   isGated = false,
   onOpenSettings,
+  onOpenCode,
+  onOpenInsight,
+  isPanelGated = false,
+  isPanelDisabled = false,
+  insightTriggerRef,
   visualizationsRemaining = null,
 }) {
   const { t, i18n } = useTranslation();
@@ -115,7 +122,7 @@ function ControlPanel({
     onArrayViewChange?.(isBarView ? ARRAY_VIEWS.BOXES : ARRAY_VIEWS.BARS);
   };
 
-  const featureButtons = (
+  const setupButtons = (
     <>
       {hasDataRefresh && (
         <button
@@ -193,7 +200,11 @@ function ControlPanel({
           <SpeakerX size={20} weight="bold" aria-hidden="true" />
         )}
       </button>
+    </>
+  );
 
+  const outputButtons = (
+    <>
       {isExporting ? (
         <button
           type="button"
@@ -251,6 +262,38 @@ function ControlPanel({
           <ArrowsOut size={20} weight="bold" aria-hidden="true" />
         )}
       </button>
+    </>
+  );
+
+  // Phones only: desktop keeps the floating side tabs.
+  const panelButtons = (
+    <>
+      {onOpenCode && (
+        <button
+          type="button"
+          onClick={onOpenCode}
+          disabled={isPanelDisabled}
+          className={`${buttonBaseClasses} bg-blue-600 hover:bg-blue-700 text-white ${isPanelGated ? 'opacity-60' : ''}`}
+          title={t('visualization.viewPythonCode')}
+          aria-label={t('visualization.viewPythonCode')}
+        >
+          <Code size={20} weight="bold" aria-hidden="true" />
+        </button>
+      )}
+
+      {onOpenInsight && (
+        <button
+          ref={insightTriggerRef}
+          type="button"
+          onClick={onOpenInsight}
+          disabled={isPanelDisabled}
+          className={`${buttonBaseClasses} bg-amber-500 hover:bg-amber-600 text-white ${isPanelGated ? 'opacity-60' : ''}`}
+          title={t('insight_panel.viewInsight')}
+          aria-label={t('insight_panel.viewInsight')}
+        >
+          <Lightbulb size={20} weight="bold" aria-hidden="true" />
+        </button>
+      )}
     </>
   );
 
@@ -411,14 +454,21 @@ function ControlPanel({
           }
         >
           {isBelowLg ? (
-            <div className="flex items-center justify-center gap-2 flex-wrap">
-              {settingsButton}
-              {featureButtons}
+            <div className="flex flex-col items-center gap-2">
+              <div className="flex items-center justify-center gap-2 flex-wrap">
+                {settingsButton}
+                {setupButtons}
+              </div>
+              <div className="flex items-center justify-center gap-2 flex-wrap">
+                {panelButtons}
+                {outputButtons}
+              </div>
             </div>
           ) : (
             <>
               {settingsButton}
-              {featureButtons}
+              {setupButtons}
+              {outputButtons}
             </>
           )}
         </div>
