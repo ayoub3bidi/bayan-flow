@@ -11,10 +11,20 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 import en from './locales/en/translation.json';
 
 // Only the English fallback ships in the entry chunk; fr/ar load on demand.
+const LAZY_LOCALES = {
+  fr: () => import('./locales/fr/translation.json'),
+  ar: () => import('./locales/ar/translation.json'),
+};
+
 const lazyLocaleBackend = {
   type: 'backend',
-  read(language, namespace, callback) {
-    import(`./locales/${language}/${namespace}.json`)
+  read(language, _namespace, callback) {
+    const load = LAZY_LOCALES[language];
+    if (!load) {
+      callback(null, {});
+      return;
+    }
+    load()
       .then(module => callback(null, module.default))
       .catch(error => callback(error, null));
   },
