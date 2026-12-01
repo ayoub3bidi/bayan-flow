@@ -66,6 +66,8 @@ const FR_PAIRS = [
   ['append s to matches', 'ajouter s à matches'],
   ['hash of pattern', 'hachage de pattern'],
   ['hash of text[0..m - 1]', 'hachage de text[0..m - 1]'],
+  ['each c in text', 'chaque c de text'],
+  ['empty map', 'dictionnaire vide'],
   ['maximum of dp', 'maximum de dp'],
   [
     '(n + 1) × (W + 1) table filled with 0',
@@ -659,6 +661,7 @@ const AR_PAIRS = [
   ['append s to matches', 'ألحق s بـ matches'],
   ['hash of pattern', 'تجزئة pattern'],
   ['hash of text[0..m - 1]', 'تجزئة text[0..m - 1]'],
+  ['each c in text', 'كل c في text'],
   ['maximum of dp', 'أكبر قيمة في dp'],
   ['(n + 1) × (W + 1) table filled with 0', 'جدول (n + 1) × (W + 1) معبأ بـ 0'],
   ['prepend a[i] to result', 'أضف a[i] إلى بداية result'],

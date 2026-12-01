@@ -511,6 +511,7 @@ describe('Python Algorithms Index', () => {
         'lis',
         'kmp',
         'rabinKarp',
+        'boyerMoore',
       ];
 
       supportedAlgorithms.forEach(algorithm => {

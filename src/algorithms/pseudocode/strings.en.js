@@ -849,4 +849,29 @@ Uses only O(1) extra space; restores original tree links after the walk.`,
       h ← ((h - text[s] × high) × B + text[s + m]) mod Q
 
   RETURN matches`,
+
+  boyerMoore: `FUNCTION BoyerMooreSearch(text, pattern):
+  n ← length of text
+  m ← length of pattern
+  last ← empty map
+  FOR each c in text:
+    last[c] ← -1
+  FOR j FROM 0 TO m - 1:
+    last[pattern[j]] ← j
+  matches ← empty list
+  s ← 0
+  WHILE s ≤ n - m:
+    j ← m - 1
+    WHILE j ≥ 0 AND pattern[j] = text[s + j]:
+      j ← j - 1
+    IF j < 0:
+      append s to matches
+      IF s + m < n:
+        s ← s + m - last[text[s + m]]
+      ELSE:
+        s ← s + 1
+    ELSE:
+      s ← s + max(1, j - last[text[s + j]])
+
+  RETURN matches`,
 };

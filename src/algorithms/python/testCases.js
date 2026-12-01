@@ -980,6 +980,45 @@ const RABIN_KARP_TEST_CASES = [
   },
 ];
 
+const BOYER_MOORE_TEST_CASES = [
+  {
+    id: 'boyer-moore-two-matches',
+    name: 'Two matches: "ABABCABAB" and "ABAB"',
+    input: '("ABABCABAB", "ABAB")',
+    expected: '[0, 5]',
+  },
+  {
+    id: 'boyer-moore-overlapping',
+    name: 'Overlapping matches: "AAAA" and "AA"',
+    input: '("AAAA", "AA")',
+    expected: '[0, 1, 2]',
+  },
+  {
+    id: 'boyer-moore-missing-character',
+    name: 'Jump past a character missing from the pattern',
+    input: '("ACCABACAB", "CAB")',
+    expected: '[2, 6]',
+  },
+  {
+    id: 'boyer-moore-no-match',
+    name: 'No match',
+    input: '("ABCABC", "CBA")',
+    expected: '[]',
+  },
+  {
+    id: 'boyer-moore-whole-text',
+    name: 'Pattern equals the text',
+    input: '("ABC", "ABC")',
+    expected: '[0]',
+  },
+  {
+    id: 'boyer-moore-pattern-longer',
+    name: 'Pattern longer than the text',
+    input: '("AB", "ABC")',
+    expected: '[]',
+  },
+];
+
 /** Map algorithm key -> { functionName, testCases } */
 const KMP_TEST_CASES = [
   {
@@ -1208,6 +1247,10 @@ export const algorithmTestCases = {
   rabinKarp: {
     functionName: 'rabin_karp_search',
     testCases: RABIN_KARP_TEST_CASES,
+  },
+  boyerMoore: {
+    functionName: 'boyer_moore_search',
+    testCases: BOYER_MOORE_TEST_CASES,
   },
   levelOrderTraversal: {
     functionName: 'level_order_traversal',
