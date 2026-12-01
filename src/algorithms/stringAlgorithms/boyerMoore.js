@@ -234,7 +234,6 @@ export function boyerMoore({ text, pattern }) {
     const shift = badCharacterShift(last, c, j);
     reads[i] = k;
     const next = s + shift;
-    // Past the end of the text no match is possible; the loop stops next.
     if (next <= n - m) {
       const key =
         k < 0
@@ -243,6 +242,15 @@ export function boyerMoore({ text, pattern }) {
             ? ALGORITHM_STEPS.BOYER_MOORE_SHIFT_ONE
             : ALGORITHM_STEPS.BOYER_MOORE_SHIFT;
       pushShift(next, i, key, { c, k, j, shift });
+    } else {
+      // The mismatch step promised a table look-up: show it, then stop in place.
+      pushShift(s, i, ALGORITHM_STEPS.BOYER_MOORE_SHIFT_PAST_END, {
+        c,
+        k,
+        shift,
+      });
+      // Nothing slides, so no pattern-shift cue.
+      steps[steps.length - 1].soundEvents = [];
     }
     s = next;
   }

@@ -158,6 +158,20 @@ describe('boyerMoore steps', () => {
     ]);
   });
 
+  it('shows the last look-up when the shift would pass the end of the text', () => {
+    const steps = boyerMoore({ text: 'AAAAAA', pattern: 'AB' });
+    const index = steps.length - 2;
+    const stop = steps[index];
+    expect(keyOf(stop)).toBe(ALGORITHM_STEPS.BOYER_MOORE_SHIFT_PAST_END);
+    expect(keyOf(steps[index - 1])).toBe(ALGORITHM_STEPS.BOYER_MOORE_MISMATCH);
+    expect(stop.description.params).toMatchObject({ c: 'A', k: 0, shift: 1 });
+    // The pattern stays at the last window; only the table read lights up.
+    expect(stop.strip.offset).toBe(4);
+    expect(stop.strip.helper.values[5]).toBe(0);
+    expect(stop.strip.helper.states[5]).toBe('dependency');
+    expect(soundOf(steps, index)).toEqual([]);
+  });
+
   it('ends on a not-found step when the pattern never occurs', () => {
     const steps = boyerMoore({ text: 'AAAAAA', pattern: 'AB' });
     const last = steps.at(-1);

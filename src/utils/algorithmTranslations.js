@@ -339,6 +339,7 @@ export const ALGORITHM_STEPS = {
   BOYER_MOORE_SHIFT: 'boyerMooreShift',
   BOYER_MOORE_SHIFT_ABSENT: 'boyerMooreShiftAbsent',
   BOYER_MOORE_SHIFT_ONE: 'boyerMooreShiftOne',
+  BOYER_MOORE_SHIFT_PAST_END: 'boyerMooreShiftPastEnd',
   BOYER_MOORE_FOUND: 'boyerMooreFound',
   BOYER_MOORE_SHIFT_AFTER_FOUND: 'boyerMooreShiftAfterFound',
   BOYER_MOORE_DONE: 'boyerMooreDone',

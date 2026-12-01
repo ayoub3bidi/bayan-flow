@@ -1714,6 +1714,7 @@
     "boyerMooreShift": "last['{{c}}'] = {{k}} : on décale de {{j}} − {{k}} = {{shift}}, pour aligner le dernier '{{c}}' du motif sur le '{{c}}' du texte.",
     "boyerMooreShiftAbsent": "'{{c}}' n’est pas dans le motif (last = −1), donc aucun alignement qui le couvre ne peut correspondre : le motif saute par-dessus, de {{j}} + 1 = {{shift}}.",
     "boyerMooreShiftOne": "last['{{c}}'] = {{k}} est à droite de la différence : l’aligner ferait reculer le motif. On décale de 1 à la place.",
+    "boyerMooreShiftPastEnd": "last['{{c}}'] = {{k}} : un décalage de {{shift}} ferait dépasser le motif au-delà de la fin du texte, donc la recherche s’arrête.",
     "boyerMooreFound": "Occurrence à l’indice {{index}} : T[{{index}}..{{end}}] est égal au motif.",
     "boyerMooreShiftAfterFound": "Pour continuer, on lit le caractère juste après l’occurrence : last['{{c}}'] = {{k}}, donc on décale de {{m}} − last['{{c}}'] = {{shift}}. Aucun décalage plus petit ne peut faire correspondre ce caractère.",
     "boyerMooreDone": "Terminé : occurrences en {{matches}} ({{count}} au total), avec {{comparisons}} comparaisons de caractères pour un texte de {{n}}. Les vérifications de droite à gauche et les sauts de la table évitent de lire une partie du texte.",

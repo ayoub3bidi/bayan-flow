@@ -1713,6 +1713,7 @@
     "boyerMooreShift": "last['{{c}}'] = {{k}}: shift by {{j}} − {{k}} = {{shift}}, so the last '{{c}}' in the pattern lines up with the text’s '{{c}}'.",
     "boyerMooreShiftAbsent": "'{{c}}' is not in the pattern (last = −1), so no alignment over it can match: the pattern jumps past it, by {{j}} + 1 = {{shift}}.",
     "boyerMooreShiftOne": "last['{{c}}'] = {{k}} is right of the mismatch, so lining it up would move the pattern backwards. Shift by 1 instead.",
+    "boyerMooreShiftPastEnd": "last['{{c}}'] = {{k}}: a shift of {{shift}} would move the pattern past the end of the text, so the search stops.",
     "boyerMooreFound": "Match at index {{index}}: T[{{index}}..{{end}}] equals the pattern.",
     "boyerMooreShiftAfterFound": "To keep going, read the character just after the match: last['{{c}}'] = {{k}}, so shift by {{m}} − last['{{c}}'] = {{shift}}. No smaller shift can match that character.",
     "boyerMooreDone": "Done: matches at {{matches}} ({{count}} in total), with {{comparisons}} character comparisons for a text of {{n}}. Right-to-left checks and table jumps let it skip text.",
