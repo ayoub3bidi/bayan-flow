@@ -20,7 +20,7 @@ export const DEFAULT_SITE_TITLE =
   'Bayan Flow - Interactive Algorithm Visualizer';
 
 export const DEFAULT_SITE_DESCRIPTION =
-  'Learn 53 algorithms with interactive step-by-step visualizations — sorting, pathfinding, searching, tree traversal, graph, dynamic programming, and string matching. Free educational app.';
+  'Learn 54 algorithms with interactive step-by-step visualizations — sorting, pathfinding, searching, tree traversal, graph, dynamic programming, and string matching. Free educational app.';
 
 export const DEFAULT_OG_DESCRIPTION =
   'Interactive step-by-step visualizations for sorting, pathfinding, searching, tree traversal, graph, dynamic programming, and string matching algorithms — with Python examples and complexity analysis.';

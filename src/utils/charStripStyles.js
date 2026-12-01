@@ -23,6 +23,7 @@ const BASE_LEGEND = ['match', 'mismatch', 'found'];
 const LEGEND_STATES_BY_ALGORITHM = Object.freeze({
   kmp: [...BASE_LEGEND, 'dependency'],
   rabinKarp: [...BASE_LEGEND, 'collision'],
+  boyerMoore: [...BASE_LEGEND, 'dependency'],
 });
 
 /** Legend states for a string algorithm (its helper row decides the extra one). */

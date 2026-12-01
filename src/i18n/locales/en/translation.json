@@ -314,7 +314,8 @@
       "knapsack": "Starting 0/1 knapsack",
       "lis": "Starting longest increasing subsequence",
       "kmp": "Starting KMP search",
-      "rabinKarp": "Starting Rabin-Karp search"
+      "rabinKarp": "Starting Rabin-Karp search",
+      "boyerMoore": "Starting Boyer-Moore search"
     },
     "dynamicProgramming": {
       "fibonacci": "Fibonacci (Tabulation)",
@@ -326,7 +327,8 @@
     },
     "stringAlgorithms": {
       "kmp": "Knuth-Morris-Pratt (KMP)",
-      "rabinKarp": "Rabin-Karp"
+      "rabinKarp": "Rabin-Karp",
+      "boyerMoore": "Boyer-Moore (bad character rule)"
     }
   },
   "complexity": {
@@ -382,7 +384,8 @@
     "knapsack": "O(nW)",
     "lis": "O(n²)",
     "kmp": "O(n + m)",
-    "rabinKarp": "O(n + m)"
+    "rabinKarp": "O(n + m)",
+    "boyerMoore": "O(n + m)"
   },
   "gridSizes": {
     "small": "Small (15×15)",
@@ -1199,6 +1202,18 @@
         "facts_1": "With a modulus q chosen well, a window that differs from the pattern shares its hash only about once in q tries.",
         "facts_2": "rsync uses a rolling checksum built on the same idea to find matching blocks between two files.",
         "facts_3": "Here letters are digits (A = 1, B = 2, C = 3) in base 10 and the modulus is 13, so the hash is the window read as a number, mod 13."
+      },
+      "boyerMoore": {
+        "history": "Robert S. Boyer and J Strother Moore published the algorithm in 1977 in Communications of the ACM, as “A fast string searching algorithm”. The full version has two rules, bad character and good suffix, and takes the larger shift; this visualization shows the bad-character rule on its own.",
+        "intuition": "Compare the window from its right end. If the text character there is not in the pattern at all, no alignment that covers it can match, so the pattern jumps completely past it. If it is in the pattern, slide the pattern just far enough to put its last copy under that character. The longer the pattern, the further each jump goes, which is why Boyer-Moore can read fewer characters than the text has.",
+        "realWorldUses_0": "Find-in-file search in text editors",
+        "realWorldUses_1": "grep and other command-line search tools",
+        "realWorldUses_2": "Searching long texts over large alphabets, where most characters are not in the pattern",
+        "realWorldUses_3": "The base of the Boyer-Moore-Horspool variant that many standard libraries ship",
+        "facts_0": "GNU grep skips through text Boyer-Moore style, one reason it searches large files so fast.",
+        "facts_1": "The good-suffix rule, left out here, shifts using the part of the pattern that already matched, much like KMP’s LPS table. With both rules, finding the first occurrence is linear in the worst case.",
+        "facts_2": "Boyer-Moore-Horspool (1980) keeps only a bad-character table, read for the window’s last character, and is the version many libraries use.",
+        "facts_3": "It gets faster as the pattern gets longer: a character missing from the pattern lets it move a whole pattern length at once."
       }
     }
   },
@@ -1324,7 +1339,7 @@
       "match": "Matching characters",
       "mismatch": "Mismatch",
       "found": "Occurrence found",
-      "dependency": "LPS value used for the jump",
+      "dependency": "Table value used for the jump",
       "collision": "False hash match"
     }
   },
@@ -1661,11 +1676,22 @@
     "rabinKarpFound": "Match at index {{index}}: T[{{index}}..{{end}}] equals the pattern.",
     "rabinKarpDone": "Done: matches at {{matches}} ({{count}} in total). False hash matches: {{falseHits}}. Characters were only read where the hashes agreed, O(n + m) on average.",
     "rabinKarpNotFound": "Done: \"{{pattern}}\" does not occur in the text. False hash matches: {{falseHits}}. Characters were only read where the hashes agreed, O(n + m) on average.",
+    "boyerMooreStart": "Build the last-occurrence table for \"{{pattern}}\": {{table}} (−1 = not in the pattern). Each window is compared from right to left; on a mismatch, the table decides how far the pattern jumps.",
+    "boyerMooreMatch": "T[{{i}}] = P[{{j}}] = '{{a}}': match, move one place left.",
+    "boyerMooreMismatch": "T[{{i}}] = '{{a}}' ≠ P[{{j}}] = '{{b}}': mismatch. Look up '{{a}}' in the table.",
+    "boyerMooreShift": "last['{{c}}'] = {{k}}: shift by {{j}} − {{k}} = {{shift}}, so the last '{{c}}' in the pattern lines up with the text’s '{{c}}'.",
+    "boyerMooreShiftAbsent": "'{{c}}' is not in the pattern (last = −1), so no alignment over it can match: the pattern jumps past it, by {{j}} + 1 = {{shift}}.",
+    "boyerMooreShiftOne": "last['{{c}}'] = {{k}} is right of the mismatch, so lining it up would move the pattern backwards. Shift by 1 instead.",
+    "boyerMooreFound": "Match at index {{index}}: T[{{index}}..{{end}}] equals the pattern.",
+    "boyerMooreShiftAfterFound": "To keep going, read the character just after the match: last['{{c}}'] = {{k}}, so shift by {{m}} − last['{{c}}'] = {{shift}}. No smaller shift can match that character.",
+    "boyerMooreDone": "Done: matches at {{matches}} ({{count}} in total), with {{comparisons}} character comparisons for a text of {{n}}. Right-to-left checks and table jumps let it skip text.",
+    "boyerMooreNotFound": "Done: \"{{pattern}}\" does not occur in the text. {{comparisons}} character comparisons for a text of {{n}}: the table jumps skipped the rest.",
     "blocksStringMatch": "{{left}} = '{{a}}' and {{right}} = '{{b}}' match.",
     "blocksStringMismatch": "{{left}} = '{{a}}' and {{right}} = '{{b}}' differ.",
     "blocksStringLpsRead": "Reading lps[{{index}}] = {{value}}: the pattern can jump.",
     "blocksStringLpsWrite": "Writing {{value}} into lps[{{index}}]",
-    "blocksStringHashWrite": "Writing {{value}} into hashes[{{index}}]"
+    "blocksStringHashWrite": "Writing {{value}} into hashes[{{index}}]",
+    "blocksStringLastRead": "Looking up text[{{index}}] = '{{char}}' in last: {{value}}. The pattern can jump."
   },
   "landing": {
     "hero": {
@@ -1678,7 +1704,7 @@
       "ariaLabel": "Product highlights",
       "items": {
         "algorithms": {
-          "value": "53 algorithms",
+          "value": "54 algorithms",
           "label": "Across seven categories"
         },
         "locales": {
@@ -1733,7 +1759,7 @@
       "stringAlgorithms": {
         "title": "String Algorithms",
         "description": "Slide a pattern along a text and see the table that decides how far it can jump after each mismatch.",
-        "algorithms": "Knuth-Morris-Pratt (KMP), Rabin-Karp"
+        "algorithms": "Knuth-Morris-Pratt (KMP), Rabin-Karp, Boyer-Moore"
       }
     },
     "features": {
@@ -1750,7 +1776,7 @@
       },
       "blocks": {
         "title": "Build It With Blocks",
-        "description": "Snap blocks together to build any of the 53 algorithms, then watch your own program run in the visualizer, step by step.",
+        "description": "Snap blocks together to build any of the 54 algorithms, then watch your own program run in the visualizer, step by step.",
         "badge": "New"
       },
       "sound": {
@@ -1796,7 +1822,7 @@
         "customization": "Customizable: Adjust Array Size (5-100) or Grid Size (15×15 to 35×35)",
         "pythonCode": "Interactive Python Online Editor",
         "blocks": "Block-Based Coding",
-        "blocksFree": "Playground for All 53 Algorithms",
+        "blocksFree": "Playground for All 54 Algorithms",
         "blocksPro": "Saved & Shareable Programs, Custom Challenges",
         "sound": "Interactive Sound",
         "fullscreen": "Full Screen Mode",
@@ -1902,7 +1928,7 @@
     "sound": "Sound",
     "fullscreen": "Fullscreen Mode",
     "algorithm_lock": "Unlock {{algorithmName}}",
-    "algorithm_lock_description": "Sign in to access all 53 algorithms across 7 categories.",
+    "algorithm_lock_description": "Sign in to access all 54 algorithms across 7 categories.",
     "session_limit": "Continue Learning",
     "session_limit_description": "You've explored {{limit}} visualizations. Sign in to continue with unlimited access.",
     "favorite": "Favorite Algorithms",
@@ -1964,7 +1990,8 @@
     "knapsack": "Items on the rows and capacities on the columns: each cell skips or takes one item, then a walk back from the corner lists what was packed.",
     "lis": "The array sits above a single dp row: each cell scans the earlier values, then a walk back picks out the longest rising run.",
     "kmp": "Linear-time pattern search: after a mismatch, the pattern jumps using what it has already matched instead of starting over.",
-    "rabinKarp": "Pattern search by hashing: compare a number per text window, and read characters only when it equals the pattern’s."
+    "rabinKarp": "Pattern search by hashing: compare a number per text window, and read characters only when it equals the pattern’s.",
+    "boyerMoore": "Pattern search from the right: on a mismatch, a table of last positions lets the pattern jump past text it never needs to read."
   },
   "algorithmTips": {
     "aStar": "A go-to answer for pathfinding interview questions. Mention it to show you know more than BFS.",
@@ -2019,7 +2046,8 @@
     "knapsack": "0/1 Knapsack. Point at the skip and take cells, explain why take reads the row above (each item once), then mention the one-row O(W) version that loops w downwards.",
     "lis": "LIS. Build the O(n²) table first and explain why dp[i] means \"ending at i\", then mention the O(n log n) version that binary-searches the smallest tails.",
     "kmp": "KMP. Be ready to build the LPS table (prefix function) by hand and to explain why the text pointer never moves back.",
-    "rabinKarp": "Rabin-Karp. Be ready to roll a hash by hand (drop the left character, add the right one) and to explain why a hash match still has to be checked."
+    "rabinKarp": "Rabin-Karp. Be ready to roll a hash by hand (drop the left character, add the right one) and to explain why a hash match still has to be checked.",
+    "boyerMoore": "Boyer-Moore. Be ready to build the last-occurrence table by hand, compute a shift as max(1, j − last[c]), and name the good-suffix rule the full algorithm adds."
   },
   "a11y": {
     "loadingPage": "Loading page",

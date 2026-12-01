@@ -11,7 +11,7 @@ import {
 } from './charStripStyles.js';
 
 describe('getCharStripCellStyle', () => {
-  it.each(['kmp', 'rabinKarp'])(
+  it.each(['kmp', 'rabinKarp', 'boyerMoore'])(
     'gives every %s legend state its own fill',
     algorithm => {
       const fills = getCharStripLegendStates(algorithm).map(
@@ -24,6 +24,7 @@ describe('getCharStripCellStyle', () => {
   it('picks the legend for the helper row each algorithm uses', () => {
     expect(getCharStripLegendStates('kmp')).toContain('dependency');
     expect(getCharStripLegendStates('rabinKarp')).toContain('collision');
+    expect(getCharStripLegendStates('boyerMoore')).toContain('dependency');
     expect(getCharStripLegendStates('unknown')).toEqual([
       'match',
       'mismatch',

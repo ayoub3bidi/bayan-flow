@@ -104,7 +104,11 @@ const constantsMockValue = {
   },
   DP_SIZES: { SMALL: 'small', MEDIUM: 'medium', LARGE: 'large' },
   DEFAULT_DP_SIZE: 'medium',
-  STRING_ALGORITHMS: { KMP: 'kmp', RABIN_KARP: 'rabinKarp' },
+  STRING_ALGORITHMS: {
+    KMP: 'kmp',
+    RABIN_KARP: 'rabinKarp',
+    BOYER_MOORE: 'boyerMoore',
+  },
   STRING_SIZES: { SMALL: 'small', MEDIUM: 'medium', LARGE: 'large' },
   DEFAULT_STRING_SIZE: 'medium',
   SORT_ORDERS: {
@@ -283,6 +287,15 @@ const constantsMockValue = {
         worst: 'O(nm)',
       },
       spaceComplexity: 'O(1)',
+    },
+    boyerMoore: {
+      name: 'Boyer-Moore (bad character rule)',
+      timeComplexity: {
+        best: 'O(n/m)',
+        average: 'O(n + m)',
+        worst: 'O(nm)',
+      },
+      spaceComplexity: 'O(σ)',
     },
   },
   COMPLEXITY_FUNCTIONS: {},

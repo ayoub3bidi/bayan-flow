@@ -95,6 +95,7 @@ export const GRAPH_ALGORITHMS = {
 export const STRING_ALGORITHMS = {
   KMP: 'kmp',
   RABIN_KARP: 'rabinKarp',
+  BOYER_MOORE: 'boyerMoore',
 };
 
 export const DYNAMIC_PROGRAMMING_ALGORITHMS = {
@@ -987,6 +988,23 @@ export const STRING_ALGORITHM_COMPLEXITY = {
       'Searching for many patterns of the same length at once',
       'Substring comparisons in O(1) with prefix hashes in competitive programming',
       'Finding duplicate blocks in files and backups (rolling-hash chunking)',
+    ],
+  },
+  boyerMoore: {
+    name: 'Boyer-Moore (bad character rule)',
+    timeComplexity: {
+      best: 'O(n/m)',
+      average: 'O(n + m)',
+      worst: 'O(nm)',
+    },
+    spaceComplexity: 'O(σ)',
+    description:
+      'Boyer-Moore compares the pattern with the text from right to left. On a mismatch it looks up the text character in a last-occurrence table and slides the pattern so that character lines up with its last copy in the pattern, or past it when the pattern does not contain it. A character missing from the pattern lets it jump a whole pattern length, so on large alphabets it reads only about n/m characters; a text full of near matches still costs O(nm). The table has one entry per alphabet letter, O(σ) space.',
+    useCases: [
+      'Find-in-file search in text editors',
+      'grep and other command-line search tools',
+      'Searching long texts over large alphabets, where most characters are not in the pattern',
+      'The base of the Boyer-Moore-Horspool variant used in many standard libraries',
     ],
   },
 };

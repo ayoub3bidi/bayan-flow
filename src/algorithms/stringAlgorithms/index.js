@@ -7,22 +7,33 @@
 import { DEFAULT_STRING_SIZE, STRING_SIZES } from '../../constants/index.js';
 import { computeLpsPure, kmp, kmpPure } from './kmp.js';
 import { rabinKarp, rabinKarpPure } from './rabinKarp.js';
+import { boyerMoore, boyerMoorePure } from './boyerMoore.js';
 import {
   STRING_LENGTHS_BY_SIZE,
   generateRabinKarpInput,
   generateStringInput,
 } from './generateStringInput.js';
 
-export { computeLpsPure, kmp, kmpPure, rabinKarp, rabinKarpPure };
+export {
+  boyerMoore,
+  boyerMoorePure,
+  computeLpsPure,
+  kmp,
+  kmpPure,
+  rabinKarp,
+  rabinKarpPure,
+};
 
 export const stringAlgorithms = {
   kmp,
   rabinKarp,
+  boyerMoore,
 };
 
 export const pureStringAlgorithms = {
   kmp: kmpPure,
   rabinKarp: rabinKarpPure,
+  boyerMoore: boyerMoorePure,
 };
 
 /**
