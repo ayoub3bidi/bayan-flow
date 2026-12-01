@@ -1835,7 +1835,7 @@
       "subheading": "Tout ce dont vous avez besoin pour maîtriser les algorithmes",
       "customization": {
         "title": "Personnalisable",
-        "description": "Ajustez la taille du tableau (5-100) pour le tri et la recherche, ou la taille de la grille (15×15 à 35×35) pour la recherche de chemin, pour voir comment les algorithmes fonctionnent avec différentes tailles de données."
+        "description": "Ajustez la taille du tableau (5-100) pour le tri et la recherche, la taille de la grille (15×15 à 35×35) pour la recherche de chemin, ou la longueur du texte pour les algorithmes de chaînes, pour voir comment les algorithmes fonctionnent avec différentes tailles de données."
       },
       "pythonCode": {
         "title": "Python Interactif",
@@ -1887,7 +1887,7 @@
         "included": "Inclus",
         "notIncluded": "Non inclus",
         "allAlgorithms": "Visualisez tous les algorithmes",
-        "customization": "Personnalisable : ajustez la taille du tableau (5-100) ou de la grille (15×15 à 35×35)",
+        "customization": "Personnalisable : ajustez la taille du tableau (5-100), de la grille (15×15 à 35×35) ou la longueur du texte",
         "pythonCode": "Python Interactif",
         "blocks": "Programmation par blocs",
         "blocksFree": "Bac à sable pour les 56 algorithmes",

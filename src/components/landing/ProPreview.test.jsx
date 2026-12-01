@@ -115,7 +115,7 @@ describe('ProPreview', () => {
       expect(screen.getByText('Visualize All Algorithms')).toBeInTheDocument();
       expect(
         screen.getByText(
-          'Customizable: Adjust Array Size (5-100) or Grid Size (15×15 to 35×35)'
+          'Customizable: Adjust Array Size (5-100), Grid Size (15×15 to 35×35), or Text Length'
         )
       ).toBeInTheDocument();
       expect(

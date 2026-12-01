@@ -92,7 +92,7 @@ Bayan Flow is built as a single-page application (SPA) with multiple routes:
 
 **Key State (conceptual):**
 ```javascript
-- algorithmType: 'sorting' | 'pathfinding' | 'searching' | 'treeTraversal' | 'graphAlgorithm' | 'dynamicProgramming'
+- algorithmType: 'sorting' | 'pathfinding' | 'searching' | 'treeTraversal' | 'graphAlgorithm' | 'dynamicProgramming' | 'stringAlgorithms'
 - selectedAlgorithms: per-category algorithm key map
 - arraySize: sorting + array-substrate searching
 - searchGraphNodeCount: node–link searching (independent of pathfinding grid)
@@ -1093,7 +1093,7 @@ Representative ideas (see `src/data/roadmapData.js` and open issues for current 
 
 Bayan Flow is built with:
 
-- **Registry-driven modularity**: Six categories wired through `CATEGORY_CONFIG`, visualizer/video/complexity registries, and unconditional category hooks
+- **Registry-driven modularity**: Seven categories wired through `CATEGORY_CONFIG`, visualizer/video/complexity registries, and unconditional category hooks
 - **Shared playback**: `useVisualization` + semantic `soundEvents` keep categories consistent
 - **Maintainability**: Dual implementation (visualization steps + pure functions) for algorithms
 - **Testability**: 98 test files including registry completeness coverage

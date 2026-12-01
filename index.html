@@ -17,7 +17,7 @@
     />
     <meta
       name="keywords"
-      content="bayan flow, algorithm visualizer, sorting algorithms, pathfinding, graph algorithms, tree traversal, searching algorithms, dynamic programming, fibonacci, knapsack, edit distance, lcs, string matching, kmp, computer science, education, interactive learning, dijkstra, bfs, merge sort, clarity"
+      content="bayan flow, algorithm visualizer, sorting algorithms, pathfinding, graph algorithms, tree traversal, searching algorithms, dynamic programming, fibonacci, knapsack, edit distance, lcs, string algorithms, string matching, pattern matching, kmp, rabin-karp, boyer-moore, z algorithm, aho-corasick, computer science, education, interactive learning, dijkstra, bfs, merge sort, clarity"
     />
     <meta name="author" content="Ayoub Abidi" />
     <meta name="robots" content="index, follow" />
@@ -105,7 +105,7 @@
           "priceCurrency": "USD"
         },
         "featureList": [
-          "46 interactive algorithm visualizations",
+          "56 interactive algorithm visualizations",
           "Sorting, pathfinding, searching, tree traversal, graph, dynamic programming, and string matching algorithms",
           "Real-time complexity analysis",
           "Step-by-step algorithm execution",
@@ -157,7 +157,7 @@
                 category: {
                   type: 'string',
                   description:
-                    'Optional algorithm category name (sorting, pathfinding, searching, tree, graph, dynamic-programming)',
+                    'Optional algorithm category name (sorting, pathfinding, searching, tree, graph, dynamic-programming, string-algorithms)',
                 },
               },
             },
@@ -198,6 +198,12 @@
                   description:
                     'Fibonacci, Coin Change, Longest Common Subsequence, Edit Distance, 0/1 Knapsack, Longest Increasing Subsequence',
                   count: 6,
+                },
+                {
+                  name: 'string-algorithms',
+                  description:
+                    'Knuth-Morris-Pratt (KMP), Rabin-Karp, Boyer-Moore (bad character rule), Z Algorithm, Aho-Corasick',
+                  count: 5,
                 },
               ];
               return {

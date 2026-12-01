@@ -1834,7 +1834,7 @@
       "subheading": "Everything you need to master algorithms",
       "customization": {
         "title": "Customizable",
-        "description": "Adjust array size (5-100) for sorting and searching, or grid size (15×15 to 35×35) for pathfinding, to see how algorithms perform with different data sizes."
+        "description": "Adjust array size (5-100) for sorting and searching, grid size (15×15 to 35×35) for pathfinding, or text length for string algorithms, to see how algorithms perform with different data sizes."
       },
       "pythonCode": {
         "title": "Interactive Python",
@@ -1886,7 +1886,7 @@
         "included": "Included",
         "notIncluded": "Not included",
         "allAlgorithms": "Visualize All Algorithms",
-        "customization": "Customizable: Adjust Array Size (5-100) or Grid Size (15×15 to 35×35)",
+        "customization": "Customizable: Adjust Array Size (5-100), Grid Size (15×15 to 35×35), or Text Length",
         "pythonCode": "Interactive Python Online Editor",
         "blocks": "Block-Based Coding",
         "blocksFree": "Playground for All 56 Algorithms",

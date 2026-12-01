@@ -16,7 +16,7 @@
           "properties": {
             "category": {
               "type": "string",
-              "description": "Optional algorithm category name (sorting, pathfinding, searching, tree, graph)"
+              "description": "Optional algorithm category name (sorting, pathfinding, searching, tree, graph, dynamic-programming, string-algorithms)"
             }
           }
         }
@@ -29,7 +29,7 @@
           "properties": {
             "category": {
               "type": "string",
-              "description": "Filter by category: sorting, pathfinding, searching, tree, graph"
+              "description": "Filter by category: sorting, pathfinding, searching, tree, graph, dynamic-programming, string-algorithms"
             }
           }
         }

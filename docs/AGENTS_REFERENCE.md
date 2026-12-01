@@ -68,8 +68,8 @@
   - `topologicalSort`, `kahnAlgorithm`, `kruskalAlgorithm`, `primAlgorithm`, `tarjanAlgorithm`, `kosarajuAlgorithm`, `floydWarshallAlgorithm`
 - Dynamic programming algorithms (6):
   - `fibonacci`, `coinChange`, `lcs`, `editDistance`, `knapsack`, `lis`
-- String algorithms (1 of the 5 planned in #236):
-  - `kmp`
+- String algorithms (5):
+  - `kmp`, `rabinKarp`, `boyerMoore`, `zAlgorithm`, `ahoCorasick`
 
 ### Shared product features
 
