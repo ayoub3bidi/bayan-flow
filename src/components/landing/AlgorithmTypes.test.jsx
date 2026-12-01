@@ -305,12 +305,13 @@ describe('AlgorithmTypes', () => {
       expect(fourthCard).not.toHaveClass('lg:col-span-3');
     });
 
-    it('centres the lone seventh card on the three-column grid', () => {
+    it('stretches the lone seventh card across its whole row', () => {
       const { container } = renderComponent();
       const cards = container.querySelectorAll(
         'div.group.relative.h-full.min-h-0.self-stretch'
       );
-      expect(cards[6]).toHaveClass('lg:col-start-2');
+      expect(cards[6]).toHaveClass('md:col-span-2', 'lg:col-span-3');
+      expect(cards[6]).not.toHaveClass('lg:col-start-2');
     });
 
     it('should have centered text on mobile', () => {
