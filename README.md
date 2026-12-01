@@ -22,19 +22,19 @@
 
 ## What it is
 
-Bayan Flow is an open source educational tool with **55 algorithms** across seven categories. Choose an algorithm and step through or autoplay the visualization. Optional **Python** implementations run in the browser (Pyodide `0.27.5`), with a **complexity** panel after completion and **video export** (horizontal or vertical MP4) when you want to share or study offline.
+Bayan Flow is an open source educational tool with **56 algorithms** across seven categories. Choose an algorithm and step through or autoplay the visualization. Optional **Python** implementations run in the browser (Pyodide `0.27.5`), with a **complexity** panel after completion and **video export** (horizontal or vertical MP4) when you want to share or study offline.
 
 ## Features (overview)
 
-| Category             | Algorithms | What you get |
-| -------------------- | ---------- | ------------ |
-| **Sorting**          | 14         | Random array, color-coded bars, ascending/descending order, comparison and non-comparison families |
-| **Pathfinding**      | 9          | Grid-based search on configurable presets; start/end, walls, open/closed/path highlighting |
-| **Searching**        | 9          | **Array** search on sorted data (linear through Fibonacci) with target highlighting; **node–link graph** search (DFS, BFS-on-graph)—separate from the pathfinding grid |
-| **Tree Traversals**  | 6          | Binary-tree traversals with visit order, queue/stack context, and Morris in-place walk |
-| **Graph Algorithms** | 7          | Node–link and matrix views: topological sort, MST (Kruskal/Prim), SCC (Tarjan/Kosaraju), Floyd–Warshall; preset scenarios for edge cases |
-| **Dynamic Programming** | 6 | DP table that fills cell by cell, highlighting the cells each value is built from: Fibonacci, Coin Change, LCS, Edit Distance, 0/1 Knapsack, LIS |
-| **String Algorithms** | 4 | Text strip with the pattern sliding beneath it and the table that decides each jump: Knuth-Morris-Pratt (KMP), Rabin-Karp, Boyer-Moore (bad character rule), Z Algorithm |
+| Category                | Algorithms | What you get                                                                                                                                                                           |
+| ----------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Sorting**             | 14         | Random array, color-coded bars, ascending/descending order, comparison and non-comparison families                                                                                     |
+| **Pathfinding**         | 9          | Grid-based search on configurable presets; start/end, walls, open/closed/path highlighting                                                                                             |
+| **Searching**           | 9          | **Array** search on sorted data (linear through Fibonacci) with target highlighting; **node–link graph** search (DFS, BFS-on-graph)—separate from the pathfinding grid                 |
+| **Tree Traversals**     | 6          | Binary-tree traversals with visit order, queue/stack context, and Morris in-place walk                                                                                                 |
+| **Graph Algorithms**    | 7          | Node–link and matrix views: topological sort, MST (Kruskal/Prim), SCC (Tarjan/Kosaraju), Floyd–Warshall; preset scenarios for edge cases                                               |
+| **Dynamic Programming** | 6          | DP table that fills cell by cell, highlighting the cells each value is built from: Fibonacci, Coin Change, LCS, Edit Distance, 0/1 Knapsack, LIS                                       |
+| **String Algorithms**   | 5          | Text strip with the pattern sliding beneath it and the table that decides each jump: Knuth-Morris-Pratt (KMP), Rabin-Karp, Boyer-Moore (bad character rule), Z Algorithm, Aho-Corasick |
 
 **Shared**
 
@@ -61,13 +61,13 @@ Then open the local URL printed in the terminal.
 
 ## Documentation
 
-| Doc                                                | Use it when you…                                                    |
-| -------------------------------------------------- | ------------------------------------------------------------------- |
-| **[AGENTS.md](./AGENTS.md)**                             | Lean agent guide: registries, contracts, ship-it ladder             |
+| Doc                                                        | Use it when you…                                                           |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------- |
+| **[AGENTS.md](./AGENTS.md)**                               | Lean agent guide: registries, contracts, ship-it ladder                    |
 | **[docs/AGENTS_REFERENCE.md](./docs/AGENTS_REFERENCE.md)** | Full agent lookup: inventories, architecture map, test catalog, checklists |
-| **[docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md)**   | Run lint/tests/build, follow patterns, add an algorithm or language |
-| **[docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)** | Understand routes, hooks, data flow, video export, testing layout   |
-| **[CONTRIBUTING.md](./CONTRIBUTING.md)**           | Contribute: branch targets `develop`, CI, PR template, standards    |
+| **[docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md)**           | Run lint/tests/build, follow patterns, add an algorithm or language        |
+| **[docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)**         | Understand routes, hooks, data flow, video export, testing layout          |
+| **[CONTRIBUTING.md](./CONTRIBUTING.md)**                   | Contribute: branch targets `develop`, CI, PR template, standards           |
 
 ## Contributing
 

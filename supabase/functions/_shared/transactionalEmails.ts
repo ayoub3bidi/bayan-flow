@@ -120,7 +120,7 @@ export function buildAccountWelcomeEmail(firstName: string): {
 
   const bodyHtml = `
 <p style="margin-top:0;margin-right:0;margin-bottom:16px;margin-left:0;color:${TEXT};font-family:${FONT};font-size:1rem;line-height:1.6;">Hi ${escapeHtml(name)},</p>
-<p style="margin-top:0;margin-right:0;margin-bottom:16px;margin-left:0;color:${TEXT};font-family:${FONT};font-size:1rem;line-height:1.6;">Welcome to Bayan Flow! You now have access to <strong>55 interactive algorithm visualizations</strong> across 7 categories.</p>
+<p style="margin-top:0;margin-right:0;margin-bottom:16px;margin-left:0;color:${TEXT};font-family:${FONT};font-size:1rem;line-height:1.6;">Welcome to Bayan Flow! You now have access to <strong>56 interactive algorithm visualizations</strong> across 7 categories.</p>
 <p style="margin-top:0;margin-right:0;margin-bottom:8px;margin-left:0;color:${TEXT};font-family:${FONT};font-size:1rem;line-height:1.6;">Here is what you can do:</p>
 <table width="100%" cellpadding="0" cellspacing="0" border="0">
 <tr><td style="padding-top:8px;padding-bottom:8px;color:${TEXT};font-family:${FONT};font-size:0.875rem;line-height:1.5;">- Watch algorithms step-by-step with autoplay</td></tr>
@@ -138,7 +138,7 @@ ${ctaButton('https://bayanflow.com/app', 'Start Visualizing')}`;
 
   const text = `Hi ${name},
 
-Welcome to Bayan Flow! You now have access to 55 interactive algorithm visualizations across 7 categories.
+Welcome to Bayan Flow! You now have access to 56 interactive algorithm visualizations across 7 categories.
 
 Here is what you can do:
 - Watch algorithms step-by-step with autoplay

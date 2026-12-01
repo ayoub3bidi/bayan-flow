@@ -78,3 +78,58 @@ export function generateRabinKarpInput(lengths, rng = Math.random) {
   }
   return fallback ?? input;
 }
+
+/** Text length, pattern count and pattern lengths per size preset for Aho-Corasick. */
+export const AHO_CORASICK_SIZES = Object.freeze({
+  small: { textLength: 12, patternCount: 2, minLength: 2, maxLength: 3 },
+  medium: { textLength: 16, patternCount: 3, minLength: 2, maxLength: 3 },
+  large: { textLength: 20, patternCount: 4, minLength: 2, maxLength: 4 },
+});
+
+/**
+ * Distinct patterns cut from one random seed, so one pattern's end is often
+ * another's start (non-root failure links) or contains another (output
+ * links). Every pattern is planted in its own slot of the text, so each
+ * occurs at least once.
+ *
+ * @param {{ textLength: number, patternCount: number, minLength: number, maxLength: number }} sizes
+ * @param {() => number} [rng]
+ * @returns {{ text: string, patterns: string[] }}
+ */
+export function generateAhoCorasickInput(
+  { textLength, patternCount, minLength, maxLength },
+  rng = Math.random
+) {
+  let patterns = [];
+  for (let attempt = 0; attempt < 30; attempt += 1) {
+    const seed = borderedPattern(rng, maxLength + 2);
+    const picked = new Set();
+    for (let tries = 0; picked.size < patternCount && tries < 40; tries += 1) {
+      const length = minLength + randomInt(rng, maxLength - minLength + 1);
+      const start = randomInt(rng, seed.length - length + 1);
+      picked.add(seed.slice(start, start + length));
+    }
+    patterns = [...picked];
+    if (patterns.length === patternCount) break;
+  }
+  // A seed too repetitive for enough distinct slices: fall back to fixed ones.
+  if (patterns.length < patternCount) {
+    patterns = ['AB', 'BC', 'ABC', 'CA'].slice(0, patternCount);
+  }
+
+  const text = [...randomString(rng, textLength)];
+  const order = [...patterns];
+  for (let k = order.length - 1; k > 0; k -= 1) {
+    const j = randomInt(rng, k + 1);
+    [order[k], order[j]] = [order[j], order[k]];
+  }
+  let free = textLength - order.reduce((sum, p) => sum + p.length, 0);
+  let cursor = 0;
+  for (const pattern of order) {
+    const gap = randomInt(rng, Math.max(0, free) + 1);
+    free -= gap;
+    cursor += gap;
+    for (const c of pattern) text[cursor++] = c;
+  }
+  return { text: text.join(''), patterns };
+}

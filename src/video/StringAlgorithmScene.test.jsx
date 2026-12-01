@@ -8,6 +8,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import StringAlgorithmScene from './StringAlgorithmScene.jsx';
 import { kmp } from '../algorithms/stringAlgorithms/kmp.js';
+import { ahoCorasick } from '../algorithms/stringAlgorithms/ahoCorasick.js';
 
 let currentFrame = 0;
 
@@ -31,6 +32,25 @@ describe('StringAlgorithmScene', () => {
     );
     expect(screen.getByTestId('string-algorithm-scene')).toBeInTheDocument();
     expect(screen.getByText('Phase 1: build LPS')).toBeInTheDocument();
+  });
+
+  it('draws the Aho-Corasick trie under the strip, matching the step', () => {
+    const acSteps = ahoCorasick({ text: 'USHERS', patterns: ['HE', 'SHE'] });
+    const index = acSteps.length - 1;
+    currentFrame = index * FRAMES;
+    render(
+      <StringAlgorithmScene steps={acSteps} framesPerStep={FRAMES} lng="en" />
+    );
+    expect(screen.getAllByTestId('trie-node')).toHaveLength(
+      acSteps[index].trie.nodes.length
+    );
+    expect(screen.getAllByTestId('trie-fail-edge').length).toBeGreaterThan(0);
+  });
+
+  it('draws no trie for single-pattern algorithms', () => {
+    currentFrame = 0;
+    render(<StringAlgorithmScene steps={steps} framesPerStep={FRAMES} />);
+    expect(screen.queryByTestId('trie-svg')).not.toBeInTheDocument();
   });
 
   it('slides the pattern from the previous offset during a step', () => {

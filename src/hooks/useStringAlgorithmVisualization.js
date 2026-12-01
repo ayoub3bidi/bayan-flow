@@ -30,9 +30,12 @@ export function useStringAlgorithmVisualization(
 ) {
   const [strip, setStrip] = useState(null);
   const [graphArtifacts, setGraphArtifacts] = useState({ badges: [] });
+  // Aho-Corasick only: the trie drawn under the strip.
+  const [trie, setTrie] = useState(null);
 
   const executeStep = useCallback(step => {
     setStrip(step.strip ?? null);
+    setTrie(step.trie ?? null);
     setGraphArtifacts(step.graphArtifacts ?? { badges: [] });
   }, []);
 
@@ -71,6 +74,7 @@ export function useStringAlgorithmVisualization(
   return {
     states: [],
     strip,
+    trie,
     graphArtifacts,
     stringContext,
     reloadSteps: loadStepsForCurrentAlgorithm,

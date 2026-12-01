@@ -104,6 +104,7 @@ export function getExtraVisualizerProps(
   if (algorithmType === ALGORITHM_TYPES.STRING_ALGORITHMS) {
     return {
       strip: stringAlgorithmVisualization.strip,
+      trie: stringAlgorithmVisualization.trie,
       graphArtifacts: stringAlgorithmVisualization.graphArtifacts,
     };
   }

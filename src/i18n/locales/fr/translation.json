@@ -316,7 +316,8 @@
       "kmp": "Démarrage de la recherche KMP",
       "rabinKarp": "Démarrage de la recherche Rabin-Karp",
       "boyerMoore": "Démarrage de la recherche Boyer-Moore",
-      "zAlgorithm": "Démarrage de la recherche par l’algorithme Z"
+      "zAlgorithm": "Démarrage de la recherche par l’algorithme Z",
+      "ahoCorasick": "Démarrage de la recherche Aho-Corasick"
     },
     "dynamicProgramming": {
       "fibonacci": "Fibonacci (tabulation)",
@@ -330,7 +331,8 @@
       "kmp": "Knuth-Morris-Pratt (KMP)",
       "rabinKarp": "Rabin-Karp",
       "boyerMoore": "Boyer-Moore (règle du mauvais caractère)",
-      "zAlgorithm": "Algorithme Z"
+      "zAlgorithm": "Algorithme Z",
+      "ahoCorasick": "Aho-Corasick"
     }
   },
   "complexity": {
@@ -388,7 +390,8 @@
     "kmp": "O(n + m)",
     "rabinKarp": "O(n + m)",
     "boyerMoore": "O(n + m)",
-    "zAlgorithm": "O(n + m)"
+    "zAlgorithm": "O(n + m)",
+    "ahoCorasick": "O(n + m + z)"
   },
   "gridSizes": {
     "small": "Petit (15×15)",
@@ -1229,6 +1232,18 @@
         "facts_1": "R, l’extrémité droite de la Z-box, ne fait qu’avancer. Chaque comparaison réussie la pousse vers la droite, d’où un travail total linéaire.",
         "facts_2": "Le tableau Z et la table LPS de KMP (la fonction préfixe) contiennent la même information, et l’un se convertit en l’autre en temps linéaire.",
         "facts_3": "Gusfield construit la table du bon suffixe de Boyer-Moore à partir du tableau Z du motif renversé."
+      },
+      "ahoCorasick": {
+        "history": "Alfred V. Aho et Margaret J. Corasick, des Bell Labs, ont publié l’algorithme en 1975 dans l’article « Efficient string matching: an aid to bibliographic search ». Il servait à accélérer un programme de recherche bibliographique qui cherchait de nombreux mots-clés dans de longues listes de références, et il l’a rendu plusieurs fois plus rapide. Aho a ensuite repris la même idée dans l’outil Unix fgrep.",
+        "intuition": "On range tous les motifs dans un seul trie, si bien que les motifs qui commencent pareil partagent un chemin. Lire le texte fait descendre dans le trie, un caractère à la fois. Quand le caractère suivant n’a pas d’arête, on ne repart pas de zéro : on suit un lien d’échec vers le nœud du plus long suffixe déjà lu qui est encore le début d’un motif, et on réessaie depuis là. C’est la fonction d’échec de KMP, étendue à tout un ensemble de motifs, et le texte n’est lu qu’une fois.",
+        "realWorldUses_0": "Détection de signatures dans les antivirus et les systèmes de détection d’intrusion",
+        "realWorldUses_1": "Filtrage de mots-clés et modération de contenu",
+        "realWorldUses_2": "Chercher de nombreuses chaînes fixes à la fois, comme fgrep sous Unix",
+        "realWorldUses_3": "Recherche de motifs génétiques dans des séquences d’ADN",
+        "facts_0": "Avec un seul motif, le trie est un simple chemin et les liens d’échec sont exactement la table LPS de KMP.",
+        "facts_1": "Les liens d’échec sont calculés en largeur : le lien d’un nœud ne dépend que de ceux des nœuds moins profonds, déjà connus.",
+        "facts_2": "Un nœud signale aussi chaque motif trouvé le long de sa chaîne d’échec. C’est ainsi que lire « she » signale aussi « he ».",
+        "facts_3": "Remplir une transition pour chaque caractère fait du trie un automate complet, sans parcours de liens d’échec, au prix d’une mémoire en O(m · σ)."
       }
     }
   },
@@ -1355,7 +1370,8 @@
       "mismatch": "Différence",
       "found": "Occurrence trouvée",
       "dependency": "Valeur de table utilisée pour le saut",
-      "collision": "Fausse correspondance de hachage"
+      "collision": "Fausse correspondance de hachage",
+      "current": "Nœud courant du trie"
     }
   },
   "visualization": {
@@ -1712,6 +1728,26 @@
     "zFound": "Z[{{i}}] = {{m}}, la longueur du motif : le motif apparaît dans le texte à l’indice {{index}} (T[{{index}}..{{end}}]).",
     "zDone": "Terminé : occurrences en {{matches}} ({{count}} au total), avec {{comparisons}} comparaisons de caractères pour une chaîne combinée de {{total}}. Les valeurs recopiées depuis la Z-box n’en ont demandé aucune.",
     "zNotFound": "Terminé : « {{pattern}} » n’apparaît pas dans le texte, aucune valeur Z n’a atteint la longueur du motif. {{comparisons}} comparaisons de caractères pour une chaîne combinée de {{total}}.",
+    "acPhaseBuild": "Phase 1 : construire le trie",
+    "acPhaseFail": "Phase 2 : liens d’échec",
+    "acPhaseSearch": "Phase 3 : recherche",
+    "acStart": "On cherche {{count}} motifs à la fois ({{patterns}}). On les range d’abord tous dans un seul trie, à partir de la racine vide ε.",
+    "acInsertFollow": "Motif P{{p}} : « {{prefix}} » a déjà un fils '{{c}}', on le suit jusqu’à « {{word}} ». Les motifs qui commencent pareil partagent ce chemin.",
+    "acInsertNew": "Motif P{{p}} : « {{prefix}} » n’a pas encore de fils '{{c}}', on ajoute le nœud « {{word}} ».",
+    "acInsertEnd": "« {{pattern}} » se termine ici : ce nœud marque la fin de P{{p}}.",
+    "acFailRoot": "« {{node}} » ne fait qu’un caractère, son seul suffixe propre est vide : son lien d’échec mène à la racine ε.",
+    "acFailHop": "Lien d’échec de « {{node}} » : « {{from}} » n’a pas de fils '{{c}}', on suit son propre lien d’échec vers « {{to}} ».",
+    "acFailSet": "Lien d’échec de « {{node}} » → « {{fail}} » : le plus long suffixe de « {{node}} » présent dans le trie.",
+    "acFailSetOutput": "Lien d’échec de « {{node}} » → « {{fail}} ». « {{fail}} » termine {{outputs}}, donc atteindre « {{node}} » le signalera aussi.",
+    "acSearchStart": "On lit maintenant le texte « {{text}} » une seule fois, depuis la racine. La ligne du bas montre le nœud du trie courant, aligné sur les caractères qu’il a reconnus.",
+    "acGoto": "T[{{i}}] = '{{c}}' : « {{from}} » a un fils '{{c}}', on passe à « {{state}} ».",
+    "acNoEdge": "T[{{i}}] = '{{c}}' : « {{state}} » n’a pas de fils '{{c}}'.",
+    "acFollowFail": "On suit le lien d’échec de « {{from}} » vers « {{to}} », le plus long suffixe encore dans le trie. Les caractères reconnus glissent vers la droite, rien n’est relu.",
+    "acRootSkip": "T[{{i}}] = '{{c}}' : aucun motif ne commence par '{{c}}', on reste à la racine et on continue.",
+    "acFound": "« {{state}} » est la fin de P{{p}} : « {{pattern}} » apparaît à l’indice {{index}} (T[{{index}}..{{end}}]).",
+    "acOutputLink": "« {{state}} » se termine par P{{p}} via sa chaîne d’échec : « {{pattern}} » apparaît à l’indice {{index}} (T[{{index}}..{{end}}]).",
+    "acDone": "Terminé : {{count}} occurrences {{matches}}, sous la forme (indice, motif), en une seule lecture du texte.",
+    "acNotFound": "Terminé : aucun des motifs ({{patterns}}) n’apparaît dans le texte.",
     "blocksStringMatch": "{{left}} = '{{a}}' et {{right}} = '{{b}}' sont identiques.",
     "blocksStringMismatch": "{{left}} = '{{a}}' et {{right}} = '{{b}}' diffèrent.",
     "blocksStringLpsRead": "Lecture de lps[{{index}}] = {{value}} : le motif peut sauter.",
@@ -1732,7 +1768,7 @@
       "ariaLabel": "Points forts du produit",
       "items": {
         "algorithms": {
-          "value": "55 algorithmes",
+          "value": "56 algorithmes",
           "label": "Sur sept catégories"
         },
         "locales": {
@@ -1787,7 +1823,7 @@
       "stringAlgorithms": {
         "title": "Algorithmes sur les chaînes",
         "description": "Faites glisser un motif le long d’un texte et voyez la table qui décide jusqu’où il peut sauter après chaque différence.",
-        "algorithms": "Knuth-Morris-Pratt (KMP), Rabin-Karp, Boyer-Moore, algorithme Z"
+        "algorithms": "Knuth-Morris-Pratt (KMP), Rabin-Karp, Boyer-Moore, algorithme Z, Aho-Corasick"
       }
     },
     "features": {
@@ -1804,7 +1840,7 @@
       },
       "blocks": {
         "title": "Construisez avec des blocs",
-        "description": "Assemblez des blocs pour construire n'importe lequel des 55 algorithmes, puis regardez votre propre programme s'exécuter dans le visualiseur, étape par étape.",
+        "description": "Assemblez des blocs pour construire n'importe lequel des 56 algorithmes, puis regardez votre propre programme s'exécuter dans le visualiseur, étape par étape.",
         "badge": "Nouveau"
       },
       "sound": {
@@ -1850,7 +1886,7 @@
         "customization": "Personnalisable : ajustez la taille du tableau (5-100) ou de la grille (15×15 à 35×35)",
         "pythonCode": "Python Interactif",
         "blocks": "Programmation par blocs",
-        "blocksFree": "Bac à sable pour les 55 algorithmes",
+        "blocksFree": "Bac à sable pour les 56 algorithmes",
         "blocksPro": "Programmes enregistrés et partageables, défis personnalisés",
         "sound": "Son Interactif",
         "fullscreen": "Mode plein écran",
@@ -1926,7 +1962,8 @@
     "allPairsShortestPath": "Plus court chemin tous couples",
     "oneDimensionalDp": "Tables à une dimension",
     "twoDimensionalDp": "Tables à deux dimensions",
-    "singlePatternMatching": "Motif unique"
+    "singlePatternMatching": "Motif unique",
+    "multiPatternMatching": "Plusieurs motifs"
   },
   "roadmap": {
     "hero": {
@@ -2028,12 +2065,12 @@
     "sound": "Son",
     "fullscreen": "Mode plein écran",
     "algorithm_lock": "Débloquer {{algorithmName}}",
-    "algorithm_lock_description": "Connectez-vous pour accéder aux 55 algorithmes répartis dans 7 catégories.",
+    "algorithm_lock_description": "Connectez-vous pour accéder aux 56 algorithmes répartis dans 7 catégories.",
     "session_limit": "Continuer à apprendre",
     "session_limit_description": "Vous avez exploré {{limit}} visualisations. Connectez-vous pour continuer avec un accès illimité.",
     "favorite": "Algorithmes favoris",
     "favorite_description": "Connectez-vous pour marquer des algorithmes et y revenir rapidement depuis vos favoris.",
-    "custom_input": "Utilisez votre propre texte et motif",
+    "custom_input": "Utilisez votre propre texte et vos motifs",
     "custom_input_description": "Chercher dans votre propre texte, ou utiliser vos propres données pour n’importe quel algorithme, fera partie de Bayan Flow Pro, bientôt disponible. Rejoignez la liste d’attente pour être prévenu du lancement.",
     "joinWaitlist": "Rejoindre la liste d’attente Pro"
   },
@@ -2092,7 +2129,8 @@
     "kmp": "Recherche de motif en temps linéaire : après une différence, le motif saute grâce à ce qu’il a déjà reconnu au lieu de tout recommencer.",
     "rabinKarp": "Recherche de motif par hachage : on compare un nombre par fenêtre du texte, et on ne lit les caractères que s’il est égal à celui du motif.",
     "boyerMoore": "Recherche de motif par la droite : en cas de différence, une table des dernières positions fait sauter au motif le texte qu’il n’a pas besoin de lire.",
-    "zAlgorithm": "Recherche de motif avec un seul tableau : on joint motif et texte, on mesure jusqu’où chaque position coïncide avec le début, et on recopie les valeurs à l’intérieur d’une correspondance connue au lieu de comparer à nouveau."
+    "zAlgorithm": "Recherche de motif avec un seul tableau : on joint motif et texte, on mesure jusqu’où chaque position coïncide avec le début, et on recopie les valeurs à l’intérieur d’une correspondance connue au lieu de comparer à nouveau.",
+    "ahoCorasick": "Chercher de nombreux motifs à la fois : on construit leur trie, on relie chaque nœud à son plus long suffixe dans le trie, et on lit le texte en une seule passe."
   },
   "algorithmTips": {
     "aStar": "La réponse à donner pour les questions de recherche de chemin en entretien. La citer montre que vous connaissez plus que le BFS.",
@@ -2149,7 +2187,8 @@
     "kmp": "KMP. Sachez construire la table LPS (fonction préfixe) à la main et expliquer pourquoi le pointeur du texte ne recule jamais.",
     "rabinKarp": "Rabin-Karp. Sachez faire rouler un hachage à la main (retirer le caractère de gauche, ajouter celui de droite) et expliquer pourquoi une égalité de hachage doit encore être vérifiée.",
     "boyerMoore": "Boyer-Moore. Sachez construire la table des dernières occurrences à la main, calculer un décalage max(1, j − last[c]) et citer la règle du bon suffixe qu’ajoute l’algorithme complet.",
-    "zAlgorithm": "Algorithme Z. Sachez remplir un tableau Z à la main, expliquer la règle recopier-ou-prolonger dans la Z-box [L, R], et dire pourquoi R, qui ne fait qu’avancer, rend l’algorithme linéaire."
+    "zAlgorithm": "Algorithme Z. Sachez remplir un tableau Z à la main, expliquer la règle recopier-ou-prolonger dans la Z-box [L, R], et dire pourquoi R, qui ne fait qu’avancer, rend l’algorithme linéaire.",
+    "ahoCorasick": "Aho-Corasick. Sachez construire à la main le trie et les liens d’échec de quelques motifs, expliquer pourquoi les liens d’échec se calculent en largeur, et dire pourquoi les sorties sont fusionnées le long de la chaîne d’échec."
   },
   "a11y": {
     "loadingPage": "Chargement de la page",

@@ -25,6 +25,8 @@ const LEGEND_STATES_BY_ALGORITHM = Object.freeze({
   rabinKarp: [...BASE_LEGEND, 'collision'],
   boyerMoore: [...BASE_LEGEND, 'dependency'],
   zAlgorithm: [...BASE_LEGEND, 'dependency'],
+  // Trie nodes: the automaton's state, and the failure target being used.
+  ahoCorasick: [...BASE_LEGEND, 'current', 'dependency'],
 });
 
 /** Legend states for a string algorithm (its helper row decides the extra one). */

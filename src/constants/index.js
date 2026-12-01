@@ -97,6 +97,7 @@ export const STRING_ALGORITHMS = {
   RABIN_KARP: 'rabinKarp',
   BOYER_MOORE: 'boyerMoore',
   Z_ALGORITHM: 'zAlgorithm',
+  AHO_CORASICK: 'ahoCorasick',
 };
 
 export const DYNAMIC_PROGRAMMING_ALGORITHMS = {
@@ -1025,6 +1026,23 @@ export const STRING_ALGORITHM_COMPLEXITY = {
       'A standard tool in competitive programming',
     ],
   },
+  ahoCorasick: {
+    name: 'Aho-Corasick',
+    timeComplexity: {
+      best: 'O(n + m + z)',
+      average: 'O(n + m + z)',
+      worst: 'O(n + m + z)',
+    },
+    spaceComplexity: 'O(m · σ)',
+    description:
+      "Aho-Corasick finds every occurrence of several patterns in one pass over the text. It builds a trie of the patterns, then adds a failure link to each node: the node of the longest proper suffix of its string that is also in the trie, computed breadth first (KMP's failure function, generalised to many patterns). The search walks the text through this automaton, following failure links on a mismatch, and reports the patterns ending at each node, including those reached through the failure chain. With m the total pattern length and z the number of matches, it runs in O(n + m + z) time.",
+    useCases: [
+      'Antivirus and intrusion-detection signature matching',
+      'Keyword filtering and content moderation',
+      'Searching for many fixed strings at once, as Unix fgrep does',
+      'Finding gene motifs in DNA sequences',
+    ],
+  },
 };
 
 export const COMPLEXITY_FUNCTIONS = {
@@ -1055,6 +1073,7 @@ export const COMPLEXITY_FUNCTIONS = {
   'O(n + m)': n => n + n / 4, // Approximation: a pattern about a quarter of the text
   'O(nm)': n => (n * n) / 4, // Approximation: a pattern about a quarter of the text
   'O(m)': n => n / 4, // Approximation: a pattern about a quarter of the text
+  'O(n + m + z)': n => n + n / 4 + n / 8, // Approximation: patterns a quarter of the text, a match per eight characters
 };
 
 export const DEFAULT_ARRAY_SIZE = 20;

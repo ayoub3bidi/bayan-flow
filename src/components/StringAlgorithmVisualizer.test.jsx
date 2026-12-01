@@ -8,6 +8,7 @@ import { act, renderWithProviders, screen } from '../test/testUtils';
 import { describe, expect, it, vi } from 'vitest';
 import StringAlgorithmVisualizer from './StringAlgorithmVisualizer.jsx';
 import { kmp } from '../algorithms/stringAlgorithms/kmp.js';
+import { ahoCorasick } from '../algorithms/stringAlgorithms/ahoCorasick.js';
 import i18n from '../i18n';
 
 const steps = kmp({ text: 'ABABCABAB', pattern: 'ABAB' });
@@ -34,6 +35,40 @@ describe('StringAlgorithmVisualizer', () => {
     expect(
       screen.getByText(/build the LPS table of "ABAB"/)
     ).toBeInTheDocument();
+  });
+
+  it('draws no trie for single-pattern algorithms', () => {
+    const step = steps[0];
+    renderWithProviders(
+      <StringAlgorithmVisualizer
+        strip={step.strip}
+        graphArtifacts={step.graphArtifacts}
+        description={step.description}
+        algorithm="kmp"
+      />
+    );
+    expect(screen.queryByTestId('trie-svg')).not.toBeInTheDocument();
+  });
+
+  it('draws the Aho-Corasick trie under the strip, inside the LTR frame', () => {
+    const acSteps = ahoCorasick({ text: 'USHERS', patterns: ['HE', 'SHE'] });
+    const step = acSteps.at(-1);
+    renderWithProviders(
+      <StringAlgorithmVisualizer
+        strip={step.strip}
+        trie={step.trie}
+        graphArtifacts={step.graphArtifacts}
+        description={step.description}
+        algorithm="ahoCorasick"
+      />
+    );
+    const frame = screen.getByTestId('char-strip-frame');
+    expect(frame).toContainElement(screen.getByTestId('trie-svg'));
+    expect(screen.getAllByTestId('trie-node')).toHaveLength(
+      step.trie.nodes.length
+    );
+    expect(screen.getByText('Phase 3: search')).toBeInTheDocument();
+    expect(screen.getByText('Current trie node')).toBeInTheDocument();
   });
 
   it('translates the current step when the language changes', async () => {

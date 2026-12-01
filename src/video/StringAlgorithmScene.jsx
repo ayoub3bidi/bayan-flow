@@ -13,6 +13,7 @@ import {
   getCharStripWindowStart,
 } from '../utils/charStripLayout.js';
 import CharStripSvg from '../components/CharStripSvg.jsx';
+import TrieSvg from '../components/TrieSvg.jsx';
 
 const VIEW_WIDTH = 1280;
 const VIEW_HEIGHT = 720;
@@ -20,6 +21,8 @@ const VIEW_HEIGHT = 720;
 const TOP_SAFE_AREA = 150;
 // Share of a step spent sliding the pattern from its previous offset.
 const SLIDE_SHARE = 0.3;
+// Aho-Corasick: strip height when the trie shares the frame under it.
+const STRIP_HEIGHT_WITH_TRIE = 250;
 
 function StringAlgorithmSceneInner({
   steps,
@@ -51,10 +54,14 @@ function StringAlgorithmSceneInner({
   );
   const offset = prevOffset + (strip.offset - prevOffset) * progress;
 
+  const trie = step.trie ?? null;
+  const stripHeight = trie
+    ? STRIP_HEIGHT_WITH_TRIE
+    : VIEW_HEIGHT - TOP_SAFE_AREA;
   const layout = getCharStripLayout({
     textLength: strip.text.length,
     viewportWidth: VIEW_WIDTH,
-    viewportHeight: VIEW_HEIGHT - TOP_SAFE_AREA,
+    viewportHeight: stripHeight,
     sidePadding: 60,
     labelWidth: 80,
     minCell: 40,
@@ -141,6 +148,25 @@ function StringAlgorithmSceneInner({
               textColor: vTheme.headerText,
             }}
           />
+          {trie ? (
+            <TrieSvg
+              trie={trie}
+              x={120}
+              y={stripHeight}
+              width={VIEW_WIDTH - 240}
+              height={VIEW_HEIGHT - TOP_SAFE_AREA - stripHeight - 10}
+              colors={{
+                border: vTheme.complexity.chartBorder,
+                edge: vTheme.complexity.axisText,
+                active: vTheme.stepAccent,
+                label: vTheme.headerText,
+              }}
+              defaultStyle={{
+                fill: vTheme.complexity.chartBg,
+                textColor: vTheme.headerText,
+              }}
+            />
+          ) : null}
         </g>
       </svg>
     </div>

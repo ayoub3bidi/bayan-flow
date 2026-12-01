@@ -56,7 +56,7 @@ describe('SignInPromptModal', () => {
       <SignInPromptModal feature="custom_input" isOpen onClose={onClose} />
     );
     expect(
-      screen.getByRole('heading', { name: 'Use your own text and pattern' })
+      screen.getByRole('heading', { name: 'Use your own text and patterns' })
     ).toBeInTheDocument();
     const cta = screen.getByRole('link', { name: 'Join the Pro waitlist' });
     expect(cta).toHaveAttribute('href', '/pro?source=app');
@@ -78,7 +78,7 @@ describe('SignInPromptModal', () => {
     expect(screen.getByText('Unlock Quick Sort')).toBeInTheDocument();
     expect(
       screen.getByText(
-        'Sign in to access all 55 algorithms across 7 categories.'
+        'Sign in to access all 56 algorithms across 7 categories.'
       )
     ).toBeInTheDocument();
   });

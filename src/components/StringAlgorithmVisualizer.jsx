@@ -20,10 +20,13 @@ import { useMediaQuery } from '../hooks/useMediaQuery.js';
 import ComplexityPanel from './ComplexityPanel';
 import AutoHidingLegend from './AutoHidingLegend';
 import CharStripSvg from './CharStripSvg';
+import TrieSvg from './TrieSvg';
 
 // Narrow screens get a viewBox close to real pixels, so `minCell` stays readable.
 const WIDE_VIEWPORT = Object.freeze({ width: 960, height: 400 });
 const NARROW_VIEWPORT = Object.freeze({ width: 360, height: 300 });
+// With a trie (Aho-Corasick) the strip keeps its height and the trie goes under it.
+const TRIE_HEIGHT = Object.freeze({ wide: 300, narrow: 260 });
 
 const STRIP_COLORS = Object.freeze({
   border: 'var(--color-border-strong)',
@@ -32,8 +35,16 @@ const STRIP_COLORS = Object.freeze({
   pointer: 'var(--color-accent)',
 });
 
+const TRIE_COLORS = Object.freeze({
+  border: 'var(--color-border-strong)',
+  edge: 'var(--color-text-secondary)',
+  active: 'var(--color-accent)',
+  label: 'var(--color-text-primary)',
+});
+
 function StringAlgorithmVisualizer({
   strip = null,
+  trie = null,
   graphArtifacts = {},
   description,
   isComplete,
@@ -68,6 +79,7 @@ function StringAlgorithmVisualizer({
     ? graphArtifacts.badges
     : [];
   const viewport = isNarrow ? NARROW_VIEWPORT : WIDE_VIEWPORT;
+  const trieHeight = trie ? TRIE_HEIGHT[isNarrow ? 'narrow' : 'wide'] : 0;
   const text = strip?.text ?? [];
   const layout = getCharStripLayout({
     textLength: text.length,
@@ -128,7 +140,7 @@ function StringAlgorithmVisualizer({
           >
             {strip ? (
               <svg
-                viewBox={`0 0 ${viewport.width} ${viewport.height}`}
+                viewBox={`0 0 ${viewport.width} ${viewport.height + trieHeight}`}
                 preserveAspectRatio="xMidYMid meet"
                 className="h-full w-full"
                 role="img"
@@ -142,6 +154,16 @@ function StringAlgorithmVisualizer({
                   colors={STRIP_COLORS}
                   renderSlide={renderSlide}
                 />
+                {trie ? (
+                  <TrieSvg
+                    trie={trie}
+                    x={isNarrow ? 8 : 48}
+                    y={viewport.height}
+                    width={viewport.width - (isNarrow ? 16 : 96)}
+                    height={trieHeight}
+                    colors={TRIE_COLORS}
+                  />
+                ) : null}
               </svg>
             ) : null}
           </div>

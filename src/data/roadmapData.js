@@ -101,6 +101,8 @@ export const roadmapData = [
     highlights: [
       'Dynamic Programming: Fibonacci, 0/1 Knapsack, LCS, LIS, Edit Distance, and Coin Change',
       'Reusable table/matrix renderer for DP visualizations',
+      'String Algorithms: KMP, Rabin-Karp, Boyer-Moore, Z Algorithm, and Aho-Corasick',
+      'Character-strip and trie renderers for pattern matching',
     ],
     videoUrl: '',
     articleUrl: '',

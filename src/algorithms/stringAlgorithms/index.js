@@ -9,13 +9,18 @@ import { computeLpsPure, kmp, kmpPure } from './kmp.js';
 import { rabinKarp, rabinKarpPure } from './rabinKarp.js';
 import { boyerMoore, boyerMoorePure } from './boyerMoore.js';
 import { zAlgorithm, zAlgorithmPure } from './zAlgorithm.js';
+import { ahoCorasick, ahoCorasickPure } from './ahoCorasick.js';
 import {
+  AHO_CORASICK_SIZES,
   STRING_LENGTHS_BY_SIZE,
+  generateAhoCorasickInput,
   generateRabinKarpInput,
   generateStringInput,
 } from './generateStringInput.js';
 
 export {
+  ahoCorasick,
+  ahoCorasickPure,
   boyerMoore,
   boyerMoorePure,
   computeLpsPure,
@@ -32,6 +37,7 @@ export const stringAlgorithms = {
   rabinKarp,
   boyerMoore,
   zAlgorithm,
+  ahoCorasick,
 };
 
 export const pureStringAlgorithms = {
@@ -39,11 +45,13 @@ export const pureStringAlgorithms = {
   rabinKarp: rabinKarpPure,
   boyerMoore: boyerMoorePure,
   zAlgorithm: zAlgorithmPure,
+  ahoCorasick: ahoCorasickPure,
 };
 
 /**
  * Builds a text and a pattern for a size preset. Rabin-Karp gets one with a
- * false hash match planted when possible.
+ * false hash match planted when possible; Aho-Corasick gets several patterns
+ * (`{ text, patterns }`).
  * @param {string} algorithmKey
  * @param {string} [size]
  * @param {() => number} [rng]
@@ -56,6 +64,9 @@ export function createStringInput(
   const preset = Object.values(STRING_SIZES).includes(size)
     ? size
     : DEFAULT_STRING_SIZE;
+  if (algorithmKey === 'ahoCorasick') {
+    return generateAhoCorasickInput(AHO_CORASICK_SIZES[preset], rng);
+  }
   const generate =
     algorithmKey === 'rabinKarp' ? generateRabinKarpInput : generateStringInput;
   return generate(STRING_LENGTHS_BY_SIZE[preset], rng);

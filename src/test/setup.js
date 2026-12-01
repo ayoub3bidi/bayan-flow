@@ -109,6 +109,7 @@ const constantsMockValue = {
     RABIN_KARP: 'rabinKarp',
     BOYER_MOORE: 'boyerMoore',
     Z_ALGORITHM: 'zAlgorithm',
+    AHO_CORASICK: 'ahoCorasick',
   },
   STRING_SIZES: { SMALL: 'small', MEDIUM: 'medium', LARGE: 'large' },
   DEFAULT_STRING_SIZE: 'medium',
@@ -306,6 +307,15 @@ const constantsMockValue = {
         worst: 'O(n + m)',
       },
       spaceComplexity: 'O(n + m)',
+    },
+    ahoCorasick: {
+      name: 'Aho-Corasick',
+      timeComplexity: {
+        best: 'O(n + m + z)',
+        average: 'O(n + m + z)',
+        worst: 'O(n + m + z)',
+      },
+      spaceComplexity: 'O(m · σ)',
     },
   },
   COMPLEXITY_FUNCTIONS: {},
