@@ -182,7 +182,7 @@ const clampBlocksPythonPercent = percent =>
  *   (`generateTreeForTraversal()` output)
  * @param {object|null} [props.currentGraph] - Graph a block graph program runs
  *   on (the graph or graph-search hook's `graphContext`)
- * @param {{ text: string, pattern: string }|null} [props.currentString] - Input a block string program runs on (the string hook's `stringContext`)
+ * @param {{ text: string, pattern?: string, patterns?: string[] }|null} [props.currentString] - Input a block string program runs on (the string hook's `stringContext`)
  * @param {object|null} [props.currentDp] - Input a block DP program runs on (the DP hook's `dpContext`)
  * @param {string|null} [props.activeBlockId] - Block behind the playing step
  * @param {(steps: object[]) => void} [props.onProgramSteps] - Play a block program's steps
@@ -604,7 +604,13 @@ function PythonCodePanel({
     if (kind === 'tree') args = [treeToDict(currentTree)];
     if (kind === 'graph') args = graphToArgs(currentGraph, algorithm);
     if (kind === 'dp') args = dpProgramArgs(algorithm, currentDp);
-    if (kind === 'string') args = [currentString.text, currentString.pattern];
+    if (kind === 'string') {
+      // Aho-Corasick searches a list of patterns; the others one pattern.
+      args = [
+        currentString.text,
+        currentString.patterns ?? currentString.pattern,
+      ];
+    }
     setBlocksRun(null);
     runVisualization(program.execCode, args, {
       functionName: program.functionName,

@@ -1754,7 +1754,11 @@
     "blocksStringHashWrite": "Writing {{value}} into hashes[{{index}}]",
     "blocksStringLastRead": "Looking up text[{{index}}] = '{{char}}' in last: {{value}}. The pattern can jump.",
     "blocksStringZRead": "Reading z[{{index}}] = {{value}}: inside the Z-box, this value is copied instead of compared again.",
-    "blocksStringZWrite": "Writing {{value}} into z[{{index}}]"
+    "blocksStringZWrite": "Writing {{value}} into z[{{index}}]",
+    "blocksStringAcNode": "Reading goto[{{index}}]: the children of node \"{{node}}\".",
+    "blocksStringAcFailRead": "Reading fail[{{index}}]: the failure link of \"{{node}}\" goes to \"{{target}}\".",
+    "blocksStringAcTextRead": "Reading text[{{index}}] = '{{value}}'.",
+    "blocksStringAcState": "Reading out[{{index}}]: now at node \"{{node}}\", where no pattern ends."
   },
   "landing": {
     "hero": {
@@ -2290,7 +2294,7 @@
     "BF_CELL_SET": "%1 [ %2 ][ %3 ] = %4",
     "BF_CELL_SET_TOOLTIP": "Write one cell of a table (a distance, or a dp value). The cell is updated in the table.",
     "BF_DEFINE_STRING": "define %1",
-    "BF_DEFINE_STRING_TOOLTIP": "Your string search function. Reads of text[i], pattern[j] and s[i], and reads and writes of lps[k], hashes[s] or z[i], show on the strip; return the list of match positions.",
+    "BF_DEFINE_STRING_TOOLTIP": "Your string search function. Reads of text[i], pattern[j] and s[i], reads and writes of lps[k], hashes[s], z[i] or fail[node], and reads of goto[node] or out[node], show on the strip and the trie; return the list of matches.",
     "BF_DEFINE_DP": "define %1",
     "BF_DEFINE_DP_TOOLTIP": "Your dynamic programming function. Fill the table dp cell by cell and return the answer; reads and writes of dp[i] or dp[i][j] show in the table."
   }

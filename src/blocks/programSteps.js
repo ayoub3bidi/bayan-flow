@@ -59,6 +59,10 @@ import {
   Z_SEPARATOR,
   zAlgorithmPure,
 } from '../algorithms/stringAlgorithms/zAlgorithm.js';
+import {
+  ahoCorasickPure,
+  createTrieView,
+} from '../algorithms/stringAlgorithms/ahoCorasick.js';
 import { SOUND_EVENT_KINDS } from '../utils/soundEvents.js';
 import { isNodeLinkSearchingAlgorithm } from '../registry/searchingSubstrate.js';
 import {
@@ -1816,16 +1820,17 @@ const listText = values => `[${values.join(', ')}]`;
  * comparison, and `lps[k]` reads and writes show in the LPS row. The program
  * passes when it returns every match position.
  * @param {Array<{ kind: string, name?: string, i: number, value: unknown, blockId: string }>} events
- * @param {{ text: string, pattern: string }} input - The hook's `stringContext`
+ * @param {{ text: string, pattern?: string, patterns?: string[] }} input - The hook's `stringContext`
  * @param {unknown} returned - The program's return value
  * @param {string} [functionName]
  */
 export function buildStringProgramSteps(
   events,
-  { text, pattern },
+  input,
   returned,
   functionName = 'kmp_search'
 ) {
+  const { text, pattern } = input;
   if (functionName === 'rabin_karp_search') {
     return buildRabinKarpProgramSteps(
       events,
@@ -1841,6 +1846,9 @@ export function buildStringProgramSteps(
       returned,
       functionName
     );
+  }
+  if (functionName === 'aho_corasick_search') {
+    return buildAhoCorasickProgramSteps(events, input, returned, functionName);
   }
   if (functionName === 'boyer_moore_search') {
     return buildBoyerMooreProgramSteps(
@@ -2603,4 +2611,255 @@ export function buildZProgramSteps(
   });
 
   return { steps, solved, got, expected: listText(expected) };
+}
+
+/**
+ * Strip and trie steps for an Aho-Corasick block program. The trie is the
+ * automaton of the input's patterns (a program that adds nodes in pattern
+ * order numbers them the same way). A read of `goto[node]` marks the node the
+ * program is at; a write of `fail[node]` draws its failure link and a read
+ * follows one. Once the text is being read, `text[i]` moves the pointer and a
+ * read of `out[state]` is the state after that character: its patterns are
+ * matches ending at i. The program passes when it returns every
+ * `[start, patternIndex]`, sorted.
+ * @param {Array<{ kind: string, name?: string, i: number, value: unknown, blockId: string }>} events
+ * @param {{ text: string, patterns: string[] }} input
+ * @param {unknown} returned
+ * @param {string} [functionName]
+ */
+export function buildAhoCorasickProgramSteps(
+  events,
+  { text, patterns },
+  returned,
+  functionName = 'aho_corasick_search'
+) {
+  const T = [...text];
+  const n = T.length;
+  const { auto, size, endNode, wordOf, nameOf, pathStates, trieOf } =
+    createTrieView(patterns);
+  const lengths = patterns.map(pattern => [...pattern].length);
+  const fail = Array(size).fill(null);
+  const found = [];
+  const steps = [];
+  let node = 0;
+  let lastText = -1;
+  let searching = false;
+  let lastFailWrite = null;
+
+  const foundText = () => {
+    const states = fillStates(n);
+    for (const [start, p] of found) {
+      for (let k = 0; k < lengths[p]; k += 1) states[start + k] = 'found';
+    }
+    return states;
+  };
+  const push = ({
+    nodeStates = pathStates(node),
+    activeFail = null,
+    patternStates,
+    textStates = foundText(),
+    description,
+    blockId = null,
+    soundEvent,
+  }) => {
+    // The bottom row is the current node's string, ending at the last character read.
+    const word = searching ? wordOf(node) : [];
+    if (searching && lastText >= 0 && textStates[lastText] === 'default') {
+      textStates[lastText] = 'comparing';
+    }
+    steps.push({
+      strip: {
+        phase: searching ? 'search' : 'build',
+        text: T,
+        textStates,
+        pattern: word,
+        patternStates: patternStates ?? fillStates(word.length, 'match'),
+        offset: lastText - word.length + 1,
+        pointers:
+          searching && lastText >= 0
+            ? [{ id: 'i', row: 'text', index: lastText }]
+            : [],
+      },
+      trie: trieOf({ fail, nodeStates, activeFail }),
+      description,
+      graphArtifacts: { badges: [] },
+      blockId,
+      ...(soundEvent && { soundEvent }),
+    });
+  };
+
+  push({
+    nodeStates: { 0: 'current' },
+    description: getAlgorithmDescription(ALGORITHM_STEPS.STARTING, {
+      algorithm: functionName,
+    }),
+  });
+
+  for (const event of events) {
+    const { kind, name, i, blockId } = event;
+    if (name === 'text') {
+      if (kind !== 'read' || !Number.isInteger(i) || i < 0 || i >= n) continue;
+      if (!searching) {
+        // The search starts: every failure link is known now, root children included.
+        searching = true;
+        for (let v = 1; v < size; v += 1) fail[v] ??= auto.fail[v];
+      }
+      lastText = i;
+      push({
+        description: getAlgorithmDescription(
+          ALGORITHM_STEPS.BLOCKS_STRING_AC_TEXT_READ,
+          { index: i, value: T[i] }
+        ),
+        blockId,
+      });
+      continue;
+    }
+    if (!Number.isInteger(i) || i < 0 || i >= size) continue;
+    if (name === 'goto' && kind === 'read') {
+      // A loop condition and the lookup after it read the same node: one step.
+      if (i === node && steps.length > 1) continue;
+      node = i;
+      push({
+        description: getAlgorithmDescription(
+          ALGORITHM_STEPS.BLOCKS_STRING_AC_NODE,
+          { index: i, node: nameOf(i) }
+        ),
+        blockId,
+      });
+      continue;
+    }
+    if (name === 'fail' && kind === 'write') {
+      const target = event.value;
+      if (!Number.isInteger(target) || target < 0 || target >= size) continue;
+      fail[i] = target;
+      lastFailWrite = i;
+      push({
+        nodeStates: { [i]: 'current', [target]: 'dependency' },
+        activeFail: i,
+        description: getAlgorithmDescription(ALGORITHM_STEPS.AC_FAIL_SET, {
+          node: nameOf(i),
+          fail: nameOf(target),
+        }),
+        blockId,
+        soundEvent: SOUND_EVENT_KINDS.PATTERN_SHIFT,
+      });
+      continue;
+    }
+    if (name === 'fail' && kind === 'read') {
+      // out[fail[child]] right after writing fail[child] isn't a new hop.
+      if (!searching && i === lastFailWrite) continue;
+      const target = auto.fail[i];
+      fail[i] ??= target;
+      if (searching) {
+        node = target;
+        push({
+          nodeStates: { ...pathStates(target), [i]: 'dependency' },
+          activeFail: i,
+          description: getAlgorithmDescription(ALGORITHM_STEPS.AC_FOLLOW_FAIL, {
+            from: nameOf(i),
+            to: nameOf(target),
+          }),
+          blockId,
+          soundEvent: SOUND_EVENT_KINDS.PATTERN_SHIFT,
+        });
+        continue;
+      }
+      push({
+        nodeStates: { [i]: 'current', [target]: 'dependency' },
+        activeFail: i,
+        description: getAlgorithmDescription(
+          ALGORITHM_STEPS.BLOCKS_STRING_AC_FAIL_READ,
+          { index: i, node: nameOf(i), target: nameOf(target) }
+        ),
+        blockId,
+      });
+      continue;
+    }
+    if (name === 'out' && kind === 'read' && searching && lastText >= 0) {
+      node = i;
+      const outputs = auto.out[i];
+      if (!outputs.length) {
+        push({
+          description: getAlgorithmDescription(
+            ALGORITHM_STEPS.BLOCKS_STRING_AC_STATE,
+            { index: i, node: nameOf(i) }
+          ),
+          blockId,
+        });
+        continue;
+      }
+      const word = wordOf(i);
+      for (const p of outputs) {
+        const start = lastText - lengths[p] + 1;
+        if (!found.some(([s, q]) => s === start && q === p)) {
+          found.push([start, p]);
+        }
+        push({
+          nodeStates: { ...pathStates(i), [endNode[p]]: 'found' },
+          patternStates: word.map((_, k) =>
+            k >= word.length - lengths[p] ? 'found' : 'match'
+          ),
+          description: getAlgorithmDescription(
+            lengths[p] < word.length
+              ? ALGORITHM_STEPS.AC_OUTPUT_LINK
+              : ALGORITHM_STEPS.AC_FOUND,
+            {
+              pattern: patterns[p],
+              p: p + 1,
+              state: word.join(''),
+              index: start,
+              end: lastText,
+            }
+          ),
+          blockId,
+          soundEvent: SOUND_EVENT_KINDS.TARGET_FOUND,
+        });
+      }
+    }
+  }
+
+  const expected = ahoCorasickPure(text, patterns);
+  const solved =
+    Array.isArray(returned) &&
+    returned.length === expected.length &&
+    returned.every(
+      (pair, index) =>
+        Array.isArray(pair) &&
+        pair.length === 2 &&
+        pair[0] === expected[index][0] &&
+        pair[1] === expected[index][1]
+    );
+  const pairsText = pairs =>
+    listText(pairs.map(pair => (Array.isArray(pair) ? listText(pair) : pair)));
+  const got = Array.isArray(returned)
+    ? pairsText(returned)
+    : String(returned ?? 'None');
+  found.splice(0, found.length, ...(solved ? expected : []));
+  for (let v = 1; v < size; v += 1) fail[v] ??= auto.fail[v];
+  searching = false;
+  lastText = -1;
+  node = 0;
+  push({
+    nodeStates: {},
+    textStates: solved && expected.length ? foundText() : fillStates(n, 'dim'),
+    description: solved
+      ? expected.length
+        ? getAlgorithmDescription(ALGORITHM_STEPS.AC_DONE, {
+            count: expected.length,
+            matches: listText(
+              expected.map(([start, p]) => `(${start}, P${p + 1})`)
+            ),
+          })
+        : getAlgorithmDescription(ALGORITHM_STEPS.AC_NOT_FOUND, {
+            patterns: patterns
+              .map((pattern, p) => `P${p + 1}=${pattern}`)
+              .join(' · '),
+          })
+      : getAlgorithmDescription(ALGORITHM_STEPS.BLOCKS_GRAPH_WRONG, {
+          got,
+          expected: pairsText(expected),
+        }),
+  });
+
+  return { steps, solved, got, expected: pairsText(expected) };
 }

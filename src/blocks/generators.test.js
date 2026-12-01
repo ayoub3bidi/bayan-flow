@@ -98,6 +98,28 @@ describe('generateProgram', () => {
     expect(program.displayCode).not.toMatch(/__bf/);
   });
 
+  it('traces goto, fail and out in an Aho-Corasick program', () => {
+    const program = generateProgram(
+      load(getBlocksStarter('ahoCorasick').workspace)
+    );
+    expect(program.kind).toBe('string');
+    expect(program.functionName).toBe('aho_corasick_search');
+    expect(program.execCode).toMatch(
+      /__bf\.sget\(goto, state, 'goto', '[^']+'\)/
+    );
+    expect(program.execCode).toMatch(
+      /__bf\.sset\(fail, child, .+, 'fail', '[^']+'\)/
+    );
+    expect(program.execCode).toMatch(
+      /__bf\.sget\(out, state, 'out', '[^']+'\)/
+    );
+    expect(program.execCode).toMatch(/__bf\.sget\(text, i, 'text', '[^']+'\)/);
+    expect(program.displayCode).toContain(
+      'def aho_corasick_search(text, patterns):'
+    );
+    expect(program.displayCode).not.toMatch(/__bf/);
+  });
+
   it('traces text, pattern and lps in a string program, and keeps display code plain', () => {
     const program = generateProgram(load(getBlocksStarter('kmp').workspace));
     expect(program.kind).toBe('string');

@@ -115,11 +115,11 @@ class _BF:
     def _record_cell(self, kind, cell, block_id):
         if len(self.events) >= self.max_events:
             raise BFLimit()
-        # A tree node is named by its (unique) value, a graph node by its label;
-        # cells and graph edges (from, to, weight) become lists.
+        # A tree node is named by its (unique) value, a graph node by its label,
+        # a trie node by its number; cells and graph edges (from, to, weight) become lists.
         if isinstance(cell, dict):
             ref = cell["value"]
-        elif isinstance(cell, str):
+        elif isinstance(cell, (str, int)):
             ref = cell
         else:
             ref = list(cell)

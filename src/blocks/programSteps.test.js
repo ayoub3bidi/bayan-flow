@@ -18,6 +18,7 @@ import {
   buildRabinKarpProgramSteps,
   buildBoyerMooreProgramSteps,
   buildZProgramSteps,
+  buildAhoCorasickProgramSteps,
   dpProgramArgs,
   graphNodeNames,
   graphToArgs,
@@ -1497,5 +1498,105 @@ describe('buildZProgramSteps', () => {
     const wrong = buildZProgramSteps(events, input, [0]);
     expect(wrong.solved).toBe(false);
     expect(stepText(wrong.steps.at(-1).description)).toContain('Expected: [1]');
+  });
+});
+
+describe('buildAhoCorasickProgramSteps', () => {
+  // Trie of HE and SHE: 1 = H, 2 = HE, 3 = S, 4 = SH, 5 = SHE.
+  const input = { text: 'USHES', patterns: ['HE', 'SHE'] };
+  const ev = (kind, name, i, value) => ({ kind, name, i, value, blockId: 'b' });
+  const events = [
+    // Build: walk the trie while inserting (one step per new node read).
+    ev('read', 'goto', 0, null),
+    ev('read', 'goto', 1, null),
+    // Failure links worth drawing: SH -> H, SHE -> HE.
+    ev('write', 'fail', 4, 1),
+    ev('read', 'fail', 4, 1),
+    ev('write', 'fail', 5, 2),
+    // Search.
+    ev('read', 'text', 0, 'U'),
+    ev('read', 'goto', 0, null),
+    ev('read', 'out', 0, null),
+    ev('read', 'text', 1, 'S'),
+    ev('read', 'goto', 0, null),
+    ev('read', 'out', 3, null),
+    ev('read', 'text', 2, 'H'),
+    ev('read', 'goto', 3, null),
+    ev('read', 'goto', 3, null),
+    ev('read', 'out', 4, null),
+    ev('read', 'text', 3, 'E'),
+    ev('read', 'goto', 4, null),
+    ev('read', 'out', 5, null),
+    // 'S' after SHE: two failure links, back to the root, then S.
+    ev('read', 'text', 4, 'S'),
+    ev('read', 'goto', 5, null),
+    ev('read', 'fail', 5, 2),
+    ev('read', 'goto', 2, null),
+    ev('read', 'fail', 2, 0),
+    ev('read', 'goto', 0, null),
+    ev('read', 'out', 3, null),
+  ];
+  const keys = steps => steps.map(step => step.description.key.split('.')[1]);
+
+  it('draws the trie, failure links and the matches the program reports', () => {
+    const { steps, solved } = buildStringProgramSteps(
+      events,
+      input,
+      [
+        [1, 1],
+        [2, 0],
+      ],
+      'aho_corasick_search'
+    );
+    expect(solved).toBe(true);
+    expect(steps.every(step => step.trie.nodes.length === 6)).toBe(true);
+    const written = steps.find(step => keys([step])[0] === 'acFailSet');
+    expect(written.trie.edges).toContainEqual({
+      from: '4',
+      to: '1',
+      kind: 'fail',
+      state: 'active',
+    });
+    // The read right after the write is not a second step.
+    expect(
+      keys(steps).filter(k => k === 'blocksStringAcFailRead')
+    ).toHaveLength(0);
+    // SHE reports SHE, then HE through its failure chain.
+    const found = steps.filter(step => step.soundEvent === 'targetFound');
+    expect(keys(found)).toEqual(['acFound', 'acOutputLink']);
+    expect(found[1].description.params).toMatchObject({ index: 2, end: 3 });
+    expect(found[1].strip.patternStates).toEqual(['match', 'found', 'found']);
+    // Following a failure link shrinks the bottom row and plays the shift.
+    const hops = steps.filter(step => keys([step])[0] === 'acFollowFail');
+    expect(hops.map(step => step.strip.pattern.join(''))).toEqual(['HE', '']);
+    expect(hops.every(step => step.soundEvent === 'patternShift')).toBe(true);
+    // A read of the node the program is already at (after out[] or a
+    // failure link moved it there) is not a step of its own.
+    const nodeSteps = steps.filter(
+      step => keys([step])[0] === 'blocksStringAcNode'
+    );
+    expect(nodeSteps.map(step => step.description.params.index)).toEqual([
+      0, 1, 0,
+    ]);
+    expect(steps.at(-1).description.params).toMatchObject({
+      matches: '[(1, P2), (2, P1)]',
+    });
+    expect(steps.at(-1).strip.textStates).toEqual([
+      'default',
+      'found',
+      'found',
+      'found',
+      'default',
+    ]);
+  });
+
+  it('fails a program that returns the wrong matches', () => {
+    const wrong = buildAhoCorasickProgramSteps(events, input, [[1, 1]]);
+    expect(wrong.solved).toBe(false);
+    expect(wrong.expected).toBe('[[1, 1], [2, 0]]');
+    expect(stepText(wrong.steps.at(-1).description)).toContain(
+      'Expected: [[1, 1], [2, 0]]'
+    );
+    expect(buildAhoCorasickProgramSteps([], input, 'oops').solved).toBe(false);
   });
 });

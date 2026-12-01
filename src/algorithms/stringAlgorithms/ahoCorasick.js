@@ -83,67 +83,60 @@ const pairText = ([start, p]) => `(${start}, P${p + 1})`;
 const listText = values => `[${values.join(', ')}]`;
 
 /**
- * Aho-Corasick on the character strip plus a trie. Three phases:
- * 1. build the trie, one character at a time (the strip shows the pattern);
- * 2. failure links in BFS order (the strip lines the node's string up with
- *    its failure target, so the shared suffix is visible);
- * 3. search: the pattern row is the current node's string, ending at the
- *    text position just read, so following a failure link shrinks it and
- *    slides it right. The helper row counts matches ending at each index.
- *
- * @param {{ text: string, patterns: string[] }} input
- * @returns {Array} steps
+ * Drawing helpers for an automaton's trie, shared by the steps here and the
+ * Blocks program steps. Node positions are laid out once on the full trie,
+ * so nodes never move as it grows.
+ * @param {string[]} patterns
  */
-export function ahoCorasick({ text, patterns }) {
-  const T = [...text];
-  const n = T.length;
+export function createTrieView(patterns) {
   const auto = buildAutomatonPure(patterns);
-  const { goto, parent, char, depth } = auto;
+  const { goto, parent, char } = auto;
   const size = goto.length;
   const ids = Array.from({ length: size }, (_, id) => String(id));
   const children = Object.fromEntries(
     ids.map(id => [id, [...goto[Number(id)].values()].map(String)])
   );
   const positions = layoutTree(children, '0', ids);
-  const lengths = patterns.map(pattern => [...pattern].length);
   // Node where each pattern ends (0 for an empty pattern, which never matches).
   const endNode = patterns.map(pattern => {
     let node = 0;
     for (const c of pattern) node = goto[node].get(c);
     return node;
   });
-
   const wordOf = node => {
     const chars = [];
     for (let v = node; v > 0; v = parent[v]) chars.unshift(char[v]);
     return chars;
   };
   const nameOf = node => (node ? wordOf(node).join('') : AC_ROOT_LABEL);
-  const pathTo = node => {
-    const path = [];
-    for (let v = node; v >= 0; v = parent[v]) path.unshift(v);
-    return path;
+  const pathStates = (node, last = 'current') => {
+    const states = {};
+    for (let v = node; v >= 0; v = parent[v]) states[v] = 'match';
+    states[node] = last;
+    return states;
   };
-  const patternList = patterns
-    .map((pattern, p) => `P${p + 1}=${pattern}`)
-    .join(' · ');
-
-  // Trie state shared across steps: what is built so far.
-  let built = 1;
-  const terminalShown = Array(size).fill(false);
-  const fail = Array(size).fill(null);
-  const trieOf = ({ nodeStates = {}, activeFail = null } = {}) => ({
+  /**
+   * @param {{ built?: number, terminal?: boolean[], fail?: Array<number|null>,
+   *   nodeStates?: Record<number, string>, activeFail?: number|null }} [view]
+   */
+  const trieOf = ({
+    built = size,
+    terminal = endNode.map(() => true),
+    fail = auto.fail,
+    nodeStates = {},
+    activeFail = null,
+  } = {}) => ({
     nodes: positions.slice(0, built).map((node, id) => ({
       ...node,
       label: id ? char[id] : AC_ROOT_LABEL,
-      ...(terminalShown[id] && { terminal: true }),
+      ...(terminal[id] && { terminal: true }),
     })),
     edges: [
       ...ids
         .slice(1, built)
         .map(id => ({ from: String(parent[id]), to: id, kind: 'child' })),
       ...fail.flatMap((f, id) =>
-        f === null
+        f === null || id === 0 || id >= built
           ? []
           : [
               {
@@ -159,12 +152,45 @@ export function ahoCorasick({ text, patterns }) {
       Object.entries(nodeStates).map(([id, state]) => [String(id), state])
     ),
   });
-  const pathStates = (node, last = 'current') => {
-    const states = {};
-    for (const v of pathTo(node)) states[v] = 'match';
-    states[node] = last;
-    return states;
-  };
+  return { auto, size, endNode, wordOf, nameOf, pathStates, trieOf };
+}
+
+/**
+ * Aho-Corasick on the character strip plus a trie. Three phases:
+ * 1. build the trie, one character at a time (the strip shows the pattern);
+ * 2. failure links in BFS order (the strip lines the node's string up with
+ *    its failure target, so the shared suffix is visible);
+ * 3. search: the pattern row is the current node's string, ending at the
+ *    text position just read, so following a failure link shrinks it and
+ *    slides it right. The helper row counts matches ending at each index.
+ *
+ * @param {{ text: string, patterns: string[] }} input
+ * @returns {Array} steps
+ */
+export function ahoCorasick({ text, patterns }) {
+  const T = [...text];
+  const n = T.length;
+  const view = createTrieView(patterns);
+  const { auto, size, endNode, wordOf, nameOf, pathStates } = view;
+  const { goto, parent, char, depth } = auto;
+  const lengths = patterns.map(pattern => [...pattern].length);
+
+  const patternList = patterns
+    .map((pattern, p) => `P${p + 1}=${pattern}`)
+    .join(' · ');
+
+  // Trie state shared across steps: what is built so far.
+  let built = 1;
+  const terminalShown = Array(size).fill(false);
+  const fail = Array(size).fill(null);
+  const trieOf = ({ nodeStates = {}, activeFail = null } = {}) =>
+    view.trieOf({
+      built,
+      terminal: terminalShown,
+      fail,
+      nodeStates,
+      activeFail,
+    });
 
   const steps = [];
   const push = ({ strip, trie, description, badges, soundEvent }) =>

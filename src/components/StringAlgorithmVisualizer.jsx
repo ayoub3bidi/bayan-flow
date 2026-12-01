@@ -25,8 +25,11 @@ import TrieSvg from './TrieSvg';
 // Narrow screens get a viewBox close to real pixels, so `minCell` stays readable.
 const WIDE_VIEWPORT = Object.freeze({ width: 960, height: 400 });
 const NARROW_VIEWPORT = Object.freeze({ width: 360, height: 300 });
-// With a trie (Aho-Corasick) the strip keeps its height and the trie goes under it.
-const TRIE_HEIGHT = Object.freeze({ wide: 300, narrow: 260 });
+// With a trie (Aho-Corasick) the strip gets a shorter box and the trie goes under it.
+const WITH_TRIE = Object.freeze({
+  wide: { strip: 300, trie: 340 },
+  narrow: { strip: 170, trie: 210 },
+});
 
 const STRIP_COLORS = Object.freeze({
   border: 'var(--color-border-strong)',
@@ -79,12 +82,14 @@ function StringAlgorithmVisualizer({
     ? graphArtifacts.badges
     : [];
   const viewport = isNarrow ? NARROW_VIEWPORT : WIDE_VIEWPORT;
-  const trieHeight = trie ? TRIE_HEIGHT[isNarrow ? 'narrow' : 'wide'] : 0;
+  const trieBox = trie ? WITH_TRIE[isNarrow ? 'narrow' : 'wide'] : null;
+  const stripHeight = trieBox?.strip ?? viewport.height;
+  const trieHeight = trieBox?.trie ?? 0;
   const text = strip?.text ?? [];
   const layout = getCharStripLayout({
     textLength: text.length,
     viewportWidth: viewport.width,
-    viewportHeight: viewport.height,
+    viewportHeight: stripHeight,
     sidePadding: isNarrow ? 8 : 24,
     labelWidth: isNarrow ? 36 : 56,
     minCell: isNarrow ? 26 : 30,
@@ -140,7 +145,7 @@ function StringAlgorithmVisualizer({
           >
             {strip ? (
               <svg
-                viewBox={`0 0 ${viewport.width} ${viewport.height + trieHeight}`}
+                viewBox={`0 0 ${viewport.width} ${stripHeight + trieHeight}`}
                 preserveAspectRatio="xMidYMid meet"
                 className="h-full w-full"
                 role="img"
@@ -158,7 +163,7 @@ function StringAlgorithmVisualizer({
                   <TrieSvg
                     trie={trie}
                     x={isNarrow ? 8 : 48}
-                    y={viewport.height}
+                    y={stripHeight}
                     width={viewport.width - (isNarrow ? 16 : 96)}
                     height={trieHeight}
                     colors={TRIE_COLORS}

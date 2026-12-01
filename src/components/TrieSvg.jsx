@@ -13,20 +13,6 @@ function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }
 
-/** Node radius that keeps the widest layer and the depth readable. */
-function nodeRadius(nodes, width, height) {
-  const perLayer = new Map();
-  for (const node of nodes)
-    perLayer.set(node.y, (perLayer.get(node.y) ?? 0) + 1);
-  const widest = Math.max(1, ...perLayer.values());
-  const layers = Math.max(1, perLayer.size);
-  return clamp(
-    Math.min(width / (widest * 2.6), height / (layers * 2.6)),
-    10,
-    30
-  );
-}
-
 /**
  * Trie with failure links, drawn into an existing <svg> inside the box
  * (x, y, width, height). Node x/y are normalized [0,1] positions; child edges
@@ -45,14 +31,23 @@ function TrieSvg({ trie, x = 0, y = 0, width, height, colors, defaultStyle }) {
   const markerId = useId().replace(/:/g, '');
   const nodes = trie?.nodes ?? [];
   if (!nodes.length) return null;
-  const r = nodeRadius(nodes, width, height);
+  // Positions come from the full trie (layoutTree puts depth d at
+  // (d + 1) / (maxDepth + 2)), so the root's y gives the depth of the whole
+  // trie: layers fill the box and nothing moves while the trie is built.
+  const layer = nodes[0].y || 0.5;
+  const maxDepth = Math.max(1, Math.round(1 / layer) - 2);
+  const r = clamp(height / ((maxDepth + 1) * 2.6), 10, 30);
+  const gap = (height - 2 * r) / maxDepth;
+  // Wide but shallow tries spread too far to follow a failure link; cap the width.
+  const span = Math.max(0, Math.min(width - 2 * r, height * 2));
+  const left = x + (width - span) / 2;
   const byId = new Map(
     nodes.map(node => [
       node.id,
       {
         ...node,
-        cx: x + r + node.x * (width - 2 * r),
-        cy: y + node.y * height,
+        cx: left + node.x * span,
+        cy: y + r + (Math.round(node.y / layer) - 1) * gap,
       },
     ])
   );

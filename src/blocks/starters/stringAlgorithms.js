@@ -8,6 +8,9 @@
  * of the table) show on the strip. Boyer-Moore's `last` is a dict; its lookups
  * show through the `text` read they make. The Z algorithm joins both into `s`
  * and fills `z`: reads of `s` and reads and writes of `z` show on the strip.
+ * Aho-Corasick takes a list `patterns`; its trie is `goto` (a list of dicts,
+ * node → {character: child}), with `fail` and `out` lists. Reads of `goto`
+ * and `out` and reads and writes of `fail` show on the trie.
  */
 
 import {
@@ -15,6 +18,7 @@ import {
   append,
   at,
   cmp,
+  forEach,
   getOr,
   ifThen,
   list,
@@ -24,11 +28,15 @@ import {
   min,
   mod,
   newDict,
+  notIn,
   op,
+  pop,
   program,
+  push,
   relax,
   ret,
   set,
+  sortList,
   text,
   whileLoop,
   zeros,
@@ -301,4 +309,103 @@ const zAlgorithm = program({
   ],
 });
 
-export const STRING_STARTERS = { kmp, rabinKarp, boyerMoore, zAlgorithm };
+// The child of `node` on character `c`, or `fallback` when there is none.
+const childOf = (node, c, fallback) => getOr(at('goto', node), c, fallback);
+
+const ahoCorasick = program({
+  variables: [
+    'text',
+    'patterns',
+    'goto',
+    'out',
+    'p',
+    'word',
+    'node',
+    'k',
+    'c',
+    'fail',
+    'queue',
+    'child',
+    'f',
+    'matches',
+    'state',
+    'i',
+  ],
+  kind: 'string',
+  signature: 'aho_corasick_search(text, patterns)',
+  main: [
+    // The trie: goto[node] maps a character to a child, out[node] lists the patterns ending there.
+    set('goto', list(newDict())),
+    set('out', list(list())),
+    set('p', 0),
+    whileLoop(cmp('p', '<', listLen('patterns')), [
+      set('word', at('patterns', 'p')),
+      set('node', 0),
+      set('k', 0),
+      whileLoop(cmp('k', '<', listLen('word')), [
+        set('c', at('word', 'k')),
+        ifThen(notIn('c', at('goto', 'node')), [
+          append('goto', newDict()),
+          append('out', list()),
+          relax(at('goto', 'node'), 'c', op(listLen('goto'), '-', 1)),
+        ]),
+        set('node', childOf('node', 'c', 0)),
+        set('k', op('k', '+', 1)),
+      ]),
+      // An empty pattern would end at the root and match everywhere.
+      ifThen(cmp(listLen('word'), '>', 0), [append(at('out', 'node'), 'p')]),
+      set('p', op('p', '+', 1)),
+    ]),
+    // Failure links, breadth first: the root's children fail to the root.
+    set('fail', zeros(listLen('goto'))),
+    set('queue', list()),
+    forEach('c', at('goto', 0), [push('queue', childOf(0, 'c', 0))]),
+    whileLoop(cmp(listLen('queue'), '>', 0), [
+      set('node', pop('queue')),
+      forEach('c', at('goto', 'node'), [
+        set('child', childOf('node', 'c', 0)),
+        // Walk the parent's failure chain until some node has a `c` child.
+        set('f', at('fail', 'node')),
+        whileLoop(and(cmp('f', '>', 0), notIn('c', at('goto', 'f'))), [
+          set('f', at('fail', 'f')),
+        ]),
+        listSet('fail', 'child', childOf('f', 'c', 0)),
+        // Patterns ending at the failure target end here too.
+        listSet(
+          'out',
+          'child',
+          op(at('out', 'child'), '+', at('out', at('fail', 'child')))
+        ),
+        push('queue', 'child'),
+      ]),
+    ]),
+    // Search: one pass over the text.
+    set('matches', list()),
+    set('state', 0),
+    set('i', 0),
+    whileLoop(cmp('i', '<', listLen('text')), [
+      set('c', at('text', 'i')),
+      whileLoop(and(cmp('state', '>', 0), notIn('c', at('goto', 'state'))), [
+        set('state', at('fail', 'state')),
+      ]),
+      set('state', childOf('state', 'c', 0)),
+      forEach('p', at('out', 'state'), [
+        append(
+          'matches',
+          list(op(op('i', '-', listLen(at('patterns', 'p'))), '+', 1), 'p')
+        ),
+      ]),
+      set('i', op('i', '+', 1)),
+    ]),
+    sortList('matches'),
+    ret('matches'),
+  ],
+});
+
+export const STRING_STARTERS = {
+  kmp,
+  rabinKarp,
+  boyerMoore,
+  zAlgorithm,
+  ahoCorasick,
+};

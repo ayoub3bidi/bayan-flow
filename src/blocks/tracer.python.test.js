@@ -215,7 +215,13 @@ function starterCases() {
   );
   for (const preset of Object.values(STRING_SIZES)) {
     for (let k = 0; k < 4; k += 1) {
-      for (const key of ['kmp', 'rabinKarp', 'boyerMoore', 'zAlgorithm']) {
+      for (const key of [
+        'kmp',
+        'rabinKarp',
+        'boyerMoore',
+        'zAlgorithm',
+        'ahoCorasick',
+      ]) {
         cases.push({
           key,
           input: createStringInput(key, preset, rng),
@@ -296,6 +302,27 @@ function starterCases() {
       key: 'zAlgorithm',
       input: { text: 'ABCABC', pattern: 'CBA' },
       judge: 'string',
+    },
+    // Output links, overlaps, no match, a pattern longer than the text.
+    {
+      key: 'ahoCorasick',
+      input: { text: 'USHERS', patterns: ['HE', 'SHE', 'HIS', 'HERS'] },
+      judge: 'string',
+    },
+    {
+      key: 'ahoCorasick',
+      input: { text: 'AAAA', patterns: ['AA', 'A'] },
+      judge: 'string',
+    },
+    {
+      key: 'ahoCorasick',
+      input: { text: 'ABCABC', patterns: ['CBA', 'BB'] },
+      judge: 'string',
+    },
+    {
+      key: 'ahoCorasick',
+      input: { text: 'AB', patterns: ['ABC'] },
+      judge: 'string',
     }
   );
   return cases;
@@ -314,7 +341,10 @@ function argsFor(testCase) {
     case 'dp':
       return dpProgramArgs(testCase.key, testCase.input);
     case 'string':
-      return [testCase.input.text, testCase.input.pattern];
+      return [
+        testCase.input.text,
+        testCase.input.patterns ?? testCase.input.pattern,
+      ];
     default:
       return [[...testCase.array]];
   }
@@ -429,8 +459,8 @@ describe.skipIf(!hasPython3)('Blocks tracer under python3', () => {
       .filter(Boolean);
 
     expect(failures).toEqual([]);
-    // All 55 algorithms (more cases: one per graph scenario).
-    expect(new Set(cases.map(c => c.key)).size).toBe(55);
+    // All 56 algorithms (more cases: one per graph scenario).
+    expect(new Set(cases.map(c => c.key)).size).toBe(56);
   });
 
   it('reports runaway loops, recursion and the event cap', () => {

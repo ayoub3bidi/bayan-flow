@@ -1755,7 +1755,11 @@
     "blocksStringHashWrite": "كتابة {{value}} في ⁦hashes[{{index}}]⁩",
     "blocksStringLastRead": "نبحث عن ⁦text[{{index}}] = '{{char}}'⁩ في last: {{value}}. يمكن للنمط أن يقفز.",
     "blocksStringZRead": "قراءة ⁦z[{{index}}] = {{value}}⁩: داخل صندوق Z تُنسخ هذه القيمة بدل مقارنتها من جديد.",
-    "blocksStringZWrite": "كتابة {{value}} في ⁦z[{{index}}]⁩"
+    "blocksStringZWrite": "كتابة {{value}} في ⁦z[{{index}}]⁩",
+    "blocksStringAcNode": "قراءة ⁦goto[{{index}}]⁩: أبناء العقدة «{{node}}».",
+    "blocksStringAcFailRead": "قراءة ⁦fail[{{index}}]⁩: رابط فشل «{{node}}» يذهب إلى «{{target}}».",
+    "blocksStringAcTextRead": "قراءة ⁦text[{{index}}] = '{{value}}'⁩.",
+    "blocksStringAcState": "قراءة ⁦out[{{index}}]⁩: نحن الآن عند العقدة «{{node}}»، ولا ينتهي عندها أي نمط."
   },
   "landing": {
     "hero": {
@@ -2363,7 +2367,7 @@
     "BF_CELL_SET": "%1 [ %2 ][ %3 ] = %4",
     "BF_CELL_SET_TOOLTIP": "اكتب خانة واحدة في جدول (مسافة أو قيمة dp). تُحدَّث الخانة في الجدول.",
     "BF_DEFINE_STRING": "عرّف %1",
-    "BF_DEFINE_STRING_TOOLTIP": "دالة البحث في النص الخاصة بك. تظهر قراءات text[i] وpattern[j] وs[i]، وقراءات lps[k] أو hashes[s] أو z[i] وكتاباتها، على الشريط؛ أعد قائمة مواضع التطابق.",
+    "BF_DEFINE_STRING_TOOLTIP": "دالة البحث في النص الخاصة بك. تظهر قراءات text[i] وpattern[j] وs[i]، وقراءات lps[k] أو hashes[s] أو z[i] أو fail[node] وكتاباتها، وقراءات goto[node] أو out[node]، على الشريط والشجرة؛ أعد قائمة التطابقات.",
     "BF_DEFINE_DP": "عرّف %1",
     "BF_DEFINE_DP_TOOLTIP": "دالة البرمجة الديناميكية الخاصة بك. املأ الجدول dp خانة بخانة ثم أعد الإجابة؛ تظهر قراءات dp[i] أو dp[i][j] وكتاباتها في الجدول."
   }

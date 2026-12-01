@@ -1755,7 +1755,11 @@
     "blocksStringHashWrite": "Écriture de {{value}} dans hashes[{{index}}]",
     "blocksStringLastRead": "On cherche text[{{index}}] = '{{char}}' dans last : {{value}}. Le motif peut sauter.",
     "blocksStringZRead": "Lecture de z[{{index}}] = {{value}} : dans la Z-box, cette valeur est recopiée au lieu d’être comparée à nouveau.",
-    "blocksStringZWrite": "Écriture de {{value}} dans z[{{index}}]"
+    "blocksStringZWrite": "Écriture de {{value}} dans z[{{index}}]",
+    "blocksStringAcNode": "Lecture de goto[{{index}}] : les fils du nœud « {{node}} ».",
+    "blocksStringAcFailRead": "Lecture de fail[{{index}}] : le lien d’échec de « {{node}} » mène à « {{target}} ».",
+    "blocksStringAcTextRead": "Lecture de text[{{index}}] = '{{value}}'.",
+    "blocksStringAcState": "Lecture de out[{{index}}] : on est au nœud « {{node}} », où aucun motif ne se termine."
   },
   "landing": {
     "hero": {
@@ -2363,7 +2367,7 @@
     "BF_CELL_SET": "%1 [ %2 ][ %3 ] = %4",
     "BF_CELL_SET_TOOLTIP": "Écrire une case d’une table (une distance ou une valeur dp). La case est mise à jour dans le tableau.",
     "BF_DEFINE_STRING": "définir %1",
-    "BF_DEFINE_STRING_TOOLTIP": "Votre fonction de recherche dans une chaîne. Les lectures de text[i], pattern[j] et s[i], ainsi que les lectures et écritures de lps[k], hashes[s] ou z[i], s’affichent sur la bande ; renvoyez la liste des positions trouvées.",
+    "BF_DEFINE_STRING_TOOLTIP": "Votre fonction de recherche dans une chaîne. Les lectures de text[i], pattern[j] et s[i], les lectures et écritures de lps[k], hashes[s], z[i] ou fail[node], et les lectures de goto[node] ou out[node], s’affichent sur la bande et le trie ; renvoyez la liste des occurrences.",
     "BF_DEFINE_DP": "définir %1",
     "BF_DEFINE_DP_TOOLTIP": "Votre fonction de programmation dynamique. Remplissez la table dp case par case puis renvoyez la réponse ; les lectures et écritures de dp[i] ou dp[i][j] s’affichent dans la table."
   }
