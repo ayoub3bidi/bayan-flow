@@ -509,6 +509,11 @@ describe('Python Algorithms Index', () => {
         'editDistance',
         'knapsack',
         'lis',
+        'kmp',
+        'rabinKarp',
+        'boyerMoore',
+        'zAlgorithm',
+        'ahoCorasick',
       ];
 
       supportedAlgorithms.forEach(algorithm => {

@@ -72,7 +72,7 @@ function ComplexityScene({
   const points = [];
   const maxN = 1000;
   const steps = 50;
-  const func = COMPLEXITY_FUNCTIONS[timeComplexity.average] ?? (n => n * n);
+  const func = COMPLEXITY_FUNCTIONS[timeComplexity.average] ?? (n => n);
   for (let i = 1; i <= steps; i++) {
     const n = Math.floor((i / steps) * maxN) + 1;
     const value = func(n);

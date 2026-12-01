@@ -25,6 +25,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { getProfile, updateProfile } from '@/services/profileService';
 import { deleteAccount } from '@/services/authService';
 import {
+  generateAvatarDataUri,
   getMetadataAvatarUrl,
   resolveUserAvatar,
 } from '@/utils/resolveUserAvatar';
@@ -148,22 +149,24 @@ function ProfileSettingsPage() {
       resolveUserAvatar({
         metadataUrl,
         profileUrl: profileAvatarUrl,
-        email,
-        size: 80,
         avatarPreference: 'google',
       }),
-    [metadataUrl, profileAvatarUrl, email]
+    [metadataUrl, profileAvatarUrl]
   );
 
-  const generatedPreview = useMemo(
-    () =>
-      resolveUserAvatar({
-        email,
-        size: 80,
-        avatarPreference: 'generated',
-      }),
-    [email]
-  );
+  const [generatedPreviewSrc, setGeneratedPreviewSrc] = useState('');
+
+  useEffect(() => {
+    let cancelled = false;
+    generateAvatarDataUri(email, 80)
+      .then(uri => {
+        if (!cancelled) setGeneratedPreviewSrc(uri);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [email]);
 
   const handleSubmit = async event => {
     event.preventDefault();
@@ -287,9 +290,9 @@ function ProfileSettingsPage() {
               <div className="flex flex-col items-center gap-4 mt-6">
                 <img
                   src={
-                    avatarPreference === 'generated'
-                      ? generatedPreview.src
-                      : googlePreview.src
+                    (avatarPreference === 'generated'
+                      ? generatedPreviewSrc
+                      : googlePreview.src || generatedPreviewSrc) || undefined
                   }
                   alt=""
                   aria-hidden="true"

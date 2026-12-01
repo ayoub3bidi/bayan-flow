@@ -803,4 +803,133 @@ Uses only O(1) extra space; restores original tree links after the walk.`,
         dp[i] ← dp[j] + 1
 
   RETURN maximum of dp`,
+
+  kmp: `FUNCTION KMPSearch(text, pattern):
+  n ← length of text
+  m ← length of pattern
+  lps ← array of size m filled with 0
+  len ← 0
+  i ← 1
+  WHILE i < m:
+    IF pattern[i] = pattern[len]:
+      len ← len + 1
+      lps[i] ← len
+      i ← i + 1
+    ELSE IF len > 0:
+      len ← lps[len - 1]
+    ELSE:
+      i ← i + 1
+
+  matches ← empty list
+  j ← 0
+  FOR i FROM 0 TO n - 1:
+    WHILE j > 0 AND text[i] ≠ pattern[j]:
+      j ← lps[j - 1]
+    IF text[i] = pattern[j]:
+      j ← j + 1
+    IF j = m:
+      append i - m + 1 to matches
+      j ← lps[j - 1]
+
+  RETURN matches`,
+
+  rabinKarp: `FUNCTION RabinKarpSearch(text, pattern):
+  n ← length of text
+  m ← length of pattern
+  B ← 10
+  Q ← 13
+  high ← B^(m - 1) mod Q
+  p ← hash of pattern
+  h ← hash of text[0..m - 1]
+  matches ← empty list
+  FOR s FROM 0 TO n - m:
+    IF h = p AND text[s..s + m - 1] = pattern:
+      append s to matches
+    IF s < n - m:
+      h ← ((h - text[s] × high) × B + text[s + m]) mod Q
+
+  RETURN matches`,
+
+  ahoCorasick: `FUNCTION AhoCorasickSearch(text, patterns):
+  goto ← list holding one empty map
+  out ← list holding one empty list
+  FOR p FROM 0 TO number of patterns - 1:
+    node ← 0
+    FOR each c in patterns[p]:
+      IF c is not a key of goto[node]:
+        append a new empty map to goto and an empty list to out
+        goto[node][c] ← last index of goto
+      node ← goto[node][c]
+    append p to out[node]
+
+  fail ← array of size length of goto filled with 0
+  queue ← empty queue
+  enqueue every child of the root
+  WHILE queue is not empty:
+    node ← dequeue front
+    FOR each c, child in goto[node]:
+      f ← fail[node]
+      WHILE f ≠ 0 AND c is not a key of goto[f]:
+        f ← fail[f]
+      fail[child] ← goto[f][c], or 0 if missing
+      out[child] ← out[child] + out[fail[child]]
+      enqueue child
+
+  matches ← empty list
+  state ← 0
+  FOR i FROM 0 TO length of text - 1:
+    WHILE state ≠ 0 AND text[i] is not a key of goto[state]:
+      state ← fail[state]
+    state ← goto[state][text[i]], or 0 if missing
+    FOR each p in out[state]:
+      append [i - length of patterns[p] + 1, p] to matches
+
+  RETURN matches sorted`,
+
+  boyerMoore: `FUNCTION BoyerMooreSearch(text, pattern):
+  n ← length of text
+  m ← length of pattern
+  last ← empty map
+  FOR each c in text:
+    last[c] ← -1
+  FOR j FROM 0 TO m - 1:
+    last[pattern[j]] ← j
+  matches ← empty list
+  s ← 0
+  WHILE s ≤ n - m:
+    j ← m - 1
+    WHILE j ≥ 0 AND pattern[j] = text[s + j]:
+      j ← j - 1
+    IF j < 0:
+      append s to matches
+      IF s + m < n:
+        s ← s + m - last[text[s + m]]
+      ELSE:
+        s ← s + 1
+    ELSE:
+      s ← s + max(1, j - last[text[s + j]])
+
+  RETURN matches`,
+
+  zAlgorithm: `FUNCTION ZAlgorithmSearch(text, pattern):
+  m ← length of pattern
+  s ← pattern + "$" + text
+  N ← length of s
+  z ← array of size N filled with 0
+  left ← 0
+  right ← 0
+  FOR i FROM 1 TO N - 1:
+    IF i ≤ right:
+      z[i] ← min(right - i + 1, z[i - left])
+    WHILE i + z[i] < N AND s[z[i]] = s[i + z[i]]:
+      z[i] ← z[i] + 1
+    IF i + z[i] - 1 > right:
+      left ← i
+      right ← i + z[i] - 1
+  matches ← empty list
+  FOR i FROM m + 1 TO N - 1:
+    IF z[i] = m:
+      append i - m - 1 to matches
+
+  RETURN matches`,
 };

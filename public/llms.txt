@@ -2,7 +2,7 @@
 
 > Interactive algorithm visualizer for learning computer science through step-by-step animations with clarity. Bayan (بيان) means clarity in Arabic.
 
-Bayan Flow is a free, client-side single-page application that visualizes 51 algorithms across six categories. All computation runs in the browser — there are no server-side APIs.
+Bayan Flow is a free, client-side single-page application that visualizes 56 algorithms across seven categories. All computation runs in the browser — there are no server-side APIs.
 
 ## Categories
 
@@ -12,6 +12,7 @@ Bayan Flow is a free, client-side single-page application that visualizes 51 alg
 - **Tree Traversal** (6): Inorder, Preorder, Postorder, Level-order, Zigzag Level-order, Morris
 - **Graph** (7): Topological Sort (DFS), Kahn, Kruskal, Prim, Tarjan, Kosaraju, Floyd-Warshall
 - **Dynamic Programming** (6): Fibonacci, Coin Change, Longest Common Subsequence, Edit Distance, 0/1 Knapsack, Longest Increasing Subsequence
+- **String Algorithms** (5): Knuth-Morris-Pratt (KMP), Rabin-Karp, Boyer-Moore (bad character rule), Z Algorithm, Aho-Corasick
 
 ## Key URLs
 
@@ -34,7 +35,7 @@ Bayan Flow is a free, client-side single-page application that visualizes 51 alg
 - HD video export with optional sound
 - Multi-language support (English, French, Arabic with RTL)
 - Google sign-in for saved preferences and favorites
-- 51 algorithms, each with detailed descriptions and complexity info
+- 56 algorithms, each with detailed descriptions and complexity info
 
 ## How It Works
 

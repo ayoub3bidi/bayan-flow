@@ -8,7 +8,10 @@ import { expect, afterEach, beforeEach, vi } from 'vitest';
 import { cleanup } from '@testing-library/react';
 import * as matchers from '@testing-library/jest-dom/matchers';
 import { resetSoundManagerMock, soundManagerMock } from './soundManagerMock.js';
-import '../i18n';
+import i18n from '../i18n';
+
+// Tests switch languages synchronously; preload the lazily loaded locales.
+await i18n.loadLanguages(['fr', 'ar']);
 
 // Mock constants globally to prevent import issues
 // Mock both the directory path and explicit index.js path to handle ES module resolution
@@ -83,6 +86,7 @@ const constantsMockValue = {
     TREE_TRAVERSAL: 'treeTraversal',
     GRAPH_ALGORITHM: 'graphAlgorithm',
     DYNAMIC_PROGRAMMING: 'dynamicProgramming',
+    STRING_ALGORITHMS: 'stringAlgorithms',
   },
   ALGORITHM_TYPE_LIST: [
     'sorting',
@@ -91,6 +95,7 @@ const constantsMockValue = {
     'treeTraversal',
     'graphAlgorithm',
     'dynamicProgramming',
+    'stringAlgorithms',
   ],
   DYNAMIC_PROGRAMMING_ALGORITHMS: {
     FIBONACCI: 'fibonacci',
@@ -102,6 +107,15 @@ const constantsMockValue = {
   },
   DP_SIZES: { SMALL: 'small', MEDIUM: 'medium', LARGE: 'large' },
   DEFAULT_DP_SIZE: 'medium',
+  STRING_ALGORITHMS: {
+    KMP: 'kmp',
+    RABIN_KARP: 'rabinKarp',
+    BOYER_MOORE: 'boyerMoore',
+    Z_ALGORITHM: 'zAlgorithm',
+    AHO_CORASICK: 'ahoCorasick',
+  },
+  STRING_SIZES: { SMALL: 'small', MEDIUM: 'medium', LARGE: 'large' },
+  DEFAULT_STRING_SIZE: 'medium',
   SORT_ORDERS: {
     ASCENDING: 'ascending',
     DESCENDING: 'descending',
@@ -258,6 +272,53 @@ const constantsMockValue = {
       name: 'Longest Increasing Subsequence',
       timeComplexity: { best: 'O(n²)', average: 'O(n²)', worst: 'O(n²)' },
       spaceComplexity: 'O(n)',
+    },
+  },
+  STRING_ALGORITHM_COMPLEXITY: {
+    kmp: {
+      name: 'Knuth-Morris-Pratt (KMP)',
+      timeComplexity: {
+        best: 'O(n + m)',
+        average: 'O(n + m)',
+        worst: 'O(n + m)',
+      },
+      spaceComplexity: 'O(m)',
+    },
+    rabinKarp: {
+      name: 'Rabin-Karp',
+      timeComplexity: {
+        best: 'O(n + m)',
+        average: 'O(n + m)',
+        worst: 'O(nm)',
+      },
+      spaceComplexity: 'O(1)',
+    },
+    boyerMoore: {
+      name: 'Boyer-Moore (bad character rule)',
+      timeComplexity: {
+        best: 'O(n/m)',
+        average: 'O(n + m)',
+        worst: 'O(nm)',
+      },
+      spaceComplexity: 'O(σ)',
+    },
+    zAlgorithm: {
+      name: 'Z Algorithm',
+      timeComplexity: {
+        best: 'O(n + m)',
+        average: 'O(n + m)',
+        worst: 'O(n + m)',
+      },
+      spaceComplexity: 'O(n + m)',
+    },
+    ahoCorasick: {
+      name: 'Aho-Corasick',
+      timeComplexity: {
+        best: 'O(n + m + z)',
+        average: 'O(n + m + z)',
+        worst: 'O(n + m + z)',
+      },
+      spaceComplexity: 'O(m · σ)',
     },
   },
   COMPLEXITY_FUNCTIONS: {},

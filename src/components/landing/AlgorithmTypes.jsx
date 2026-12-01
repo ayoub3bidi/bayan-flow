@@ -20,6 +20,7 @@ const ALGORITHM_TYPE_GRADIENTS = {
   treeTraversal: 'from-orange-500 via-amber-500 to-orange-600',
   graphAlgorithm: 'from-sky-500 via-indigo-500 to-slate-700',
   dynamicProgramming: 'from-rose-500 via-fuchsia-500 to-violet-600',
+  stringAlgorithms: 'from-lime-500 via-emerald-500 to-cyan-600',
 };
 
 function AlgorithmTypes() {
@@ -33,7 +34,12 @@ function AlgorithmTypes() {
   };
 
   const getCardSpanClass = (index, count) => {
-    return count === 4 && index === count - 1 ? 'lg:col-span-3' : '';
+    if (index !== count - 1) return '';
+    if (count === 4) return 'lg:col-span-3';
+    // A lone last card fills its row on both 2 and 3 columns.
+    return count % 2 === 1 && count % 3 === 1
+      ? 'md:col-span-2 lg:col-span-3'
+      : '';
   };
 
   const modes = ALGORITHM_TYPE_LIST.map(type => {
@@ -83,10 +89,10 @@ function AlgorithmTypes() {
                 scale: 1.02,
                 transition: HOVER_SPRING,
               }}
-              className={`group relative h-full min-h-0 self-stretch ${getCardSpanClass(index, modes.length)}`}
+              className={`group relative h-full min-h-0 self-stretch row-span-2 grid grid-rows-subgrid gap-0 ${getCardSpanClass(index, modes.length)}`}
             >
-              {/* Glass morphism card — parent must fill grid row so inner 1fr + footer align across columns */}
-              <div className="relative flex h-full min-h-0 flex-col overflow-hidden rounded-3xl border border-white/10 bg-(--color-glass-bg) p-8 shadow-lg backdrop-blur-xl transition-all duration-300 hover:shadow-2xl dark:border-white/5">
+              {/* Glass morphism card — the two content rows are subgrid rows of the section grid, so dividers align across a row without a fixed footer height */}
+              <div className="relative row-span-2 grid grid-rows-subgrid gap-0 h-full min-h-0 overflow-hidden rounded-3xl border border-white/10 bg-(--color-glass-bg) p-8 shadow-lg backdrop-blur-xl transition-all duration-300 hover:shadow-2xl dark:border-white/5">
                 {/* Gradient glow on hover */}
                 <div
                   className={`absolute inset-0 bg-linear-to-br ${mode.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-300`}
@@ -97,8 +103,8 @@ function AlgorithmTypes() {
                   className={`absolute inset-0 rounded-3xl bg-linear-to-br ${mode.gradient} opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-300 -z-10`}
                 />
 
-                <div className="relative grid h-full min-h-0 grid-rows-[minmax(0,1fr)_14rem]">
-                  {/* Row 1: absorbs extra row height so divider lines up when descriptions differ */}
+                <div className="relative row-span-2 grid grid-rows-subgrid gap-0 min-h-0">
+                  {/* Row 1: sized by the tallest description in the row, so dividers line up */}
                   <div className="flex min-h-0 flex-col">
                     <motion.div
                       className={`mb-6 inline-flex self-start rounded-2xl bg-linear-to-br ${mode.gradient} p-4 shadow-lg`}
@@ -118,12 +124,12 @@ function AlgorithmTypes() {
                     </p>
                   </div>
 
-                  {/* Row 2: fixed 11rem (= h-44); border-t aligns across all cards in the row */}
+                  {/* Row 2: sized by the longest algorithm list in the row */}
                   <div className="flex min-h-0 flex-col border-t border-white/10 pt-4 dark:border-white/5">
                     <p className="mb-3 shrink-0 text-sm font-semibold text-text-secondary">
                       {t('landing.algorithmTypes.available')}
                     </p>
-                    <div className="min-h-0 flex-1 overflow-y-auto pr-2 scrollbar-thin">
+                    <div>
                       <p className="text-sm leading-relaxed text-text-primary">
                         {mode.algorithms}
                       </p>

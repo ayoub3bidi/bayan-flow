@@ -88,7 +88,7 @@
     "features": {
       "customInput": {
         "title": "Entrées personnalisées",
-        "body": "Importez vos tableaux, graphes, arbres et grilles dans des visualisations guidées."
+        "body": "Importez vos tableaux, graphes, arbres, grilles, textes et problèmes de programmation dynamique dans des visualisations guidées."
       },
       "comparison": {
         "title": "Comparaison côte à côte",
@@ -184,13 +184,15 @@
     "removeFavorite": "Retirer {{name}} des favoris",
     "useCases": "Cas d'usage",
     "comingSoonBadge": "Bientôt",
-    "categoryComingSoon": "{{name}} — bientôt disponible",
     "dpInputSize": "Taille du problème",
     "sizePresets": {
       "small": "Petit",
       "medium": "Moyen",
       "large": "Grand"
-    }
+    },
+    "stringInputSize": "Longueur du texte",
+    "customTextInput": "Utiliser votre propre texte",
+    "proComingSoonBadge": "Pro · bientôt"
   },
   "modes": {
     "sorting": "Tri",
@@ -310,7 +312,12 @@
       "lcs": "Démarrage de la plus longue sous-séquence commune",
       "editDistance": "Démarrage de la distance d’édition (Levenshtein)",
       "knapsack": "Démarrage du sac à dos 0/1",
-      "lis": "Démarrage de la plus longue sous-séquence croissante"
+      "lis": "Démarrage de la plus longue sous-séquence croissante",
+      "kmp": "Démarrage de la recherche KMP",
+      "rabinKarp": "Démarrage de la recherche Rabin-Karp",
+      "boyerMoore": "Démarrage de la recherche Boyer-Moore",
+      "zAlgorithm": "Démarrage de la recherche par l’algorithme Z",
+      "ahoCorasick": "Démarrage de la recherche Aho-Corasick"
     },
     "dynamicProgramming": {
       "fibonacci": "Fibonacci (tabulation)",
@@ -319,6 +326,13 @@
       "editDistance": "Distance d’édition (Levenshtein)",
       "knapsack": "Sac à dos 0/1",
       "lis": "Plus longue sous-séquence croissante"
+    },
+    "stringAlgorithms": {
+      "kmp": "Knuth-Morris-Pratt (KMP)",
+      "rabinKarp": "Rabin-Karp",
+      "boyerMoore": "Boyer-Moore (règle du mauvais caractère)",
+      "zAlgorithm": "Algorithme Z",
+      "ahoCorasick": "Aho-Corasick"
     }
   },
   "complexity": {
@@ -372,7 +386,12 @@
     "lcs": "O(mn)",
     "editDistance": "O(mn)",
     "knapsack": "O(nW)",
-    "lis": "O(n²)"
+    "lis": "O(n²)",
+    "kmp": "O(n + m)",
+    "rabinKarp": "O(n + m)",
+    "boyerMoore": "O(n + m)",
+    "zAlgorithm": "O(n + m)",
+    "ahoCorasick": "O(n + m + z)"
   },
   "gridSizes": {
     "small": "Petit (15×15)",
@@ -1165,6 +1184,66 @@
         "facts_1": "Garder la plus petite dernière valeur possible pour chaque longueur et la chercher par dichotomie donne O(n log n), la méthode du tri par patience.",
         "facts_2": "Le théorème d’Erdős–Szekeres affirme que n² + 1 nombres distincts contiennent une sous-suite croissante ou décroissante de longueur n + 1.",
         "facts_3": "Pour une permutation aléatoire de n nombres, la LIS mesure environ 2√n, comme l’ont montré Vershik et Kerov ainsi que Logan et Shepp en 1977."
+      },
+      "kmp": {
+        "history": "Donald Knuth et Vaughan Pratt, et indépendamment James H. Morris, ont trouvé l’algorithme vers 1970 ; tous trois l’ont publié ensemble en 1977 dans le SIAM Journal on Computing. Morris y est arrivé en écrivant un éditeur de texte, où relire le texte après chaque différence était trop lent.",
+        "intuition": "Après une différence avec j caractères reconnus, la méthode naïve décale le motif d’un cran et recommence. KMP connaît déjà ces j caractères : ce sont les j premiers caractères du motif lui-même. LPS[j-1] indique combien d’entre eux forment aussi un préfixe, donc le motif glisse directement vers cet alignement et le pointeur du texte ne recule jamais.",
+        "realWorldUses_0": "La fonction Rechercher des éditeurs de texte et des outils en ligne de commande",
+        "realWorldUses_1": "Repérer des motifs d’ADN dans de longues séquences génomiques",
+        "realWorldUses_2": "Détecter des signatures d’octets dans le trafic réseau",
+        "realWorldUses_3": "Trouver les répétitions et la période d’une chaîne avec la table LPS",
+        "facts_0": "KMP fait au plus 2n comparaisons de caractères pour parcourir un texte de longueur n.",
+        "facts_1": "La table LPS s’appelle aussi fonction d’échec ou fonction préfixe.",
+        "facts_2": "Boyer-Moore a été publié la même année, en 1977, et va souvent plus vite en pratique sur les grands alphabets.",
+        "facts_3": "Pour une chaîne de longueur n, n − LPS[n−1] est la longueur de sa plus petite période."
+      },
+      "rabinKarp": {
+        "history": "Richard M. Karp et Michael O. Rabin ont publié l’algorithme en 1987 dans l’IBM Journal of Research and Development, sous le titre « Efficient randomized pattern-matching algorithms ». Leur version tire le modulo premier au hasard, si bien qu’aucun texte fixé à l’avance ne peut provoquer beaucoup de fausses correspondances.",
+        "intuition": "Comparer une fenêtre entière au motif coûte m étapes, alors que comparer deux nombres n’en coûte qu’une. On donne à chaque fenêtre un hachage, un nombre calculé à partir de ses caractères. Un même texte donne toujours le même hachage : une fenêtre dont le hachage diffère peut donc être écartée aussitôt. Avancer d’un cran retire un seul caractère et en ajoute un autre, donc le hachage suivant se déduit du précédent en O(1) au lieu d’être recalculé.",
+        "realWorldUses_0": "Détection de plagiat en hachant des morceaux de documents de longueur fixe",
+        "realWorldUses_1": "Recherche de nombreux motifs de même longueur en un seul passage",
+        "realWorldUses_2": "Comparaison de sous-chaînes en O(1) avec des hachages de préfixes en programmation compétitive",
+        "realWorldUses_3": "Repérage des blocs dupliqués dans les fichiers et les sauvegardes par découpage à hachage roulant",
+        "facts_0": "Les deux auteurs ont reçu le prix Turing : Rabin en 1976 et Karp en 1985.",
+        "facts_1": "Avec un modulo q bien choisi, une fenêtre différente du motif n’a le même hachage qu’environ une fois sur q.",
+        "facts_2": "rsync utilise une somme de contrôle roulante fondée sur la même idée pour retrouver les blocs communs à deux fichiers.",
+        "facts_3": "Ici les lettres sont des chiffres (A = 1, B = 2, C = 3) en base 10 et le modulo vaut 13 : le hachage est la fenêtre lue comme un nombre, modulo 13."
+      },
+      "boyerMoore": {
+        "history": "Robert S. Boyer et J Strother Moore ont publié l’algorithme en 1977 dans Communications of the ACM, sous le titre « A fast string searching algorithm ». La version complète a deux règles, mauvais caractère et bon suffixe, et prend le plus grand décalage ; cette visualisation montre la règle du mauvais caractère seule.",
+        "intuition": "On compare la fenêtre en partant de sa droite. Si le caractère du texte à cet endroit n’est pas du tout dans le motif, aucun alignement qui le couvre ne peut correspondre : le motif saute entièrement par-dessus. S’il est dans le motif, on glisse le motif juste assez pour placer sa dernière occurrence sous ce caractère. Plus le motif est long, plus chaque saut va loin ; c’est pourquoi Boyer-Moore peut lire moins de caractères que n’en contient le texte.",
+        "realWorldUses_0": "Recherche dans un fichier dans les éditeurs de texte",
+        "realWorldUses_1": "grep et les autres outils de recherche en ligne de commande",
+        "realWorldUses_2": "Recherche dans de longs textes sur de grands alphabets, où la plupart des caractères ne sont pas dans le motif",
+        "realWorldUses_3": "La base de la variante Boyer-Moore-Horspool fournie par de nombreuses bibliothèques standard",
+        "facts_0": "GNU grep parcourt le texte par sauts à la manière de Boyer-Moore, une des raisons de sa vitesse sur les gros fichiers.",
+        "facts_1": "La règle du bon suffixe, laissée de côté ici, décale selon la partie du motif déjà reconnue, un peu comme la table LPS de KMP. Avec les deux règles, trouver la première occurrence est linéaire dans le pire cas.",
+        "facts_2": "Boyer-Moore-Horspool (1980) ne garde qu’une table du mauvais caractère, lue pour le dernier caractère de la fenêtre ; c’est la version qu’utilisent de nombreuses bibliothèques.",
+        "facts_3": "Il va plus vite quand le motif s’allonge : un caractère absent du motif lui permet d’avancer d’une longueur de motif entière."
+      },
+      "zAlgorithm": {
+        "history": "Michael G. Main et Richard J. Lorentz ont utilisé ce calcul en temps linéaire dès 1984, comme étape de prétraitement de leur algorithme qui trouve toutes les répétitions d’une chaîne. Dan Gusfield a remarqué qu’il donne à lui seul un algorithme de recherche de motif simple et qu’il permet d’expliquer d’autres algorithmes comme Boyer-Moore et KMP. Il l’a appelé le « prétraitement fondamental » dans son manuel de 1997, Algorithms on Strings, Trees, and Sequences, qui l’a fait connaître.",
+        "intuition": "On colle le motif, un séparateur et le texte en une seule chaîne. Puis, à chaque position, on se demande jusqu’où la chaîne à partir de là coïncide avec son propre début. Là où cette longueur vaut la longueur du motif, le motif commence. L’astuce est la Z-box : le passage le plus à droite dont on sait déjà qu’il recopie le début. Une position à l’intérieur voit les mêmes caractères qu’une position proche du début, donc sa valeur peut être recopiée au lieu d’être mesurée à nouveau ; on ne compare des caractères qu’au-delà du bord de la boîte.",
+        "realWorldUses_0": "Recherche exacte de motif en temps linéaire",
+        "realWorldUses_1": "Trouver les périodes et les préfixes répétés d’une chaîne",
+        "realWorldUses_2": "Compression de chaînes et bords d’une chaîne",
+        "realWorldUses_3": "Un outil classique de la programmation compétitive",
+        "facts_0": "Le séparateur ne doit apparaître ni dans le motif ni dans le texte. Il arrête chaque valeur Z à la longueur du motif, si bien que Z[i] = m signifie exactement « occurrence ».",
+        "facts_1": "R, l’extrémité droite de la Z-box, ne fait qu’avancer. Chaque comparaison réussie la pousse vers la droite, d’où un travail total linéaire.",
+        "facts_2": "Le tableau Z et la table LPS de KMP (la fonction préfixe) contiennent la même information, et l’un se convertit en l’autre en temps linéaire.",
+        "facts_3": "Gusfield construit la table du bon suffixe de Boyer-Moore à partir du tableau Z du motif renversé."
+      },
+      "ahoCorasick": {
+        "history": "Alfred V. Aho et Margaret J. Corasick, des Bell Labs, ont publié l’algorithme en 1975 dans l’article « Efficient string matching: an aid to bibliographic search ». Il servait à accélérer un programme de recherche bibliographique qui cherchait de nombreux mots-clés dans de longues listes de références, et il l’a rendu plusieurs fois plus rapide. Aho a ensuite repris la même idée dans l’outil Unix fgrep.",
+        "intuition": "On range tous les motifs dans un seul trie, si bien que les motifs qui commencent pareil partagent un chemin. Lire le texte fait descendre dans le trie, un caractère à la fois. Quand le caractère suivant n’a pas d’arête, on ne repart pas de zéro : on suit un lien d’échec vers le nœud du plus long suffixe déjà lu qui est encore le début d’un motif, et on réessaie depuis là. C’est la fonction d’échec de KMP, étendue à tout un ensemble de motifs, et le texte n’est lu qu’une fois.",
+        "realWorldUses_0": "Détection de signatures dans les antivirus et les systèmes de détection d’intrusion",
+        "realWorldUses_1": "Filtrage de mots-clés et modération de contenu",
+        "realWorldUses_2": "Chercher de nombreuses chaînes fixes à la fois, comme fgrep sous Unix",
+        "realWorldUses_3": "Recherche de motifs génétiques dans des séquences d’ADN",
+        "facts_0": "Avec un seul motif, le trie est un simple chemin et les liens d’échec sont exactement la table LPS de KMP.",
+        "facts_1": "Les liens d’échec sont calculés en largeur : le lien d’un nœud ne dépend que de ceux des nœuds moins profonds, déjà connus.",
+        "facts_2": "Un nœud signale aussi chaque motif trouvé le long de sa chaîne d’échec. C’est ainsi que lire « she » signale aussi « he ».",
+        "facts_3": "Remplir une transition pour chaque caractère fait du trie un automate complet, sans parcours de liens d’échec, au prix d’une mémoire en O(m · σ)."
       }
     }
   },
@@ -1285,6 +1364,14 @@
       "dependency": "Cases lues",
       "updated": "Tout juste écrite",
       "path": "Réponse"
+    },
+    "stringAlgorithms": {
+      "match": "Caractères identiques",
+      "mismatch": "Différence",
+      "found": "Occurrence trouvée",
+      "dependency": "Valeur de table utilisée pour le saut",
+      "collision": "Fausse correspondance de hachage",
+      "current": "Nœud courant du trie"
     }
   },
   "visualization": {
@@ -1323,7 +1410,8 @@
     "matrixIntermediateBadge": "Intermédiaire : {{node}}",
     "pathUpdateBadge": "Chemin mis à jour : {{path}}",
     "negativeCycleBadge": "Cycle négatif détecté",
-    "dpTable": "Table de programmation dynamique"
+    "dpTable": "Table de programmation dynamique",
+    "charStrip": "Bande du texte et du motif"
   },
   "languages": {
     "en": "English",
@@ -1593,7 +1681,86 @@
     "lisBacktrackStep": "Remontée : la case antérieure la plus proche avec dp = {{value}} et une valeur plus petite que a[{{from}}] est i = {{i}} (a[{{i}}] = {{x}}).",
     "lisDone": "Terminé : la plus longue sous-séquence croissante a une longueur de {{length}}. Chaque paire (j, i) a été comparée une fois, le travail est donc en O(n²).",
     "blocksDpRead": "Lecture de dp[{{index}}] = {{value}}",
-    "blocksDpWrite": "Écriture de {{value}} dans dp[{{index}}]"
+    "blocksDpWrite": "Écriture de {{value}} dans dp[{{index}}]",
+    "kmpPhaseLps": "Phase 1 : construire LPS",
+    "kmpPhaseSearch": "Phase 2 : rechercher",
+    "kmpLpsStart": "Phase 1 : construire la table LPS de « {{pattern}} ». LPS[i] est la longueur du plus long préfixe propre de P[0..i] qui en est aussi un suffixe. LPS[0] vaut toujours 0.",
+    "kmpLpsMatch": "P[{{i}}] = P[{{len}}] = '{{a}}' : le bord s’allonge, donc LPS[{{i}}] = {{value}}.",
+    "kmpLpsMismatch": "P[{{i}}] = '{{a}}' ≠ P[{{len}}] = '{{b}}' : ce bord ne peut pas s’allonger.",
+    "kmpLpsFallback": "Repli sur le bord plus court suivant : LPS[{{prev}}] = {{value}}. Le préfixe glisse vers la droite et rien n’est comparé à nouveau.",
+    "kmpLpsZero": "P[{{i}}] = '{{a}}' ≠ P[0] = '{{b}}' et il n’y a pas de bord plus court, donc LPS[{{i}}] = 0.",
+    "kmpSearchStart": "Phase 2 : faire glisser le motif (longueur {{m}}) le long du texte (longueur {{n}}). LPS = {{lps}} indique jusqu’où sauter après une différence.",
+    "kmpMatch": "T[{{i}}] = P[{{j}}] = '{{a}}' : identiques, les deux pointeurs avancent.",
+    "kmpMismatch": "T[{{i}}] = '{{a}}' ≠ P[{{j}}] = '{{b}}' : différence.",
+    "kmpShift": "Saut avec LPS[{{prev}}] = {{value}} : le préfixe de longueur {{value}} correspond déjà, donc le motif avance de {{skipped}} et le pointeur du texte ne bouge pas.",
+    "kmpShiftRestart": "LPS[{{prev}}] = 0 : aucun préfixe reconnu n’est réutilisable, donc le motif avance de {{skipped}} et compare P[0] au même caractère du texte.",
+    "kmpFound": "Occurrence à l’indice {{index}} : T[{{index}}..{{end}}] est égal au motif.",
+    "kmpShiftAfterFound": "On continue avec LPS[{{prev}}] = {{value}} : le suffixe trouvé, de longueur {{value}}, peut commencer l’occurrence suivante, donc aucun chevauchement n’est manqué.",
+    "kmpDone": "Terminé : occurrences en {{matches}} ({{count}} au total). Le pointeur du texte n’a jamais reculé, donc le travail est en O(n + m).",
+    "kmpNotFound": "Terminé : « {{pattern}} » n’apparaît pas dans le texte. Le pointeur du texte n’a jamais reculé, donc le travail est en O(n + m).",
+    "rabinKarpStart": "On lit chaque lettre comme un chiffre (A = 1, B = 2, C = 3) : « {{pattern}} » devient {{digits}}, et {{digits}} mod {{mod}} = {{hash}}. C’est le hachage du motif ; chaque fenêtre du texte reçoit le sien de la même façon.",
+    "rabinKarpFirstSkip": "Fenêtre 0 « {{window}} » : {{digits}} mod {{mod}} = {{hash}} ≠ {{patternHash}}. Les hachages diffèrent, elle ne peut donc pas correspondre et aucun caractère n’est comparé.",
+    "rabinKarpFirstHit": "Fenêtre 0 « {{window}} » : {{digits}} mod {{mod}} = {{hash}}, comme le hachage du motif. On vérifie ses caractères.",
+    "rabinKarpRollSkip": "On fait rouler le hachage : on retire '{{out}}', on ajoute '{{in}}'. La fenêtre {{s}} « {{window}} » a pour hachage {{hash}} ≠ {{patternHash}} : on la passe sans lire ses caractères.",
+    "rabinKarpRollHit": "On fait rouler le hachage : on retire '{{out}}', on ajoute '{{in}}'. La fenêtre {{s}} « {{window}} » a pour hachage {{hash}}, comme le motif. On vérifie ses caractères.",
+    "rabinKarpVerifyMatch": "T[{{i}}] = P[{{j}}] = '{{a}}' : toujours égaux.",
+    "rabinKarpFalseMatch": "T[{{i}}] = '{{a}}' ≠ P[{{j}}] = '{{b}}' : fausse correspondance de hachage. La fenêtre {{s}} a le même hachage {{hash}} que le motif mais un texte différent ; c’est pourquoi chaque égalité de hachage est vérifiée.",
+    "rabinKarpFound": "Occurrence à l’indice {{index}} : T[{{index}}..{{end}}] est égal au motif.",
+    "rabinKarpDone": "Terminé : occurrences en {{matches}} ({{count}} au total). Fausses correspondances de hachage : {{falseHits}}. Les caractères n’ont été lus que là où les hachages étaient égaux, O(n + m) en moyenne.",
+    "rabinKarpNotFound": "Terminé : « {{pattern}} » n’apparaît pas dans le texte. Fausses correspondances de hachage : {{falseHits}}. Les caractères n’ont été lus que là où les hachages étaient égaux, O(n + m) en moyenne.",
+    "boyerMooreStart": "On construit la table des dernières occurrences de « {{pattern}} » : {{table}} (−1 = absent du motif). Chaque fenêtre est comparée de droite à gauche ; en cas de différence, la table décide de la longueur du saut.",
+    "boyerMooreMatch": "T[{{i}}] = P[{{j}}] = '{{a}}' : égaux, on recule d’une case.",
+    "boyerMooreMismatch": "T[{{i}}] = '{{a}}' ≠ P[{{j}}] = '{{b}}' : différents. On cherche '{{a}}' dans la table.",
+    "boyerMooreShift": "last['{{c}}'] = {{k}} : on décale de {{j}} − {{k}} = {{shift}}, pour aligner le dernier '{{c}}' du motif sur le '{{c}}' du texte.",
+    "boyerMooreShiftAbsent": "'{{c}}' n’est pas dans le motif (last = −1), donc aucun alignement qui le couvre ne peut correspondre : le motif saute par-dessus, de {{j}} + 1 = {{shift}}.",
+    "boyerMooreShiftOne": "last['{{c}}'] = {{k}} est à droite de la différence : l’aligner ferait reculer le motif. On décale de 1 à la place.",
+    "boyerMooreShiftPastEnd": "last['{{c}}'] = {{k}} : un décalage de {{shift}} ferait dépasser le motif au-delà de la fin du texte, donc la recherche s’arrête.",
+    "boyerMooreFound": "Occurrence à l’indice {{index}} : T[{{index}}..{{end}}] est égal au motif.",
+    "boyerMooreShiftAfterFound": "Pour continuer, on lit le caractère juste après l’occurrence : last['{{c}}'] = {{k}}, donc on décale de {{m}} − last['{{c}}'] = {{shift}}. Aucun décalage plus petit ne peut faire correspondre ce caractère.",
+    "boyerMooreDone": "Terminé : occurrences en {{matches}} ({{count}} au total), avec {{comparisons}} comparaisons de caractères pour un texte de {{n}}. Les vérifications de droite à gauche et les sauts de la table évitent de lire une partie du texte.",
+    "boyerMooreNotFound": "Terminé : « {{pattern}} » n’apparaît pas dans le texte. {{comparisons}} comparaisons de caractères pour un texte de {{n}} : les sauts de la table ont évité le reste.",
+    "zStart": "On joint le motif, un séparateur et le texte : S = « {{s}} ». Z[i] compte combien de caractères à partir de la position i coïncident avec le début de S, et une valeur Z de {{m}} (la longueur du motif) est une occurrence. L et R délimitent la Z-box, la partie la plus à droite dont on sait déjà qu’elle coïncide avec le début.",
+    "zCopy": "i = {{i}} est dans la Z-box [{{L}}, {{R}}], donc S[{{i}}..] commence comme S[{{k}}..]. Z[{{k}}] = {{z}} est plus court que les {{room}} caractères restants dans la boîte, donc Z[{{i}}] = {{z}}, recopié sans comparaison.",
+    "zExtend": "i = {{i}} est dans la Z-box [{{L}}, {{R}}] et Z[{{k}}] = {{v}} atteint le bord de la boîte : les {{room}} premiers caractères coïncident déjà. On compare à partir de S[{{next}}], juste après la boîte.",
+    "zMatch": "S[{{p}}] = S[{{k}}] = '{{a}}' : égaux, la correspondance depuis {{i}} fait maintenant {{z}}.",
+    "zMismatch": "S[{{p}}] = '{{a}}' ≠ S[{{k}}] = '{{b}}' : la correspondance depuis {{i}} s’arrête ici.",
+    "zSet": "Z[{{i}}] = {{z}}. La Z-box ne change pas.",
+    "zSetBox": "Z[{{i}}] = {{z}}. Cette correspondance va plus à droite que l’ancienne boîte : la Z-box devient [{{L}}, {{R}}].",
+    "zFound": "Z[{{i}}] = {{m}}, la longueur du motif : le motif apparaît dans le texte à l’indice {{index}} (T[{{index}}..{{end}}]).",
+    "zDone": "Terminé : occurrences en {{matches}} ({{count}} au total), avec {{comparisons}} comparaisons de caractères pour une chaîne combinée de {{total}}. Les valeurs recopiées depuis la Z-box n’en ont demandé aucune.",
+    "zNotFound": "Terminé : « {{pattern}} » n’apparaît pas dans le texte, aucune valeur Z n’a atteint la longueur du motif. {{comparisons}} comparaisons de caractères pour une chaîne combinée de {{total}}.",
+    "acPhaseBuild": "Phase 1 : construire le trie",
+    "acPhaseFail": "Phase 2 : liens d’échec",
+    "acPhaseSearch": "Phase 3 : recherche",
+    "acStart": "On cherche {{count}} motifs à la fois ({{patterns}}). On les range d’abord tous dans un seul trie, à partir de la racine vide ε.",
+    "acInsertFollow": "Motif P{{p}} : « {{prefix}} » a déjà un fils '{{c}}', on le suit jusqu’à « {{word}} ». Les motifs qui commencent pareil partagent ce chemin.",
+    "acInsertNew": "Motif P{{p}} : « {{prefix}} » n’a pas encore de fils '{{c}}', on ajoute le nœud « {{word}} ».",
+    "acInsertEnd": "« {{pattern}} » se termine ici : ce nœud marque la fin de P{{p}}.",
+    "acFailRoot": "« {{node}} » ne fait qu’un caractère, son seul suffixe propre est vide : son lien d’échec mène à la racine ε.",
+    "acFailHop": "Lien d’échec de « {{node}} » : « {{from}} » n’a pas de fils '{{c}}', on suit son propre lien d’échec vers « {{to}} ».",
+    "acFailSet": "Lien d’échec de « {{node}} » → « {{fail}} » : le plus long suffixe de « {{node}} » présent dans le trie.",
+    "acFailSetOutput": "Lien d’échec de « {{node}} » → « {{fail}} ». « {{fail}} » termine {{outputs}}, donc atteindre « {{node}} » le signalera aussi.",
+    "acSearchStart": "On lit maintenant le texte « {{text}} » une seule fois, depuis la racine. La ligne du bas montre le nœud du trie courant, aligné sur les caractères qu’il a reconnus.",
+    "acGoto": "T[{{i}}] = '{{c}}' : « {{from}} » a un fils '{{c}}', on passe à « {{state}} ».",
+    "acNoEdge": "T[{{i}}] = '{{c}}' : « {{state}} » n’a pas de fils '{{c}}'.",
+    "acFollowFail": "On suit le lien d’échec de « {{from}} » vers « {{to}} », le plus long suffixe encore dans le trie. Les caractères reconnus glissent vers la droite, rien n’est relu.",
+    "acRootSkip": "T[{{i}}] = '{{c}}' : aucun motif ne commence par '{{c}}', on reste à la racine et on continue.",
+    "acFound": "« {{state}} » est la fin de P{{p}} : « {{pattern}} » apparaît à l’indice {{index}} (T[{{index}}..{{end}}]).",
+    "acOutputLink": "« {{state}} » se termine par P{{p}} via sa chaîne d’échec : « {{pattern}} » apparaît à l’indice {{index}} (T[{{index}}..{{end}}]).",
+    "acDone": "Terminé : {{count}} occurrences {{matches}}, sous la forme (indice, motif), en une seule lecture du texte.",
+    "acNotFound": "Terminé : aucun des motifs ({{patterns}}) n’apparaît dans le texte.",
+    "blocksStringMatch": "{{left}} = '{{a}}' et {{right}} = '{{b}}' sont identiques.",
+    "blocksStringMismatch": "{{left}} = '{{a}}' et {{right}} = '{{b}}' diffèrent.",
+    "blocksStringLpsRead": "Lecture de lps[{{index}}] = {{value}} : le motif peut sauter.",
+    "blocksStringLpsWrite": "Écriture de {{value}} dans lps[{{index}}]",
+    "blocksStringHashWrite": "Écriture de {{value}} dans hashes[{{index}}]",
+    "blocksStringLastRead": "On cherche text[{{index}}] = '{{char}}' dans last : {{value}}. Le motif peut sauter.",
+    "blocksStringZRead": "Lecture de z[{{index}}] = {{value}} : dans la Z-box, cette valeur est recopiée au lieu d’être comparée à nouveau.",
+    "blocksStringZWrite": "Écriture de {{value}} dans z[{{index}}]",
+    "blocksStringAcNode": "Lecture de goto[{{index}}] : les fils du nœud « {{node}} ».",
+    "blocksStringAcFailRead": "Lecture de fail[{{index}}] : le lien d’échec de « {{node}} » mène à « {{target}} ».",
+    "blocksStringAcTextRead": "Lecture de text[{{index}}] = '{{value}}'.",
+    "blocksStringAcState": "Lecture de out[{{index}}] : on est au nœud « {{node}} », où aucun motif ne se termine."
   },
   "landing": {
     "hero": {
@@ -1606,8 +1773,8 @@
       "ariaLabel": "Points forts du produit",
       "items": {
         "algorithms": {
-          "value": "51 algorithmes",
-          "label": "Sur six catégories"
+          "value": "56 algorithmes",
+          "label": "Sur sept catégories"
         },
         "locales": {
           "value": "EN · FR · AR",
@@ -1657,6 +1824,11 @@
         "title": "Programmation dynamique",
         "description": "Regardez une table de programmation dynamique se remplir case par case et voyez de quelles cases précédentes chaque nouvelle valeur est construite.",
         "algorithms": "Fibonacci, rendu de monnaie, plus longue sous-séquence commune, distance d’édition, sac à dos 0/1, plus longue sous-séquence croissante"
+      },
+      "stringAlgorithms": {
+        "title": "Algorithmes sur les chaînes",
+        "description": "Faites glisser un motif le long d’un texte et voyez la table qui décide jusqu’où il peut sauter après chaque différence.",
+        "algorithms": "Knuth-Morris-Pratt (KMP), Rabin-Karp, Boyer-Moore, algorithme Z, Aho-Corasick"
       }
     },
     "features": {
@@ -1664,7 +1836,7 @@
       "subheading": "Tout ce dont vous avez besoin pour maîtriser les algorithmes",
       "customization": {
         "title": "Personnalisable",
-        "description": "Ajustez la taille du tableau (5-100) pour le tri et la recherche, ou la taille de la grille (15×15 à 35×35) pour la recherche de chemin, pour voir comment les algorithmes fonctionnent avec différentes tailles de données."
+        "description": "Ajustez la taille du tableau (5-100) pour le tri et la recherche, la taille de la grille (15×15 à 35×35) pour la recherche de chemin, ou la longueur du texte pour les algorithmes de chaînes, pour voir comment les algorithmes fonctionnent avec différentes tailles de données."
       },
       "pythonCode": {
         "title": "Python Interactif",
@@ -1673,7 +1845,7 @@
       },
       "blocks": {
         "title": "Construisez avec des blocs",
-        "description": "Assemblez des blocs pour construire n'importe lequel des 51 algorithmes, puis regardez votre propre programme s'exécuter dans le visualiseur, étape par étape.",
+        "description": "Assemblez des blocs pour construire n'importe lequel des 56 algorithmes, puis regardez votre propre programme s'exécuter dans le visualiseur, étape par étape.",
         "badge": "Nouveau"
       },
       "sound": {
@@ -1716,10 +1888,10 @@
         "included": "Inclus",
         "notIncluded": "Non inclus",
         "allAlgorithms": "Visualisez tous les algorithmes",
-        "customization": "Personnalisable : ajustez la taille du tableau (5-100) ou de la grille (15×15 à 35×35)",
+        "customization": "Personnalisable : ajustez la taille du tableau (5-100), de la grille (15×15 à 35×35) ou la longueur du texte",
         "pythonCode": "Python Interactif",
         "blocks": "Programmation par blocs",
-        "blocksFree": "Bac à sable pour les 51 algorithmes",
+        "blocksFree": "Bac à sable pour les 56 algorithmes",
         "blocksPro": "Programmes enregistrés et partageables, défis personnalisés",
         "sound": "Son Interactif",
         "fullscreen": "Mode plein écran",
@@ -1794,7 +1966,9 @@
     "stronglyConnectedComponents": "Composantes fortement connexes",
     "allPairsShortestPath": "Plus court chemin tous couples",
     "oneDimensionalDp": "Tables à une dimension",
-    "twoDimensionalDp": "Tables à deux dimensions"
+    "twoDimensionalDp": "Tables à deux dimensions",
+    "singlePatternMatching": "Motif unique",
+    "multiPatternMatching": "Plusieurs motifs"
   },
   "roadmap": {
     "hero": {
@@ -1896,11 +2070,14 @@
     "sound": "Son",
     "fullscreen": "Mode plein écran",
     "algorithm_lock": "Débloquer {{algorithmName}}",
-    "algorithm_lock_description": "Connectez-vous pour accéder aux 51 algorithmes répartis dans 6 catégories.",
+    "algorithm_lock_description": "Connectez-vous pour accéder aux 56 algorithmes répartis dans 7 catégories.",
     "session_limit": "Continuer à apprendre",
     "session_limit_description": "Vous avez exploré {{limit}} visualisations. Connectez-vous pour continuer avec un accès illimité.",
     "favorite": "Algorithmes favoris",
-    "favorite_description": "Connectez-vous pour marquer des algorithmes et y revenir rapidement depuis vos favoris."
+    "favorite_description": "Connectez-vous pour marquer des algorithmes et y revenir rapidement depuis vos favoris.",
+    "custom_input": "Utilisez votre propre texte et vos motifs",
+    "custom_input_description": "Chercher dans votre propre texte, ou utiliser vos propres données pour n’importe quel algorithme, fera partie de Bayan Flow Pro, bientôt disponible. Rejoignez la liste d’attente pour être prévenu du lancement.",
+    "joinWaitlist": "Rejoindre la liste d’attente Pro"
   },
   "algorithmUses": {
     "aStar": "Utilisé dans presque tous les jeux vidéo pour la recherche de chemin, ainsi que pour la navigation des robots et des véhicules autonomes.",
@@ -1953,7 +2130,12 @@
     "lcs": "Deux chaînes sur les axes d’une table 2D, remplie case par case, puis parcourue depuis le coin pour lire les lettres communes.",
     "editDistance": "La même table à deux chaînes que la LCS, mais chaque case compte des modifications : garder, remplacer, supprimer ou insérer.",
     "knapsack": "Les objets en lignes et les capacités en colonnes : chaque case laisse ou prend un objet, puis une remontée depuis le coin liste ce qui a été emporté.",
-    "lis": "Le tableau est placé au-dessus d’une seule ligne dp : chaque case parcourt les valeurs précédentes, puis une remontée extrait la plus longue suite croissante."
+    "lis": "Le tableau est placé au-dessus d’une seule ligne dp : chaque case parcourt les valeurs précédentes, puis une remontée extrait la plus longue suite croissante.",
+    "kmp": "Recherche de motif en temps linéaire : après une différence, le motif saute grâce à ce qu’il a déjà reconnu au lieu de tout recommencer.",
+    "rabinKarp": "Recherche de motif par hachage : on compare un nombre par fenêtre du texte, et on ne lit les caractères que s’il est égal à celui du motif.",
+    "boyerMoore": "Recherche de motif par la droite : en cas de différence, une table des dernières positions fait sauter au motif le texte qu’il n’a pas besoin de lire.",
+    "zAlgorithm": "Recherche de motif avec un seul tableau : on joint motif et texte, on mesure jusqu’où chaque position coïncide avec le début, et on recopie les valeurs à l’intérieur d’une correspondance connue au lieu de comparer à nouveau.",
+    "ahoCorasick": "Chercher de nombreux motifs à la fois : on construit leur trie, on relie chaque nœud à son plus long suffixe dans le trie, et on lit le texte en une seule passe."
   },
   "algorithmTips": {
     "aStar": "La réponse à donner pour les questions de recherche de chemin en entretien. La citer montre que vous connaissez plus que le BFS.",
@@ -2006,7 +2188,12 @@
     "lcs": "LCS. Dessinez la table 2D, expliquez les cas égal et différent, puis remontez depuis le coin pour retrouver la chaîne.",
     "editDistance": "Distance d’édition. Nommez les trois opérations derrière les trois cases voisines, puis citez l’astuce des deux lignes en espace O(min(m, n)).",
     "knapsack": "Sac à dos 0/1. Montrez les cases laisser et prendre, expliquez pourquoi prendre lit la ligne du dessus (chaque objet une fois), puis citez la version à une ligne en O(W) qui parcourt w à rebours.",
-    "lis": "LIS. Construisez d’abord la table en O(n²) et expliquez pourquoi dp[i] signifie « se terminant en i », puis citez la version en O(n log n) qui cherche par dichotomie les plus petites fins."
+    "lis": "LIS. Construisez d’abord la table en O(n²) et expliquez pourquoi dp[i] signifie « se terminant en i », puis citez la version en O(n log n) qui cherche par dichotomie les plus petites fins.",
+    "kmp": "KMP. Sachez construire la table LPS (fonction préfixe) à la main et expliquer pourquoi le pointeur du texte ne recule jamais.",
+    "rabinKarp": "Rabin-Karp. Sachez faire rouler un hachage à la main (retirer le caractère de gauche, ajouter celui de droite) et expliquer pourquoi une égalité de hachage doit encore être vérifiée.",
+    "boyerMoore": "Boyer-Moore. Sachez construire la table des dernières occurrences à la main, calculer un décalage max(1, j − last[c]) et citer la règle du bon suffixe qu’ajoute l’algorithme complet.",
+    "zAlgorithm": "Algorithme Z. Sachez remplir un tableau Z à la main, expliquer la règle recopier-ou-prolonger dans la Z-box [L, R], et dire pourquoi R, qui ne fait qu’avancer, rend l’algorithme linéaire.",
+    "ahoCorasick": "Aho-Corasick. Sachez construire à la main le trie et les liens d’échec de quelques motifs, expliquer pourquoi les liens d’échec se calculent en largeur, et dire pourquoi les sorties sont fusionnées le long de la chaîne d’échec."
   },
   "a11y": {
     "loadingPage": "Chargement de la page",
@@ -2180,6 +2367,8 @@
     "BF_CELL_GET_TOOLTIP": "Lire une case d’une table (une distance ou une valeur dp). La case s’allume dans le tableau.",
     "BF_CELL_SET": "%1 [ %2 ][ %3 ] = %4",
     "BF_CELL_SET_TOOLTIP": "Écrire une case d’une table (une distance ou une valeur dp). La case est mise à jour dans le tableau.",
+    "BF_DEFINE_STRING": "définir %1",
+    "BF_DEFINE_STRING_TOOLTIP": "Votre fonction de recherche dans une chaîne. Les lectures de text[i], pattern[j] et s[i], les lectures et écritures de lps[k], hashes[s], z[i] ou fail[node], et les lectures de goto[node] ou out[node], s’affichent sur la bande et le trie ; renvoyez la liste des occurrences.",
     "BF_DEFINE_DP": "définir %1",
     "BF_DEFINE_DP_TOOLTIP": "Votre fonction de programmation dynamique. Remplissez la table dp case par case puis renvoyez la réponse ; les lectures et écritures de dp[i] ou dp[i][j] s’affichent dans la table."
   }

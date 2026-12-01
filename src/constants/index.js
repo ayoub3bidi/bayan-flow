@@ -11,6 +11,7 @@ export const ALGORITHM_TYPES = {
   TREE_TRAVERSAL: 'treeTraversal',
   GRAPH_ALGORITHM: 'graphAlgorithm',
   DYNAMIC_PROGRAMMING: 'dynamicProgramming',
+  STRING_ALGORITHMS: 'stringAlgorithms',
 };
 
 // Ordered list for UI tab rendering and registry iteration.
@@ -89,6 +90,14 @@ export const GRAPH_ALGORITHMS = {
   TARJAN_ALGORITHM: 'tarjanAlgorithm',
   KOSARAJU_ALGORITHM: 'kosarajuAlgorithm',
   FLOYD_WARSHALL_ALGORITHM: 'floydWarshallAlgorithm',
+};
+
+export const STRING_ALGORITHMS = {
+  KMP: 'kmp',
+  RABIN_KARP: 'rabinKarp',
+  BOYER_MOORE: 'boyerMoore',
+  Z_ALGORITHM: 'zAlgorithm',
+  AHO_CORASICK: 'ahoCorasick',
 };
 
 export const DYNAMIC_PROGRAMMING_ALGORITHMS = {
@@ -237,6 +246,15 @@ export const DP_SIZES = {
 };
 
 export const DEFAULT_DP_SIZE = DP_SIZES.MEDIUM;
+
+/** Text length presets for string algorithms (12 / 18 / 24 characters). */
+export const STRING_SIZES = {
+  SMALL: 'small',
+  MEDIUM: 'medium',
+  LARGE: 'large',
+};
+
+export const DEFAULT_STRING_SIZE = STRING_SIZES.MEDIUM;
 
 export const VISUALIZATION_MODES = {
   AUTOPLAY: 'autoplay',
@@ -939,6 +957,94 @@ export const DYNAMIC_PROGRAMMING_COMPLEXITY = {
   },
 };
 
+export const STRING_ALGORITHM_COMPLEXITY = {
+  kmp: {
+    name: 'Knuth-Morris-Pratt (KMP)',
+    timeComplexity: {
+      best: 'O(n + m)',
+      average: 'O(n + m)',
+      worst: 'O(n + m)',
+    },
+    spaceComplexity: 'O(m)',
+    description:
+      'KMP first builds the LPS table: for each prefix of the pattern, the length of its longest proper prefix that is also a suffix. While scanning the text it never moves backwards: on a mismatch the pattern slides so that the matched part it already knows lines up again, using LPS. Text characters are read at most twice, so the work is O(n + m) for a text of length n and a pattern of length m.',
+    useCases: [
+      'Search in text editors and command-line tools',
+      'Finding DNA motifs in long genome sequences',
+      'Scanning network streams for byte signatures',
+      'Detecting a repeated period in a string with the LPS table',
+    ],
+  },
+  rabinKarp: {
+    name: 'Rabin-Karp',
+    timeComplexity: {
+      best: 'O(n + m)',
+      average: 'O(n + m)',
+      worst: 'O(nm)',
+    },
+    spaceComplexity: 'O(1)',
+    description:
+      "Rabin-Karp gives the pattern and every text window a number, a hash, and only compares characters when the two hashes are equal. The next window's hash is rolled from the previous one in O(1): drop the leftmost character, add the new one. On average few windows need a check, so the work is O(n + m); if many windows share the pattern's hash (false hash matches), each one is checked and the worst case is O(nm).",
+    useCases: [
+      'Plagiarism detection by hashing fixed-length chunks of documents',
+      'Searching for many patterns of the same length at once',
+      'Substring comparisons in O(1) with prefix hashes in competitive programming',
+      'Finding duplicate blocks in files and backups (rolling-hash chunking)',
+    ],
+  },
+  boyerMoore: {
+    name: 'Boyer-Moore (bad character rule)',
+    timeComplexity: {
+      best: 'O(n/m)',
+      average: 'O(n + m)',
+      worst: 'O(nm)',
+    },
+    spaceComplexity: 'O(σ)',
+    description:
+      'Boyer-Moore compares the pattern with the text from right to left. On a mismatch it looks up the text character in a last-occurrence table and slides the pattern so that character lines up with its last copy in the pattern, or past it when the pattern does not contain it. A character missing from the pattern lets it jump a whole pattern length, so on large alphabets it reads only about n/m characters; a text full of near matches still costs O(nm). The table has one entry per alphabet letter, O(σ) space.',
+    useCases: [
+      'Find-in-file search in text editors',
+      'grep and other command-line search tools',
+      'Searching long texts over large alphabets, where most characters are not in the pattern',
+      'The base of the Boyer-Moore-Horspool variant used in many standard libraries',
+    ],
+  },
+  zAlgorithm: {
+    name: 'Z Algorithm',
+    timeComplexity: {
+      best: 'O(n + m)',
+      average: 'O(n + m)',
+      worst: 'O(n + m)',
+    },
+    spaceComplexity: 'O(n + m)',
+    description:
+      'The Z algorithm joins the pattern, a separator and the text into one string S and computes its Z array: Z[i] is the length of the longest substring starting at i that matches a prefix of S. Every position with Z[i] equal to the pattern length is a match. It keeps a Z-box [L, R], the rightmost substring known to match a prefix; inside it, values are copied from earlier positions instead of compared again, and R only moves right, so the whole pass is O(n + m) time with an O(n + m) array.',
+    useCases: [
+      'Exact pattern matching in linear time',
+      'Finding the periods and repeated prefixes of a string',
+      'String compression and borders of a string',
+      'A standard tool in competitive programming',
+    ],
+  },
+  ahoCorasick: {
+    name: 'Aho-Corasick',
+    timeComplexity: {
+      best: 'O(n + m + z)',
+      average: 'O(n + m + z)',
+      worst: 'O(n + m + z)',
+    },
+    spaceComplexity: 'O(m · σ)',
+    description:
+      "Aho-Corasick finds every occurrence of several patterns in one pass over the text. It builds a trie of the patterns, then adds a failure link to each node: the node of the longest proper suffix of its string that is also in the trie, computed breadth first (KMP's failure function, generalised to many patterns). The search walks the text through this automaton, following failure links on a mismatch, and reports the patterns ending at each node, including those reached through the failure chain. With m the total pattern length and z the number of matches, it runs in O(n + m + z) time.",
+    useCases: [
+      'Antivirus and intrusion-detection signature matching',
+      'Keyword filtering and content moderation',
+      'Searching for many fixed strings at once, as Unix fgrep does',
+      'Finding gene motifs in DNA sequences',
+    ],
+  },
+};
+
 export const COMPLEXITY_FUNCTIONS = {
   // eslint-disable-next-line no-unused-vars
   'O(1)': n => 1,
@@ -964,6 +1070,20 @@ export const COMPLEXITY_FUNCTIONS = {
   'O(n · amount)': n => n * n, // Approximation: n coins × an amount that grows with the input
   'O(mn)': n => n * n, // Approximation: two strings of length n
   'O(nW)': n => n * n, // Approximation: n items × a capacity that grows with the input
+  'O(n + m)': n => n + n / 4, // Approximation: a pattern about a quarter of the text
+  'O(nm)': n => (n * n) / 4, // Approximation: a pattern about a quarter of the text
+  'O(m)': n => n / 4, // Approximation: a pattern about a quarter of the text
+  'O(n + m + z)': n => n + n / 4 + n / 8, // Approximation: patterns a quarter of the text, a match per eight characters
+  'O(V³)': n => n * n * n,
+  'O(log V)': n => Math.log2(n),
+  'O(b^(d/2))': n => Math.pow(4, Math.log2(n) / 2), // Approximation: branching factor 4, depth log(n), met halfway
+  'O(n²/2^p)': n => n * Math.log2(n), // Approximation: comb sort runs close to n log n in practice
+  'O(n × n!)': n => {
+    // Capped so the chart's max stays finite (it saturates near n = 170, like 2^n does)
+    let value = n;
+    for (let i = 2; i <= n && value < 1e300; i++) value *= i;
+    return Math.min(value, 1e300);
+  },
 };
 
 export const DEFAULT_ARRAY_SIZE = 20;

@@ -168,6 +168,9 @@ export const DEFAULT_BLOCK_MESSAGES = {
   BF_DEFINE_GRAPH: 'define %1',
   BF_DEFINE_GRAPH_TOOLTIP:
     'Your graph function. Nodes are named by their labels (A, B, …); return the answer the algorithm asks for.',
+  BF_DEFINE_STRING: 'define %1',
+  BF_DEFINE_STRING_TOOLTIP:
+    'Your string search function. Reads of text[i], pattern[j] and s[i], reads and writes of lps[k], hashes[s], z[i] or fail[node], and reads of goto[node] or out[node], show on the strip and the trie; return the list of matches.',
   BF_DEFINE_DP: 'define %1',
   BF_DEFINE_DP_TOOLTIP:
     'Your dynamic programming function. Fill the table dp cell by cell and return the answer; reads and writes of dp[i] or dp[i][j] show in the table.',
@@ -279,6 +282,7 @@ export const BLOCK_TYPES = {
   IS: 'bf_is',
   DEFINE_GRAPH: 'bf_define_graph',
   DEFINE_DP: 'bf_define_dp',
+  DEFINE_STRING: 'bf_define_string',
   GRAPH: 'bf_graph',
   NODES: 'bf_nodes',
   EDGES: 'bf_edges',
@@ -821,6 +825,21 @@ const BLOCK_DEFINITIONS = [
     args1: [{ type: 'input_statement', name: 'STACK' }],
     style: 'procedure_blocks',
     tooltip: '%{BKY_BF_DEFINE_DP_TOOLTIP}',
+  },
+  {
+    type: BLOCK_TYPES.DEFINE_STRING,
+    message0: '%{BKY_BF_DEFINE_STRING}',
+    args0: [
+      {
+        type: 'field_label_serializable',
+        name: 'NAME',
+        text: 'kmp_search(text, pattern)',
+      },
+    ],
+    message1: '%1',
+    args1: [{ type: 'input_statement', name: 'STACK' }],
+    style: 'procedure_blocks',
+    tooltip: '%{BKY_BF_DEFINE_STRING_TOOLTIP}',
   },
   simpleBlock(BLOCK_TYPES.GRAPH, 'BF_GRAPH', [], null, 'variable_blocks'),
   simpleBlock(BLOCK_TYPES.NODES, 'BF_NODES', [], 'Array', 'variable_blocks'),

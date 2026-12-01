@@ -25,7 +25,8 @@ import { TREE_STARTERS } from './starters/tree.js';
 import { GRAPH_STARTERS } from './starters/graph.js';
 import { DYNAMIC_PROGRAMMING_STARTERS } from './starters/dynamicProgramming.js';
 import { createDynamicProgrammingInput } from '../algorithms/dynamicProgramming/index.js';
-import { DP_SIZES } from '../constants/index.js';
+import { createStringInput } from '../algorithms/stringAlgorithms/index.js';
+import { DP_SIZES, STRING_SIZES } from '../constants/index.js';
 import {
   buildProgramSteps,
   buildSearchProgramSteps,
@@ -34,6 +35,7 @@ import {
   buildGraphProgramSteps,
   buildMatrixProgramSteps,
   buildDpProgramSteps,
+  buildStringProgramSteps,
   dpProgramArgs,
   treeToDict,
   graphToArgs,
@@ -211,6 +213,118 @@ function starterCases() {
     { key: 'lis', input: { nums: [] }, judge: 'dp' },
     { key: 'lis', input: { nums: [5, 4, 3, 2, 1] }, judge: 'dp' }
   );
+  for (const preset of Object.values(STRING_SIZES)) {
+    for (let k = 0; k < 4; k += 1) {
+      for (const key of [
+        'kmp',
+        'rabinKarp',
+        'boyerMoore',
+        'zAlgorithm',
+        'ahoCorasick',
+      ]) {
+        cases.push({
+          key,
+          input: createStringInput(key, preset, rng),
+          judge: 'string',
+        });
+      }
+    }
+  }
+  // Overlaps, no match, the whole text, LPS fallbacks.
+  cases.push(
+    { key: 'kmp', input: { text: 'AAAA', pattern: 'AA' }, judge: 'string' },
+    { key: 'kmp', input: { text: 'ABCABC', pattern: 'CBA' }, judge: 'string' },
+    { key: 'kmp', input: { text: 'ABC', pattern: 'ABC' }, judge: 'string' },
+    {
+      key: 'kmp',
+      input: { text: 'AABAACAADAABAABA', pattern: 'AABA' },
+      judge: 'string',
+    },
+    // Overlaps, no match, the whole text, a false hash match ("CCC" ~ "AAB").
+    {
+      key: 'rabinKarp',
+      input: { text: 'AAAA', pattern: 'AA' },
+      judge: 'string',
+    },
+    {
+      key: 'rabinKarp',
+      input: { text: 'ABCABC', pattern: 'CBA' },
+      judge: 'string',
+    },
+    {
+      key: 'rabinKarp',
+      input: { text: 'ABC', pattern: 'ABC' },
+      judge: 'string',
+    },
+    {
+      key: 'rabinKarp',
+      input: { text: 'CCCBAAB', pattern: 'AAB' },
+      judge: 'string',
+    },
+    // Overlaps, a jump past a missing character, the whole text, no match.
+    {
+      key: 'boyerMoore',
+      input: { text: 'AAAA', pattern: 'AA' },
+      judge: 'string',
+    },
+    {
+      key: 'boyerMoore',
+      input: { text: 'ACCABACAB', pattern: 'CAB' },
+      judge: 'string',
+    },
+    {
+      key: 'boyerMoore',
+      input: { text: 'ABC', pattern: 'ABC' },
+      judge: 'string',
+    },
+    {
+      key: 'boyerMoore',
+      input: { text: 'ABCABC', pattern: 'CBA' },
+      judge: 'string',
+    },
+    // Overlaps, copies from the Z-box, the whole text, no match.
+    {
+      key: 'zAlgorithm',
+      input: { text: 'AAAA', pattern: 'AA' },
+      judge: 'string',
+    },
+    {
+      key: 'zAlgorithm',
+      input: { text: 'AABXAABXAAB', pattern: 'AABX' },
+      judge: 'string',
+    },
+    {
+      key: 'zAlgorithm',
+      input: { text: 'ABC', pattern: 'ABC' },
+      judge: 'string',
+    },
+    {
+      key: 'zAlgorithm',
+      input: { text: 'ABCABC', pattern: 'CBA' },
+      judge: 'string',
+    },
+    // Output links, overlaps, no match, a pattern longer than the text.
+    {
+      key: 'ahoCorasick',
+      input: { text: 'USHERS', patterns: ['HE', 'SHE', 'HIS', 'HERS'] },
+      judge: 'string',
+    },
+    {
+      key: 'ahoCorasick',
+      input: { text: 'AAAA', patterns: ['AA', 'A'] },
+      judge: 'string',
+    },
+    {
+      key: 'ahoCorasick',
+      input: { text: 'ABCABC', patterns: ['CBA', 'BB'] },
+      judge: 'string',
+    },
+    {
+      key: 'ahoCorasick',
+      input: { text: 'AB', patterns: ['ABC'] },
+      judge: 'string',
+    }
+  );
   return cases;
 }
 
@@ -226,6 +340,11 @@ function argsFor(testCase) {
       return graphToArgs(testCase.graph, testCase.key);
     case 'dp':
       return dpProgramArgs(testCase.key, testCase.input);
+    case 'string':
+      return [
+        testCase.input.text,
+        testCase.input.patterns ?? testCase.input.pattern,
+      ];
     default:
       return [[...testCase.array]];
   }
@@ -274,6 +393,13 @@ function judge(testCase, program, result) {
         key,
         testCase.input,
         result.finalArray ?? result.result ?? result.text ?? null,
+        fn
+      ).solved;
+    case 'string':
+      return buildStringProgramSteps(
+        result.events,
+        testCase.input,
+        result.finalArray,
         fn
       ).solved;
     default:
@@ -333,8 +459,8 @@ describe.skipIf(!hasPython3)('Blocks tracer under python3', () => {
       .filter(Boolean);
 
     expect(failures).toEqual([]);
-    // All 51 algorithms (more cases: one per graph scenario).
-    expect(new Set(cases.map(c => c.key)).size).toBe(51);
+    // All 56 algorithms (more cases: one per graph scenario).
+    expect(new Set(cases.map(c => c.key)).size).toBe(56);
   });
 
   it('reports runaway loops, recursion and the event cap', () => {

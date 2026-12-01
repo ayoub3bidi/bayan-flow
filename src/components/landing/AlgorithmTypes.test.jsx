@@ -27,6 +27,7 @@ vi.mock('@phosphor-icons/react', () => ({
   GitBranch: () => <svg data-testid="git-branch-icon" />,
   Network: () => <svg data-testid="network-icon" />,
   Table: () => <svg data-testid="table-icon" />,
+  TextAa: () => <svg data-testid="text-icon" />,
 }));
 
 const renderComponent = () => {
@@ -299,9 +300,18 @@ describe('AlgorithmTypes', () => {
       const cards = container.querySelectorAll(
         'div.group.relative.h-full.min-h-0.self-stretch'
       );
-      expect(cards.length).toBe(6);
+      expect(cards.length).toBe(7);
       const fourthCard = cards[3];
       expect(fourthCard).not.toHaveClass('lg:col-span-3');
+    });
+
+    it('stretches the lone seventh card across its whole row', () => {
+      const { container } = renderComponent();
+      const cards = container.querySelectorAll(
+        'div.group.relative.h-full.min-h-0.self-stretch'
+      );
+      expect(cards[6]).toHaveClass('md:col-span-2', 'lg:col-span-3');
+      expect(cards[6]).not.toHaveClass('lg:col-start-2');
     });
 
     it('should have centered text on mobile', () => {

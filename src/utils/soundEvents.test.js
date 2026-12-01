@@ -15,6 +15,7 @@ import {
 } from '../constants/index.js';
 import { GRAPH_REPRESENTATIONS } from '../registry/graphAlgorithmRegistry.js';
 import { SOUND_EVENT_KINDS, getSoundEventsForStep } from './soundEvents.js';
+import { kmp } from '../algorithms/stringAlgorithms/kmp.js';
 
 describe('getSoundEventsForStep', () => {
   it('detects pathfinding path-found from state instead of description text', () => {
@@ -402,5 +403,24 @@ describe('getSoundEventsForStep', () => {
         totalSteps: 3,
       })
     ).toEqual([{ kind: SOUND_EVENT_KINDS.NO_RESULT }]);
+  });
+
+  it('string algorithms: a run with no match ends on noResult and comparisons rise in pitch', () => {
+    const steps = kmp({ text: 'AABAAB', pattern: 'AAA' });
+    const eventsAt = index =>
+      getSoundEventsForStep({
+        algorithmType: 'stringAlgorithms',
+        algorithmKey: 'kmp',
+        step: steps[index],
+        stepIndex: index,
+        totalSteps: steps.length,
+      });
+    expect(eventsAt(steps.length - 1)).toEqual([
+      { kind: SOUND_EVENT_KINDS.NO_RESULT },
+    ]);
+    const compares = steps
+      .map((_, index) => eventsAt(index)[0])
+      .filter(event => event?.kind === SOUND_EVENT_KINDS.COMPARE);
+    expect(compares[0].value).toBeLessThan(compares[1].value);
   });
 });

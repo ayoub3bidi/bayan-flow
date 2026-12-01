@@ -29,6 +29,7 @@ import { useSearchingVisualization } from '../hooks/useSearchingVisualization';
 import { useTreeTraversalVisualization } from '../hooks/useTreeTraversalVisualization';
 import { useGraphAlgorithmVisualization } from '../hooks/useGraphAlgorithmVisualization';
 import { useDynamicProgrammingVisualization } from '../hooks/useDynamicProgrammingVisualization';
+import { useStringAlgorithmVisualization } from '../hooks/useStringAlgorithmVisualization';
 import { useFullScreen } from '../hooks/useFullScreen';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useIsBelowLg } from '../hooks/useIsBelowLg';
@@ -38,6 +39,7 @@ import { soundManager } from '../utils/soundManager';
 import {
   DEFAULT_ARRAY_SIZE,
   DEFAULT_DP_SIZE,
+  DEFAULT_STRING_SIZE,
   DEFAULT_GRAPH_NODE_COUNT,
   DEFAULT_GRID_SIZE,
   DEFAULT_SEARCH_GRAPH_NODE_COUNT,
@@ -184,6 +186,7 @@ function App() {
     DEFAULT_GRAPH_NODE_COUNT
   );
   const [dpSize, setDpSize] = useState(DEFAULT_DP_SIZE);
+  const [stringSize, setStringSize] = useState(DEFAULT_STRING_SIZE);
   const [sortOrder, setSortOrder] = useState(SORT_ORDERS.ASCENDING);
   const prevSortOrderRef = useRef(sortOrder);
   const [array, setArray] = useState(() =>
@@ -280,6 +283,12 @@ function App() {
     mode,
     dpSize
   );
+  const stringAlgorithmVisualization = useStringAlgorithmVisualization(
+    selectedAlgorithms[ALGORITHM_TYPES.STRING_ALGORITHMS],
+    speed,
+    mode,
+    stringSize
+  );
 
   // The docked Blocks tab sits beside the visualizer; full screen would hide it.
   const { isFullScreen, toggleFullScreen } = useFullScreen({
@@ -357,6 +366,7 @@ function App() {
     treeTraversalVisualization,
     graphAlgorithmVisualization,
     dynamicProgrammingVisualization,
+    stringAlgorithmVisualization,
   });
 
   const visualization = visualizationMap[algorithmType];
@@ -617,6 +627,8 @@ function App() {
       searchingVisualization.regenerateGraphStructure();
     } else if (algorithmType === ALGORITHM_TYPES.DYNAMIC_PROGRAMMING) {
       dynamicProgrammingVisualization.regenerateInput();
+    } else if (algorithmType === ALGORITHM_TYPES.STRING_ALGORITHMS) {
+      stringAlgorithmVisualization.regenerateInput();
     } else if (cfg.sizeBinding === 'array') {
       const raw = cfg.generateData(arraySize);
       setArray(
@@ -850,6 +862,7 @@ function App() {
     treeTraversalVisualization,
     graphAlgorithmVisualization,
     dynamicProgrammingVisualization,
+    stringAlgorithmVisualization,
     gridSize,
     activeAlgorithmKey,
     arrayView,
@@ -876,6 +889,9 @@ function App() {
     onGraphNodeCountChange: handleGraphNodeCountChange,
     dpSize,
     onDpSizeChange: setDpSize,
+    stringSize,
+    onStringSizeChange: setStringSize,
+    onCustomInputRequest: () => openGatedFeature('custom_input'),
     selectedGraphScenario,
     onGraphScenarioChange: setSelectedGraphScenario,
     graphScenarioOptions: graphAlgorithmVisualization.scenarioOptions,
@@ -1204,6 +1220,7 @@ function App() {
                 : searchingVisualization.graphContext
             }
             currentDp={dynamicProgrammingVisualization.dpContext}
+            currentString={stringAlgorithmVisualization.stringContext}
             activeBlockId={activeBlockId}
             onProgramSteps={handleProgramSteps}
             onDockChange={setCodePanelDockWidth}

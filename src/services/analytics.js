@@ -4,10 +4,11 @@
  * See LICENSE for details.
  */
 
-import posthog from 'posthog-js';
+/** @type {import('posthog-js').PostHog | null} Set once the lazy import has loaded and initialized. */
+let posthog = null;
 
-/** @type {boolean} */
-let isInitialized = false;
+/** @type {Promise<void> | null} */
+let loadPromise = null;
 
 /** @type {boolean} When true, all tracking calls become no-ops. */
 let isBypassed = false;
@@ -15,12 +16,38 @@ let isBypassed = false;
 /** @type {boolean | null} Visitor's cookie choice; null until they pick one. */
 let consentGranted = null;
 
+/** @type {Array<(client: import('posthog-js').PostHog) => void>} Calls made before PostHog loaded. */
+let pendingCalls = [];
+
+/** Run now if PostHog is loaded, queue until it is, drop when analytics is off. */
+function withPostHog(fn) {
+  if (isBypassed) return;
+  if (posthog) fn(posthog);
+  else pendingCalls.push(fn);
+}
+
+function bypass() {
+  isBypassed = true;
+  pendingCalls = [];
+}
+
+function applyConsent(client, granted) {
+  const wanted = granted ? 'granted' : 'denied';
+  if (client.get_explicit_consent_status() === wanted) return;
+  if (granted) {
+    client.opt_in_capturing();
+  } else {
+    client.opt_out_capturing();
+  }
+}
+
 /**
  * Initialize PostHog analytics.
  * Safe to call multiple times — subsequent calls are no-ops.
+ * @returns {Promise<void> | null} Resolves once PostHog is loaded; null when analytics is off.
  */
 export function initPostHog() {
-  if (isInitialized) return;
+  if (loadPromise || isBypassed) return loadPromise;
 
   const token = import.meta.env.VITE_POSTHOG_API_KEY;
   const host = import.meta.env.VITE_POSTHOG_API_HOST;
@@ -29,14 +56,14 @@ export function initPostHog() {
     if (import.meta.env.DEV) {
       console.warn('[Analytics] PostHog env vars missing — analytics disabled');
     }
-    isBypassed = true;
-    return;
+    bypass();
+    return null;
   }
 
   // DNT / Global Privacy Control: no analytics at all, not even cookieless.
   if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) {
-    isBypassed = true;
-    return;
+    bypass();
+    return null;
   }
 
   // Skip analytics in local development
@@ -45,11 +72,26 @@ export function initPostHog() {
     (window.location.hostname === 'localhost' ||
       window.location.hostname === '127.0.0.1')
   ) {
-    isBypassed = true;
-    return;
+    bypass();
+    return null;
   }
 
-  posthog.init(token, {
+  // Imported lazily so DNT/GPC visitors never download it and it stays out of the entry bundle.
+  loadPromise = import('posthog-js')
+    .then(({ default: client }) => {
+      initClient(client, token, host);
+      posthog = client;
+      if (consentGranted !== null) applyConsent(client, consentGranted);
+      const calls = pendingCalls;
+      pendingCalls = [];
+      calls.forEach(fn => fn(client));
+    })
+    .catch(() => bypass());
+  return loadPromise;
+}
+
+function initClient(client, token, host) {
+  client.init(token, {
     api_host: host,
     ui_host: 'https://us.posthog.com',
     defaults: '2026-05-30',
@@ -72,8 +114,6 @@ export function initPostHog() {
       maskAllMedia: true,
     },
   });
-
-  isInitialized = true;
 }
 
 /**
@@ -83,14 +123,8 @@ export function initPostHog() {
  */
 export function setAnalyticsConsent(granted) {
   consentGranted = granted;
-  if (!isInitialized) return;
-  const wanted = granted ? 'granted' : 'denied';
-  if (posthog.get_explicit_consent_status() === wanted) return;
-  if (granted) {
-    posthog.opt_in_capturing();
-  } else {
-    posthog.opt_out_capturing();
-  }
+  // Before load, initPostHog applies the latest choice itself.
+  if (posthog) applyConsent(posthog, granted);
 }
 
 /**
@@ -99,29 +133,31 @@ export function setAnalyticsConsent(granted) {
  * @param {object} profile - Derived profile view
  */
 export function identifyUser(user, profile) {
-  if (!user || !profile || isBypassed) return;
+  if (!user || !profile) return;
 
-  posthog?.identify(user.id, {
+  const properties = {
     email: profile.email,
     plan: profile.plan,
     display_name: profile.displayName,
     language: document.documentElement.lang,
-  });
+  };
+  withPostHog(client => client.identify(user.id, properties));
 }
 
 /**
  * Reset PostHog identity (on logout).
  */
 export function resetUser() {
-  if (isBypassed) return;
-  posthog?.reset();
-  // reset() also wipes PostHog's stored consent; restore it so a consenting
-  // visitor is not dropped to cookieless mode (which breaks identify merges).
-  if (consentGranted === true) {
-    posthog.opt_in_capturing({ captureEventName: false });
-  } else if (consentGranted === false) {
-    posthog.opt_out_capturing();
-  }
+  withPostHog(client => {
+    client.reset();
+    // reset() also wipes PostHog's stored consent; restore it so a consenting
+    // visitor is not dropped to cookieless mode (which breaks identify merges).
+    if (consentGranted === true) {
+      client.opt_in_capturing({ captureEventName: false });
+    } else if (consentGranted === false) {
+      client.opt_out_capturing();
+    }
+  });
 }
 
 /**
@@ -130,6 +166,5 @@ export function resetUser() {
  * @param {object} [properties]
  */
 export function captureEvent(eventName, properties = {}) {
-  if (isBypassed) return;
-  posthog?.capture(eventName, properties);
+  withPostHog(client => client.capture(eventName, properties));
 }

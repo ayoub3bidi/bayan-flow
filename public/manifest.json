@@ -1,7 +1,7 @@
 {
   "name": "Bayan Flow",
   "short_name": "BayanFlow",
-  "description": "Interactive visualizer for sorting, pathfinding, searching, tree traversal, graph, and dynamic programming algorithms",
+  "description": "Interactive visualizer for sorting, pathfinding, searching, tree traversal, graph, dynamic programming, and string matching algorithms",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

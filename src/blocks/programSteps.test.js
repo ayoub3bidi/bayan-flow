@@ -14,6 +14,11 @@ import {
   buildGraphProgramSteps,
   buildMatrixProgramSteps,
   buildDpProgramSteps,
+  buildStringProgramSteps,
+  buildRabinKarpProgramSteps,
+  buildBoyerMooreProgramSteps,
+  buildZProgramSteps,
+  buildAhoCorasickProgramSteps,
   dpProgramArgs,
   graphNodeNames,
   graphToArgs,
@@ -1237,5 +1242,361 @@ describe('buildDpProgramSteps', () => {
         expect(expected).toBe('4');
       }
     });
+  });
+});
+
+describe('buildStringProgramSteps', () => {
+  const input = { text: 'ABAB', pattern: 'AB' };
+  const read = (name, i, value) => ({
+    kind: 'read',
+    name,
+    i,
+    value,
+    blockId: 'b',
+  });
+  const events = [
+    read('pattern', 1, 'B'),
+    read('pattern', 0, 'A'),
+    { kind: 'write', name: 'lps', i: 1, value: 0, blockId: 'w' },
+    read('text', 0, 'A'),
+    read('pattern', 0, 'A'),
+    read('text', 1, 'B'),
+    read('pattern', 1, 'B'),
+    read('lps', 1, 0),
+    read('text', 2, 'A'),
+    read('pattern', 0, 'A'),
+  ];
+
+  it('turns paired reads into LPS and search comparisons on the strip', () => {
+    const { steps } = buildStringProgramSteps(events, input, [0, 2]);
+    const lpsCompare = steps[1].strip;
+    expect(lpsCompare.phase).toBe('preprocess');
+    expect(lpsCompare.offset).toBe(1);
+    expect(lpsCompare.patternStates[0]).toBe('mismatch');
+    expect(steps[2].strip.helper.states[1]).toBe('updated');
+    const search = steps.filter(step => step.strip.phase === 'search');
+    expect(search[0].strip.offset).toBe(0);
+    expect(search.at(-2).strip.offset).toBe(2);
+    expect(
+      steps.some(step => step.strip.helper.states.includes('dependency'))
+    ).toBe(true);
+  });
+
+  it('passes the right match list and reports a wrong one', () => {
+    expect(buildStringProgramSteps(events, input, [0, 2]).solved).toBe(true);
+    const wrong = buildStringProgramSteps(events, input, [0]);
+    expect(wrong.solved).toBe(false);
+    expect(wrong.got).toBe('[0]');
+    expect(wrong.expected).toBe('[0, 2]');
+    expect(stepText(wrong.steps.at(-1).description)).toContain(
+      'Expected: [0, 2]'
+    );
+  });
+});
+
+describe('buildRabinKarpProgramSteps', () => {
+  // "CCC" and "AAB" share hash 8, so window 0 is a false hash match.
+  const input = { text: 'CCCBAAB', pattern: 'AAB' };
+  const read = (name, i, value) => ({
+    kind: 'read',
+    name,
+    i,
+    value,
+    blockId: 'b',
+  });
+  const write = (i, value) => ({
+    kind: 'write',
+    name: 'hashes',
+    i,
+    value,
+    blockId: 'w',
+  });
+  const events = [
+    // Hashing reads: not comparisons.
+    read('pattern', 0, 'A'),
+    read('text', 0, 'C'),
+    write(0, 8),
+    read('text', 0, 'C'),
+    read('pattern', 0, 'A'),
+    read('text', 0, 'C'),
+    read('text', 3, 'B'),
+    write(1, 7),
+    write(2, 9),
+    write(3, 3),
+    write(4, 8),
+    read('text', 4, 'A'),
+    read('pattern', 0, 'A'),
+    read('text', 5, 'A'),
+    read('pattern', 1, 'A'),
+    read('text', 6, 'B'),
+    read('pattern', 2, 'B'),
+  ];
+
+  it('fills the hash row and marks the false hash match and the match', () => {
+    const { steps } = buildStringProgramSteps(
+      events,
+      input,
+      [4],
+      'rabin_karp_search'
+    );
+    const hashSteps = steps.filter(
+      step => step.description.key === 'algorithmSteps.blocksStringHashWrite'
+    );
+    expect(hashSteps).toHaveLength(5);
+    expect(hashSteps[0].strip.helper.states[0]).toBe('match');
+    expect(hashSteps[1].strip.helper.states[1]).toBe('current');
+    const falseHit = steps.find(step =>
+      step.strip.patternStates.includes('collision')
+    );
+    expect(falseHit.strip.patternStates[0]).toBe('mismatch');
+    expect(falseHit.strip.helper.states[0]).toBe('collision');
+    const found = steps.find(step =>
+      step.strip.patternStates.every(state => state === 'found')
+    );
+    expect(found.strip.helper.states[4]).toBe('found');
+    // Hashing and rolling reads never became comparisons.
+    const compares = steps.filter(step => step.strip.pointers.length);
+    expect(compares).toHaveLength(4);
+  });
+
+  it('passes the right match list and reports a wrong one', () => {
+    expect(buildRabinKarpProgramSteps(events, input, [4]).solved).toBe(true);
+    const wrong = buildRabinKarpProgramSteps(events, input, [0, 4]);
+    expect(wrong.solved).toBe(false);
+    expect(wrong.expected).toBe('[4]');
+    expect(stepText(wrong.steps.at(-1).description)).toContain('Expected: [4]');
+  });
+});
+
+describe('buildBoyerMooreProgramSteps', () => {
+  // last: A=0 B=1 C=-1. Window 0 mismatches on 'C' (missing), window 2 matches.
+  const input = { text: 'ACAB', pattern: 'AB' };
+  const read = (name, i, value) => ({
+    kind: 'read',
+    name,
+    i,
+    value,
+    blockId: 'b',
+  });
+  const events = [
+    // Building last: pattern reads with no text read to pair with.
+    read('pattern', 0, 'A'),
+    read('pattern', 1, 'B'),
+    // Window 0, right to left: pattern[1] vs text[1] differ.
+    read('pattern', 1, 'B'),
+    read('text', 1, 'C'),
+    // The lookup of last['C'].
+    read('text', 1, 'C'),
+    // Window 2: both characters match.
+    read('pattern', 1, 'B'),
+    read('text', 3, 'B'),
+    read('pattern', 0, 'A'),
+    read('text', 2, 'A'),
+  ];
+
+  it('pairs comparisons, shows the lookup in the last row and the match', () => {
+    const { steps, solved } = buildStringProgramSteps(
+      events,
+      input,
+      [2],
+      'boyer_moore_search'
+    );
+    expect(solved).toBe(true);
+    const compares = steps.filter(step => step.strip.pointers.length);
+    expect(compares.map(step => step.strip.offset)).toEqual([0, 2, 2]);
+    expect(compares[0].strip.patternStates).toEqual(['default', 'mismatch']);
+    // The second comparison in window 2 keeps the matched suffix green.
+    expect(compares[2].strip.patternStates).toEqual(['match', 'match']);
+    const lookup = steps.find(
+      step => step.description.key === 'algorithmSteps.blocksStringLastRead'
+    );
+    expect(lookup.description.params).toMatchObject({ char: 'C', value: -1 });
+    expect(lookup.strip.helper.states[1]).toBe('dependency');
+    expect(lookup.strip.helper.values[1]).toBe(-1);
+    const found = steps.find(step =>
+      step.strip.patternStates.every(state => state === 'found')
+    );
+    expect(found.description.params).toMatchObject({ index: 2 });
+    expect(steps.at(-1).description.params).toMatchObject({
+      comparisons: 3,
+      matches: '[2]',
+    });
+  });
+
+  it('reports a wrong match list', () => {
+    const wrong = buildBoyerMooreProgramSteps(events, input, [0]);
+    expect(wrong.solved).toBe(false);
+    expect(stepText(wrong.steps.at(-1).description)).toContain('Expected: [2]');
+  });
+});
+
+describe('buildZProgramSteps', () => {
+  // s = 'AB$AAB'; the program finds the match at text index 1.
+  const input = { text: 'AAB', pattern: 'AB' };
+  const ev = (kind, name, i, value) => ({ kind, name, i, value, blockId: 'b' });
+  const events = [
+    // i = 1 and i = 2: one mismatch each.
+    ev('read', 's', 0, 'A'),
+    ev('read', 's', 1, 'B'),
+    ev('write', 'z', 1, 0),
+    ev('read', 's', 0, 'A'),
+    ev('read', 's', 2, '$'),
+    ev('write', 'z', 2, 0),
+    // i = 3: one match, then 'A' against 'B'.
+    ev('read', 's', 0, 'A'),
+    ev('read', 's', 3, 'A'),
+    ev('read', 's', 1, 'B'),
+    ev('read', 's', 4, 'A'),
+    ev('write', 'z', 3, 1),
+    // i = 4: two matches, a whole pattern.
+    ev('read', 's', 0, 'A'),
+    ev('read', 's', 4, 'A'),
+    ev('read', 's', 1, 'B'),
+    ev('read', 's', 5, 'B'),
+    ev('write', 'z', 4, 2),
+    // i = 5: inside the box [4, 5], z[1] is copied.
+    ev('read', 'z', 1, 0),
+    ev('write', 'z', 5, 0),
+  ];
+
+  it('pairs s reads into comparisons and fills the Z row', () => {
+    const { steps, solved } = buildStringProgramSteps(
+      events,
+      input,
+      [1],
+      'z_algorithm_search'
+    );
+    expect(solved).toBe(true);
+    expect(steps[0].strip.text).toEqual(['A', 'B', '$', 'A', 'A', 'B']);
+    const compares = steps.filter(step =>
+      step.strip.pointers.some(pointer => pointer.row === 'pattern')
+    );
+    expect(compares.map(step => step.strip.offset)).toEqual([1, 2, 3, 3, 4, 4]);
+    // The second comparison at i = 3 keeps the first character green.
+    expect(compares[3].strip.patternStates).toEqual([
+      'match',
+      'mismatch',
+      'dim',
+    ]);
+    const found = steps.find(
+      step => step.description.key === 'algorithmSteps.zFound'
+    );
+    expect(found.description.params).toMatchObject({ index: 1 });
+    expect(found.soundEvent).toBe('targetFound');
+    const copy = steps.find(
+      step => step.description.key === 'algorithmSteps.blocksStringZRead'
+    );
+    expect(copy.strip.helper.states[1]).toBe('dependency');
+    expect(steps.at(-1).strip.helper.values).toEqual([null, 0, 0, 1, 2, 0]);
+    expect(steps.at(-1).description.params).toMatchObject({
+      comparisons: 6,
+      matches: '[1]',
+    });
+  });
+
+  it('reports a wrong match list', () => {
+    const wrong = buildZProgramSteps(events, input, [0]);
+    expect(wrong.solved).toBe(false);
+    expect(stepText(wrong.steps.at(-1).description)).toContain('Expected: [1]');
+  });
+});
+
+describe('buildAhoCorasickProgramSteps', () => {
+  // Trie of HE and SHE: 1 = H, 2 = HE, 3 = S, 4 = SH, 5 = SHE.
+  const input = { text: 'USHES', patterns: ['HE', 'SHE'] };
+  const ev = (kind, name, i, value) => ({ kind, name, i, value, blockId: 'b' });
+  const events = [
+    // Build: walk the trie while inserting (one step per new node read).
+    ev('read', 'goto', 0, null),
+    ev('read', 'goto', 1, null),
+    // Failure links worth drawing: SH -> H, SHE -> HE.
+    ev('write', 'fail', 4, 1),
+    ev('read', 'fail', 4, 1),
+    ev('write', 'fail', 5, 2),
+    // Search.
+    ev('read', 'text', 0, 'U'),
+    ev('read', 'goto', 0, null),
+    ev('read', 'out', 0, null),
+    ev('read', 'text', 1, 'S'),
+    ev('read', 'goto', 0, null),
+    ev('read', 'out', 3, null),
+    ev('read', 'text', 2, 'H'),
+    ev('read', 'goto', 3, null),
+    ev('read', 'goto', 3, null),
+    ev('read', 'out', 4, null),
+    ev('read', 'text', 3, 'E'),
+    ev('read', 'goto', 4, null),
+    ev('read', 'out', 5, null),
+    // 'S' after SHE: two failure links, back to the root, then S.
+    ev('read', 'text', 4, 'S'),
+    ev('read', 'goto', 5, null),
+    ev('read', 'fail', 5, 2),
+    ev('read', 'goto', 2, null),
+    ev('read', 'fail', 2, 0),
+    ev('read', 'goto', 0, null),
+    ev('read', 'out', 3, null),
+  ];
+  const keys = steps => steps.map(step => step.description.key.split('.')[1]);
+
+  it('draws the trie, failure links and the matches the program reports', () => {
+    const { steps, solved } = buildStringProgramSteps(
+      events,
+      input,
+      [
+        [1, 1],
+        [2, 0],
+      ],
+      'aho_corasick_search'
+    );
+    expect(solved).toBe(true);
+    expect(steps.every(step => step.trie.nodes.length === 6)).toBe(true);
+    const written = steps.find(step => keys([step])[0] === 'acFailSet');
+    expect(written.trie.edges).toContainEqual({
+      from: '4',
+      to: '1',
+      kind: 'fail',
+      state: 'active',
+    });
+    // The read right after the write is not a second step.
+    expect(
+      keys(steps).filter(k => k === 'blocksStringAcFailRead')
+    ).toHaveLength(0);
+    // SHE reports SHE, then HE through its failure chain.
+    const found = steps.filter(step => step.soundEvent === 'targetFound');
+    expect(keys(found)).toEqual(['acFound', 'acOutputLink']);
+    expect(found[1].description.params).toMatchObject({ index: 2, end: 3 });
+    expect(found[1].strip.patternStates).toEqual(['match', 'found', 'found']);
+    // Following a failure link shrinks the bottom row and plays the shift.
+    const hops = steps.filter(step => keys([step])[0] === 'acFollowFail');
+    expect(hops.map(step => step.strip.pattern.join(''))).toEqual(['HE', '']);
+    expect(hops.every(step => step.soundEvent === 'patternShift')).toBe(true);
+    // A read of the node the program is already at (after out[] or a
+    // failure link moved it there) is not a step of its own.
+    const nodeSteps = steps.filter(
+      step => keys([step])[0] === 'blocksStringAcNode'
+    );
+    expect(nodeSteps.map(step => step.description.params.index)).toEqual([
+      0, 1, 0,
+    ]);
+    expect(steps.at(-1).description.params).toMatchObject({
+      matches: '[(1, P2), (2, P1)]',
+    });
+    expect(steps.at(-1).strip.textStates).toEqual([
+      'default',
+      'found',
+      'found',
+      'found',
+      'default',
+    ]);
+  });
+
+  it('fails a program that returns the wrong matches', () => {
+    const wrong = buildAhoCorasickProgramSteps(events, input, [[1, 1]]);
+    expect(wrong.solved).toBe(false);
+    expect(wrong.expected).toBe('[[1, 1], [2, 0]]');
+    expect(stepText(wrong.steps.at(-1).description)).toContain(
+      'Expected: [[1, 1], [2, 0]]'
+    );
+    expect(buildAhoCorasickProgramSteps([], input, 'oops').solved).toBe(false);
   });
 });

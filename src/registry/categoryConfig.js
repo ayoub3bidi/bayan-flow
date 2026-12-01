@@ -11,6 +11,7 @@ import {
   Network,
   MagnifyingGlass,
   Table,
+  TextAa,
 } from '@phosphor-icons/react';
 import { algorithms } from '../algorithms';
 import { pathfindingAlgorithms } from '../algorithms/pathfinding';
@@ -21,6 +22,10 @@ import {
   dynamicProgrammingAlgorithms,
   FIXED_INPUT_DP_ALGORITHMS,
 } from '../algorithms/dynamicProgramming';
+import {
+  createStringInput,
+  stringAlgorithms,
+} from '../algorithms/stringAlgorithms';
 import {
   generateRandomArray,
   generateSortedRandomArray,
@@ -34,7 +39,9 @@ import {
   DEFAULT_GRAPH_NODE_COUNT,
   DEFAULT_GRID_SIZE,
   DEFAULT_TREE_NODE_COUNT,
+  DEFAULT_STRING_SIZE,
   GRID_SIZES,
+  STRING_SIZES,
 } from '../constants';
 import { treeTraversalAlgorithms } from '../algorithms/treeTraversal';
 import { generateTreeForTraversal } from '../utils/treeGenerators';
@@ -363,6 +370,43 @@ export const CATEGORY_CONFIG = {
       {
         labelKey: 'algorithmGroups.twoDimensionalDp',
         algorithms: ['lcs', 'editDistance', 'knapsack'],
+      },
+    ],
+  },
+  [ALGORITHM_TYPES.STRING_ALGORITHMS]: {
+    defaultAlgorithm: 'kmp',
+    i18nPrefix: 'algorithms.stringAlgorithms',
+    i18nTabKey: 'modes.stringAlgorithms',
+    icon: TextAa,
+    sizeBinding: 'string',
+    getAlgorithmFn: key => stringAlgorithms[key],
+    generateData: (size = DEFAULT_STRING_SIZE, key = 'kmp') =>
+      createStringInput(key, size),
+    features: {
+      hasDataRefresh: true,
+    },
+    complexityDataset: 'stringAlgorithms',
+    sizeControl: {
+      type: 'buttons',
+      i18nKey: 'settings.stringInputSize',
+      optionLabelPrefix: 'settings.sizePresets',
+      options: [STRING_SIZES.SMALL, STRING_SIZES.MEDIUM, STRING_SIZES.LARGE],
+    },
+    algorithmKeys: [
+      'kmp',
+      'rabinKarp',
+      'boyerMoore',
+      'zAlgorithm',
+      'ahoCorasick',
+    ],
+    groupDefs: [
+      {
+        labelKey: 'algorithmGroups.singlePatternMatching',
+        algorithms: ['kmp', 'rabinKarp', 'boyerMoore', 'zAlgorithm'],
+      },
+      {
+        labelKey: 'algorithmGroups.multiPatternMatching',
+        algorithms: ['ahoCorasick'],
       },
     ],
   },

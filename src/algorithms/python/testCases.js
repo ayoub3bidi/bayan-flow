@@ -941,7 +941,202 @@ const IDA_STAR_TEST_CASES = [
   },
 ];
 
+const RABIN_KARP_TEST_CASES = [
+  {
+    id: 'rabin-karp-two-matches',
+    name: 'Two matches: "ABABCABAB" and "ABAB"',
+    input: '("ABABCABAB", "ABAB")',
+    expected: '[0, 5]',
+  },
+  {
+    id: 'rabin-karp-overlapping',
+    name: 'Overlapping matches: "AAAA" and "AA"',
+    input: '("AAAA", "AA")',
+    expected: '[0, 1, 2]',
+  },
+  {
+    id: 'rabin-karp-false-hash-match',
+    name: 'False hash match: "CCC" shares the hash of "AAB"',
+    input: '("CCCBAAB", "AAB")',
+    expected: '[4]',
+  },
+  {
+    id: 'rabin-karp-no-match',
+    name: 'No match',
+    input: '("ABCABC", "CBA")',
+    expected: '[]',
+  },
+  {
+    id: 'rabin-karp-whole-text',
+    name: 'Pattern equals the text',
+    input: '("ABC", "ABC")',
+    expected: '[0]',
+  },
+  {
+    id: 'rabin-karp-pattern-longer',
+    name: 'Pattern longer than the text',
+    input: '("AB", "ABC")',
+    expected: '[]',
+  },
+];
+
+const Z_ALGORITHM_TEST_CASES = [
+  {
+    id: 'z-algorithm-two-matches',
+    name: 'Two matches: "ABABCABAB" and "ABAB"',
+    input: '("ABABCABAB", "ABAB")',
+    expected: '[0, 5]',
+  },
+  {
+    id: 'z-algorithm-overlapping',
+    name: 'Overlapping matches: "AAAA" and "AA"',
+    input: '("AAAA", "AA")',
+    expected: '[0, 1, 2]',
+  },
+  {
+    id: 'z-algorithm-copy-from-box',
+    name: 'Values copied from the Z-box: "AABXAABXAAB" and "AABX"',
+    input: '("AABXAABXAAB", "AABX")',
+    expected: '[0, 4]',
+  },
+  {
+    id: 'z-algorithm-no-match',
+    name: 'No match',
+    input: '("ABCABC", "CBA")',
+    expected: '[]',
+  },
+  {
+    id: 'z-algorithm-whole-text',
+    name: 'Pattern equals the text',
+    input: '("ABC", "ABC")',
+    expected: '[0]',
+  },
+  {
+    id: 'z-algorithm-pattern-longer',
+    name: 'Pattern longer than the text',
+    input: '("AB", "ABC")',
+    expected: '[]',
+  },
+];
+
+const AHO_CORASICK_TEST_CASES = [
+  {
+    id: 'aho-corasick-classic',
+    name: 'he / she / his / hers in "AHISHERS"',
+    input: '("AHISHERS", ["HE", "SHE", "HIS", "HERS"])',
+    expected: '[[1, 2], [3, 1], [4, 0], [4, 3]]',
+  },
+  {
+    id: 'aho-corasick-output-link',
+    name: 'A pattern inside another, reached through a failure link',
+    input: '("USHERS", ["HE", "SHE"])',
+    expected: '[[1, 1], [2, 0]]',
+  },
+  {
+    id: 'aho-corasick-overlapping',
+    name: 'Overlapping matches: "AAAA" with "AA" and "A"',
+    input: '("AAAA", ["AA", "A"])',
+    expected: '[[0, 0], [0, 1], [1, 0], [1, 1], [2, 0], [2, 1], [3, 1]]',
+  },
+  {
+    id: 'aho-corasick-chained',
+    name: 'Patterns that overlap end to start',
+    input: '("ABCABCA", ["ABC", "BCA", "CA"])',
+    expected: '[[0, 0], [1, 1], [2, 2], [3, 0], [4, 1], [5, 2]]',
+  },
+  {
+    id: 'aho-corasick-no-match',
+    name: 'No match',
+    input: '("ABCABC", ["CBA", "BB"])',
+    expected: '[]',
+  },
+  {
+    id: 'aho-corasick-pattern-longer',
+    name: 'Pattern longer than the text',
+    input: '("AB", ["ABC"])',
+    expected: '[]',
+  },
+];
+
+const BOYER_MOORE_TEST_CASES = [
+  {
+    id: 'boyer-moore-two-matches',
+    name: 'Two matches: "ABABCABAB" and "ABAB"',
+    input: '("ABABCABAB", "ABAB")',
+    expected: '[0, 5]',
+  },
+  {
+    id: 'boyer-moore-overlapping',
+    name: 'Overlapping matches: "AAAA" and "AA"',
+    input: '("AAAA", "AA")',
+    expected: '[0, 1, 2]',
+  },
+  {
+    id: 'boyer-moore-missing-character',
+    name: 'Jump past a character missing from the pattern',
+    input: '("ACCABACAB", "CAB")',
+    expected: '[2, 6]',
+  },
+  {
+    id: 'boyer-moore-no-match',
+    name: 'No match',
+    input: '("ABCABC", "CBA")',
+    expected: '[]',
+  },
+  {
+    id: 'boyer-moore-whole-text',
+    name: 'Pattern equals the text',
+    input: '("ABC", "ABC")',
+    expected: '[0]',
+  },
+  {
+    id: 'boyer-moore-pattern-longer',
+    name: 'Pattern longer than the text',
+    input: '("AB", "ABC")',
+    expected: '[]',
+  },
+];
+
 /** Map algorithm key -> { functionName, testCases } */
+const KMP_TEST_CASES = [
+  {
+    id: 'kmp-two-matches',
+    name: 'Two matches: "ABABCABAB" and "ABAB"',
+    input: '("ABABCABAB", "ABAB")',
+    expected: '[0, 5]',
+  },
+  {
+    id: 'kmp-overlapping',
+    name: 'Overlapping matches: "AAAA" and "AA"',
+    input: '("AAAA", "AA")',
+    expected: '[0, 1, 2]',
+  },
+  {
+    id: 'kmp-no-match',
+    name: 'No match',
+    input: '("ABCABC", "CBA")',
+    expected: '[]',
+  },
+  {
+    id: 'kmp-whole-text',
+    name: 'Pattern equals the text',
+    input: '("ABC", "ABC")',
+    expected: '[0]',
+  },
+  {
+    id: 'kmp-pattern-longer',
+    name: 'Pattern longer than the text',
+    input: '("AB", "ABC")',
+    expected: '[]',
+  },
+  {
+    id: 'kmp-fallback',
+    name: 'Needs LPS fallbacks: "AABAACAADAABAABA" and "AABA"',
+    input: '("AABAACAADAABAABA", "AABA")',
+    expected: '[0, 9, 12]',
+  },
+];
+
 export const algorithmTestCases = {
   bubbleSort: {
     functionName: 'bubble_sort',
@@ -1122,6 +1317,26 @@ export const algorithmTestCases = {
   lis: {
     functionName: 'longest_increasing_subsequence',
     testCases: LIS_TEST_CASES,
+  },
+  kmp: {
+    functionName: 'kmp_search',
+    testCases: KMP_TEST_CASES,
+  },
+  rabinKarp: {
+    functionName: 'rabin_karp_search',
+    testCases: RABIN_KARP_TEST_CASES,
+  },
+  boyerMoore: {
+    functionName: 'boyer_moore_search',
+    testCases: BOYER_MOORE_TEST_CASES,
+  },
+  zAlgorithm: {
+    functionName: 'z_algorithm_search',
+    testCases: Z_ALGORITHM_TEST_CASES,
+  },
+  ahoCorasick: {
+    functionName: 'aho_corasick_search',
+    testCases: AHO_CORASICK_TEST_CASES,
   },
   levelOrderTraversal: {
     functionName: 'level_order_traversal',

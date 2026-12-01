@@ -1,6 +1,6 @@
 # Algorithm Visualizer
 
-> Interactive step-by-step visualization of 51 algorithms across six categories.
+> Interactive step-by-step visualization of 56 algorithms across seven categories.
 
 ## How It Works
 
@@ -21,11 +21,12 @@
 ## Algorithm Categories
 
 - **Sorting**: Bubble, Quick, Merge, Selection, Insertion, Heap, Shell, Radix, Counting, Bucket, Cycle, Comb, Tim, Bogo
-- **Pathfinding**: BFS, Dijkstra, A*, Bidirectional, Greedy Best-First, Jump Point Search, Bellman-Ford, IDA*, D* Lite
+- **Pathfinding**: BFS, Dijkstra, A*, Bidirectional, Greedy Best-First, Jump Point Search, Bellman-Ford, IDA*, D\* Lite
 - **Searching**: Linear, Binary, Ternary, Jump, Interpolation, Exponential, Fibonacci, DFS (graph), BFS (graph)
 - **Tree Traversal**: Inorder, Preorder, Postorder, Level-order, Zigzag Level-order, Morris
 - **Graph**: Topological Sort (DFS), Kahn, Kruskal, Prim, Tarjan, Kosaraju, Floyd-Warshall
 - **Dynamic Programming**: Fibonacci, Coin Change, Longest Common Subsequence, Edit Distance, 0/1 Knapsack, Longest Increasing Subsequence
+- **String Algorithms**: Knuth-Morris-Pratt (KMP), Rabin-Karp, Boyer-Moore (bad character rule), Z Algorithm, Aho-Corasick
 
 ## Agent Integration
 

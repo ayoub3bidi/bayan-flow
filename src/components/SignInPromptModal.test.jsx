@@ -50,6 +50,21 @@ describe('SignInPromptModal', () => {
     });
   });
 
+  it('points the custom input gate to the Pro waitlist instead of sign-in', () => {
+    const onClose = vi.fn();
+    renderWithI18n(
+      <SignInPromptModal feature="custom_input" isOpen onClose={onClose} />
+    );
+    expect(
+      screen.getByRole('heading', { name: 'Use your own text and patterns' })
+    ).toBeInTheDocument();
+    const cta = screen.getByRole('link', { name: 'Join the Pro waitlist' });
+    expect(cta).toHaveAttribute('href', '/pro?source=app');
+    expect(
+      screen.queryByRole('button', { name: 'Sign in with Google' })
+    ).toBeNull();
+  });
+
   it('renders custom gate copy for algorithm_lock with metadata', () => {
     renderWithI18n(
       <SignInPromptModal
@@ -63,7 +78,7 @@ describe('SignInPromptModal', () => {
     expect(screen.getByText('Unlock Quick Sort')).toBeInTheDocument();
     expect(
       screen.getByText(
-        'Sign in to access all 51 algorithms across 6 categories.'
+        'Sign in to access all 56 algorithms across 7 categories.'
       )
     ).toBeInTheDocument();
   });

@@ -3,20 +3,20 @@
     "name": "Bayan Flow",
     "version": "0.5.0"
   },
-  "description": "Interactive algorithm visualizer | 51 algorithms across sorting, pathfinding, searching, tree traversal, graph, and dynamic programming categories with step-by-step animation, Python code editing, and complexity analysis.",
+  "description": "Interactive algorithm visualizer | 56 algorithms across sorting, pathfinding, searching, tree traversal, graph, dynamic programming, and string matching categories with step-by-step animation, Python code editing, and complexity analysis.",
   "endpoint": "/mcp",
   "homepageUrl": "https://bayanflow.com",
   "capabilities": {
     "tools": [
       {
         "name": "bayan_flow_info",
-        "description": "Get information about Bayan Flow, an interactive algorithm visualizer with 51 algorithms across sorting, pathfinding, searching, tree traversal, graph, and dynamic programming categories. Optionally filter by category name.",
+        "description": "Get information about Bayan Flow, an interactive algorithm visualizer with 56 algorithms across sorting, pathfinding, searching, tree traversal, graph, dynamic programming, and string matching categories. Optionally filter by category name.",
         "inputSchema": {
           "type": "object",
           "properties": {
             "category": {
               "type": "string",
-              "description": "Optional algorithm category name (sorting, pathfinding, searching, tree, graph)"
+              "description": "Optional algorithm category name (sorting, pathfinding, searching, tree, graph, dynamic-programming, string-algorithms)"
             }
           }
         }
@@ -29,7 +29,7 @@
           "properties": {
             "category": {
               "type": "string",
-              "description": "Filter by category: sorting, pathfinding, searching, tree, graph"
+              "description": "Filter by category: sorting, pathfinding, searching, tree, graph, dynamic-programming, string-algorithms"
             }
           }
         }
@@ -38,7 +38,7 @@
     "resources": [
       {
         "name": "algorithm_catalog",
-        "description": "Full catalog of 51 algorithms with descriptions and complexity."
+        "description": "Full catalog of 56 algorithms with descriptions and complexity."
       }
     ]
   }

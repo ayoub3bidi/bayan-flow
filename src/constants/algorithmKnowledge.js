@@ -341,6 +341,43 @@ export const ALGORITHM_KNOWLEDGE = {
     youtubeVideoId: null,
   },
 
+  // ── String algorithms ─────────────────────────────────────────────────────
+  kmp: {
+    inventor: 'Donald Knuth, Vaughan Pratt and James H. Morris',
+    year: 1977,
+    realWorldUsesCount: 4,
+    factsCount: 4,
+    youtubeVideoId: null,
+  },
+  rabinKarp: {
+    inventor: 'Richard M. Karp and Michael O. Rabin',
+    year: 1987,
+    realWorldUsesCount: 4,
+    factsCount: 4,
+    youtubeVideoId: null,
+  },
+  boyerMoore: {
+    inventor: 'Robert S. Boyer and J Strother Moore',
+    year: 1977,
+    realWorldUsesCount: 4,
+    factsCount: 4,
+    youtubeVideoId: null,
+  },
+  zAlgorithm: {
+    inventor: 'Michael G. Main and Richard J. Lorentz',
+    year: 1984,
+    realWorldUsesCount: 4,
+    factsCount: 4,
+    youtubeVideoId: null,
+  },
+  ahoCorasick: {
+    inventor: 'Alfred V. Aho and Margaret J. Corasick',
+    year: 1975,
+    realWorldUsesCount: 4,
+    factsCount: 4,
+    youtubeVideoId: null,
+  },
+
   // ── Tree traversals ───────────────────────────────────────────────────────
   inorderTraversal: {
     inventor:

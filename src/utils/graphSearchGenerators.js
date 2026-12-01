@@ -10,6 +10,91 @@
  */
 
 /**
+ * Layered layout for a rooted n-ary tree in normalized [0,1] coordinates:
+ * every parent sits centred above its children and edges never cross.
+ * @param {Record<string, string[]>} children — child ids per node, in order
+ * @param {string} rootId
+ * @param {string[]} ids — every node id, in output order
+ * @returns {GraphSearchNode[]}
+ */
+export function layoutTree(children, rootId, ids) {
+  /** @type {Record<string, number>} */
+  const depth = {};
+  const queue = [rootId];
+  depth[rootId] = 0;
+  let qi = 0;
+  while (qi < queue.length) {
+    const u = queue[qi++];
+    for (const v of children[u] ?? []) {
+      depth[v] = depth[u] + 1;
+      queue.push(v);
+    }
+  }
+
+  const maxDepth = Math.max(...Object.values(depth));
+
+  // ── Subtree-width tree layout (two-pass, zero edge crossings) ──────────
+  // Pass 1 — bottom-up: compute subtree width for every node.
+  // A leaf occupies 1 unit; a parent occupies the sum of its children's
+  // widths plus inter-child spacing.
+  const SIBLING_GAP = 0.4;
+  /** @type {Record<string, number>} */
+  const subtreeWidth = {};
+
+  function computeWidth(nodeId) {
+    const ch = children[nodeId] ?? [];
+    if (ch.length === 0) {
+      subtreeWidth[nodeId] = 1;
+      return 1;
+    }
+    let total = 0;
+    for (const child of ch) {
+      total += computeWidth(child);
+    }
+    total += (ch.length - 1) * SIBLING_GAP;
+    subtreeWidth[nodeId] = total;
+    return total;
+  }
+  computeWidth(rootId);
+
+  // Pass 2 — top-down: assign x-coordinate so every parent is centered
+  // above its children, and siblings never overlap.
+  /** @type {Record<string, number>} */
+  const xPos = {};
+
+  function assignX(nodeId, leftBound, rightBound) {
+    xPos[nodeId] = (leftBound + rightBound) / 2;
+    const ch = children[nodeId] ?? [];
+    if (ch.length === 0) return;
+
+    const totalChildWidth =
+      ch.reduce((sum, c) => sum + subtreeWidth[c], 0) +
+      (ch.length - 1) * SIBLING_GAP;
+
+    let cursor = (leftBound + rightBound) / 2 - totalChildWidth / 2;
+    for (const child of ch) {
+      const w = subtreeWidth[child];
+      assignX(child, cursor, cursor + w);
+      cursor += w + SIBLING_GAP;
+    }
+  }
+  assignX(rootId, 0, subtreeWidth[rootId]);
+
+  // Normalize x-coordinates to [0, 1].
+  const allX = Object.values(xPos);
+  const minX = Math.min(...allX);
+  const maxX = Math.max(...allX);
+  const xRange = maxX - minX || 1;
+
+  return ids.map(id => ({
+    id,
+    x: (xPos[id] - minX) / xRange,
+    y: maxDepth === 0 ? 0.5 : (depth[id] + 1) / (maxDepth + 2),
+    label: id,
+  }));
+}
+
+/**
  * Random rooted tree with layered layout in normalized [0,1] coordinates.
  *
  * @param {Object} opts
@@ -64,80 +149,7 @@ export function generateRandomSearchTree({
     }
   }
 
-  /** @type {Record<string, number>} */
-  const depth = {};
-  const queue = [rootId];
-  depth[rootId] = 0;
-  let qi = 0;
-  while (qi < queue.length) {
-    const u = queue[qi++];
-    for (const v of treeChildren[u]) {
-      depth[v] = depth[u] + 1;
-      queue.push(v);
-    }
-  }
-
-  const maxDepth = Math.max(...Object.values(depth));
-
-  // ── Subtree-width tree layout (two-pass, zero edge crossings) ──────────
-  // Pass 1 — bottom-up: compute subtree width for every node.
-  // A leaf occupies 1 unit; a parent occupies the sum of its children's
-  // widths plus inter-child spacing.
-  const SIBLING_GAP = 0.4;
-  /** @type {Record<string, number>} */
-  const subtreeWidth = {};
-
-  function computeWidth(nodeId) {
-    const ch = treeChildren[nodeId];
-    if (ch.length === 0) {
-      subtreeWidth[nodeId] = 1;
-      return 1;
-    }
-    let total = 0;
-    for (const child of ch) {
-      total += computeWidth(child);
-    }
-    total += (ch.length - 1) * SIBLING_GAP;
-    subtreeWidth[nodeId] = total;
-    return total;
-  }
-  computeWidth(rootId);
-
-  // Pass 2 — top-down: assign x-coordinate so every parent is centered
-  // above its children, and siblings never overlap.
-  /** @type {Record<string, number>} */
-  const xPos = {};
-
-  function assignX(nodeId, leftBound, rightBound) {
-    xPos[nodeId] = (leftBound + rightBound) / 2;
-    const ch = treeChildren[nodeId];
-    if (ch.length === 0) return;
-
-    const totalChildWidth =
-      ch.reduce((sum, c) => sum + subtreeWidth[c], 0) +
-      (ch.length - 1) * SIBLING_GAP;
-
-    let cursor = (leftBound + rightBound) / 2 - totalChildWidth / 2;
-    for (const child of ch) {
-      const w = subtreeWidth[child];
-      assignX(child, cursor, cursor + w);
-      cursor += w + SIBLING_GAP;
-    }
-  }
-  assignX(rootId, 0, subtreeWidth[rootId]);
-
-  // Normalize x-coordinates to [0, 1].
-  const allX = Object.values(xPos);
-  const minX = Math.min(...allX);
-  const maxX = Math.max(...allX);
-  const xRange = maxX - minX || 1;
-
-  const nodes = ids.map(id => ({
-    id,
-    x: (xPos[id] - minX) / xRange,
-    y: maxDepth === 0 ? 0.5 : (depth[id] + 1) / (maxDepth + 2),
-    label: id,
-  }));
+  const nodes = layoutTree(treeChildren, rootId, ids);
 
   const leaves = ids.filter(id => treeChildren[id].length === 0);
   const goalCandidates = leaves.filter(id => id !== rootId);

@@ -88,7 +88,7 @@
     "features": {
       "customInput": {
         "title": "Custom algorithm inputs",
-        "body": "Bring your own arrays, graphs, trees, and grids into guided visualizations."
+        "body": "Bring your own arrays, graphs, trees, grids, texts, and DP problems into guided visualizations."
       },
       "comparison": {
         "title": "Side-by-side comparison mode",
@@ -184,13 +184,15 @@
     "removeFavorite": "Remove {{name}} from favorites",
     "useCases": "Use cases",
     "comingSoonBadge": "Soon",
-    "categoryComingSoon": "{{name}} — coming soon",
     "dpInputSize": "Problem size",
     "sizePresets": {
       "small": "Small",
       "medium": "Medium",
       "large": "Large"
-    }
+    },
+    "stringInputSize": "Text length",
+    "customTextInput": "Use your own text",
+    "proComingSoonBadge": "Pro · coming soon"
   },
   "modes": {
     "sorting": "Sorting",
@@ -310,7 +312,12 @@
       "lcs": "Starting longest common subsequence",
       "editDistance": "Starting edit distance (Levenshtein)",
       "knapsack": "Starting 0/1 knapsack",
-      "lis": "Starting longest increasing subsequence"
+      "lis": "Starting longest increasing subsequence",
+      "kmp": "Starting KMP search",
+      "rabinKarp": "Starting Rabin-Karp search",
+      "boyerMoore": "Starting Boyer-Moore search",
+      "zAlgorithm": "Starting Z algorithm search",
+      "ahoCorasick": "Starting Aho-Corasick search"
     },
     "dynamicProgramming": {
       "fibonacci": "Fibonacci (Tabulation)",
@@ -319,6 +326,13 @@
       "editDistance": "Edit Distance (Levenshtein)",
       "knapsack": "0/1 Knapsack",
       "lis": "Longest Increasing Subsequence"
+    },
+    "stringAlgorithms": {
+      "kmp": "Knuth-Morris-Pratt (KMP)",
+      "rabinKarp": "Rabin-Karp",
+      "boyerMoore": "Boyer-Moore (bad character rule)",
+      "zAlgorithm": "Z Algorithm",
+      "ahoCorasick": "Aho-Corasick"
     }
   },
   "complexity": {
@@ -372,7 +386,12 @@
     "lcs": "O(mn)",
     "editDistance": "O(mn)",
     "knapsack": "O(nW)",
-    "lis": "O(n²)"
+    "lis": "O(n²)",
+    "kmp": "O(n + m)",
+    "rabinKarp": "O(n + m)",
+    "boyerMoore": "O(n + m)",
+    "zAlgorithm": "O(n + m)",
+    "ahoCorasick": "O(n + m + z)"
   },
   "gridSizes": {
     "small": "Small (15×15)",
@@ -1165,6 +1184,66 @@
         "facts_1": "Keeping the smallest possible last value for each length and binary-searching it gives O(n log n), the method behind patience sorting.",
         "facts_2": "The Erdős–Szekeres theorem says any n² + 1 distinct numbers contain an increasing or a decreasing subsequence of length n + 1.",
         "facts_3": "For a random permutation of n numbers the LIS has length about 2√n, shown by Vershik and Kerov and by Logan and Shepp in 1977."
+      },
+      "kmp": {
+        "history": "Donald Knuth and Vaughan Pratt, and independently James H. Morris, found the algorithm around 1970; the three published it together in 1977 in the SIAM Journal on Computing. Morris came to it while writing a text editor, where re-reading the text after every mismatch was too slow.",
+        "intuition": "After a mismatch with j characters matched, the naive method moves the pattern one step and starts over. KMP already knows those j characters: they are the first j characters of the pattern itself. LPS[j-1] says how many of them are also a prefix, so the pattern slides straight to that alignment and the text pointer never goes back.",
+        "realWorldUses_0": "Find in text editors and command-line search tools",
+        "realWorldUses_1": "Locating DNA motifs in long genome sequences",
+        "realWorldUses_2": "Matching byte signatures in network traffic",
+        "realWorldUses_3": "Detecting repeats and periods in strings with the LPS table",
+        "facts_0": "KMP makes at most 2n character comparisons while scanning a text of length n.",
+        "facts_1": "The LPS table is also called the failure function or the prefix function.",
+        "facts_2": "Boyer-Moore was published the same year, 1977, and is often faster in practice on large alphabets.",
+        "facts_3": "For a string of length n, n − LPS[n−1] is the length of its shortest period."
+      },
+      "rabinKarp": {
+        "history": "Richard M. Karp and Michael O. Rabin published the algorithm in 1987 in the IBM Journal of Research and Development, as “Efficient randomized pattern-matching algorithms”. Their version picks the prime modulus at random, so no fixed text can be built to cause many false hash matches.",
+        "intuition": "Comparing a whole window with the pattern costs m steps, but comparing two numbers costs one. Give every window a hash, a number computed from its characters. Equal text always gives equal hashes, so a window whose hash differs can be skipped at once. Moving one place right only drops one character and adds another, so the next hash is rolled from the previous one in O(1) instead of being recomputed.",
+        "realWorldUses_0": "Plagiarism detection by hashing fixed-length chunks of documents",
+        "realWorldUses_1": "Searching for many patterns of the same length in one pass",
+        "realWorldUses_2": "Comparing substrings in O(1) with prefix hashes in competitive programming",
+        "realWorldUses_3": "Finding duplicate blocks in files and backups with rolling-hash chunking",
+        "facts_0": "Both authors won the Turing Award: Rabin in 1976 and Karp in 1985.",
+        "facts_1": "With a modulus q chosen well, a window that differs from the pattern shares its hash only about once in q tries.",
+        "facts_2": "rsync uses a rolling checksum built on the same idea to find matching blocks between two files.",
+        "facts_3": "Here letters are digits (A = 1, B = 2, C = 3) in base 10 and the modulus is 13, so the hash is the window read as a number, mod 13."
+      },
+      "boyerMoore": {
+        "history": "Robert S. Boyer and J Strother Moore published the algorithm in 1977 in Communications of the ACM, as “A fast string searching algorithm”. The full version has two rules, bad character and good suffix, and takes the larger shift; this visualization shows the bad-character rule on its own.",
+        "intuition": "Compare the window from its right end. If the text character there is not in the pattern at all, no alignment that covers it can match, so the pattern jumps completely past it. If it is in the pattern, slide the pattern just far enough to put its last copy under that character. The longer the pattern, the further each jump goes, which is why Boyer-Moore can read fewer characters than the text has.",
+        "realWorldUses_0": "Find-in-file search in text editors",
+        "realWorldUses_1": "grep and other command-line search tools",
+        "realWorldUses_2": "Searching long texts over large alphabets, where most characters are not in the pattern",
+        "realWorldUses_3": "The base of the Boyer-Moore-Horspool variant that many standard libraries ship",
+        "facts_0": "GNU grep skips through text Boyer-Moore style, one reason it searches large files so fast.",
+        "facts_1": "The good-suffix rule, left out here, shifts using the part of the pattern that already matched, much like KMP’s LPS table. With both rules, finding the first occurrence is linear in the worst case.",
+        "facts_2": "Boyer-Moore-Horspool (1980) keeps only a bad-character table, read for the window’s last character, and is the version many libraries use.",
+        "facts_3": "It gets faster as the pattern gets longer: a character missing from the pattern lets it move a whole pattern length at once."
+      },
+      "zAlgorithm": {
+        "history": "Michael G. Main and Richard J. Lorentz first used this linear-time computation in 1984, as a preprocessing step in their algorithm for finding all repetitions in a string. Dan Gusfield noticed that it gives a simple pattern matcher on its own and can explain other matchers such as Boyer-Moore and KMP. He named it the “fundamental preprocessing” in his 1997 textbook Algorithms on Strings, Trees, and Sequences, which made it widely known.",
+        "intuition": "Glue the pattern, a separator and the text into one string. Then ask, at every position, how far the string from there agrees with its own start. Wherever that length equals the pattern length, the pattern starts there. The trick is the Z-box: the rightmost stretch already known to copy the start. A position inside it sees the same characters as a position near the start, so its value can be copied instead of measured again; characters are only compared past the edge of the box.",
+        "realWorldUses_0": "Exact pattern matching in linear time",
+        "realWorldUses_1": "Finding the periods and repeated prefixes of a string",
+        "realWorldUses_2": "String compression and borders of a string",
+        "realWorldUses_3": "A standard tool in competitive programming",
+        "facts_0": "The separator must not occur in the pattern or the text. It stops every Z value at the pattern length, so Z[i] = m means exactly “match”.",
+        "facts_1": "R, the right end of the Z-box, only moves right. Each matching comparison pushes it forward, which is why the total work is linear.",
+        "facts_2": "The Z array and KMP’s LPS table (the prefix function) hold the same information, and each can be turned into the other in linear time.",
+        "facts_3": "Gusfield builds the good-suffix table of Boyer-Moore from the Z array of the reversed pattern."
+      },
+      "ahoCorasick": {
+        "history": "Alfred V. Aho and Margaret J. Corasick of Bell Labs published the algorithm in 1975, in the paper “Efficient string matching: an aid to bibliographic search”. It was built to speed up a library search program that looked for many keywords in long lists of citations, and it made that program several times faster. Aho later used the same idea in the Unix tool fgrep.",
+        "intuition": "Put every pattern into one trie, so patterns that start alike share a path. Reading the text moves you down the trie one character at a time. When the next character has no edge, you don't restart: you jump along a failure link to the node for the longest suffix of what you've read that is still the start of some pattern, and try again there. It is KMP's failure function, spread over a whole set of patterns, and the text is read exactly once.",
+        "realWorldUses_0": "Antivirus and intrusion-detection signature matching",
+        "realWorldUses_1": "Keyword filtering and content moderation",
+        "realWorldUses_2": "Searching for many fixed strings at once, as Unix fgrep does",
+        "realWorldUses_3": "Finding gene motifs in DNA sequences",
+        "facts_0": "With a single pattern, the trie is a path and the failure links are exactly KMP's LPS table.",
+        "facts_1": "Failure links are computed breadth first: a node's link depends only on links of shallower nodes, which are already known.",
+        "facts_2": "A node also reports every pattern found along its failure chain. That is how reading “she” also reports “he”.",
+        "facts_3": "Filling in a transition for every character turns the trie into a full automaton with no failure-link walks, at the cost of O(m · σ) memory."
       }
     }
   },
@@ -1285,6 +1364,14 @@
       "dependency": "Cells it reads",
       "updated": "Just written",
       "path": "Answer"
+    },
+    "stringAlgorithms": {
+      "match": "Matching characters",
+      "mismatch": "Mismatch",
+      "found": "Occurrence found",
+      "dependency": "Table value used for the jump",
+      "collision": "False hash match",
+      "current": "Current trie node"
     }
   },
   "visualization": {
@@ -1323,7 +1410,8 @@
     "matrixIntermediateBadge": "Intermediate: {{node}}",
     "pathUpdateBadge": "Updated path: {{path}}",
     "negativeCycleBadge": "Negative cycle detected",
-    "dpTable": "Dynamic programming table"
+    "dpTable": "Dynamic programming table",
+    "charStrip": "Text and pattern strip"
   },
   "languages": {
     "en": "English",
@@ -1592,7 +1680,86 @@
     "lisBacktrackStep": "Backtrack: the nearest earlier cell with dp = {{value}} and a smaller value than a[{{from}}] is i = {{i}} (a[{{i}}] = {{x}}).",
     "lisDone": "Done: the longest increasing subsequence has length {{length}}. Every pair (j, i) was compared once, so the work is O(n²).",
     "blocksDpRead": "Reading dp[{{index}}] = {{value}}",
-    "blocksDpWrite": "Writing {{value}} into dp[{{index}}]"
+    "blocksDpWrite": "Writing {{value}} into dp[{{index}}]",
+    "kmpPhaseLps": "Phase 1: build LPS",
+    "kmpPhaseSearch": "Phase 2: search",
+    "kmpLpsStart": "Phase 1: build the LPS table of \"{{pattern}}\". LPS[i] is the length of the longest proper prefix of P[0..i] that is also a suffix of it. LPS[0] is always 0.",
+    "kmpLpsMatch": "P[{{i}}] = P[{{len}}] = '{{a}}': the border grows, so LPS[{{i}}] = {{value}}.",
+    "kmpLpsMismatch": "P[{{i}}] = '{{a}}' ≠ P[{{len}}] = '{{b}}': this border can't be extended.",
+    "kmpLpsFallback": "Fall back to the next shorter border: LPS[{{prev}}] = {{value}}. The prefix slides right and nothing is compared again.",
+    "kmpLpsZero": "P[{{i}}] = '{{a}}' ≠ P[0] = '{{b}}' and there is no shorter border, so LPS[{{i}}] = 0.",
+    "kmpSearchStart": "Phase 2: slide the pattern (length {{m}}) along the text (length {{n}}). LPS = {{lps}} says how far to jump after a mismatch.",
+    "kmpMatch": "T[{{i}}] = P[{{j}}] = '{{a}}': match, both pointers move right.",
+    "kmpMismatch": "T[{{i}}] = '{{a}}' ≠ P[{{j}}] = '{{b}}': mismatch.",
+    "kmpShift": "Jump with LPS[{{prev}}] = {{value}}: the prefix of length {{value}} already matches, so the pattern slides ahead by {{skipped}} and the text pointer stays put.",
+    "kmpShiftRestart": "LPS[{{prev}}] = 0: no matched prefix can be reused, so the pattern slides ahead by {{skipped}} and compares P[0] with the same text character.",
+    "kmpFound": "Match at index {{index}}: T[{{index}}..{{end}}] equals the pattern.",
+    "kmpShiftAfterFound": "Keep going with LPS[{{prev}}] = {{value}}: the matched suffix of length {{value}} can start the next match, so overlapping matches are not missed.",
+    "kmpDone": "Done: matches at {{matches}} ({{count}} in total). The text pointer never moved back, so the work is O(n + m).",
+    "kmpNotFound": "Done: \"{{pattern}}\" does not occur in the text. The text pointer never moved back, so the work is O(n + m).",
+    "rabinKarpStart": "Read each letter as a digit (A = 1, B = 2, C = 3): \"{{pattern}}\" becomes {{digits}}, and {{digits}} mod {{mod}} = {{hash}}. That is the pattern’s hash; every text window gets one the same way.",
+    "rabinKarpFirstSkip": "Window 0 \"{{window}}\": {{digits}} mod {{mod}} = {{hash}} ≠ {{patternHash}}. The hashes differ, so it can’t match and no characters are compared.",
+    "rabinKarpFirstHit": "Window 0 \"{{window}}\": {{digits}} mod {{mod}} = {{hash}}, the same as the pattern’s hash. Check its characters.",
+    "rabinKarpRollSkip": "Roll the hash: drop '{{out}}', add '{{in}}'. Window {{s}} \"{{window}}\" has hash {{hash}} ≠ {{patternHash}}, so it is skipped without reading its characters.",
+    "rabinKarpRollHit": "Roll the hash: drop '{{out}}', add '{{in}}'. Window {{s}} \"{{window}}\" has hash {{hash}}, the same as the pattern’s. Check its characters.",
+    "rabinKarpVerifyMatch": "T[{{i}}] = P[{{j}}] = '{{a}}': still equal.",
+    "rabinKarpFalseMatch": "T[{{i}}] = '{{a}}' ≠ P[{{j}}] = '{{b}}': a false hash match. Window {{s}} shares hash {{hash}} with the pattern but holds different text, which is why every hash match is checked.",
+    "rabinKarpFound": "Match at index {{index}}: T[{{index}}..{{end}}] equals the pattern.",
+    "rabinKarpDone": "Done: matches at {{matches}} ({{count}} in total). False hash matches: {{falseHits}}. Characters were only read where the hashes agreed, O(n + m) on average.",
+    "rabinKarpNotFound": "Done: \"{{pattern}}\" does not occur in the text. False hash matches: {{falseHits}}. Characters were only read where the hashes agreed, O(n + m) on average.",
+    "boyerMooreStart": "Build the last-occurrence table for \"{{pattern}}\": {{table}} (−1 = not in the pattern). Each window is compared from right to left; on a mismatch, the table decides how far the pattern jumps.",
+    "boyerMooreMatch": "T[{{i}}] = P[{{j}}] = '{{a}}': match, move one place left.",
+    "boyerMooreMismatch": "T[{{i}}] = '{{a}}' ≠ P[{{j}}] = '{{b}}': mismatch. Look up '{{a}}' in the table.",
+    "boyerMooreShift": "last['{{c}}'] = {{k}}: shift by {{j}} − {{k}} = {{shift}}, so the last '{{c}}' in the pattern lines up with the text’s '{{c}}'.",
+    "boyerMooreShiftAbsent": "'{{c}}' is not in the pattern (last = −1), so no alignment over it can match: the pattern jumps past it, by {{j}} + 1 = {{shift}}.",
+    "boyerMooreShiftOne": "last['{{c}}'] = {{k}} is right of the mismatch, so lining it up would move the pattern backwards. Shift by 1 instead.",
+    "boyerMooreShiftPastEnd": "last['{{c}}'] = {{k}}: a shift of {{shift}} would move the pattern past the end of the text, so the search stops.",
+    "boyerMooreFound": "Match at index {{index}}: T[{{index}}..{{end}}] equals the pattern.",
+    "boyerMooreShiftAfterFound": "To keep going, read the character just after the match: last['{{c}}'] = {{k}}, so shift by {{m}} − last['{{c}}'] = {{shift}}. No smaller shift can match that character.",
+    "boyerMooreDone": "Done: matches at {{matches}} ({{count}} in total), with {{comparisons}} character comparisons for a text of {{n}}. Right-to-left checks and table jumps let it skip text.",
+    "boyerMooreNotFound": "Done: \"{{pattern}}\" does not occur in the text. {{comparisons}} character comparisons for a text of {{n}}: the table jumps skipped the rest.",
+    "zStart": "Join the pattern, a separator and the text: S = \"{{s}}\". Z[i] counts how many characters from position i match the start of S, and a Z value of {{m}} (the pattern length) is a match. L and R mark the Z-box, the rightmost part already known to match the start.",
+    "zCopy": "i = {{i}} is inside the Z-box [{{L}}, {{R}}], so S[{{i}}..] starts like S[{{k}}..]. Z[{{k}}] = {{z}} is shorter than the {{room}} characters left in the box, so Z[{{i}}] = {{z}}, copied with no comparison.",
+    "zExtend": "i = {{i}} is inside the Z-box [{{L}}, {{R}}], and Z[{{k}}] = {{v}} reaches the box edge, so the first {{room}} characters already match. Compare from S[{{next}}], just past the box.",
+    "zMatch": "S[{{p}}] = S[{{k}}] = '{{a}}': match, the run from {{i}} is now {{z}} long.",
+    "zMismatch": "S[{{p}}] = '{{a}}' ≠ S[{{k}}] = '{{b}}': the run from {{i}} stops here.",
+    "zSet": "Z[{{i}}] = {{z}}. The Z-box does not change.",
+    "zSetBox": "Z[{{i}}] = {{z}}. This run reaches further right than the old box, so the Z-box becomes [{{L}}, {{R}}].",
+    "zFound": "Z[{{i}}] = {{m}}, the pattern length: the pattern occurs in the text at index {{index}} (T[{{index}}..{{end}}]).",
+    "zDone": "Done: matches at {{matches}} ({{count}} in total), with {{comparisons}} character comparisons for a combined string of {{total}}. Values copied from the Z-box needed none.",
+    "zNotFound": "Done: \"{{pattern}}\" does not occur in the text, no Z value reached the pattern length. {{comparisons}} character comparisons for a combined string of {{total}}.",
+    "acPhaseBuild": "Phase 1: build the trie",
+    "acPhaseFail": "Phase 2: failure links",
+    "acPhaseSearch": "Phase 3: search",
+    "acStart": "Search for {{count}} patterns at once ({{patterns}}). First put them all into one trie, starting from the empty root ε.",
+    "acInsertFollow": "Pattern P{{p}}: \"{{prefix}}\" already has a '{{c}}' child, so follow it to \"{{word}}\". Patterns that start alike share this path.",
+    "acInsertNew": "Pattern P{{p}}: \"{{prefix}}\" has no '{{c}}' child yet, so add the node \"{{word}}\".",
+    "acInsertEnd": "\"{{pattern}}\" ends here: mark this node as the end of P{{p}}.",
+    "acFailRoot": "\"{{node}}\" is one character long, so its only proper suffix is empty: its failure link goes to the root ε.",
+    "acFailHop": "Looking for a failure link for \"{{node}}\": \"{{from}}\" has no '{{c}}' child, so follow its own failure link to \"{{to}}\".",
+    "acFailSet": "Failure link of \"{{node}}\" → \"{{fail}}\": the longest suffix of \"{{node}}\" that is also in the trie.",
+    "acFailSetOutput": "Failure link of \"{{node}}\" → \"{{fail}}\". \"{{fail}}\" ends {{outputs}}, so reaching \"{{node}}\" will report it too.",
+    "acSearchStart": "Now read the text \"{{text}}\" once, from the root. The bottom row shows the trie node you are in, lined up with the characters it has matched.",
+    "acGoto": "T[{{i}}] = '{{c}}': \"{{from}}\" has a '{{c}}' child, so move to \"{{state}}\".",
+    "acNoEdge": "T[{{i}}] = '{{c}}': \"{{state}}\" has no '{{c}}' child.",
+    "acFollowFail": "Follow the failure link from \"{{from}}\" to \"{{to}}\", the longest suffix still in the trie. The matched characters slide right, nothing is read again.",
+    "acRootSkip": "T[{{i}}] = '{{c}}': no pattern starts with '{{c}}', so stay at the root and read on.",
+    "acFound": "\"{{state}}\" is the end of P{{p}}: \"{{pattern}}\" occurs at index {{index}} (T[{{index}}..{{end}}]).",
+    "acOutputLink": "\"{{state}}\" ends with P{{p}} through its failure chain: \"{{pattern}}\" occurs at index {{index}} (T[{{index}}..{{end}}]).",
+    "acDone": "Done: {{count}} matches {{matches}}, as (index, pattern), in one pass over the text.",
+    "acNotFound": "Done: none of the patterns ({{patterns}}) occurs in the text.",
+    "blocksStringMatch": "{{left}} = '{{a}}' and {{right}} = '{{b}}' match.",
+    "blocksStringMismatch": "{{left}} = '{{a}}' and {{right}} = '{{b}}' differ.",
+    "blocksStringLpsRead": "Reading lps[{{index}}] = {{value}}: the pattern can jump.",
+    "blocksStringLpsWrite": "Writing {{value}} into lps[{{index}}]",
+    "blocksStringHashWrite": "Writing {{value}} into hashes[{{index}}]",
+    "blocksStringLastRead": "Looking up text[{{index}}] = '{{char}}' in last: {{value}}. The pattern can jump.",
+    "blocksStringZRead": "Reading z[{{index}}] = {{value}}: inside the Z-box, this value is copied instead of compared again.",
+    "blocksStringZWrite": "Writing {{value}} into z[{{index}}]",
+    "blocksStringAcNode": "Reading goto[{{index}}]: the children of node \"{{node}}\".",
+    "blocksStringAcFailRead": "Reading fail[{{index}}]: the failure link of \"{{node}}\" goes to \"{{target}}\".",
+    "blocksStringAcTextRead": "Reading text[{{index}}] = '{{value}}'.",
+    "blocksStringAcState": "Reading out[{{index}}]: now at node \"{{node}}\", where no pattern ends."
   },
   "landing": {
     "hero": {
@@ -1605,8 +1772,8 @@
       "ariaLabel": "Product highlights",
       "items": {
         "algorithms": {
-          "value": "51 algorithms",
-          "label": "Across six categories"
+          "value": "56 algorithms",
+          "label": "Across seven categories"
         },
         "locales": {
           "value": "EN · FR · AR",
@@ -1656,6 +1823,11 @@
         "title": "Dynamic Programming",
         "description": "Watch a DP table fill cell by cell and see which earlier cells each new value is built from.",
         "algorithms": "Fibonacci, Coin Change, Longest Common Subsequence, Edit Distance, 0/1 Knapsack, Longest Increasing Subsequence"
+      },
+      "stringAlgorithms": {
+        "title": "String Algorithms",
+        "description": "Slide a pattern along a text and see the table that decides how far it can jump after each mismatch.",
+        "algorithms": "Knuth-Morris-Pratt (KMP), Rabin-Karp, Boyer-Moore, Z Algorithm, Aho-Corasick"
       }
     },
     "features": {
@@ -1663,7 +1835,7 @@
       "subheading": "Everything you need to master algorithms",
       "customization": {
         "title": "Customizable",
-        "description": "Adjust array size (5-100) for sorting and searching, or grid size (15×15 to 35×35) for pathfinding, to see how algorithms perform with different data sizes."
+        "description": "Adjust array size (5-100) for sorting and searching, grid size (15×15 to 35×35) for pathfinding, or text length for string algorithms, to see how algorithms perform with different data sizes."
       },
       "pythonCode": {
         "title": "Interactive Python",
@@ -1672,7 +1844,7 @@
       },
       "blocks": {
         "title": "Build It With Blocks",
-        "description": "Snap blocks together to build any of the 51 algorithms, then watch your own program run in the visualizer, step by step.",
+        "description": "Snap blocks together to build any of the 56 algorithms, then watch your own program run in the visualizer, step by step.",
         "badge": "New"
       },
       "sound": {
@@ -1715,10 +1887,10 @@
         "included": "Included",
         "notIncluded": "Not included",
         "allAlgorithms": "Visualize All Algorithms",
-        "customization": "Customizable: Adjust Array Size (5-100) or Grid Size (15×15 to 35×35)",
+        "customization": "Customizable: Adjust Array Size (5-100), Grid Size (15×15 to 35×35), or Text Length",
         "pythonCode": "Interactive Python Online Editor",
         "blocks": "Block-Based Coding",
-        "blocksFree": "Playground for All 51 Algorithms",
+        "blocksFree": "Playground for All 56 Algorithms",
         "blocksPro": "Saved & Shareable Programs, Custom Challenges",
         "sound": "Interactive Sound",
         "fullscreen": "Full Screen Mode",
@@ -1793,7 +1965,9 @@
     "stronglyConnectedComponents": "Strongly connected components",
     "allPairsShortestPath": "All-pairs shortest path",
     "oneDimensionalDp": "1D tables",
-    "twoDimensionalDp": "2D tables"
+    "twoDimensionalDp": "2D tables",
+    "singlePatternMatching": "Single pattern",
+    "multiPatternMatching": "Multiple patterns"
   },
   "roadmap": {
     "hero": {
@@ -1823,11 +1997,14 @@
     "sound": "Sound",
     "fullscreen": "Fullscreen Mode",
     "algorithm_lock": "Unlock {{algorithmName}}",
-    "algorithm_lock_description": "Sign in to access all 51 algorithms across 6 categories.",
+    "algorithm_lock_description": "Sign in to access all 56 algorithms across 7 categories.",
     "session_limit": "Continue Learning",
     "session_limit_description": "You've explored {{limit}} visualizations. Sign in to continue with unlimited access.",
     "favorite": "Favorite Algorithms",
-    "favorite_description": "Sign in to star algorithms and jump back to them quickly from your favorites list."
+    "favorite_description": "Sign in to star algorithms and jump back to them quickly from your favorites list.",
+    "custom_input": "Use your own text and patterns",
+    "custom_input_description": "Searching your own text, or your own input for any algorithm, is part of Bayan Flow Pro, which is coming soon. Join the waitlist to hear when it launches.",
+    "joinWaitlist": "Join the Pro waitlist"
   },
   "algorithmUses": {
     "aStar": "Used in nearly every video game for pathfinding, plus robot and autonomous vehicle navigation.",
@@ -1880,7 +2057,12 @@
     "lcs": "Two strings on the axes of a 2D table, filled cell by cell, then walked back from the corner to spell the shared letters.",
     "editDistance": "The same two-string table as LCS, but each cell counts edits: keep, substitute, delete or insert.",
     "knapsack": "Items on the rows and capacities on the columns: each cell skips or takes one item, then a walk back from the corner lists what was packed.",
-    "lis": "The array sits above a single dp row: each cell scans the earlier values, then a walk back picks out the longest rising run."
+    "lis": "The array sits above a single dp row: each cell scans the earlier values, then a walk back picks out the longest rising run.",
+    "kmp": "Linear-time pattern search: after a mismatch, the pattern jumps using what it has already matched instead of starting over.",
+    "rabinKarp": "Pattern search by hashing: compare a number per text window, and read characters only when it equals the pattern’s.",
+    "boyerMoore": "Pattern search from the right: on a mismatch, a table of last positions lets the pattern jump past text it never needs to read.",
+    "zAlgorithm": "Pattern search with one array: join the pattern and the text, measure how far each position matches the start, and copy values inside a known match instead of comparing again.",
+    "ahoCorasick": "Search for many patterns at once: build a trie of them, link each node to its longest suffix in the trie, and read the text in one pass."
   },
   "algorithmTips": {
     "aStar": "A go-to answer for pathfinding interview questions. Mention it to show you know more than BFS.",
@@ -1933,7 +2115,12 @@
     "lcs": "LCS. Draw the 2D table, explain the match and mismatch cases, then backtrack from the corner to recover the string.",
     "editDistance": "Edit Distance. Name the three operations behind the three neighbour cells, then mention the two-row O(min(m, n)) space trick.",
     "knapsack": "0/1 Knapsack. Point at the skip and take cells, explain why take reads the row above (each item once), then mention the one-row O(W) version that loops w downwards.",
-    "lis": "LIS. Build the O(n²) table first and explain why dp[i] means \"ending at i\", then mention the O(n log n) version that binary-searches the smallest tails."
+    "lis": "LIS. Build the O(n²) table first and explain why dp[i] means \"ending at i\", then mention the O(n log n) version that binary-searches the smallest tails.",
+    "kmp": "KMP. Be ready to build the LPS table (prefix function) by hand and to explain why the text pointer never moves back.",
+    "rabinKarp": "Rabin-Karp. Be ready to roll a hash by hand (drop the left character, add the right one) and to explain why a hash match still has to be checked.",
+    "boyerMoore": "Boyer-Moore. Be ready to build the last-occurrence table by hand, compute a shift as max(1, j − last[c]), and name the good-suffix rule the full algorithm adds.",
+    "zAlgorithm": "Z algorithm. Be ready to fill a Z array by hand, explain the copy-or-extend rule inside the Z-box [L, R], and say why R only moving right makes it linear.",
+    "ahoCorasick": "Aho-Corasick. Be ready to build the trie and the failure links of a few patterns by hand, explain why failure links are computed breadth first, and say why outputs are merged along the failure chain."
   },
   "a11y": {
     "loadingPage": "Loading page",
@@ -2107,6 +2294,8 @@
     "BF_CELL_GET_TOOLTIP": "Read one cell of a table (a distance, or a dp value). The cell lights up in the table.",
     "BF_CELL_SET": "%1 [ %2 ][ %3 ] = %4",
     "BF_CELL_SET_TOOLTIP": "Write one cell of a table (a distance, or a dp value). The cell is updated in the table.",
+    "BF_DEFINE_STRING": "define %1",
+    "BF_DEFINE_STRING_TOOLTIP": "Your string search function. Reads of text[i], pattern[j] and s[i], reads and writes of lps[k], hashes[s], z[i] or fail[node], and reads of goto[node] or out[node], show on the strip and the trie; return the list of matches.",
     "BF_DEFINE_DP": "define %1",
     "BF_DEFINE_DP_TOOLTIP": "Your dynamic programming function. Fill the table dp cell by cell and return the answer; reads and writes of dp[i] or dp[i][j] show in the table."
   }

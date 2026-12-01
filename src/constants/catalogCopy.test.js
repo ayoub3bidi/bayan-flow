@@ -16,7 +16,7 @@ const TOTAL = Object.values(CATEGORY_CONFIG).reduce(
   0
 );
 const COUNT_PATTERN =
-  /(\d+)\s*(?:algorithms|algorithmes|خوارزمية)|الخوارزميات الـ\s?(\d+)/gi;
+  /(\d+)\s*(?:interactive\s+)?(?:algorithms|algorithm visualizations|algorithmes|خوارزمية)|الخوارزميات الـ\s?(\d+)/gi;
 
 const read = path => readFileSync(resolve(process.cwd(), path), 'utf8');
 const counts = text =>
@@ -61,10 +61,23 @@ describe('catalog copy matches the algorithm registry', () => {
     expect(counts(DEFAULT_SITE_DESCRIPTION)).toEqual([TOTAL]);
   });
 
-  it.each(['index.html', 'public/llms.txt', 'public/manifest.json'])(
-    '%s names the dynamic programming category',
-    path => {
-      expect(read(path).toLowerCase()).toContain('dynamic programming');
-    }
-  );
+  it.each([
+    'index.html',
+    'public/llms.txt',
+    'public/manifest.json',
+    'package.json',
+  ])('%s names the dynamic programming and string categories', path => {
+    const text = read(path).toLowerCase();
+    expect(text).toContain('dynamic programming');
+    expect(text).toMatch(/string (?:matching|algorithms)/);
+  });
+
+  it.each([
+    'public/.well-known/mcp.json',
+    'public/.well-known/mcp/server-card.json',
+  ])('%s lists every category in its filters', path => {
+    const text = read(path);
+    expect(text).toContain('dynamic-programming');
+    expect(text).toContain('string-algorithms');
+  });
 });

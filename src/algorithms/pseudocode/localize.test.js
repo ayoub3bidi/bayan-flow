@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { localizePseudocodeMap } from './localize.js';
+import { AR_PAIRS, FR_PAIRS, localizePseudocodeMap } from './localize.js';
 import { pseudocodeStringsEn } from './strings.en.js';
 
 describe('localizePseudocodeMap', () => {
@@ -51,6 +51,35 @@ describe('localizePseudocodeMap', () => {
             ) ||
             /\b[A-Z]{3,}\b/.test(line.replace(/\b(MIN|MAX)\b/g, '')) ||
             /[A-Za-z][\u0600-\u06FF]|[\u0600-\u06FF][A-Za-z]/.test(line)
+        )
+        .map(line => `${key}: ${line.trim()}`)
+    );
+    expect(leftovers).toEqual([]);
+  });
+
+  it('translates into French every phrase Arabic translates', () => {
+    const frKeys = new Set(FR_PAIRS.map(([from]) => from));
+    expect(AR_PAIRS.map(([from]) => from).filter(k => !frKeys.has(k))).toEqual(
+      []
+    );
+  });
+
+  it.each(['fr', 'ar'])('leaves no English words in %s pseudocode', locale => {
+    const out = localizePseudocodeMap(pseudocodeStringsEn, locale);
+    // Identifiers are Latin too, so look for English function words once
+    // camelCase names, a.b members and x[...] / f(...) accesses are gone.
+    const english =
+      /(?<!\p{L})(is|are|and|or|of|with|in|to|by|the|not|all|only|each|from|into|until|containing|ordered|times|infinity|visit|append|push|add|remove|mark|call|whole|then|has|already|every|shortest|first|path|priority)(?!\p{L})/u;
+    const leftovers = Object.entries(out).flatMap(([key, text]) =>
+      text
+        .split('\n')
+        .filter(line =>
+          english.test(
+            line
+              .replace(/\b[a-z]+[A-Z]\w*/g, '')
+              .replace(/[\w.]+[[(][^\])]*[\])]/g, '')
+              .replace(/\w+\.\w+/g, '')
+          )
         )
         .map(line => `${key}: ${line.trim()}`)
     );

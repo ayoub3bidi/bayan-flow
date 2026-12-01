@@ -55,6 +55,84 @@ describe('generateProgram', () => {
     expect(program.execCode).not.toMatch(/@@bf|= None/);
   });
 
+  it('traces text, pattern and hashes in a Rabin-Karp program', () => {
+    const program = generateProgram(
+      load(getBlocksStarter('rabinKarp').workspace)
+    );
+    expect(program.kind).toBe('string');
+    expect(program.functionName).toBe('rabin_karp_search');
+    expect(program.execCode).toMatch(
+      /__bf\.sset\(hashes, s, h, 'hashes', '[^']+'\)/
+    );
+    expect(program.execCode).toMatch(
+      /__bf\.sget\(pattern, j, 'pattern', '[^']+'\)/
+    );
+    expect(program.displayCode).toContain('hashes[s] = h');
+    expect(program.displayCode).not.toMatch(/__bf/);
+  });
+
+  it('traces text and pattern in a Boyer-Moore program', () => {
+    const program = generateProgram(
+      load(getBlocksStarter('boyerMoore').workspace)
+    );
+    expect(program.kind).toBe('string');
+    expect(program.functionName).toBe('boyer_moore_search');
+    expect(program.execCode).toMatch(
+      /__bf\.sget\(pattern, j, 'pattern', '[^']+'\)/
+    );
+    expect(program.displayCode).toContain('last.get(text[s + j], -1)');
+    expect(program.displayCode).not.toMatch(/__bf/);
+  });
+
+  it('traces s and z in a Z algorithm program', () => {
+    const program = generateProgram(
+      load(getBlocksStarter('zAlgorithm').workspace)
+    );
+    expect(program.kind).toBe('string');
+    expect(program.functionName).toBe('z_algorithm_search');
+    expect(program.execCode).toMatch(/__bf\.sget\(s, length, 's', '[^']+'\)/);
+    expect(program.execCode).toMatch(
+      /__bf\.sset\(z, i, length, 'z', '[^']+'\)/
+    );
+    expect(program.displayCode).toContain("s.append('$')");
+    expect(program.displayCode).not.toMatch(/__bf/);
+  });
+
+  it('traces goto, fail and out in an Aho-Corasick program', () => {
+    const program = generateProgram(
+      load(getBlocksStarter('ahoCorasick').workspace)
+    );
+    expect(program.kind).toBe('string');
+    expect(program.functionName).toBe('aho_corasick_search');
+    expect(program.execCode).toMatch(
+      /__bf\.sget\(goto, state, 'goto', '[^']+'\)/
+    );
+    expect(program.execCode).toMatch(
+      /__bf\.sset\(fail, child, .+, 'fail', '[^']+'\)/
+    );
+    expect(program.execCode).toMatch(
+      /__bf\.sget\(out, state, 'out', '[^']+'\)/
+    );
+    expect(program.execCode).toMatch(/__bf\.sget\(text, i, 'text', '[^']+'\)/);
+    expect(program.displayCode).toContain(
+      'def aho_corasick_search(text, patterns):'
+    );
+    expect(program.displayCode).not.toMatch(/__bf/);
+  });
+
+  it('traces text, pattern and lps in a string program, and keeps display code plain', () => {
+    const program = generateProgram(load(getBlocksStarter('kmp').workspace));
+    expect(program.kind).toBe('string');
+    expect(program.functionName).toBe('kmp_search');
+    expect(program.execCode).toMatch(/__bf\.sget\(text, i, 'text', '[^']+'\)/);
+    expect(program.execCode).toMatch(
+      /__bf\.sget\(pattern, j, 'pattern', '[^']+'\)/
+    );
+    expect(program.execCode).toMatch(/__bf\.sset\(lps, i, k, 'lps', '[^']+'\)/);
+    expect(program.displayCode).toContain('lps[i] = k');
+    expect(program.displayCode).not.toMatch(/__bf/);
+  });
+
   it('maps each display line to the statement block that produced it', () => {
     const workspace = load(getBlocksStarter('bubbleSort').workspace);
     const program = generateProgram(workspace);

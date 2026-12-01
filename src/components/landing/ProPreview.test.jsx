@@ -115,7 +115,7 @@ describe('ProPreview', () => {
       expect(screen.getByText('Visualize All Algorithms')).toBeInTheDocument();
       expect(
         screen.getByText(
-          'Customizable: Adjust Array Size (5-100) or Grid Size (15×15 to 35×35)'
+          'Customizable: Adjust Array Size (5-100), Grid Size (15×15 to 35×35), or Text Length'
         )
       ).toBeInTheDocument();
       expect(
@@ -142,7 +142,7 @@ describe('ProPreview', () => {
       expect(screen.getByText('Study Notes')).toBeInTheDocument();
       expect(screen.getByText('Block-Based Coding')).toBeInTheDocument();
       expect(
-        screen.getByText('Playground for All 51 Algorithms')
+        screen.getByText('Playground for All 56 Algorithms')
       ).toBeInTheDocument();
       expect(
         screen.getByText('Saved & Shareable Programs, Custom Challenges')

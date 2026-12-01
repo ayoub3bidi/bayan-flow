@@ -55,6 +55,11 @@ import lcsPython from './lcs.py?raw';
 import editDistancePython from './edit_distance.py?raw';
 import knapsackPython from './knapsack.py?raw';
 import lisPython from './longest_increasing_subsequence.py?raw';
+import kmpPython from './kmp_search.py?raw';
+import rabinKarpPython from './rabin_karp_search.py?raw';
+import boyerMoorePython from './boyer_moore_search.py?raw';
+import zAlgorithmPython from './z_algorithm_search.py?raw';
+import ahoCorasickPython from './aho_corasick_search.py?raw';
 
 export const pythonAlgorithms = {
   bubbleSort: bubbleSortPython,
@@ -108,6 +113,11 @@ export const pythonAlgorithms = {
   editDistance: editDistancePython,
   knapsack: knapsackPython,
   lis: lisPython,
+  kmp: kmpPython,
+  rabinKarp: rabinKarpPython,
+  boyerMoore: boyerMoorePython,
+  zAlgorithm: zAlgorithmPython,
+  ahoCorasick: ahoCorasickPython,
 };
 
 export const algorithmDisplayNames = {
@@ -162,6 +172,11 @@ export const algorithmDisplayNames = {
   editDistance: 'Edit Distance (Levenshtein)',
   knapsack: '0/1 Knapsack',
   lis: 'Longest Increasing Subsequence',
+  kmp: 'Knuth-Morris-Pratt (KMP)',
+  rabinKarp: 'Rabin-Karp',
+  boyerMoore: 'Boyer-Moore (bad character rule)',
+  zAlgorithm: 'Z Algorithm',
+  ahoCorasick: 'Aho-Corasick',
 };
 
 export function getPythonCode(algorithmName) {

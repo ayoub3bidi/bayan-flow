@@ -4,7 +4,7 @@
 
 ## Current Release (v0.5.0)
 
-- 51 algorithms across 6 categories
+- 56 algorithms across 7 categories
 - Step-by-step visualization with configurable speed
 - Real-time complexity analysis
 - Python code execution via Pyodide
