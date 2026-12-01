@@ -71,6 +71,19 @@ describe('generateProgram', () => {
     expect(program.displayCode).not.toMatch(/__bf/);
   });
 
+  it('traces text and pattern in a Boyer-Moore program', () => {
+    const program = generateProgram(
+      load(getBlocksStarter('boyerMoore').workspace)
+    );
+    expect(program.kind).toBe('string');
+    expect(program.functionName).toBe('boyer_moore_search');
+    expect(program.execCode).toMatch(
+      /__bf\.sget\(pattern, j, 'pattern', '[^']+'\)/
+    );
+    expect(program.displayCode).toContain('last.get(text[s + j], -1)');
+    expect(program.displayCode).not.toMatch(/__bf/);
+  });
+
   it('traces text, pattern and lps in a string program, and keeps display code plain', () => {
     const program = generateProgram(load(getBlocksStarter('kmp').workspace));
     expect(program.kind).toBe('string');

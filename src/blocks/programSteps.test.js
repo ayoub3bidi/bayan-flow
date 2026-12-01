@@ -16,6 +16,7 @@ import {
   buildDpProgramSteps,
   buildStringProgramSteps,
   buildRabinKarpProgramSteps,
+  buildBoyerMooreProgramSteps,
   dpProgramArgs,
   graphNodeNames,
   graphToArgs,
@@ -1362,5 +1363,67 @@ describe('buildRabinKarpProgramSteps', () => {
     expect(wrong.solved).toBe(false);
     expect(wrong.expected).toBe('[4]');
     expect(stepText(wrong.steps.at(-1).description)).toContain('Expected: [4]');
+  });
+});
+
+describe('buildBoyerMooreProgramSteps', () => {
+  // last: A=0 B=1 C=-1. Window 0 mismatches on 'C' (missing), window 2 matches.
+  const input = { text: 'ACAB', pattern: 'AB' };
+  const read = (name, i, value) => ({
+    kind: 'read',
+    name,
+    i,
+    value,
+    blockId: 'b',
+  });
+  const events = [
+    // Building last: pattern reads with no text read to pair with.
+    read('pattern', 0, 'A'),
+    read('pattern', 1, 'B'),
+    // Window 0, right to left: pattern[1] vs text[1] differ.
+    read('pattern', 1, 'B'),
+    read('text', 1, 'C'),
+    // The lookup of last['C'].
+    read('text', 1, 'C'),
+    // Window 2: both characters match.
+    read('pattern', 1, 'B'),
+    read('text', 3, 'B'),
+    read('pattern', 0, 'A'),
+    read('text', 2, 'A'),
+  ];
+
+  it('pairs comparisons, shows the lookup in the last row and the match', () => {
+    const { steps, solved } = buildStringProgramSteps(
+      events,
+      input,
+      [2],
+      'boyer_moore_search'
+    );
+    expect(solved).toBe(true);
+    const compares = steps.filter(step => step.strip.pointers.length);
+    expect(compares.map(step => step.strip.offset)).toEqual([0, 2, 2]);
+    expect(compares[0].strip.patternStates).toEqual(['default', 'mismatch']);
+    // The second comparison in window 2 keeps the matched suffix green.
+    expect(compares[2].strip.patternStates).toEqual(['match', 'match']);
+    const lookup = steps.find(
+      step => step.description.key === 'algorithmSteps.blocksStringLastRead'
+    );
+    expect(lookup.description.params).toMatchObject({ char: 'C', value: -1 });
+    expect(lookup.strip.helper.states[1]).toBe('dependency');
+    expect(lookup.strip.helper.values[1]).toBe(-1);
+    const found = steps.find(step =>
+      step.strip.patternStates.every(state => state === 'found')
+    );
+    expect(found.description.params).toMatchObject({ index: 2 });
+    expect(steps.at(-1).description.params).toMatchObject({
+      comparisons: 3,
+      matches: '[2]',
+    });
+  });
+
+  it('reports a wrong match list', () => {
+    const wrong = buildBoyerMooreProgramSteps(events, input, [0]);
+    expect(wrong.solved).toBe(false);
+    expect(stepText(wrong.steps.at(-1).description)).toContain('Expected: [2]');
   });
 });

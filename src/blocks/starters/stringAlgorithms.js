@@ -5,7 +5,8 @@
  *
  * String algorithm starters: the inputs are named `text` and `pattern` and the
  * helper table `lps` (KMP) or `hashes` (Rabin-Karp). Their reads (and writes
- * of the table) show on the strip.
+ * of the table) show on the strip. Boyer-Moore's `last` is a dict; its lookups
+ * show through the `text` read they make.
  */
 
 import {
@@ -18,6 +19,7 @@ import {
   list,
   listLen,
   listSet,
+  max,
   mod,
   newDict,
   op,
@@ -172,4 +174,57 @@ const rabinKarp = program({
   ],
 });
 
-export const STRING_STARTERS = { kmp, rabinKarp };
+// last[c] for the text character at `index`, or -1 when the pattern lacks it.
+const lastOf = index => getOr('last', at('text', index), -1);
+
+const boyerMoore = program({
+  variables: ['text', 'pattern', 'n', 'm', 'last', 'k', 'matches', 's', 'j'],
+  kind: 'string',
+  signature: 'boyer_moore_search(text, pattern)',
+  main: [
+    set('n', listLen('text')),
+    set('m', listLen('pattern')),
+    // last[c] = the last index of c in the pattern.
+    set('last', newDict()),
+    set('k', 0),
+    whileLoop(cmp('k', '<', 'm'), [
+      relax('last', at('pattern', 'k'), 'k'),
+      set('k', op('k', '+', 1)),
+    ]),
+    set('matches', list()),
+    set('s', 0),
+    whileLoop(cmp('s', '<=', op('n', '-', 'm')), [
+      // Compare the window from right to left.
+      set('j', op('m', '-', 1)),
+      whileLoop(
+        and(
+          cmp('j', '>=', 0),
+          cmp(at('pattern', 'j'), '==', at('text', op('s', '+', 'j')))
+        ),
+        [set('j', op('j', '-', 1))]
+      ),
+      ifThen(
+        cmp('j', '<', 0),
+        [
+          append('matches', 's'),
+          // Line the next text character up with its last copy in the pattern.
+          ifThen(
+            cmp(op('s', '+', 'm'), '<', 'n'),
+            [set('s', op('s', '+', op('m', '-', lastOf(op('s', '+', 'm')))))],
+            [set('s', op('s', '+', 1))]
+          ),
+        ],
+        [
+          // Bad character: text[s + j] moves under its last copy in the pattern.
+          set(
+            's',
+            op('s', '+', max(1, op('j', '-', lastOf(op('s', '+', 'j')))))
+          ),
+        ]
+      ),
+    ]),
+    ret('matches'),
+  ],
+});
+
+export const STRING_STARTERS = { kmp, rabinKarp, boyerMoore };

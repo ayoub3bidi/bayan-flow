@@ -215,7 +215,7 @@ function starterCases() {
   );
   for (const preset of Object.values(STRING_SIZES)) {
     for (let k = 0; k < 4; k += 1) {
-      for (const key of ['kmp', 'rabinKarp']) {
+      for (const key of ['kmp', 'rabinKarp', 'boyerMoore']) {
         cases.push({
           key,
           input: createStringInput(key, preset, rng),
@@ -253,6 +253,27 @@ function starterCases() {
     {
       key: 'rabinKarp',
       input: { text: 'CCCBAAB', pattern: 'AAB' },
+      judge: 'string',
+    },
+    // Overlaps, a jump past a missing character, the whole text, no match.
+    {
+      key: 'boyerMoore',
+      input: { text: 'AAAA', pattern: 'AA' },
+      judge: 'string',
+    },
+    {
+      key: 'boyerMoore',
+      input: { text: 'ACCABACAB', pattern: 'CAB' },
+      judge: 'string',
+    },
+    {
+      key: 'boyerMoore',
+      input: { text: 'ABC', pattern: 'ABC' },
+      judge: 'string',
+    },
+    {
+      key: 'boyerMoore',
+      input: { text: 'ABCABC', pattern: 'CBA' },
       judge: 'string',
     }
   );
@@ -387,8 +408,8 @@ describe.skipIf(!hasPython3)('Blocks tracer under python3', () => {
       .filter(Boolean);
 
     expect(failures).toEqual([]);
-    // All 53 algorithms (more cases: one per graph scenario).
-    expect(new Set(cases.map(c => c.key)).size).toBe(53);
+    // All 54 algorithms (more cases: one per graph scenario).
+    expect(new Set(cases.map(c => c.key)).size).toBe(54);
   });
 
   it('reports runaway loops, recursion and the event cap', () => {

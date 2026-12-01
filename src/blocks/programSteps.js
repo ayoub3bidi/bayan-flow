@@ -47,6 +47,10 @@ import {
 import { lisPure, makeLisStep } from '../algorithms/dynamicProgramming/lis.js';
 import { kmpPure } from '../algorithms/stringAlgorithms/kmp.js';
 import {
+  boyerMoorePure,
+  lastOccurrencePure,
+} from '../algorithms/stringAlgorithms/boyerMoore.js';
+import {
   countFalseHashMatches,
   hashPure,
   rabinKarpPure,
@@ -1825,6 +1829,14 @@ export function buildStringProgramSteps(
       functionName
     );
   }
+  if (functionName === 'boyer_moore_search') {
+    return buildBoyerMooreProgramSteps(
+      events,
+      { text, pattern },
+      returned,
+      functionName
+    );
+  }
   const T = [...text];
   const P = [...pattern];
   const n = T.length;
@@ -2178,6 +2190,194 @@ export function buildRabinKarpProgramSteps(
         : getAlgorithmDescription(ALGORITHM_STEPS.RABIN_KARP_NOT_FOUND, {
             pattern,
             falseHits,
+          })
+      : getAlgorithmDescription(ALGORITHM_STEPS.BLOCKS_GRAPH_WRONG, {
+          got,
+          expected: listText(expected),
+        }),
+  });
+
+  return { steps, solved, got, expected: listText(expected) };
+}
+
+/**
+ * Strip steps for a Boyer-Moore block program: a read of `pattern[j]` followed
+ * by a read of `text[i]` is a comparison (window i − j), and a `text[i]` read
+ * on its own is the `last` lookup that decides the jump. Pattern reads while
+ * the table is built have no text read to pair with and are skipped.
+ * @param {Array<{ kind: string, name?: string, i: number, value: unknown, blockId: string }>} events
+ * @param {{ text: string, pattern: string }} input
+ * @param {unknown} returned
+ * @param {string} [functionName]
+ */
+export function buildBoyerMooreProgramSteps(
+  events,
+  { text, pattern },
+  returned,
+  functionName = 'boyer_moore_search'
+) {
+  const T = [...text];
+  const P = [...pattern];
+  const n = T.length;
+  const m = P.length;
+  const last = lastOccurrencePure(pattern);
+  const lastOf = char => last[char] ?? -1;
+  const table = [...new Set([...T, ...P])]
+    .sort()
+    .map(char => `${char}=${lastOf(char)}`)
+    .join(' ');
+  const reads = Array(n).fill(null);
+  const steps = [];
+  let offset = 0;
+  let pendingPattern = null;
+  // The window being compared and the lowest pattern index matched in it.
+  let window = null;
+  let matchedFrom = m;
+  let comparisons = 0;
+  const clampOffset = value => Math.max(0, Math.min(value, Math.max(0, n - m)));
+  const push = ({
+    textStates,
+    patternStates,
+    helperStates,
+    pointers = [],
+    description,
+    blockId = null,
+  }) =>
+    steps.push({
+      strip: {
+        phase: 'search',
+        text: T,
+        textStates: textStates ?? fillStates(n),
+        pattern: P,
+        patternStates: patternStates ?? fillStates(m),
+        offset,
+        helper: {
+          label: 'last',
+          align: 'text',
+          values: [...reads],
+          states: helperStates ?? fillStates(n),
+        },
+        pointers,
+      },
+      description,
+      graphArtifacts: { badges: [{ id: 'last', text: `last: ${table}` }] },
+      blockId,
+    });
+
+  push({
+    description: getAlgorithmDescription(ALGORITHM_STEPS.STARTING, {
+      algorithm: functionName,
+    }),
+  });
+
+  for (const event of events) {
+    const { kind, name, i, blockId } = event;
+    if (kind !== 'read' || !Number.isInteger(i)) continue;
+    if (name === 'pattern') {
+      pendingPattern = i >= 0 && i < m ? event : null;
+      continue;
+    }
+    if (name !== 'text' || i < 0 || i >= n) continue;
+    if (!pendingPattern) {
+      // A lookup in `last`: the value read decides how far the pattern moves.
+      reads[i] = lastOf(T[i]);
+      window = null;
+      const helperStates = fillStates(n);
+      helperStates[i] = 'dependency';
+      push({
+        helperStates,
+        description: getAlgorithmDescription(
+          ALGORITHM_STEPS.BLOCKS_STRING_LAST_READ,
+          { index: i, char: T[i], value: reads[i] }
+        ),
+        blockId,
+      });
+      continue;
+    }
+    const j = pendingPattern.i;
+    pendingPattern = null;
+    comparisons += 1;
+    const s = i - j;
+    if (s !== window) {
+      window = s;
+      matchedFrom = m;
+    }
+    offset = clampOffset(s);
+    const a = T[i];
+    const b = P[j];
+    const same = a === b;
+    const textStates = fillStates(n);
+    const patternStates = fillStates(m);
+    // Pattern cells j + 1 … m − 1 matched just before, right to left.
+    const suffixMatched = matchedFrom === j + 1;
+    if (suffixMatched) {
+      for (let k = j + 1; k < m; k += 1) {
+        if (s + k < n) textStates[s + k] = 'match';
+        patternStates[k] = 'match';
+      }
+    }
+    textStates[i] = same ? 'match' : 'mismatch';
+    patternStates[j] = same ? 'match' : 'mismatch';
+    const wholeWindow = same && j === 0 && suffixMatched;
+    matchedFrom = same && suffixMatched ? j : m;
+    push({
+      textStates,
+      patternStates,
+      pointers: [
+        { id: 'i', row: 'text', index: i },
+        { id: 'j', row: 'pattern', index: j },
+      ],
+      description: getAlgorithmDescription(
+        same
+          ? ALGORITHM_STEPS.BLOCKS_STRING_MATCH
+          : ALGORITHM_STEPS.BLOCKS_STRING_MISMATCH,
+        { left: `text[${i}]`, right: `pattern[${j}]`, a, b }
+      ),
+      blockId,
+    });
+    if (wholeWindow && s >= 0 && s + m <= n) {
+      push({
+        textStates: fillStates(n),
+        patternStates: fillStates(m, 'found'),
+        description: getAlgorithmDescription(
+          ALGORITHM_STEPS.BOYER_MOORE_FOUND,
+          { index: s, end: s + m - 1 }
+        ),
+        blockId,
+      });
+    }
+  }
+
+  const expected = boyerMoorePure(text, pattern);
+  const solved =
+    Array.isArray(returned) &&
+    returned.length === expected.length &&
+    returned.every((value, index) => value === expected[index]);
+  const got = Array.isArray(returned)
+    ? listText(returned)
+    : String(returned ?? 'None');
+  const textStates = fillStates(n, solved ? 'default' : 'dim');
+  if (solved) {
+    for (const start of expected) {
+      for (let k = start; k < start + m; k += 1) textStates[k] = 'found';
+    }
+  }
+  offset = solved && expected.length ? expected.at(-1) : 0;
+  push({
+    textStates,
+    patternStates: fillStates(m, solved && expected.length ? 'found' : 'dim'),
+    description: solved
+      ? expected.length
+        ? getAlgorithmDescription(ALGORITHM_STEPS.BOYER_MOORE_DONE, {
+            count: expected.length,
+            matches: listText(expected),
+            comparisons,
+            n,
+          })
+        : getAlgorithmDescription(ALGORITHM_STEPS.BOYER_MOORE_NOT_FOUND, {
+            pattern,
+            comparisons,
+            n,
           })
       : getAlgorithmDescription(ALGORITHM_STEPS.BLOCKS_GRAPH_WRONG, {
           got,
