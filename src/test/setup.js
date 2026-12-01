@@ -8,7 +8,10 @@ import { expect, afterEach, beforeEach, vi } from 'vitest';
 import { cleanup } from '@testing-library/react';
 import * as matchers from '@testing-library/jest-dom/matchers';
 import { resetSoundManagerMock, soundManagerMock } from './soundManagerMock.js';
-import '../i18n';
+import i18n from '../i18n';
+
+// Tests switch languages synchronously; preload the lazily loaded locales.
+await i18n.loadLanguages(['fr', 'ar']);
 
 // Mock constants globally to prevent import issues
 // Mock both the directory path and explicit index.js path to handle ES module resolution

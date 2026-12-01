@@ -9,20 +9,25 @@ import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
 import en from './locales/en/translation.json';
-import fr from './locales/fr/translation.json';
-import ar from './locales/ar/translation.json';
 
-const resources = {
-  en: { translation: en },
-  fr: { translation: fr },
-  ar: { translation: ar },
+// Only the English fallback ships in the entry chunk; fr/ar load on demand.
+const lazyLocaleBackend = {
+  type: 'backend',
+  read(language, namespace, callback) {
+    import(`./locales/${language}/${namespace}.json`)
+      .then(module => callback(null, module.default))
+      .catch(error => callback(error, null));
+  },
 };
 
-i18n
+// Resolves once the detected language is loaded; render after it to avoid an English flash.
+export const i18nReady = i18n
+  .use(lazyLocaleBackend)
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    resources,
+    resources: { en: { translation: en } },
+    partialBundledLanguages: true,
     fallbackLng: 'en',
     supportedLngs: ['en', 'fr', 'ar'],
 
