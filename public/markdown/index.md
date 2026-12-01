@@ -4,7 +4,7 @@
 
 ## What Is It
 
-Bayan Flow is a free, client-side single-page application that visualizes 54 algorithms across seven categories. All computation runs in the browser — no server-side APIs.
+Bayan Flow is a free, client-side single-page application that visualizes 55 algorithms across seven categories. All computation runs in the browser — no server-side APIs.
 
 ## Categories
 
@@ -14,7 +14,7 @@ Bayan Flow is a free, client-side single-page application that visualizes 54 alg
 - **Tree Traversal** (6): Inorder, Preorder, Postorder, Level-order, Zigzag Level-order, Morris
 - **Graph** (7): Topological Sort (DFS), Kahn, Kruskal, Prim, Tarjan, Kosaraju, Floyd-Warshall
 - **Dynamic Programming** (6): Fibonacci, Coin Change, Longest Common Subsequence, Edit Distance, 0/1 Knapsack, Longest Increasing Subsequence
-- **String Algorithms** (3): Knuth-Morris-Pratt (KMP), Rabin-Karp, Boyer-Moore (bad character rule)
+- **String Algorithms** (4): Knuth-Morris-Pratt (KMP), Rabin-Karp, Boyer-Moore (bad character rule), Z Algorithm
 
 ## Key URLs
 

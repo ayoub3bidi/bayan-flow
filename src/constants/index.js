@@ -96,6 +96,7 @@ export const STRING_ALGORITHMS = {
   KMP: 'kmp',
   RABIN_KARP: 'rabinKarp',
   BOYER_MOORE: 'boyerMoore',
+  Z_ALGORITHM: 'zAlgorithm',
 };
 
 export const DYNAMIC_PROGRAMMING_ALGORITHMS = {
@@ -1005,6 +1006,23 @@ export const STRING_ALGORITHM_COMPLEXITY = {
       'grep and other command-line search tools',
       'Searching long texts over large alphabets, where most characters are not in the pattern',
       'The base of the Boyer-Moore-Horspool variant used in many standard libraries',
+    ],
+  },
+  zAlgorithm: {
+    name: 'Z Algorithm',
+    timeComplexity: {
+      best: 'O(n + m)',
+      average: 'O(n + m)',
+      worst: 'O(n + m)',
+    },
+    spaceComplexity: 'O(n + m)',
+    description:
+      'The Z algorithm joins the pattern, a separator and the text into one string S and computes its Z array: Z[i] is the length of the longest substring starting at i that matches a prefix of S. Every position with Z[i] equal to the pattern length is a match. It keeps a Z-box [L, R], the rightmost substring known to match a prefix; inside it, values are copied from earlier positions instead of compared again, and R only moves right, so the whole pass is O(n + m) time with an O(n + m) array.',
+    useCases: [
+      'Exact pattern matching in linear time',
+      'Finding the periods and repeated prefixes of a string',
+      'String compression and borders of a string',
+      'A standard tool in competitive programming',
     ],
   },
 };

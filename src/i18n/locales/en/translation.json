@@ -315,7 +315,8 @@
       "lis": "Starting longest increasing subsequence",
       "kmp": "Starting KMP search",
       "rabinKarp": "Starting Rabin-Karp search",
-      "boyerMoore": "Starting Boyer-Moore search"
+      "boyerMoore": "Starting Boyer-Moore search",
+      "zAlgorithm": "Starting Z algorithm search"
     },
     "dynamicProgramming": {
       "fibonacci": "Fibonacci (Tabulation)",
@@ -328,7 +329,8 @@
     "stringAlgorithms": {
       "kmp": "Knuth-Morris-Pratt (KMP)",
       "rabinKarp": "Rabin-Karp",
-      "boyerMoore": "Boyer-Moore (bad character rule)"
+      "boyerMoore": "Boyer-Moore (bad character rule)",
+      "zAlgorithm": "Z Algorithm"
     }
   },
   "complexity": {
@@ -385,7 +387,8 @@
     "lis": "O(n²)",
     "kmp": "O(n + m)",
     "rabinKarp": "O(n + m)",
-    "boyerMoore": "O(n + m)"
+    "boyerMoore": "O(n + m)",
+    "zAlgorithm": "O(n + m)"
   },
   "gridSizes": {
     "small": "Small (15×15)",
@@ -1214,6 +1217,18 @@
         "facts_1": "The good-suffix rule, left out here, shifts using the part of the pattern that already matched, much like KMP’s LPS table. With both rules, finding the first occurrence is linear in the worst case.",
         "facts_2": "Boyer-Moore-Horspool (1980) keeps only a bad-character table, read for the window’s last character, and is the version many libraries use.",
         "facts_3": "It gets faster as the pattern gets longer: a character missing from the pattern lets it move a whole pattern length at once."
+      },
+      "zAlgorithm": {
+        "history": "Michael G. Main and Richard J. Lorentz first used this linear-time computation in 1984, as a preprocessing step in their algorithm for finding all repetitions in a string. Dan Gusfield noticed that it gives a simple pattern matcher on its own and can explain other matchers such as Boyer-Moore and KMP. He named it the “fundamental preprocessing” in his 1997 textbook Algorithms on Strings, Trees, and Sequences, which made it widely known.",
+        "intuition": "Glue the pattern, a separator and the text into one string. Then ask, at every position, how far the string from there agrees with its own start. Wherever that length equals the pattern length, the pattern starts there. The trick is the Z-box: the rightmost stretch already known to copy the start. A position inside it sees the same characters as a position near the start, so its value can be copied instead of measured again; characters are only compared past the edge of the box.",
+        "realWorldUses_0": "Exact pattern matching in linear time",
+        "realWorldUses_1": "Finding the periods and repeated prefixes of a string",
+        "realWorldUses_2": "String compression and borders of a string",
+        "realWorldUses_3": "A standard tool in competitive programming",
+        "facts_0": "The separator must not occur in the pattern or the text. It stops every Z value at the pattern length, so Z[i] = m means exactly “match”.",
+        "facts_1": "R, the right end of the Z-box, only moves right. Each matching comparison pushes it forward, which is why the total work is linear.",
+        "facts_2": "The Z array and KMP’s LPS table (the prefix function) hold the same information, and each can be turned into the other in linear time.",
+        "facts_3": "Gusfield builds the good-suffix table of Boyer-Moore from the Z array of the reversed pattern."
       }
     }
   },
@@ -1686,12 +1701,24 @@
     "boyerMooreShiftAfterFound": "To keep going, read the character just after the match: last['{{c}}'] = {{k}}, so shift by {{m}} − last['{{c}}'] = {{shift}}. No smaller shift can match that character.",
     "boyerMooreDone": "Done: matches at {{matches}} ({{count}} in total), with {{comparisons}} character comparisons for a text of {{n}}. Right-to-left checks and table jumps let it skip text.",
     "boyerMooreNotFound": "Done: \"{{pattern}}\" does not occur in the text. {{comparisons}} character comparisons for a text of {{n}}: the table jumps skipped the rest.",
+    "zStart": "Join the pattern, a separator and the text: S = \"{{s}}\". Z[i] counts how many characters from position i match the start of S, and a Z value of {{m}} (the pattern length) is a match. L and R mark the Z-box, the rightmost part already known to match the start.",
+    "zCopy": "i = {{i}} is inside the Z-box [{{L}}, {{R}}], so S[{{i}}..] starts like S[{{k}}..]. Z[{{k}}] = {{z}} is shorter than the {{room}} characters left in the box, so Z[{{i}}] = {{z}}, copied with no comparison.",
+    "zExtend": "i = {{i}} is inside the Z-box [{{L}}, {{R}}], and Z[{{k}}] = {{v}} reaches the box edge, so the first {{room}} characters already match. Compare from S[{{next}}], just past the box.",
+    "zMatch": "S[{{p}}] = S[{{k}}] = '{{a}}': match, the run from {{i}} is now {{z}} long.",
+    "zMismatch": "S[{{p}}] = '{{a}}' ≠ S[{{k}}] = '{{b}}': the run from {{i}} stops here.",
+    "zSet": "Z[{{i}}] = {{z}}. The Z-box does not change.",
+    "zSetBox": "Z[{{i}}] = {{z}}. This run reaches further right than the old box, so the Z-box becomes [{{L}}, {{R}}].",
+    "zFound": "Z[{{i}}] = {{m}}, the pattern length: the pattern occurs in the text at index {{index}} (T[{{index}}..{{end}}]).",
+    "zDone": "Done: matches at {{matches}} ({{count}} in total), with {{comparisons}} character comparisons for a combined string of {{total}}. Values copied from the Z-box needed none.",
+    "zNotFound": "Done: \"{{pattern}}\" does not occur in the text, no Z value reached the pattern length. {{comparisons}} character comparisons for a combined string of {{total}}.",
     "blocksStringMatch": "{{left}} = '{{a}}' and {{right}} = '{{b}}' match.",
     "blocksStringMismatch": "{{left}} = '{{a}}' and {{right}} = '{{b}}' differ.",
     "blocksStringLpsRead": "Reading lps[{{index}}] = {{value}}: the pattern can jump.",
     "blocksStringLpsWrite": "Writing {{value}} into lps[{{index}}]",
     "blocksStringHashWrite": "Writing {{value}} into hashes[{{index}}]",
-    "blocksStringLastRead": "Looking up text[{{index}}] = '{{char}}' in last: {{value}}. The pattern can jump."
+    "blocksStringLastRead": "Looking up text[{{index}}] = '{{char}}' in last: {{value}}. The pattern can jump.",
+    "blocksStringZRead": "Reading z[{{index}}] = {{value}}: inside the Z-box, this value is copied instead of compared again.",
+    "blocksStringZWrite": "Writing {{value}} into z[{{index}}]"
   },
   "landing": {
     "hero": {
@@ -1704,7 +1731,7 @@
       "ariaLabel": "Product highlights",
       "items": {
         "algorithms": {
-          "value": "54 algorithms",
+          "value": "55 algorithms",
           "label": "Across seven categories"
         },
         "locales": {
@@ -1759,7 +1786,7 @@
       "stringAlgorithms": {
         "title": "String Algorithms",
         "description": "Slide a pattern along a text and see the table that decides how far it can jump after each mismatch.",
-        "algorithms": "Knuth-Morris-Pratt (KMP), Rabin-Karp, Boyer-Moore"
+        "algorithms": "Knuth-Morris-Pratt (KMP), Rabin-Karp, Boyer-Moore, Z Algorithm"
       }
     },
     "features": {
@@ -1776,7 +1803,7 @@
       },
       "blocks": {
         "title": "Build It With Blocks",
-        "description": "Snap blocks together to build any of the 54 algorithms, then watch your own program run in the visualizer, step by step.",
+        "description": "Snap blocks together to build any of the 55 algorithms, then watch your own program run in the visualizer, step by step.",
         "badge": "New"
       },
       "sound": {
@@ -1822,7 +1849,7 @@
         "customization": "Customizable: Adjust Array Size (5-100) or Grid Size (15×15 to 35×35)",
         "pythonCode": "Interactive Python Online Editor",
         "blocks": "Block-Based Coding",
-        "blocksFree": "Playground for All 54 Algorithms",
+        "blocksFree": "Playground for All 55 Algorithms",
         "blocksPro": "Saved & Shareable Programs, Custom Challenges",
         "sound": "Interactive Sound",
         "fullscreen": "Full Screen Mode",
@@ -1928,7 +1955,7 @@
     "sound": "Sound",
     "fullscreen": "Fullscreen Mode",
     "algorithm_lock": "Unlock {{algorithmName}}",
-    "algorithm_lock_description": "Sign in to access all 54 algorithms across 7 categories.",
+    "algorithm_lock_description": "Sign in to access all 55 algorithms across 7 categories.",
     "session_limit": "Continue Learning",
     "session_limit_description": "You've explored {{limit}} visualizations. Sign in to continue with unlimited access.",
     "favorite": "Favorite Algorithms",
@@ -1991,7 +2018,8 @@
     "lis": "The array sits above a single dp row: each cell scans the earlier values, then a walk back picks out the longest rising run.",
     "kmp": "Linear-time pattern search: after a mismatch, the pattern jumps using what it has already matched instead of starting over.",
     "rabinKarp": "Pattern search by hashing: compare a number per text window, and read characters only when it equals the pattern’s.",
-    "boyerMoore": "Pattern search from the right: on a mismatch, a table of last positions lets the pattern jump past text it never needs to read."
+    "boyerMoore": "Pattern search from the right: on a mismatch, a table of last positions lets the pattern jump past text it never needs to read.",
+    "zAlgorithm": "Pattern search with one array: join the pattern and the text, measure how far each position matches the start, and copy values inside a known match instead of comparing again."
   },
   "algorithmTips": {
     "aStar": "A go-to answer for pathfinding interview questions. Mention it to show you know more than BFS.",
@@ -2047,7 +2075,8 @@
     "lis": "LIS. Build the O(n²) table first and explain why dp[i] means \"ending at i\", then mention the O(n log n) version that binary-searches the smallest tails.",
     "kmp": "KMP. Be ready to build the LPS table (prefix function) by hand and to explain why the text pointer never moves back.",
     "rabinKarp": "Rabin-Karp. Be ready to roll a hash by hand (drop the left character, add the right one) and to explain why a hash match still has to be checked.",
-    "boyerMoore": "Boyer-Moore. Be ready to build the last-occurrence table by hand, compute a shift as max(1, j − last[c]), and name the good-suffix rule the full algorithm adds."
+    "boyerMoore": "Boyer-Moore. Be ready to build the last-occurrence table by hand, compute a shift as max(1, j − last[c]), and name the good-suffix rule the full algorithm adds.",
+    "zAlgorithm": "Z algorithm. Be ready to fill a Z array by hand, explain the copy-or-extend rule inside the Z-box [L, R], and say why R only moving right makes it linear."
   },
   "a11y": {
     "loadingPage": "Loading page",
@@ -2222,7 +2251,7 @@
     "BF_CELL_SET": "%1 [ %2 ][ %3 ] = %4",
     "BF_CELL_SET_TOOLTIP": "Write one cell of a table (a distance, or a dp value). The cell is updated in the table.",
     "BF_DEFINE_STRING": "define %1",
-    "BF_DEFINE_STRING_TOOLTIP": "Your string search function. Reads of text[i] and pattern[j], and reads and writes of lps[k] or hashes[s], show on the strip; return the list of match positions.",
+    "BF_DEFINE_STRING_TOOLTIP": "Your string search function. Reads of text[i], pattern[j] and s[i], and reads and writes of lps[k], hashes[s] or z[i], show on the strip; return the list of match positions.",
     "BF_DEFINE_DP": "define %1",
     "BF_DEFINE_DP_TOOLTIP": "Your dynamic programming function. Fill the table dp cell by cell and return the answer; reads and writes of dp[i] or dp[i][j] show in the table."
   }

@@ -315,7 +315,8 @@
       "lis": "Démarrage de la plus longue sous-séquence croissante",
       "kmp": "Démarrage de la recherche KMP",
       "rabinKarp": "Démarrage de la recherche Rabin-Karp",
-      "boyerMoore": "Démarrage de la recherche Boyer-Moore"
+      "boyerMoore": "Démarrage de la recherche Boyer-Moore",
+      "zAlgorithm": "Démarrage de la recherche par l’algorithme Z"
     },
     "dynamicProgramming": {
       "fibonacci": "Fibonacci (tabulation)",
@@ -328,7 +329,8 @@
     "stringAlgorithms": {
       "kmp": "Knuth-Morris-Pratt (KMP)",
       "rabinKarp": "Rabin-Karp",
-      "boyerMoore": "Boyer-Moore (règle du mauvais caractère)"
+      "boyerMoore": "Boyer-Moore (règle du mauvais caractère)",
+      "zAlgorithm": "Algorithme Z"
     }
   },
   "complexity": {
@@ -385,7 +387,8 @@
     "lis": "O(n²)",
     "kmp": "O(n + m)",
     "rabinKarp": "O(n + m)",
-    "boyerMoore": "O(n + m)"
+    "boyerMoore": "O(n + m)",
+    "zAlgorithm": "O(n + m)"
   },
   "gridSizes": {
     "small": "Petit (15×15)",
@@ -1214,6 +1217,18 @@
         "facts_1": "La règle du bon suffixe, laissée de côté ici, décale selon la partie du motif déjà reconnue, un peu comme la table LPS de KMP. Avec les deux règles, trouver la première occurrence est linéaire dans le pire cas.",
         "facts_2": "Boyer-Moore-Horspool (1980) ne garde qu’une table du mauvais caractère, lue pour le dernier caractère de la fenêtre ; c’est la version qu’utilisent de nombreuses bibliothèques.",
         "facts_3": "Il va plus vite quand le motif s’allonge : un caractère absent du motif lui permet d’avancer d’une longueur de motif entière."
+      },
+      "zAlgorithm": {
+        "history": "Michael G. Main et Richard J. Lorentz ont utilisé ce calcul en temps linéaire dès 1984, comme étape de prétraitement de leur algorithme qui trouve toutes les répétitions d’une chaîne. Dan Gusfield a remarqué qu’il donne à lui seul un algorithme de recherche de motif simple et qu’il permet d’expliquer d’autres algorithmes comme Boyer-Moore et KMP. Il l’a appelé le « prétraitement fondamental » dans son manuel de 1997, Algorithms on Strings, Trees, and Sequences, qui l’a fait connaître.",
+        "intuition": "On colle le motif, un séparateur et le texte en une seule chaîne. Puis, à chaque position, on se demande jusqu’où la chaîne à partir de là coïncide avec son propre début. Là où cette longueur vaut la longueur du motif, le motif commence. L’astuce est la Z-box : le passage le plus à droite dont on sait déjà qu’il recopie le début. Une position à l’intérieur voit les mêmes caractères qu’une position proche du début, donc sa valeur peut être recopiée au lieu d’être mesurée à nouveau ; on ne compare des caractères qu’au-delà du bord de la boîte.",
+        "realWorldUses_0": "Recherche exacte de motif en temps linéaire",
+        "realWorldUses_1": "Trouver les périodes et les préfixes répétés d’une chaîne",
+        "realWorldUses_2": "Compression de chaînes et bords d’une chaîne",
+        "realWorldUses_3": "Un outil classique de la programmation compétitive",
+        "facts_0": "Le séparateur ne doit apparaître ni dans le motif ni dans le texte. Il arrête chaque valeur Z à la longueur du motif, si bien que Z[i] = m signifie exactement « occurrence ».",
+        "facts_1": "R, l’extrémité droite de la Z-box, ne fait qu’avancer. Chaque comparaison réussie la pousse vers la droite, d’où un travail total linéaire.",
+        "facts_2": "Le tableau Z et la table LPS de KMP (la fonction préfixe) contiennent la même information, et l’un se convertit en l’autre en temps linéaire.",
+        "facts_3": "Gusfield construit la table du bon suffixe de Boyer-Moore à partir du tableau Z du motif renversé."
       }
     }
   },
@@ -1687,12 +1702,24 @@
     "boyerMooreShiftAfterFound": "Pour continuer, on lit le caractère juste après l’occurrence : last['{{c}}'] = {{k}}, donc on décale de {{m}} − last['{{c}}'] = {{shift}}. Aucun décalage plus petit ne peut faire correspondre ce caractère.",
     "boyerMooreDone": "Terminé : occurrences en {{matches}} ({{count}} au total), avec {{comparisons}} comparaisons de caractères pour un texte de {{n}}. Les vérifications de droite à gauche et les sauts de la table évitent de lire une partie du texte.",
     "boyerMooreNotFound": "Terminé : « {{pattern}} » n’apparaît pas dans le texte. {{comparisons}} comparaisons de caractères pour un texte de {{n}} : les sauts de la table ont évité le reste.",
+    "zStart": "On joint le motif, un séparateur et le texte : S = « {{s}} ». Z[i] compte combien de caractères à partir de la position i coïncident avec le début de S, et une valeur Z de {{m}} (la longueur du motif) est une occurrence. L et R délimitent la Z-box, la partie la plus à droite dont on sait déjà qu’elle coïncide avec le début.",
+    "zCopy": "i = {{i}} est dans la Z-box [{{L}}, {{R}}], donc S[{{i}}..] commence comme S[{{k}}..]. Z[{{k}}] = {{z}} est plus court que les {{room}} caractères restants dans la boîte, donc Z[{{i}}] = {{z}}, recopié sans comparaison.",
+    "zExtend": "i = {{i}} est dans la Z-box [{{L}}, {{R}}] et Z[{{k}}] = {{v}} atteint le bord de la boîte : les {{room}} premiers caractères coïncident déjà. On compare à partir de S[{{next}}], juste après la boîte.",
+    "zMatch": "S[{{p}}] = S[{{k}}] = '{{a}}' : égaux, la correspondance depuis {{i}} fait maintenant {{z}}.",
+    "zMismatch": "S[{{p}}] = '{{a}}' ≠ S[{{k}}] = '{{b}}' : la correspondance depuis {{i}} s’arrête ici.",
+    "zSet": "Z[{{i}}] = {{z}}. La Z-box ne change pas.",
+    "zSetBox": "Z[{{i}}] = {{z}}. Cette correspondance va plus à droite que l’ancienne boîte : la Z-box devient [{{L}}, {{R}}].",
+    "zFound": "Z[{{i}}] = {{m}}, la longueur du motif : le motif apparaît dans le texte à l’indice {{index}} (T[{{index}}..{{end}}]).",
+    "zDone": "Terminé : occurrences en {{matches}} ({{count}} au total), avec {{comparisons}} comparaisons de caractères pour une chaîne combinée de {{total}}. Les valeurs recopiées depuis la Z-box n’en ont demandé aucune.",
+    "zNotFound": "Terminé : « {{pattern}} » n’apparaît pas dans le texte, aucune valeur Z n’a atteint la longueur du motif. {{comparisons}} comparaisons de caractères pour une chaîne combinée de {{total}}.",
     "blocksStringMatch": "{{left}} = '{{a}}' et {{right}} = '{{b}}' sont identiques.",
     "blocksStringMismatch": "{{left}} = '{{a}}' et {{right}} = '{{b}}' diffèrent.",
     "blocksStringLpsRead": "Lecture de lps[{{index}}] = {{value}} : le motif peut sauter.",
     "blocksStringLpsWrite": "Écriture de {{value}} dans lps[{{index}}]",
     "blocksStringHashWrite": "Écriture de {{value}} dans hashes[{{index}}]",
-    "blocksStringLastRead": "On cherche text[{{index}}] = '{{char}}' dans last : {{value}}. Le motif peut sauter."
+    "blocksStringLastRead": "On cherche text[{{index}}] = '{{char}}' dans last : {{value}}. Le motif peut sauter.",
+    "blocksStringZRead": "Lecture de z[{{index}}] = {{value}} : dans la Z-box, cette valeur est recopiée au lieu d’être comparée à nouveau.",
+    "blocksStringZWrite": "Écriture de {{value}} dans z[{{index}}]"
   },
   "landing": {
     "hero": {
@@ -1705,7 +1732,7 @@
       "ariaLabel": "Points forts du produit",
       "items": {
         "algorithms": {
-          "value": "54 algorithmes",
+          "value": "55 algorithmes",
           "label": "Sur sept catégories"
         },
         "locales": {
@@ -1760,7 +1787,7 @@
       "stringAlgorithms": {
         "title": "Algorithmes sur les chaînes",
         "description": "Faites glisser un motif le long d’un texte et voyez la table qui décide jusqu’où il peut sauter après chaque différence.",
-        "algorithms": "Knuth-Morris-Pratt (KMP), Rabin-Karp, Boyer-Moore"
+        "algorithms": "Knuth-Morris-Pratt (KMP), Rabin-Karp, Boyer-Moore, algorithme Z"
       }
     },
     "features": {
@@ -1777,7 +1804,7 @@
       },
       "blocks": {
         "title": "Construisez avec des blocs",
-        "description": "Assemblez des blocs pour construire n'importe lequel des 54 algorithmes, puis regardez votre propre programme s'exécuter dans le visualiseur, étape par étape.",
+        "description": "Assemblez des blocs pour construire n'importe lequel des 55 algorithmes, puis regardez votre propre programme s'exécuter dans le visualiseur, étape par étape.",
         "badge": "Nouveau"
       },
       "sound": {
@@ -1823,7 +1850,7 @@
         "customization": "Personnalisable : ajustez la taille du tableau (5-100) ou de la grille (15×15 à 35×35)",
         "pythonCode": "Python Interactif",
         "blocks": "Programmation par blocs",
-        "blocksFree": "Bac à sable pour les 54 algorithmes",
+        "blocksFree": "Bac à sable pour les 55 algorithmes",
         "blocksPro": "Programmes enregistrés et partageables, défis personnalisés",
         "sound": "Son Interactif",
         "fullscreen": "Mode plein écran",
@@ -2001,7 +2028,7 @@
     "sound": "Son",
     "fullscreen": "Mode plein écran",
     "algorithm_lock": "Débloquer {{algorithmName}}",
-    "algorithm_lock_description": "Connectez-vous pour accéder aux 54 algorithmes répartis dans 7 catégories.",
+    "algorithm_lock_description": "Connectez-vous pour accéder aux 55 algorithmes répartis dans 7 catégories.",
     "session_limit": "Continuer à apprendre",
     "session_limit_description": "Vous avez exploré {{limit}} visualisations. Connectez-vous pour continuer avec un accès illimité.",
     "favorite": "Algorithmes favoris",
@@ -2064,7 +2091,8 @@
     "lis": "Le tableau est placé au-dessus d’une seule ligne dp : chaque case parcourt les valeurs précédentes, puis une remontée extrait la plus longue suite croissante.",
     "kmp": "Recherche de motif en temps linéaire : après une différence, le motif saute grâce à ce qu’il a déjà reconnu au lieu de tout recommencer.",
     "rabinKarp": "Recherche de motif par hachage : on compare un nombre par fenêtre du texte, et on ne lit les caractères que s’il est égal à celui du motif.",
-    "boyerMoore": "Recherche de motif par la droite : en cas de différence, une table des dernières positions fait sauter au motif le texte qu’il n’a pas besoin de lire."
+    "boyerMoore": "Recherche de motif par la droite : en cas de différence, une table des dernières positions fait sauter au motif le texte qu’il n’a pas besoin de lire.",
+    "zAlgorithm": "Recherche de motif avec un seul tableau : on joint motif et texte, on mesure jusqu’où chaque position coïncide avec le début, et on recopie les valeurs à l’intérieur d’une correspondance connue au lieu de comparer à nouveau."
   },
   "algorithmTips": {
     "aStar": "La réponse à donner pour les questions de recherche de chemin en entretien. La citer montre que vous connaissez plus que le BFS.",
@@ -2120,7 +2148,8 @@
     "lis": "LIS. Construisez d’abord la table en O(n²) et expliquez pourquoi dp[i] signifie « se terminant en i », puis citez la version en O(n log n) qui cherche par dichotomie les plus petites fins.",
     "kmp": "KMP. Sachez construire la table LPS (fonction préfixe) à la main et expliquer pourquoi le pointeur du texte ne recule jamais.",
     "rabinKarp": "Rabin-Karp. Sachez faire rouler un hachage à la main (retirer le caractère de gauche, ajouter celui de droite) et expliquer pourquoi une égalité de hachage doit encore être vérifiée.",
-    "boyerMoore": "Boyer-Moore. Sachez construire la table des dernières occurrences à la main, calculer un décalage max(1, j − last[c]) et citer la règle du bon suffixe qu’ajoute l’algorithme complet."
+    "boyerMoore": "Boyer-Moore. Sachez construire la table des dernières occurrences à la main, calculer un décalage max(1, j − last[c]) et citer la règle du bon suffixe qu’ajoute l’algorithme complet.",
+    "zAlgorithm": "Algorithme Z. Sachez remplir un tableau Z à la main, expliquer la règle recopier-ou-prolonger dans la Z-box [L, R], et dire pourquoi R, qui ne fait qu’avancer, rend l’algorithme linéaire."
   },
   "a11y": {
     "loadingPage": "Chargement de la page",
@@ -2295,7 +2324,7 @@
     "BF_CELL_SET": "%1 [ %2 ][ %3 ] = %4",
     "BF_CELL_SET_TOOLTIP": "Écrire une case d’une table (une distance ou une valeur dp). La case est mise à jour dans le tableau.",
     "BF_DEFINE_STRING": "définir %1",
-    "BF_DEFINE_STRING_TOOLTIP": "Votre fonction de recherche dans une chaîne. Les lectures de text[i] et pattern[j], ainsi que les lectures et écritures de lps[k] ou hashes[s], s’affichent sur la bande ; renvoyez la liste des positions trouvées.",
+    "BF_DEFINE_STRING_TOOLTIP": "Votre fonction de recherche dans une chaîne. Les lectures de text[i], pattern[j] et s[i], ainsi que les lectures et écritures de lps[k], hashes[s] ou z[i], s’affichent sur la bande ; renvoyez la liste des positions trouvées.",
     "BF_DEFINE_DP": "définir %1",
     "BF_DEFINE_DP_TOOLTIP": "Votre fonction de programmation dynamique. Remplissez la table dp case par case puis renvoyez la réponse ; les lectures et écritures de dp[i] ou dp[i][j] s’affichent dans la table."
   }

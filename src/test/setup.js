@@ -108,6 +108,7 @@ const constantsMockValue = {
     KMP: 'kmp',
     RABIN_KARP: 'rabinKarp',
     BOYER_MOORE: 'boyerMoore',
+    Z_ALGORITHM: 'zAlgorithm',
   },
   STRING_SIZES: { SMALL: 'small', MEDIUM: 'medium', LARGE: 'large' },
   DEFAULT_STRING_SIZE: 'medium',
@@ -296,6 +297,15 @@ const constantsMockValue = {
         worst: 'O(nm)',
       },
       spaceComplexity: 'O(σ)',
+    },
+    zAlgorithm: {
+      name: 'Z Algorithm',
+      timeComplexity: {
+        best: 'O(n + m)',
+        average: 'O(n + m)',
+        worst: 'O(n + m)',
+      },
+      spaceComplexity: 'O(n + m)',
     },
   },
   COMPLEXITY_FUNCTIONS: {},
