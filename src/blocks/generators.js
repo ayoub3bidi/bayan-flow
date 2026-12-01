@@ -335,8 +335,15 @@ function isTracedDpTable(generator, list) {
   return generator.execMode && generator.traceDpTable && list === 'dp';
 }
 
-/** In string programs exec records reads of `text` / `pattern` and reads and writes of `lps` / `hashes`. */
-const TRACED_STRING_SEQS = new Set(['text', 'pattern', 'lps', 'hashes']);
+/** In string programs exec records reads of `text` / `pattern` / `s` and reads and writes of `lps` / `hashes` / `z`. */
+const TRACED_STRING_SEQS = new Set([
+  'text',
+  'pattern',
+  's',
+  'lps',
+  'hashes',
+  'z',
+]);
 function isTracedStringSeq(generator, list) {
   return (
     generator.execMode && generator.traceStrings && TRACED_STRING_SEQS.has(list)

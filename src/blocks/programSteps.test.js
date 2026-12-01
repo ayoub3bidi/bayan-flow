@@ -17,6 +17,7 @@ import {
   buildStringProgramSteps,
   buildRabinKarpProgramSteps,
   buildBoyerMooreProgramSteps,
+  buildZProgramSteps,
   dpProgramArgs,
   graphNodeNames,
   graphToArgs,
@@ -1425,5 +1426,76 @@ describe('buildBoyerMooreProgramSteps', () => {
     const wrong = buildBoyerMooreProgramSteps(events, input, [0]);
     expect(wrong.solved).toBe(false);
     expect(stepText(wrong.steps.at(-1).description)).toContain('Expected: [2]');
+  });
+});
+
+describe('buildZProgramSteps', () => {
+  // s = 'AB$AAB'; the program finds the match at text index 1.
+  const input = { text: 'AAB', pattern: 'AB' };
+  const ev = (kind, name, i, value) => ({ kind, name, i, value, blockId: 'b' });
+  const events = [
+    // i = 1 and i = 2: one mismatch each.
+    ev('read', 's', 0, 'A'),
+    ev('read', 's', 1, 'B'),
+    ev('write', 'z', 1, 0),
+    ev('read', 's', 0, 'A'),
+    ev('read', 's', 2, '$'),
+    ev('write', 'z', 2, 0),
+    // i = 3: one match, then 'A' against 'B'.
+    ev('read', 's', 0, 'A'),
+    ev('read', 's', 3, 'A'),
+    ev('read', 's', 1, 'B'),
+    ev('read', 's', 4, 'A'),
+    ev('write', 'z', 3, 1),
+    // i = 4: two matches, a whole pattern.
+    ev('read', 's', 0, 'A'),
+    ev('read', 's', 4, 'A'),
+    ev('read', 's', 1, 'B'),
+    ev('read', 's', 5, 'B'),
+    ev('write', 'z', 4, 2),
+    // i = 5: inside the box [4, 5], z[1] is copied.
+    ev('read', 'z', 1, 0),
+    ev('write', 'z', 5, 0),
+  ];
+
+  it('pairs s reads into comparisons and fills the Z row', () => {
+    const { steps, solved } = buildStringProgramSteps(
+      events,
+      input,
+      [1],
+      'z_algorithm_search'
+    );
+    expect(solved).toBe(true);
+    expect(steps[0].strip.text).toEqual(['A', 'B', '$', 'A', 'A', 'B']);
+    const compares = steps.filter(step =>
+      step.strip.pointers.some(pointer => pointer.row === 'pattern')
+    );
+    expect(compares.map(step => step.strip.offset)).toEqual([1, 2, 3, 3, 4, 4]);
+    // The second comparison at i = 3 keeps the first character green.
+    expect(compares[3].strip.patternStates).toEqual([
+      'match',
+      'mismatch',
+      'dim',
+    ]);
+    const found = steps.find(
+      step => step.description.key === 'algorithmSteps.zFound'
+    );
+    expect(found.description.params).toMatchObject({ index: 1 });
+    expect(found.soundEvent).toBe('targetFound');
+    const copy = steps.find(
+      step => step.description.key === 'algorithmSteps.blocksStringZRead'
+    );
+    expect(copy.strip.helper.states[1]).toBe('dependency');
+    expect(steps.at(-1).strip.helper.values).toEqual([null, 0, 0, 1, 2, 0]);
+    expect(steps.at(-1).description.params).toMatchObject({
+      comparisons: 6,
+      matches: '[1]',
+    });
+  });
+
+  it('reports a wrong match list', () => {
+    const wrong = buildZProgramSteps(events, input, [0]);
+    expect(wrong.solved).toBe(false);
+    expect(stepText(wrong.steps.at(-1).description)).toContain('Expected: [1]');
   });
 });

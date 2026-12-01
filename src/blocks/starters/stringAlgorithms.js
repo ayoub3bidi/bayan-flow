@@ -6,7 +6,8 @@
  * String algorithm starters: the inputs are named `text` and `pattern` and the
  * helper table `lps` (KMP) or `hashes` (Rabin-Karp). Their reads (and writes
  * of the table) show on the strip. Boyer-Moore's `last` is a dict; its lookups
- * show through the `text` read they make.
+ * show through the `text` read they make. The Z algorithm joins both into `s`
+ * and fills `z`: reads of `s` and reads and writes of `z` show on the strip.
  */
 
 import {
@@ -20,6 +21,7 @@ import {
   listLen,
   listSet,
   max,
+  min,
   mod,
   newDict,
   op,
@@ -227,4 +229,76 @@ const boyerMoore = program({
   ],
 });
 
-export const STRING_STARTERS = { kmp, rabinKarp, boyerMoore };
+const zAlgorithm = program({
+  variables: [
+    'text',
+    'pattern',
+    'n',
+    'm',
+    's',
+    'size',
+    'z',
+    'k',
+    'left',
+    'right',
+    'i',
+    'length',
+    'matches',
+  ],
+  kind: 'string',
+  signature: 'z_algorithm_search(text, pattern)',
+  main: [
+    set('n', listLen('text')),
+    set('m', listLen('pattern')),
+    // s = pattern + "$" + text, one character at a time.
+    set('s', list()),
+    set('k', 0),
+    whileLoop(cmp('k', '<', 'm'), [
+      append('s', at('pattern', 'k')),
+      set('k', op('k', '+', 1)),
+    ]),
+    append('s', text('$')),
+    set('k', 0),
+    whileLoop(cmp('k', '<', 'n'), [
+      append('s', at('text', 'k')),
+      set('k', op('k', '+', 1)),
+    ]),
+    set('size', listLen('s')),
+    set('z', zeros('size')),
+    set('matches', list()),
+    // The Z-box [left, right]: the rightmost substring known to match a prefix.
+    set('left', 0),
+    set('right', 0),
+    set('i', 1),
+    whileLoop(cmp('i', '<', 'size'), [
+      set('length', 0),
+      // Inside the box: start from the value at i - left instead of 0.
+      ifThen(cmp('i', '<=', 'right'), [
+        set(
+          'length',
+          min(op(op('right', '-', 'i'), '+', 1), at('z', op('i', '-', 'left')))
+        ),
+      ]),
+      whileLoop(
+        and(
+          cmp(op('i', '+', 'length'), '<', 'size'),
+          cmp(at('s', 'length'), '==', at('s', op('i', '+', 'length')))
+        ),
+        [set('length', op('length', '+', 1))]
+      ),
+      listSet('z', 'i', 'length'),
+      ifThen(cmp(op(op('i', '+', 'length'), '-', 1), '>', 'right'), [
+        set('left', 'i'),
+        set('right', op(op('i', '+', 'length'), '-', 1)),
+      ]),
+      // z[i] = m only happens past the separator: a match in the text.
+      ifThen(cmp('length', '==', 'm'), [
+        append('matches', op(op('i', '-', 'm'), '-', 1)),
+      ]),
+      set('i', op('i', '+', 1)),
+    ]),
+    ret('matches'),
+  ],
+});
+
+export const STRING_STARTERS = { kmp, rabinKarp, boyerMoore, zAlgorithm };

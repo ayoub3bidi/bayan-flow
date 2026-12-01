@@ -84,6 +84,20 @@ describe('generateProgram', () => {
     expect(program.displayCode).not.toMatch(/__bf/);
   });
 
+  it('traces s and z in a Z algorithm program', () => {
+    const program = generateProgram(
+      load(getBlocksStarter('zAlgorithm').workspace)
+    );
+    expect(program.kind).toBe('string');
+    expect(program.functionName).toBe('z_algorithm_search');
+    expect(program.execCode).toMatch(/__bf\.sget\(s, length, 's', '[^']+'\)/);
+    expect(program.execCode).toMatch(
+      /__bf\.sset\(z, i, length, 'z', '[^']+'\)/
+    );
+    expect(program.displayCode).toContain("s.append('$')");
+    expect(program.displayCode).not.toMatch(/__bf/);
+  });
+
   it('traces text, pattern and lps in a string program, and keeps display code plain', () => {
     const program = generateProgram(load(getBlocksStarter('kmp').workspace));
     expect(program.kind).toBe('string');

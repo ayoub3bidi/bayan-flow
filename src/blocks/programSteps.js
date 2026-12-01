@@ -55,6 +55,11 @@ import {
   hashPure,
   rabinKarpPure,
 } from '../algorithms/stringAlgorithms/rabinKarp.js';
+import {
+  Z_SEPARATOR,
+  zAlgorithmPure,
+} from '../algorithms/stringAlgorithms/zAlgorithm.js';
+import { SOUND_EVENT_KINDS } from '../utils/soundEvents.js';
 import { isNodeLinkSearchingAlgorithm } from '../registry/searchingSubstrate.js';
 import {
   describeText,
@@ -1829,6 +1834,14 @@ export function buildStringProgramSteps(
       functionName
     );
   }
+  if (functionName === 'z_algorithm_search') {
+    return buildZProgramSteps(
+      events,
+      { text, pattern },
+      returned,
+      functionName
+    );
+  }
   if (functionName === 'boyer_moore_search') {
     return buildBoyerMooreProgramSteps(
       events,
@@ -2378,6 +2391,210 @@ export function buildBoyerMooreProgramSteps(
             pattern,
             comparisons,
             n,
+          })
+      : getAlgorithmDescription(ALGORITHM_STEPS.BLOCKS_GRAPH_WRONG, {
+          got,
+          expected: listText(expected),
+        }),
+  });
+
+  return { steps, solved, got, expected: listText(expected) };
+}
+
+/**
+ * Strip steps for a Z algorithm block program. The top row is s = pattern + $
+ * + text; two reads of `s` in a row are one comparison, s[i + k] against the
+ * prefix's s[k], so the prefix row slides to i. Writes of `z[i]` fill the Z
+ * row (one equal to the pattern length past the $ is a match), and a read of
+ * `z` is a value copied from inside the Z-box.
+ * @param {Array<{ kind: string, name?: string, i: number, value: unknown, blockId: string }>} events
+ * @param {{ text: string, pattern: string }} input
+ * @param {unknown} returned
+ * @param {string} [functionName]
+ */
+export function buildZProgramSteps(
+  events,
+  { text, pattern },
+  returned,
+  functionName = 'z_algorithm_search'
+) {
+  const P = [...pattern];
+  const m = P.length;
+  const S = [...P, Z_SEPARATOR, ...text];
+  const Q = [...P, Z_SEPARATOR];
+  const N = S.length;
+  const Z = Array(N).fill(null);
+  const found = [];
+  const steps = [];
+  let offset = 0;
+  let pointers = [];
+  let pending = null;
+  let comparisons = 0;
+  const textBase = () => {
+    const states = fillStates(N);
+    states[m] = 'dim';
+    for (const start of found) {
+      for (let k = 0; k < m; k += 1) states[m + 1 + start + k] = 'found';
+    }
+    return states;
+  };
+  const patternBase = () => {
+    const states = fillStates(m + 1);
+    states[m] = 'dim';
+    return states;
+  };
+  const push = ({
+    textStates = textBase(),
+    patternStates = patternBase(),
+    helperStates = fillStates(N),
+    description,
+    blockId = null,
+    soundEvent,
+  }) =>
+    steps.push({
+      strip: {
+        phase: 'search',
+        labels: { text: 'S', pattern: 'P$' },
+        text: S,
+        textStates,
+        pattern: Q,
+        patternStates,
+        offset,
+        helper: {
+          label: 'Z',
+          align: 'text',
+          values: [...Z],
+          states: helperStates,
+        },
+        pointers,
+      },
+      description,
+      graphArtifacts: { badges: [] },
+      blockId,
+      ...(soundEvent && { soundEvent }),
+    });
+
+  push({
+    description: getAlgorithmDescription(ALGORITHM_STEPS.STARTING, {
+      algorithm: functionName,
+    }),
+  });
+
+  for (const event of events) {
+    const { kind, name, i, blockId } = event;
+    if (!Number.isInteger(i) || i < 0 || i >= N) continue;
+    if (name === 'z') {
+      const helperStates = fillStates(N);
+      if (kind !== 'write') {
+        helperStates[i] = 'dependency';
+        push({
+          helperStates,
+          description: getAlgorithmDescription(
+            ALGORITHM_STEPS.BLOCKS_STRING_Z_READ,
+            { index: i, value: event.value }
+          ),
+          blockId,
+        });
+        continue;
+      }
+      Z[i] = event.value;
+      helperStates[i] = 'updated';
+      offset = i;
+      pointers = [{ id: 'i', row: 'text', index: i }];
+      if (event.value === m && i > m) {
+        const index = i - m - 1;
+        found.push(index);
+        push({
+          patternStates: [...fillStates(m, 'found'), 'dim'],
+          helperStates,
+          description: getAlgorithmDescription(ALGORITHM_STEPS.Z_FOUND, {
+            i,
+            m,
+            index,
+            end: index + m - 1,
+          }),
+          blockId,
+          soundEvent: SOUND_EVENT_KINDS.TARGET_FOUND,
+        });
+        continue;
+      }
+      push({
+        helperStates,
+        description: getAlgorithmDescription(
+          ALGORITHM_STEPS.BLOCKS_STRING_Z_WRITE,
+          { index: i, value: event.value }
+        ),
+        blockId,
+      });
+      continue;
+    }
+    if (kind !== 'read' || name !== 's') continue;
+    if (!pending) {
+      pending = event;
+      continue;
+    }
+    // s[k] against s[i + k]: the later index is on the top row.
+    const k = Math.min(pending.i, i);
+    const p = Math.max(pending.i, i);
+    pending = null;
+    if (k === p || k > m) continue;
+    comparisons += 1;
+    offset = p - k;
+    pointers = [
+      { id: 'i', row: 'text', index: p - k },
+      { id: 'k', row: 'pattern', index: k },
+    ];
+    const same = S[p] === S[k];
+    const textStates = textBase();
+    const patternStates = patternBase();
+    for (let c = 0; c < k; c += 1) {
+      if (textStates[offset + c] !== 'found') textStates[offset + c] = 'match';
+      patternStates[c] = 'match';
+    }
+    textStates[p] = same ? 'match' : 'mismatch';
+    patternStates[k] = same ? 'match' : 'mismatch';
+    push({
+      textStates,
+      patternStates,
+      description: getAlgorithmDescription(
+        same
+          ? ALGORITHM_STEPS.BLOCKS_STRING_MATCH
+          : ALGORITHM_STEPS.BLOCKS_STRING_MISMATCH,
+        { left: `s[${p}]`, right: `s[${k}]`, a: S[p], b: S[k] }
+      ),
+      blockId,
+    });
+  }
+
+  const expected = zAlgorithmPure(text, pattern);
+  const solved =
+    Array.isArray(returned) &&
+    returned.length === expected.length &&
+    returned.every((value, index) => value === expected[index]);
+  const got = Array.isArray(returned)
+    ? listText(returned)
+    : String(returned ?? 'None');
+  found.splice(0, found.length, ...(solved ? expected : []));
+  pointers = [];
+  offset = solved && expected.length ? expected.at(-1) + m + 1 : 0;
+  push({
+    textStates: solved ? textBase() : fillStates(N, 'dim'),
+    patternStates:
+      solved && expected.length
+        ? [...fillStates(m, 'found'), 'dim']
+        : fillStates(m + 1, 'dim'),
+    description: solved
+      ? expected.length
+        ? getAlgorithmDescription(ALGORITHM_STEPS.Z_DONE, {
+            count: expected.length,
+            matches: listText(expected),
+            comparisons,
+            total: N,
+          })
+        : getAlgorithmDescription(ALGORITHM_STEPS.Z_NOT_FOUND, {
+            pattern,
+            comparisons,
+            total: N,
           })
       : getAlgorithmDescription(ALGORITHM_STEPS.BLOCKS_GRAPH_WRONG, {
           got,
