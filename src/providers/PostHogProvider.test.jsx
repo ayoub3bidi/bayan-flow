@@ -14,9 +14,6 @@ const analyticsMock = vi.hoisted(() => ({
 }));
 
 vi.mock('../services/analytics', () => analyticsMock);
-vi.mock('@posthog/react', () => ({
-  PostHogProvider: ({ children }) => children,
-}));
 
 describe('PostHogProvider', () => {
   beforeEach(() => {

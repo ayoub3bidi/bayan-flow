@@ -51,7 +51,7 @@ describe('analytics', () => {
 
   it('inits in cookieless-until-consent mode', async () => {
     const { initPostHog } = await loadAnalytics();
-    initPostHog();
+    await initPostHog();
 
     expect(posthogMock.init).toHaveBeenCalledWith(
       'phc_test',
@@ -72,7 +72,8 @@ describe('analytics', () => {
     const { initPostHog, captureEvent, setAnalyticsConsent } =
       await loadAnalytics();
 
-    initPostHog();
+    captureEvent('landing_viewed');
+    await initPostHog();
     captureEvent('visualization_started');
     setAnalyticsConsent(true);
 
@@ -89,7 +90,7 @@ describe('analytics', () => {
     async (granted, restoreFn) => {
       const { initPostHog, setAnalyticsConsent, resetUser } =
         await loadAnalytics();
-      initPostHog();
+      await initPostHog();
       posthogMock.get_explicit_consent_status.mockReturnValue(
         granted ? 'granted' : 'denied'
       );
@@ -107,9 +108,27 @@ describe('analytics', () => {
     }
   );
 
+  it('flushes calls made before PostHog loaded, after applying consent', async () => {
+    const { initPostHog, captureEvent, setAnalyticsConsent } =
+      await loadAnalytics();
+
+    captureEvent('landing_viewed', { source: 'hero' });
+    setAnalyticsConsent(true);
+    expect(posthogMock.capture).not.toHaveBeenCalled();
+
+    await initPostHog();
+
+    expect(posthogMock.capture).toHaveBeenCalledWith('landing_viewed', {
+      source: 'hero',
+    });
+    expect(
+      posthogMock.opt_in_capturing.mock.invocationCallOrder[0]
+    ).toBeLessThan(posthogMock.capture.mock.invocationCallOrder[0]);
+  });
+
   it('leaves consent pending after reset when the visitor never chose', async () => {
     const { initPostHog, resetUser } = await loadAnalytics();
-    initPostHog();
+    await initPostHog();
 
     resetUser();
 
@@ -120,7 +139,7 @@ describe('analytics', () => {
 
   it('opts in or out only when the stored choice differs', async () => {
     const { initPostHog, setAnalyticsConsent } = await loadAnalytics();
-    initPostHog();
+    await initPostHog();
 
     posthogMock.get_explicit_consent_status.mockReturnValue('granted');
     setAnalyticsConsent(true);
