@@ -110,9 +110,9 @@
   - `supabase/functions/delete-account/` — self-service account deletion
 - Shared email HTML: `supabase/functions/_shared/transactionalEmails.ts`
 - **Not in 0.5.0:** LemonSqueezy webhook, subscriptions / usage_events / referrals / user_sessions tables (dropped via `20260720180000_drop_premature_saas_scaffolding.sql`); no viz-limit email, weekly digest, Pro nudge, or referral invite sends (Pro nudge + referral templates may exist in Resend as parked drafts for later)
-- Analytics: `src/services/analytics.js`, `src/services/analyticsEvents.js` — PostHog SPA pageviews + growth events `waitlist_joined`, `upgrade_limit_hit`; surveys disabled in SDK. PostHog inits on mount via `PostHogProvider` (cookieless until consent, `setAnalyticsConsent()` on banner choice). Funnel events: `visualization_started` (once per run, `is_authenticated`), `upgrade_modal_viewed` (`trigger`), `sign_in_clicked` (`source`), `sign_in_completed` (`is_new_user`), `video_export_completed`, `video_shared` (`platform`). Dev and prod share PostHog project 517091 — filter insights on `$host`
+- Analytics: `src/services/analytics.js`, `src/services/analyticsEvents.js` — PostHog SPA pageviews + growth events `waitlist_joined`, `upgrade_limit_hit`; surveys disabled in SDK. PostHog inits on mount via `PostHogProvider` (cookieless until consent, `setAnalyticsConsent()` on banner choice); `posthog-js` is a lazy `import()` after the DNT/GPC/env/localhost gates, and calls made before it loads are queued and flushed after consent is applied. Funnel events: `visualization_started` (once per run, `is_authenticated`), `upgrade_modal_viewed` (`trigger`), `sign_in_clicked` (`source`), `sign_in_completed` (`is_new_user`), `video_export_completed`, `video_shared` (`platform`). Dev and prod share PostHog project 517091 — filter insights on `$host`
 - Context: `src/contexts/AuthProvider.jsx`, `src/hooks/useAuth.js`
-- Avatar resolution: `src/utils/resolveUserAvatar.js` (`resolveUserAvatar`, `resolveDisplayName`, DiceBear notionists style)
+- Avatar resolution: `src/utils/resolveUserAvatar.js` (`resolveUserAvatar`, `resolveDisplayName`, DiceBear notionists style). DiceBear is lazy: `resolveUserAvatar` returns `src: ''` for generated avatars and `generateAvatarDataUri()` is async
 - Components: `src/components/UserMenu.jsx`, `src/components/UserAvatar.jsx`, `src/components/RequireAuth.jsx`
 - Page: `src/pages/ProfileSettingsPage.jsx`
 
@@ -181,7 +181,7 @@ Migrations: `20260710140000_pro_waitlist.sql`, `20260710150000_pro_waitlist_attr
 
 - `src/main.jsx` — router, `ThemeProvider`, RTL init
 - `src/contexts/ThemeContext.jsx`, `src/contexts/ThemeContextDefinition.js`
-- `src/i18n/index.js` — three locales, browser language detection, `localStorage` cache
+- `src/i18n/index.js` — three locales, browser language detection, `localStorage` cache; only `en` (the fallback) is bundled, `fr`/`ar` load through an inline `import()` backend, and `main.jsx` renders after `i18nReady` (via `.then()`, not top-level `await`, which would split the entry into dozens of chunks). Tests preload `fr`/`ar` in `src/test/setup.js`
 
 ### Pages
 
