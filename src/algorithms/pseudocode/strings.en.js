@@ -874,4 +874,26 @@ Uses only O(1) extra space; restores original tree links after the walk.`,
       s ← s + max(1, j - last[text[s + j]])
 
   RETURN matches`,
+
+  zAlgorithm: `FUNCTION ZAlgorithmSearch(text, pattern):
+  m ← length of pattern
+  s ← pattern + "$" + text
+  N ← length of s
+  z ← array of size N filled with 0
+  left ← 0
+  right ← 0
+  FOR i FROM 1 TO N - 1:
+    IF i ≤ right:
+      z[i] ← min(right - i + 1, z[i - left])
+    WHILE i + z[i] < N AND s[z[i]] = s[i + z[i]]:
+      z[i] ← z[i] + 1
+    IF i + z[i] - 1 > right:
+      left ← i
+      right ← i + z[i] - 1
+  matches ← empty list
+  FOR i FROM m + 1 TO N - 1:
+    IF z[i] = m:
+      append i - m - 1 to matches
+
+  RETURN matches`,
 };

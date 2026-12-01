@@ -512,6 +512,7 @@ describe('Python Algorithms Index', () => {
         'kmp',
         'rabinKarp',
         'boyerMoore',
+        'zAlgorithm',
       ];
 
       supportedAlgorithms.forEach(algorithm => {

@@ -980,6 +980,45 @@ const RABIN_KARP_TEST_CASES = [
   },
 ];
 
+const Z_ALGORITHM_TEST_CASES = [
+  {
+    id: 'z-algorithm-two-matches',
+    name: 'Two matches: "ABABCABAB" and "ABAB"',
+    input: '("ABABCABAB", "ABAB")',
+    expected: '[0, 5]',
+  },
+  {
+    id: 'z-algorithm-overlapping',
+    name: 'Overlapping matches: "AAAA" and "AA"',
+    input: '("AAAA", "AA")',
+    expected: '[0, 1, 2]',
+  },
+  {
+    id: 'z-algorithm-copy-from-box',
+    name: 'Values copied from the Z-box: "AABXAABXAAB" and "AABX"',
+    input: '("AABXAABXAAB", "AABX")',
+    expected: '[0, 4]',
+  },
+  {
+    id: 'z-algorithm-no-match',
+    name: 'No match',
+    input: '("ABCABC", "CBA")',
+    expected: '[]',
+  },
+  {
+    id: 'z-algorithm-whole-text',
+    name: 'Pattern equals the text',
+    input: '("ABC", "ABC")',
+    expected: '[0]',
+  },
+  {
+    id: 'z-algorithm-pattern-longer',
+    name: 'Pattern longer than the text',
+    input: '("AB", "ABC")',
+    expected: '[]',
+  },
+];
+
 const BOYER_MOORE_TEST_CASES = [
   {
     id: 'boyer-moore-two-matches',
@@ -1251,6 +1290,10 @@ export const algorithmTestCases = {
   boyerMoore: {
     functionName: 'boyer_moore_search',
     testCases: BOYER_MOORE_TEST_CASES,
+  },
+  zAlgorithm: {
+    functionName: 'z_algorithm_search',
+    testCases: Z_ALGORITHM_TEST_CASES,
   },
   levelOrderTraversal: {
     functionName: 'level_order_traversal',

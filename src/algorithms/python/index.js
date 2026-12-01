@@ -58,6 +58,7 @@ import lisPython from './longest_increasing_subsequence.py?raw';
 import kmpPython from './kmp_search.py?raw';
 import rabinKarpPython from './rabin_karp_search.py?raw';
 import boyerMoorePython from './boyer_moore_search.py?raw';
+import zAlgorithmPython from './z_algorithm_search.py?raw';
 
 export const pythonAlgorithms = {
   bubbleSort: bubbleSortPython,
@@ -114,6 +115,7 @@ export const pythonAlgorithms = {
   kmp: kmpPython,
   rabinKarp: rabinKarpPython,
   boyerMoore: boyerMoorePython,
+  zAlgorithm: zAlgorithmPython,
 };
 
 export const algorithmDisplayNames = {
@@ -171,6 +173,7 @@ export const algorithmDisplayNames = {
   kmp: 'Knuth-Morris-Pratt (KMP)',
   rabinKarp: 'Rabin-Karp',
   boyerMoore: 'Boyer-Moore (bad character rule)',
+  zAlgorithm: 'Z Algorithm',
 };
 
 export function getPythonCode(algorithmName) {
