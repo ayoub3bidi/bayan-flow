@@ -47,6 +47,35 @@ describe('StringAlgorithmScene', () => {
     expect(screen.getAllByTestId('trie-fail-edge').length).toBeGreaterThan(0);
   });
 
+  it('shows the match count when the match list would not fit on one line', () => {
+    const final = ahoCorasick({ text: 'USHERS', patterns: ['HE', 'SHE'] }).at(
+      -1
+    );
+    const long = `matches = [${Array.from({ length: 12 }, (_, k) => `(${k}, P1)`).join(', ')}]`;
+    const badges = final.graphArtifacts.badges.map(badge =>
+      badge.id === 'matches'
+        ? { ...badge, text: long, compactText: 'len(matches) = 12' }
+        : badge
+    );
+    currentFrame = 0;
+    const { unmount } = render(
+      <StringAlgorithmScene
+        steps={[{ ...final, graphArtifacts: { badges } }]}
+        framesPerStep={FRAMES}
+        lng="en"
+      />
+    );
+    expect(screen.getByText('len(matches) = 12')).toBeInTheDocument();
+    unmount();
+
+    render(
+      <StringAlgorithmScene steps={[final]} framesPerStep={FRAMES} lng="en" />
+    );
+    expect(
+      screen.getByText('matches = [(1, P2), (2, P1)]')
+    ).toBeInTheDocument();
+  });
+
   it('draws no trie for single-pattern algorithms', () => {
     currentFrame = 0;
     render(<StringAlgorithmScene steps={steps} framesPerStep={FRAMES} />);

@@ -129,9 +129,11 @@ function StringAlgorithmVisualizer({
           <span
             key={badge.id}
             dir="auto"
-            className="inline-flex items-center rounded-full border border-gray-300 bg-surface-elevated px-3 py-1 text-xs font-mono font-semibold text-text-primary shadow-sm"
+            className="inline-flex max-w-full items-center rounded-2xl border border-gray-300 bg-surface-elevated px-3 py-1 text-center text-xs font-mono font-semibold text-text-primary shadow-sm"
           >
-            {resolveStepDescription(badge.text)}
+            {resolveStepDescription(
+              isNarrow && badge.compactText ? badge.compactText : badge.text
+            )}
           </span>
         ))}
       </div>

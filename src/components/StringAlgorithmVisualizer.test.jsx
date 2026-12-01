@@ -71,6 +71,43 @@ describe('StringAlgorithmVisualizer', () => {
     expect(screen.getByText('Current trie node')).toBeInTheDocument();
   });
 
+  it('shows the Aho-Corasick match count instead of the list on phones', () => {
+    const step = ahoCorasick({ text: 'USHERS', patterns: ['HE', 'SHE'] }).at(
+      -1
+    );
+    const renderAt = narrow => {
+      const spy = vi.spyOn(window, 'matchMedia').mockImplementation(query => ({
+        matches: narrow && query === '(max-width: 639px)',
+        media: query,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+      }));
+      const view = renderWithProviders(
+        <StringAlgorithmVisualizer
+          strip={step.strip}
+          trie={step.trie}
+          graphArtifacts={step.graphArtifacts}
+          description={step.description}
+          algorithm="ahoCorasick"
+        />
+      );
+      spy.mockRestore();
+      return view;
+    };
+
+    const wide = renderAt(false);
+    expect(
+      screen.getByText('matches = [(1, P2), (2, P1)]')
+    ).toBeInTheDocument();
+    wide.unmount();
+
+    renderAt(true);
+    expect(screen.getByText('len(matches) = 2')).toBeInTheDocument();
+    expect(screen.queryByText(/^matches = /)).not.toBeInTheDocument();
+  });
+
   it('translates the current step when the language changes', async () => {
     const step = steps.at(-1);
     renderWithProviders(

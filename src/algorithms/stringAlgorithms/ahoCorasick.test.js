@@ -226,6 +226,25 @@ describe('ahoCorasick steps', () => {
     ]);
   });
 
+  it('keeps the matches badge sorted on every step, so it never reorders', () => {
+    // "BA" is found before "BAA", but both start at 0: P1 must stay first.
+    const run = ahoCorasick({ text: 'BAA', patterns: ['BAA', 'BA'] });
+    const badges = run
+      .map(step => step.graphArtifacts.badges.find(b => b.id === 'matches'))
+      .filter(Boolean);
+    for (const badge of badges) {
+      const pairs = [...badge.text.matchAll(/\((\d+), P(\d+)\)/g)].map(m => [
+        Number(m[1]),
+        Number(m[2]),
+      ]);
+      const sorted = [...pairs].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      expect(pairs).toEqual(sorted);
+      expect(badge.compactText).toBe(`len(matches) = ${pairs.length}`);
+    }
+    expect(badges.at(-2).text).toBe('matches = [(0, P1), (0, P2)]');
+    expect(badges.at(-1).text).toBe(badges.at(-2).text);
+  });
+
   it('final matches equal the pure result on generated inputs', () => {
     for (let seed = 1; seed <= 30; seed += 1) {
       const generated = generateAhoCorasickInput(

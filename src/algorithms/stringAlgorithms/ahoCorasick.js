@@ -75,7 +75,11 @@ export function ahoCorasickPure(text, patterns) {
     state = goto[state].get(c) ?? 0;
     for (const p of out[state]) matches.push([i - lengths[p] + 1, p]);
   });
-  return matches.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  return matches.sort(byStartThenPattern);
+}
+
+function byStartThenPattern(a, b) {
+  return a[0] - b[0] || a[1] - b[1];
 }
 
 const fill = (length, state = 'default') => Array(length).fill(state);
@@ -362,7 +366,12 @@ export function ahoCorasick({ text, patterns }) {
   const searchBadges = () => [
     phaseBadge(ALGORITHM_STEPS.AC_PHASE_SEARCH),
     patternsBadge,
-    { id: 'matches', text: `matches = ${listText(matches.map(pairText))}` },
+    {
+      id: 'matches',
+      text: `matches = ${listText(matches.map(pairText))}`,
+      // The full list outgrows a phone-width badge row and a one-line export badge.
+      compactText: `len(matches) = ${matches.length}`,
+    },
   ];
   const foundText = () => {
     const states = fill(n);
@@ -483,6 +492,8 @@ export function ahoCorasick({ text, patterns }) {
     for (const p of auto.out[state]) {
       const start = i - lengths[p] + 1;
       matches.push([start, p]);
+      // Kept sorted as it grows, so the badge never reorders on the last step.
+      matches.sort(byStartThenPattern);
       endsAt[i] = (endsAt[i] ?? 0) + 1;
       const helperStates = fill(n);
       helperStates[i] = 'updated';
@@ -517,8 +528,6 @@ export function ahoCorasick({ text, patterns }) {
     }
   }
 
-  const sorted = [...matches].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-  matches.splice(0, matches.length, ...sorted);
   steps.push({
     strip: {
       ...searchStrip({ node: 0, end: n - 1, i: n }),

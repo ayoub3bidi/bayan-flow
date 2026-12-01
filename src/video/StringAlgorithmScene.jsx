@@ -21,6 +21,8 @@ const VIEW_HEIGHT = 720;
 const TOP_SAFE_AREA = 150;
 // Share of a step spent sliding the pattern from its previous offset.
 const SLIDE_SHARE = 0.3;
+// Badges never wrap: 88% of the frame at 21px monospace fits ~89 characters.
+const ONE_LINE_BADGE_CHARS = 80;
 // Aho-Corasick: strip height when the trie shares the frame under it.
 const STRIP_HEIGHT_WITH_TRIE = 250;
 
@@ -119,7 +121,12 @@ function StringAlgorithmSceneInner({
                 unicodeBidi: 'plaintext',
               }}
             >
-              {resolveStepDescription(badge.text, lng)}
+              {resolveStepDescription(
+                badge.compactText && badge.text.length > ONE_LINE_BADGE_CHARS
+                  ? badge.compactText
+                  : badge.text,
+                lng
+              )}
             </div>
           ))}
         </div>
