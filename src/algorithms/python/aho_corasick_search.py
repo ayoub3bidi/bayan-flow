@@ -6,7 +6,7 @@ def aho_corasick_search(text, patterns):
     Aho-Corasick multi-pattern string search
     Time Complexity: O(n + m + z) for a text of length n, patterns of total
         length m and z matches
-    Space Complexity: O(m · σ) for the trie (σ = alphabet size)
+    Space Complexity: O(m · k) for the trie (k = alphabet size)
 
     Puts every pattern into one trie, then gives each node a failure link: the
     node of the longest proper suffix of its string that is also in the trie,

@@ -3,7 +3,7 @@ def boyer_moore_search(text, pattern):
     Boyer-Moore string search with the bad-character rule
     Time Complexity: O(n / m) best case, O(n * m) worst case,
     for a text of length n and a pattern of length m
-    Space Complexity: O(σ) for the table, σ = alphabet size
+    Space Complexity: O(k) for the table, k = alphabet size
 
     The window is compared from right to left. On a mismatch, the text
     character is looked up in a table of last positions in the pattern,
