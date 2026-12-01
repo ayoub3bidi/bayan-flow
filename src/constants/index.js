@@ -1074,6 +1074,16 @@ export const COMPLEXITY_FUNCTIONS = {
   'O(nm)': n => (n * n) / 4, // Approximation: a pattern about a quarter of the text
   'O(m)': n => n / 4, // Approximation: a pattern about a quarter of the text
   'O(n + m + z)': n => n + n / 4 + n / 8, // Approximation: patterns a quarter of the text, a match per eight characters
+  'O(V³)': n => n * n * n,
+  'O(log V)': n => Math.log2(n),
+  'O(b^(d/2))': n => Math.pow(4, Math.log2(n) / 2), // Approximation: branching factor 4, depth log(n), met halfway
+  'O(n²/2^p)': n => n * Math.log2(n), // Approximation: comb sort runs close to n log n in practice
+  'O(n × n!)': n => {
+    // Capped so the chart's max stays finite (it saturates near n = 170, like 2^n does)
+    let value = n;
+    for (let i = 2; i <= n && value < 1e300; i++) value *= i;
+    return Math.min(value, 1e300);
+  },
 };
 
 export const DEFAULT_ARRAY_SIZE = 20;
