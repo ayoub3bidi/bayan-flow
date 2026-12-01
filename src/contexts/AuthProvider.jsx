@@ -27,9 +27,8 @@ import {
 /**
  * @param {import('@supabase/supabase-js').User | null} user
  * @param {Awaited<ReturnType<typeof getProfile>>} profileRow
- * @param {number} avatarSize
  */
-function buildProfileView(user, profileRow, avatarSize) {
+function buildProfileView(user, profileRow) {
   if (!user) {
     return null;
   }
@@ -40,8 +39,6 @@ function buildProfileView(user, profileRow, avatarSize) {
   const { src, source } = resolveUserAvatar({
     metadataUrl: getMetadataAvatarUrl(user),
     profileUrl: profileRow?.avatar_url,
-    email,
-    size: avatarSize,
     avatarPreference,
   });
 
@@ -276,7 +273,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   const profile = useMemo(
-    () => buildProfileView(user, profileRow, 128),
+    () => buildProfileView(user, profileRow),
     [user, profileRow]
   );
 

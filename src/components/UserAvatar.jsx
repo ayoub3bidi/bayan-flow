@@ -4,7 +4,7 @@
  * See LICENSE for details.
  */
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { generateAvatarDataUri } from '@/utils/resolveUserAvatar';
 
 const SIZE_CLASSES = {
@@ -24,34 +24,38 @@ const SIZE_PX = {
  * @param {string} [props.className]
  */
 function UserAvatar({ profile, size = 'sm', className = '' }) {
-  const [imageSrc, setImageSrc] = useState(profile.avatarSrc);
-  const [usedFallback, setUsedFallback] = useState(false);
-
-  const fallbackSrc = useMemo(
-    () => generateAvatarDataUri(profile.email, SIZE_PX[size]),
-    [profile.email, size]
-  );
+  const [usedFallback, setUsedFallback] = useState(!profile.avatarSrc);
+  const [fallbackSrc, setFallbackSrc] = useState('');
 
   useEffect(() => {
-    if (profile.avatarSrc) {
-      setImageSrc(profile.avatarSrc);
-      setUsedFallback(false);
-    } else {
-      setImageSrc(fallbackSrc);
-      setUsedFallback(true);
-    }
-  }, [profile.avatarSrc, fallbackSrc]);
+    setUsedFallback(!profile.avatarSrc);
+  }, [profile.avatarSrc]);
+
+  useEffect(() => {
+    if (!usedFallback) return undefined;
+    let cancelled = false;
+    generateAvatarDataUri(profile.email, SIZE_PX[size])
+      .then(uri => {
+        if (!cancelled) setFallbackSrc(uri);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [usedFallback, profile.email, size]);
 
   const handleError = () => {
     if (!usedFallback) {
       setUsedFallback(true);
-      setImageSrc(fallbackSrc);
     }
   };
 
+  // Without a src the img renders as the empty bordered circle while DiceBear loads.
+  const imageSrc = usedFallback ? fallbackSrc : profile.avatarSrc;
+
   return (
     <img
-      src={imageSrc}
+      src={imageSrc || undefined}
       alt=""
       aria-hidden="true"
       referrerPolicy="no-referrer"
