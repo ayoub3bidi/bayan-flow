@@ -59,6 +59,7 @@ import kmpPython from './kmp_search.py?raw';
 import rabinKarpPython from './rabin_karp_search.py?raw';
 import boyerMoorePython from './boyer_moore_search.py?raw';
 import zAlgorithmPython from './z_algorithm_search.py?raw';
+import ahoCorasickPython from './aho_corasick_search.py?raw';
 
 export const pythonAlgorithms = {
   bubbleSort: bubbleSortPython,
@@ -116,6 +117,7 @@ export const pythonAlgorithms = {
   rabinKarp: rabinKarpPython,
   boyerMoore: boyerMoorePython,
   zAlgorithm: zAlgorithmPython,
+  ahoCorasick: ahoCorasickPython,
 };
 
 export const algorithmDisplayNames = {
@@ -174,6 +176,7 @@ export const algorithmDisplayNames = {
   rabinKarp: 'Rabin-Karp',
   boyerMoore: 'Boyer-Moore (bad character rule)',
   zAlgorithm: 'Z Algorithm',
+  ahoCorasick: 'Aho-Corasick',
 };
 
 export function getPythonCode(algorithmName) {

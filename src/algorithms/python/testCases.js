@@ -1019,6 +1019,45 @@ const Z_ALGORITHM_TEST_CASES = [
   },
 ];
 
+const AHO_CORASICK_TEST_CASES = [
+  {
+    id: 'aho-corasick-classic',
+    name: 'he / she / his / hers in "AHISHERS"',
+    input: '("AHISHERS", ["HE", "SHE", "HIS", "HERS"])',
+    expected: '[[1, 2], [3, 1], [4, 0], [4, 3]]',
+  },
+  {
+    id: 'aho-corasick-output-link',
+    name: 'A pattern inside another, reached through a failure link',
+    input: '("USHERS", ["HE", "SHE"])',
+    expected: '[[1, 1], [2, 0]]',
+  },
+  {
+    id: 'aho-corasick-overlapping',
+    name: 'Overlapping matches: "AAAA" with "AA" and "A"',
+    input: '("AAAA", ["AA", "A"])',
+    expected: '[[0, 0], [0, 1], [1, 0], [1, 1], [2, 0], [2, 1], [3, 1]]',
+  },
+  {
+    id: 'aho-corasick-chained',
+    name: 'Patterns that overlap end to start',
+    input: '("ABCABCA", ["ABC", "BCA", "CA"])',
+    expected: '[[0, 0], [1, 1], [2, 2], [3, 0], [4, 1], [5, 2]]',
+  },
+  {
+    id: 'aho-corasick-no-match',
+    name: 'No match',
+    input: '("ABCABC", ["CBA", "BB"])',
+    expected: '[]',
+  },
+  {
+    id: 'aho-corasick-pattern-longer',
+    name: 'Pattern longer than the text',
+    input: '("AB", ["ABC"])',
+    expected: '[]',
+  },
+];
+
 const BOYER_MOORE_TEST_CASES = [
   {
     id: 'boyer-moore-two-matches',
@@ -1294,6 +1333,10 @@ export const algorithmTestCases = {
   zAlgorithm: {
     functionName: 'z_algorithm_search',
     testCases: Z_ALGORITHM_TEST_CASES,
+  },
+  ahoCorasick: {
+    functionName: 'aho_corasick_search',
+    testCases: AHO_CORASICK_TEST_CASES,
   },
   levelOrderTraversal: {
     functionName: 'level_order_traversal',

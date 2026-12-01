@@ -850,6 +850,42 @@ Uses only O(1) extra space; restores original tree links after the walk.`,
 
   RETURN matches`,
 
+  ahoCorasick: `FUNCTION AhoCorasickSearch(text, patterns):
+  goto ← list holding one empty map
+  out ← list holding one empty list
+  FOR p FROM 0 TO number of patterns - 1:
+    node ← 0
+    FOR each c in patterns[p]:
+      IF c is not a key of goto[node]:
+        append a new empty map to goto and an empty list to out
+        goto[node][c] ← last index of goto
+      node ← goto[node][c]
+    append p to out[node]
+
+  fail ← array of size length of goto filled with 0
+  queue ← empty queue
+  enqueue every child of the root
+  WHILE queue is not empty:
+    node ← dequeue front
+    FOR each c, child in goto[node]:
+      f ← fail[node]
+      WHILE f ≠ 0 AND c is not a key of goto[f]:
+        f ← fail[f]
+      fail[child] ← goto[f][c], or 0 if missing
+      out[child] ← out[child] + out[fail[child]]
+      enqueue child
+
+  matches ← empty list
+  state ← 0
+  FOR i FROM 0 TO length of text - 1:
+    WHILE state ≠ 0 AND text[i] is not a key of goto[state]:
+      state ← fail[state]
+    state ← goto[state][text[i]], or 0 if missing
+    FOR each p in out[state]:
+      append [i - length of patterns[p] + 1, p] to matches
+
+  RETURN matches sorted`,
+
   boyerMoore: `FUNCTION BoyerMooreSearch(text, pattern):
   n ← length of text
   m ← length of pattern

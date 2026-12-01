@@ -513,6 +513,7 @@ describe('Python Algorithms Index', () => {
         'rabinKarp',
         'boyerMoore',
         'zAlgorithm',
+        'ahoCorasick',
       ];
 
       supportedAlgorithms.forEach(algorithm => {
