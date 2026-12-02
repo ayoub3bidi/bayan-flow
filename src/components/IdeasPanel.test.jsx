@@ -197,13 +197,10 @@ describe('IdeasPanel', () => {
       ideasService.rejectIdea.mockResolvedValue();
     });
 
-    it('shows the pending count on the closed tab', async () => {
-      renderPanel({ isOpen: false });
-      expect(
-        await screen.findByRole('button', {
-          name: 'Feature ideas, 1 awaiting review',
-        })
-      ).toBeInTheDocument();
+    it('reports the pending count while closed', async () => {
+      const onPendingCountChange = vi.fn();
+      renderPanel({ isOpen: false, onPendingCountChange });
+      await waitFor(() => expect(onPendingCountChange).toHaveBeenCalledWith(1));
     });
 
     it('approves a suggestion with an edited title', async () => {

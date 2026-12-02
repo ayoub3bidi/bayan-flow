@@ -216,6 +216,7 @@ function App() {
   const [isInsightPanelOpen, setIsInsightPanelOpen] = useState(false);
   const [isIdeasPanelOpen, setIsIdeasPanelOpen] = useState(false);
   const closeIdeasPanel = useCallback(() => setIsIdeasPanelOpen(false), []);
+  const [ideasBadge, setIdeasBadge] = useState(0);
   const insightTriggerRef = useRef(null);
   const wasInsightPanelOpenRef = useRef(false);
   useEffect(() => {
@@ -1054,7 +1055,10 @@ function App() {
                 isBelowLg ? 'overflow-hidden' : ''
               }`}
             >
-              <Header />
+              <Header
+                onOpenIdeas={() => setIsIdeasPanelOpen(true)}
+                ideasBadge={ideasBadge}
+              />
               <main
                 className={`flex-1 min-h-0 ${
                   isBelowLg
@@ -1168,10 +1172,9 @@ function App() {
                 )}
               <IdeasPanel
                 isOpen={isIdeasPanelOpen}
-                onOpen={() => setIsIdeasPanelOpen(true)}
                 onClose={closeIdeasPanel}
                 onRequestSignIn={() => openGatedFeature('ideas')}
-                hideTrigger={isPythonPanelOpen || isInsightPanelOpen}
+                onPendingCountChange={setIdeasBadge}
               />
             </motion.div>
           )}

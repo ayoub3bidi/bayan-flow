@@ -1248,7 +1248,6 @@
     }
   },
   "ideasBoard": {
-    "tab": "Ideas",
     "tabLabel": "Feature ideas",
     "tabLabelPending": "Feature ideas, {{count}} awaiting review",
     "title": "Shape what’s next",

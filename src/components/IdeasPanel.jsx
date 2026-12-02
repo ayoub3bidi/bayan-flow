@@ -99,8 +99,13 @@ function useTimeAgo() {
   };
 }
 
-/** FAB + side panel. Pro weighting is admin-only, so the public list sorts by raw votes. */
-function IdeasPanel({ isOpen, onOpen, onClose, onRequestSignIn, hideTrigger }) {
+/** Side panel; its trigger lives in the Header. Pro weighting is admin-only, so the public list sorts by raw votes. */
+function IdeasPanel({
+  isOpen,
+  onClose,
+  onRequestSignIn,
+  onPendingCountChange,
+}) {
   const { t, i18n } = useTranslation();
   const isRTL = i18n.dir() === 'rtl';
   const reduceMotion = useReducedMotion();
@@ -108,6 +113,9 @@ function IdeasPanel({ isOpen, onOpen, onClose, onRequestSignIn, hideTrigger }) {
   const top = useHeaderBottom(isOpen && !isMobile);
   const board = useIdeasBoard(isOpen);
   const badge = board.isAdmin ? board.pendingCount : 0;
+  useEffect(() => {
+    onPendingCountChange?.(badge);
+  }, [badge, onPendingCountChange]);
 
   useBodyScrollLock(isOpen);
 
@@ -125,40 +133,6 @@ function IdeasPanel({ isOpen, onOpen, onClose, onRequestSignIn, hideTrigger }) {
 
   return (
     <>
-      {!hideTrigger && !isOpen && !isMobile && (
-        <motion.button
-          type="button"
-          onClick={onOpen}
-          className={`
-            flex fixed ${isRTL ? 'left-0' : 'right-0'} top-1/2 -translate-y-1/2 z-50
-            h-32 w-14 bg-violet-600 hover:bg-violet-700 text-white
-            ${isRTL ? 'rounded-r-xl' : 'rounded-l-xl'} shadow-lg hover:shadow-xl
-            flex-col items-center justify-center gap-2 transition-all duration-200
-            focus:outline-none focus:ring-2 focus:ring-violet-400 focus:ring-offset-2
-          `}
-          style={{ marginTop: '-10rem' }}
-          initial={reduceMotion ? false : { x: isRTL ? -48 : 48 }}
-          animate={{ x: 0 }}
-          whileHover={{ x: isRTL ? 4 : -4, transition: HOVER_SPRING }}
-          transition={getChromeTransition(reduceMotion)}
-          aria-label={
-            badge
-              ? t('ideasBoard.tabLabelPending', { count: badge })
-              : t('ideasBoard.tabLabel')
-          }
-          title={t('ideasBoard.tabLabel')}
-        >
-          {badge > 0 && (
-            <span className="absolute -top-2 start-1 min-w-5 h-5 px-1 rounded-full bg-rose-500 text-[11px] font-bold leading-5 text-white shadow ring-2 ring-bg">
-              {badge}
-            </span>
-          )}
-          <span className="font-medium writing-mode-vertical transform rotate-360">
-            {t('ideasBoard.tab')}
-          </span>
-        </motion.button>
-      )}
-
       <AnimatePresence>
         {isOpen && (
           <>

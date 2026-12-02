@@ -1248,7 +1248,6 @@
     }
   },
   "ideasBoard": {
-    "tab": "Idées",
     "tabLabel": "Idées de fonctionnalités",
     "tabLabelPending": "Idées de fonctionnalités, {{count}} en attente de validation",
     "title": "Façonnez la suite",
