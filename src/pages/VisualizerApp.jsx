@@ -14,6 +14,7 @@ import {
 } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { useSearchParams } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import ControlPanel from '../components/ControlPanel';
@@ -68,7 +69,14 @@ import { useTheme } from '../hooks/useTheme';
 import { useAuth } from '../hooks/useAuth';
 import { touchLastActive } from '../services/profileService';
 import { useFavorites } from '../hooks/useFavorites';
+import { useLearningProgress } from '../hooks/useLearningProgress';
 import {
+  COMPLETABLE_NODES,
+  getAlgorithmNodeId,
+} from '../constants/learningPath';
+import { isAlgorithmInRegistry } from '../services/favoritesService';
+import {
+  canAccessAlgorithm,
   canRunVisualization,
   incrementVisualizationCount,
   getRemainingVisualizations,
@@ -305,7 +313,12 @@ function App() {
   const { isFullScreen, toggleFullScreen } = useFullScreen({
     canEnter: !codePanelDockWidth,
   });
-  const { isAuthenticated, user } = useAuth();
+  const { isAuthenticated, user, isLoading: isAuthLoading } = useAuth();
+  const {
+    completed: completedLearningNodes,
+    markComplete: markLearningNodeComplete,
+  } = useLearningProgress(user);
+  const [searchParams, setSearchParams] = useSearchParams();
   const {
     favorites,
     slotLimit: favoriteSlotLimit,
@@ -447,6 +460,22 @@ function App() {
       trackAlgorithmCompleted(activeAlgorithmKey, algorithmType);
     }
   }, [visualization.isComplete, activeAlgorithmKey, algorithmType]);
+
+  // A finished run of the algorithm (not a learner's block program) completes its
+  // learning-path node; markComplete ignores signed-out users and off-path keys.
+  useEffect(() => {
+    if (visualization.isComplete && !isProgramRun) {
+      markLearningNodeComplete(
+        getAlgorithmNodeId(algorithmType, activeAlgorithmKey)
+      );
+    }
+  }, [
+    visualization.isComplete,
+    isProgramRun,
+    algorithmType,
+    activeAlgorithmKey,
+    markLearningNodeComplete,
+  ]);
 
   useEffect(() => {
     if (!isSoundEnabled || soundManager.getIsEnabled()) {
@@ -832,6 +861,29 @@ function App() {
     visualizationMap[category]?.reset();
   };
 
+  // Deep link from /learn: /app?category=<cat>&algo=<key>. Applied once auth has
+  // settled so a signed-in user is not gated as anonymous, then stripped.
+  useEffect(() => {
+    if (isAuthLoading) return;
+    const category = searchParams.get('category');
+    const algorithmKey = searchParams.get('algo');
+    if (!category && !algorithmKey) return;
+    setSearchParams({}, { replace: true });
+    if (!isAlgorithmInRegistry(category, algorithmKey)) return;
+    if (canAccessAlgorithm(algorithmKey, category, user)) {
+      handleFavoriteNavigate(category, algorithmKey);
+      return;
+    }
+    handleFavoriteNavigate(
+      category,
+      CATEGORY_CONFIG[category].defaultAlgorithm
+    );
+    handleLockedAlgorithmClick({
+      label: t(`${CATEGORY_CONFIG[category].i18nPrefix}.${algorithmKey}`),
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAuthLoading, searchParams]);
+
   const handleToggleFavorite = async (category, algorithmKey) => {
     const result = await toggleFavorite(category, algorithmKey);
     if (result.reason === 'slot_limit') {
@@ -913,6 +965,11 @@ function App() {
     onLockedAlgorithmClick: handleLockedAlgorithmClick,
     favorites,
     favoriteSlotLimit: isAuthenticated ? favoriteSlotLimit : null,
+    learningPath: {
+      done: COMPLETABLE_NODES.filter(n => completedLearningNodes.has(n.id))
+        .length,
+      total: COMPLETABLE_NODES.length,
+    },
     onFavoriteSelect: handleFavoriteNavigate,
     isFavorite,
     onToggleFavorite: handleToggleFavorite,
