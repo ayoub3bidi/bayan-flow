@@ -84,6 +84,17 @@ export const IDEA_SUGGESTED = 'idea_suggested';
 /** Idea upvoted or the upvote removed */
 export const IDEA_VOTED = 'idea_voted';
 
+// ─── Learning path ────────────────────────────────────────────────────────────
+
+/** /learn page viewed */
+export const LEARNING_PATH_VIEWED = 'learning_path_viewed';
+
+/** Node clicked on /learn; `state` is done/current/upcoming/soon/pro */
+export const LEARNING_NODE_CLICKED = 'learning_node_clicked';
+
+/** Learning path node completed for the first time */
+export const LEARNING_NODE_COMPLETED = 'learning_node_completed';
+
 // ─── Conversion ───────────────────────────────────────────────────────────────
 
 /** Upgrade modal viewed */
@@ -378,4 +389,38 @@ export function trackIdeaSuggested(verdict, rule) {
  */
 export function trackIdeaVoted(action) {
   captureEvent(IDEA_VOTED, { action });
+}
+
+/**
+ * Capture the learning path page being viewed.
+ * @param {boolean} isSignedIn
+ * @param {number} completedCount
+ */
+export function trackLearningPathViewed(isSignedIn, completedCount) {
+  captureEvent(LEARNING_PATH_VIEWED, {
+    signed_in: isSignedIn,
+    completed_count: completedCount,
+  });
+}
+
+/**
+ * Capture a click on a learning path node.
+ * @param {string} nodeId
+ * @param {'done'|'current'|'upcoming'|'soon'|'pro'} state
+ * @param {boolean} isSignedIn
+ */
+export function trackLearningNodeClicked(nodeId, state, isSignedIn) {
+  captureEvent(LEARNING_NODE_CLICKED, {
+    node_id: nodeId,
+    state,
+    signed_in: isSignedIn,
+  });
+}
+
+/**
+ * Capture a learning path node completed for the first time.
+ * @param {string} nodeId
+ */
+export function trackLearningNodeCompleted(nodeId) {
+  captureEvent(LEARNING_NODE_COMPLETED, { node_id: nodeId });
 }
