@@ -7,7 +7,7 @@
 
 - Product: `Bayan Flow` (Bayan / بيان = clarity in Arabic)
 - Package name: `bayan-flow`
-- App type: client-side React SPA with routes `/`, `/app`, `/roadmap`, `/pro`, `/settings/profile`, `/privacy`, `/terms`
+- App type: client-side React SPA with routes `/`, `/app`, `/learn`, `/journey` (`/roadmap` redirects), `/pro`, `/settings/profile`, `/privacy`, `/terms`
 - Version target in `package.json`: `0.5.0`
 - License: `Elastic-2.0 OR Commercial` (see `LICENSE`, `COMMERCIAL_LICENSE.md`, `TRADEMARK.md`, `NOTICE`)
 - Repository/homepage:
@@ -87,7 +87,8 @@
 - Complexity panel after completion; exported video includes a complexity segment
 - Video export: horizontal/vertical orientation, MP4/H.264 via `@remotion/web-renderer`, progress modal, watermark, export audio cues via `@remotion/media`
 - Landing page with hero, features, algorithm-type grid, GitHub repo badge (Octokit live stats)
-- Roadmap page driven by `src/data/roadmapData.js`
+- Product Journey page (`/journey`, formerly `/roadmap`) driven by `src/data/roadmapData.js`
+- Learning path (`/learn`): Duolingo-style units from `src/constants/learningPath.js`, deep links into `/app`, a Big O lesson, progress in Supabase `learning_progress`
 - Document title syncs with route/i18n (`DocumentTitle`)
 - Side FABs: `FloatingActionButton` (code/pseudocode panel), `InsightFloatingActionButton` (insight panel)
 - Feature gating: `SignInPromptModal` blocks Code Panel, Insight Panel, Video Export, Sound, and Fullscreen until the user signs in with Google
@@ -210,7 +211,8 @@ Migrations: `supabase/migrations/20261201120000_ideas_board.sql` (rollback SQL i
 - `src/pages/LandingPage.jsx` — served through `LandingRoute` in `src/AppRoutes.jsx`: returning signed-in visitors (`hasStoredSession()` + hydrated auth) go to `/app` on a fresh visit
 - `src/AppRoutes.jsx` wraps every route in `ErrorBoundary` (reset on path change) with a localized `RouteErrorFallback` (Reload / Back to Home), so a crashing page or a failed lazy chunk never blanks the app
 - `src/pages/VisualizerApp.jsx` — main visualizer shell and top-level state
-- `src/pages/Roadmap.jsx`
+- `src/pages/Roadmap.jsx` — Product Journey, served at `/journey`
+- `src/pages/LearnPage.jsx` — learning path; `src/components/learn/` (`PathNode`, `BigOLesson`, `learnHelpers`), `src/hooks/useLearningProgress.js`, `src/services/learningPathService.js`
 - `src/pages/ProComingSoonPage.jsx` — Pro waitlist teaser + email capture (`/pro`)
 - `src/pages/ProfileSettingsPage.jsx` — signed-in display name + avatar preference
 
