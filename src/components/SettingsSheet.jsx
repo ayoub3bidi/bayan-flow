@@ -16,6 +16,7 @@ import {
   sheetPanelVariants,
 } from '../motion/chromeMotion';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
+import { useHeaderBottom } from '../hooks/useHeaderBottom';
 import { getFocusableElements } from '../utils/focusableElements';
 import SettingsPanel from './SettingsPanel';
 
@@ -33,6 +34,7 @@ function SettingsSheet({
 }) {
   const { t, i18n } = useTranslation();
   const isSide = placement === 'side';
+  const headerBottom = useHeaderBottom(isOpen && isSide);
   const reduceMotion = useReducedMotion();
   const panelRef = useRef(null);
 
@@ -101,8 +103,9 @@ function SettingsSheet({
             role="dialog"
             aria-modal="true"
             aria-label={t('controls.settingsSheetTitle')}
+            style={isSide ? { top: headerBottom } : undefined}
             className={`fixed z-50 flex flex-col bg-surface shadow-2xl overflow-hidden overscroll-contain ${
-              isSide ? 'top-14 bottom-0 start-0 w-96 max-w-[90vw]' : 'inset-0'
+              isSide ? 'bottom-0 start-0 w-96 max-w-[90vw]' : 'inset-0'
             }`}
             variants={
               isSide
