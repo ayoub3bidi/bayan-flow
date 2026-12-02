@@ -57,7 +57,7 @@ describe('RoadmapCTA', () => {
 
     it('should render CTA button', () => {
       renderComponent();
-      expect(screen.getByText(/View Roadmap/i)).toBeInTheDocument();
+      expect(screen.getByText(/View the Product Journey/i)).toBeInTheDocument();
     });
   });
 
@@ -71,7 +71,7 @@ describe('RoadmapCTA', () => {
     it('should render button as link to roadmap', () => {
       renderComponent();
       const link = screen.getByRole('link');
-      expect(link).toHaveAttribute('href', '/roadmap');
+      expect(link).toHaveAttribute('href', '/journey');
     });
 
     it('should contain button inside link', () => {
@@ -278,7 +278,7 @@ describe('RoadmapCTA', () => {
     it('should link to correct route', () => {
       renderComponent();
       const link = screen.getByRole('link');
-      expect(link).toHaveAttribute('href', '/roadmap');
+      expect(link).toHaveAttribute('href', '/journey');
     });
   });
 });

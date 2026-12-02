@@ -18,7 +18,8 @@ Bayan Flow is a free, client-side single-page application that visualizes 56 alg
 
 - Homepage: https://bayanflow.com
 - App: https://bayanflow.com/app
-- Roadmap: https://bayanflow.com/roadmap
+- Learning path: https://bayanflow.com/learn
+- Product journey (devlogs): https://bayanflow.com/journey
 - API Catalog: https://bayanflow.com/.well-known/api-catalog
 - Agent Card: https://bayanflow.com/.well-known/agent-card.json
 - MCP Server Card: https://bayanflow.com/.well-known/mcp/server-card.json

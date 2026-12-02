@@ -38,7 +38,8 @@ function Header({
   const showThemeToggle =
     isAppPage ||
     location.pathname.startsWith('/settings') ||
-    location.pathname === '/roadmap' ||
+    location.pathname === '/journey' ||
+    location.pathname === '/learn' ||
     location.pathname === '/pro';
 
   const handleLogoClick = () => {

@@ -6,6 +6,8 @@
 
 import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
+import { Path } from '@phosphor-icons/react';
 import Button from '../ui/Button';
 import Container from '../ui/Container';
 import HeroVisualizerDemo from './HeroVisualizerDemo';
@@ -59,6 +61,13 @@ function Hero() {
               <p className="text-sm text-text-secondary max-w-md">
                 {t('landing.hero.outcome')}
               </p>
+              <Link
+                to="/learn"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-theme-primary hover:underline"
+              >
+                <Path size={16} weight="bold" aria-hidden="true" />
+                {t('landing.hero.learnPathLink')}
+              </Link>
             </motion.div>
           </motion.div>
 

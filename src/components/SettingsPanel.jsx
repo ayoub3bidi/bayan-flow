@@ -23,6 +23,7 @@ import { getGraphAlgorithmNodeCountRange } from '../registry/graphAlgorithmRegis
 import { isNodeLinkSearchingAlgorithm } from '../registry/searchingSubstrate';
 import AlgorithmDropdown from './AlgorithmDropdown';
 import FavoritesDropdown from './FavoritesDropdown';
+import LearningPathCard from './learn/LearningPathCard';
 import GraphScenarioDropdown from './GraphScenarioDropdown';
 
 const TILE_BASE_CLASS =
@@ -73,6 +74,7 @@ function SettingsPanel({
   onToggleFavorite,
   onFavoriteGatedClick,
   isAuthenticated,
+  learningPath,
   algorithmTip,
   showPlaybackSettings = true,
 }) {
@@ -198,6 +200,14 @@ function SettingsPanel({
       animate={{ opacity: 1, y: 0 }}
       transition={getChromeTransition(reduceMotion)}
     >
+      {learningPath && (
+        <LearningPathCard
+          done={learningPath.done}
+          total={learningPath.total}
+          isAuthenticated={isAuthenticated}
+        />
+      )}
+
       {isAuthenticated && favorites && favoriteSlotLimit != null && (
         <FavoritesDropdown
           favorites={favorites}

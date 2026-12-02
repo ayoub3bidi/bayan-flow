@@ -36,7 +36,7 @@ function RoadmapCTA() {
               {t('landing.roadmapCTA.description')}
             </p>
 
-            <Link to="/roadmap">
+            <Link to="/journey">
               <Button variant="cta">{t('landing.roadmapCTA.button')}</Button>
             </Link>
           </div>
