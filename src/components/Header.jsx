@@ -15,8 +15,14 @@ import UserMenu from './UserMenu';
 /**
  * @param {Function} [props.onOpenIdeas] - Opens the Ideas board (visualizer only); omitted hides the button
  * @param {number} [props.ideasBadge] - Admin pending-review count shown on the Ideas button
+ * @param {boolean} [props.ideasDisabled] - Another side panel is open; one panel at a time
  */
-function Header({ hideLanguageSwitcher = false, onOpenIdeas, ideasBadge = 0 }) {
+function Header({
+  hideLanguageSwitcher = false,
+  onOpenIdeas,
+  ideasBadge = 0,
+  ideasDisabled = false,
+}) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
@@ -140,13 +146,18 @@ function Header({ hideLanguageSwitcher = false, onOpenIdeas, ideasBadge = 0 }) {
               <button
                 type="button"
                 onClick={onOpenIdeas}
-                className="relative hidden lg:inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-700 dark:text-violet-300 text-sm font-medium hover:bg-violet-500/20 hover:border-violet-500/50 transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500"
+                disabled={ideasDisabled}
+                className="relative hidden lg:inline-flex disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-violet-500/10 disabled:hover:border-violet-500/30 items-center gap-1.5 h-9 px-3 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-700 dark:text-violet-300 text-sm font-medium hover:bg-violet-500/20 hover:border-violet-500/50 transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500"
                 aria-label={
                   ideasBadge
                     ? t('ideasBoard.tabLabelPending', { count: ideasBadge })
                     : t('ideasBoard.tabLabel')
                 }
-                title={t('ideasBoard.tabLabel')}
+                title={
+                  ideasDisabled
+                    ? t('ideasBoard.closePanelFirst')
+                    : t('ideasBoard.tabLabel')
+                }
               >
                 <MegaphoneSimple
                   size={18}

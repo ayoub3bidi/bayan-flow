@@ -1250,6 +1250,7 @@
   "ideasBoard": {
     "tabLabel": "Feature ideas",
     "tabLabelPending": "Feature ideas, {{count}} awaiting review",
+    "closePanelFirst": "Close the open panel to see feature ideas",
     "title": "Shape what’s next",
     "subtitle": "Upvote what you want us to build. Top ideas get built first.",
     "close": "Close",

@@ -1250,6 +1250,7 @@
   "ideasBoard": {
     "tabLabel": "Idées de fonctionnalités",
     "tabLabelPending": "Idées de fonctionnalités, {{count}} en attente de validation",
+    "closePanelFirst": "Fermez le panneau ouvert pour voir les idées",
     "title": "Façonnez la suite",
     "subtitle": "Votez pour ce que vous voulez qu’on construise. Les idées les plus votées passent en premier.",
     "close": "Fermer",
