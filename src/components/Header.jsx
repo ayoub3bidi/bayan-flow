@@ -35,8 +35,9 @@ function Header({ hideLanguageSwitcher = false }) {
     navigate(isAppPage ? '/' : '/app');
   };
 
+  // Desktop: above the side panels (z-50/60) so header menus stay usable while one is open; below modals (z-100).
   return (
-    <header className="w-full relative z-40" role="banner">
+    <header className="w-full relative z-40 lg:z-70" role="banner">
       {/* Glass morphism background */}
       <div className="absolute inset-0 bg-(--color-glass-bg) backdrop-blur-lg border-b border-(--color-glass-border) shadow-lg" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

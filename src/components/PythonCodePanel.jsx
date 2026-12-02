@@ -31,6 +31,7 @@ import Editor from '@monaco-editor/react';
 import { useTheme } from '../hooks/useTheme';
 import { usePythonExecution } from '../hooks/usePythonExecution';
 import { useIsBelowLg } from '../hooks/useIsBelowLg';
+import { useHeaderBottom } from '../hooks/useHeaderBottom';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import OutputConsole from './OutputConsole';
 import { getBlocksStarter } from '../blocks/starters/index.js';
@@ -207,6 +208,7 @@ function PythonCodePanel({
 }) {
   const { t, i18n } = useTranslation();
   const isMobile = useIsBelowLg();
+  const headerBottom = useHeaderBottom(isOpen && !isMobile);
   const canDock = useMediaQuery(DOCK_MEDIA_QUERY);
   const canSplit = useMediaQuery(SPLIT_MEDIA_QUERY);
   const [mountEditor, setMountEditor] = useState(false);
@@ -976,7 +978,7 @@ function PythonCodePanel({
           {!isDocked && (
             <motion.div
               className={`fixed inset-0 ${OVERLAY_CLASS_LIGHT} z-[55]`}
-              style={!isMobile ? { top: '56px' } : {}}
+              style={!isMobile ? { top: headerBottom } : {}}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -994,10 +996,14 @@ function PythonCodePanel({
               ${
                 isMobile
                   ? 'inset-0'
-                  : `${isRTL ? 'left-0' : 'right-0'} w-full top-14 bottom-0 ${isDocked ? 'border-s border-[var(--color-border-strong)]' : 'max-w-2xl'}`
+                  : `${isRTL ? 'left-0' : 'right-0'} w-full bottom-0 ${isDocked ? 'border-s border-[var(--color-border-strong)]' : 'max-w-2xl'}`
               }
             `}
-            style={dockWidth ? { width: dockWidth } : undefined}
+            style={
+              isMobile
+                ? undefined
+                : { top: headerBottom, ...(dockWidth && { width: dockWidth }) }
+            }
             data-docked={isDocked || undefined}
             variants={panelVariants}
             initial="hidden"
