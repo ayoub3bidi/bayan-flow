@@ -137,6 +137,14 @@ See reference doc for full checklists (JS, Python, pseudocode, sound, insight, t
 - **Tests** — mock Supabase in Vitest (`src/test/supabaseMock.js`, wired in `src/test/setup.js`); mock includes `authStateChangeCallbackRef` for testing auth state changes
 - **Auth pages:** `GoogleAuthCallback.jsx` (handles OAuth redirect), `PrivacyPolicy.jsx`, `TermsOfUse.jsx` (both use shared `LegalDocument` component with content from `src/content/legal/`)
 
+## Ideas board contract (non-negotiable)
+
+- **The database is the authority** — RLS + the `ideas_*` triggers enforce credits (Free 1 / Pro 10 per UTC calendar month, auto-rejected ones count), lengths and auto-moderation; client checks are UX only
+- **Admin** — `public.is_admin()` (reads `profiles.is_admin`) is the only admin gate; never put an email or user id in a migration; the client admin toggle is cosmetic
+- **Moderation lists** change in the JS (`ideaModeration.js`) and a new SQL migration together; `ideaModeration.sqlParity.test.js` must stay green
+- **Pro weighting is private** — public list sorts by raw votes; the weighted score appears only in the admin Board tab
+- **Anonymous** visitors can read but not vote or suggest; no realtime (refetch on open)
+
 ## Workflow rules
 
 - Minimal diff; no unrelated edits; preserve user-authored changes
