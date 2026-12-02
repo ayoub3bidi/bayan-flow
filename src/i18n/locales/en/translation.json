@@ -1247,6 +1247,98 @@
       }
     }
   },
+  "ideasBoard": {
+    "tab": "Ideas",
+    "tabLabel": "Feature ideas",
+    "tabLabelPending": "Feature ideas, {{count}} awaiting review",
+    "title": "Shape what’s next",
+    "subtitle": "Upvote what you want us to build. Top ideas get built first.",
+    "close": "Close",
+    "adminTitle": "Manage ideas",
+    "adminSubtitle": "Only you can see this view.",
+    "adminView": "Admin view",
+    "userView": "User view",
+    "signIn": {
+      "lead": "We’d love your take on this.",
+      "body": "Sign in to vote and share ideas. It’s free.",
+      "cta": "Sign in"
+    },
+    "suggest": {
+      "trigger": "Suggest an idea",
+      "credits": "{{left}}/{{total}} left this month",
+      "titleLabel": "Title",
+      "titlePlaceholder": "e.g. Step-by-step recursion view",
+      "bodyLabel": "Why would this help you?",
+      "bodyPlaceholder": "Tell us what you’re trying to learn or teach.",
+      "reviewNote": "We review ideas before they go public.",
+      "cancel": "Cancel",
+      "submit": "Submit idea",
+      "thanks": "Thanks! We review every idea before it appears here.",
+      "blocked": "Your idea couldn’t be published. See the note below."
+    },
+    "upvote": "Upvote {{title}}",
+    "status": {
+      "considering": "Under consideration",
+      "planned": "Planned",
+      "in_progress": "In progress",
+      "shipped": "Shipped"
+    },
+    "proVotes_one": "{{count}} Pro vote",
+    "proVotes_other": "{{count}} Pro votes",
+    "community": "Community suggestion",
+    "proFooter": "Several of these are planned for the Pro plan.",
+    "proFooterLink": "See what’s coming",
+    "mine": {
+      "pending": "Awaiting review · only you can see this",
+      "notPlanned": "Not planned",
+      "merged": "Merged into “{{title}}” · your vote moved there"
+    },
+    "reasons": {
+      "language": "Doesn’t follow our community guidelines.",
+      "link": "Links aren’t allowed in suggestions."
+    },
+    "plan": {
+      "free": "Free",
+      "pro": "Pro"
+    },
+    "admin": {
+      "queue": "Queue ({{count}})",
+      "board": "Board",
+      "caughtUp": "All caught up",
+      "caughtUpHint": "New suggestions will show up here.",
+      "autoFiltered": "Auto-filtered ({{count}})",
+      "autoFilteredHint": "Blocked automatically for bad words or links. Restore one if the filter got it wrong.",
+      "restore": "Restore",
+      "restored": "Moved back to the queue.",
+      "editTitle": "Edit the title before approving",
+      "rejectReason": "Reason the author will see (optional)",
+      "duplicateOf": "Duplicate of…",
+      "duplicate": "Duplicate",
+      "reject": "Reject",
+      "confirmReject": "Confirm reject",
+      "approve": "Approve",
+      "merge": "Merge",
+      "cancel": "Cancel",
+      "approved": "Approved and published.",
+      "rejected": "Rejected. The author sees “Not planned”.",
+      "merged": "Merged. The author’s vote moved over.",
+      "rankHint": "Ranked by private score: each Pro vote counts {{weight}}×. Users only see raw vote counts.",
+      "addIdea": "Add an idea yourself",
+      "addTitle": "Title",
+      "addBody": "Short description",
+      "publish": "Publish",
+      "votes_one": "{{count}} vote",
+      "votes_other": "{{count}} votes",
+      "score": "score {{score}}",
+      "statusOf": "Status of {{title}}",
+      "published": "Published to the board.",
+      "statusChanged": "Status updated."
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "creditLimit": "You’ve used this month’s suggestion. You can suggest again next month."
+    }
+  },
   "graphScenarios": {
     "linearChain": "Linear Chain (A→B→C→D)",
     "diamond": "Diamond Pattern (merge point)",
@@ -2004,7 +2096,9 @@
     "favorite_description": "Sign in to star algorithms and jump back to them quickly from your favorites list.",
     "custom_input": "Use your own text and patterns",
     "custom_input_description": "Searching your own text, or your own input for any algorithm, is part of Bayan Flow Pro, which is coming soon. Join the waitlist to hear when it launches.",
-    "joinWaitlist": "Join the Pro waitlist"
+    "joinWaitlist": "Join the Pro waitlist",
+    "ideas": "Ideas board",
+    "ideas_description": "Sign in to upvote ideas and suggest your own. It’s free, and you help decide what gets built next."
   },
   "algorithmUses": {
     "aStar": "Used in nearly every video game for pathfinding, plus robot and autonomous vehicle navigation.",

@@ -1247,6 +1247,98 @@
       }
     }
   },
+  "ideasBoard": {
+    "tab": "Idées",
+    "tabLabel": "Idées de fonctionnalités",
+    "tabLabelPending": "Idées de fonctionnalités, {{count}} en attente de validation",
+    "title": "Façonnez la suite",
+    "subtitle": "Votez pour ce que vous voulez qu’on construise. Les idées les plus votées passent en premier.",
+    "close": "Fermer",
+    "adminTitle": "Gérer les idées",
+    "adminSubtitle": "Vous seul voyez cette vue.",
+    "adminView": "Vue admin",
+    "userView": "Vue utilisateur",
+    "signIn": {
+      "lead": "Votre avis compte pour nous.",
+      "body": "Connectez-vous pour voter et partager vos idées. C’est gratuit.",
+      "cta": "Se connecter"
+    },
+    "suggest": {
+      "trigger": "Proposer une idée",
+      "credits": "{{left}}/{{total}} restante(s) ce mois-ci",
+      "titleLabel": "Titre",
+      "titlePlaceholder": "ex. Vue pas à pas de la récursion",
+      "bodyLabel": "En quoi cela vous aiderait-il ?",
+      "bodyPlaceholder": "Dites-nous ce que vous cherchez à apprendre ou à enseigner.",
+      "reviewNote": "Nous relisons chaque idée avant sa publication.",
+      "cancel": "Annuler",
+      "submit": "Envoyer l’idée",
+      "thanks": "Merci ! Nous relisons chaque idée avant qu’elle n’apparaisse ici.",
+      "blocked": "Votre idée n’a pas pu être publiée. Voir la note ci-dessous."
+    },
+    "upvote": "Voter pour {{title}}",
+    "status": {
+      "considering": "À l’étude",
+      "planned": "Prévu",
+      "in_progress": "En cours",
+      "shipped": "Disponible"
+    },
+    "proVotes_one": "{{count}} vote Pro",
+    "proVotes_other": "{{count}} votes Pro",
+    "community": "Suggestion de la communauté",
+    "proFooter": "Plusieurs de ces idées sont prévues pour le forfait Pro.",
+    "proFooterLink": "Voir ce qui arrive",
+    "mine": {
+      "pending": "En attente de validation · visible par vous seul",
+      "notPlanned": "Non retenue",
+      "merged": "Fusionnée avec « {{title}} » · votre vote y a été transféré"
+    },
+    "reasons": {
+      "language": "Ne respecte pas nos règles de la communauté.",
+      "link": "Les liens ne sont pas autorisés dans les suggestions."
+    },
+    "plan": {
+      "free": "Gratuit",
+      "pro": "Pro"
+    },
+    "admin": {
+      "queue": "File d’attente ({{count}})",
+      "board": "Tableau",
+      "caughtUp": "Tout est à jour",
+      "caughtUpHint": "Les nouvelles suggestions apparaîtront ici.",
+      "autoFiltered": "Filtrées automatiquement ({{count}})",
+      "autoFilteredHint": "Bloquées automatiquement pour grossièretés ou liens. Restaurez-en une si le filtre s’est trompé.",
+      "restore": "Restaurer",
+      "restored": "Remise dans la file d’attente.",
+      "editTitle": "Modifiez le titre avant d’approuver",
+      "rejectReason": "Raison visible par l’auteur (facultatif)",
+      "duplicateOf": "Doublon de…",
+      "duplicate": "Doublon",
+      "reject": "Refuser",
+      "confirmReject": "Confirmer le refus",
+      "approve": "Approuver",
+      "merge": "Fusionner",
+      "cancel": "Annuler",
+      "approved": "Approuvée et publiée.",
+      "rejected": "Refusée. L’auteur voit « Non retenue ».",
+      "merged": "Fusionnée. Le vote de l’auteur a été transféré.",
+      "rankHint": "Classement selon un score privé : chaque vote Pro compte {{weight}}×. Les utilisateurs ne voient que le nombre de votes.",
+      "addIdea": "Ajouter une idée vous-même",
+      "addTitle": "Titre",
+      "addBody": "Courte description",
+      "publish": "Publier",
+      "votes_one": "{{count}} vote",
+      "votes_other": "{{count}} votes",
+      "score": "score {{score}}",
+      "statusOf": "Statut de {{title}}",
+      "published": "Publiée sur le tableau.",
+      "statusChanged": "Statut mis à jour."
+    },
+    "errors": {
+      "generic": "Une erreur est survenue. Veuillez réessayer.",
+      "creditLimit": "Vous avez utilisé votre suggestion du mois. Vous pourrez en proposer une autre le mois prochain."
+    }
+  },
   "graphScenarios": {
     "linearChain": "Chaîne linéaire (A→B→C→D)",
     "diamond": "Motif en diamant (point de fusion)",
@@ -2077,7 +2169,9 @@
     "favorite_description": "Connectez-vous pour marquer des algorithmes et y revenir rapidement depuis vos favoris.",
     "custom_input": "Utilisez votre propre texte et vos motifs",
     "custom_input_description": "Chercher dans votre propre texte, ou utiliser vos propres données pour n’importe quel algorithme, fera partie de Bayan Flow Pro, bientôt disponible. Rejoignez la liste d’attente pour être prévenu du lancement.",
-    "joinWaitlist": "Rejoindre la liste d’attente Pro"
+    "joinWaitlist": "Rejoindre la liste d’attente Pro",
+    "ideas": "Tableau des idées",
+    "ideas_description": "Connectez-vous pour voter pour des idées et proposer les vôtres. C’est gratuit, et vous aidez à décider de la suite."
   },
   "algorithmUses": {
     "aStar": "Utilisé dans presque tous les jeux vidéo pour la recherche de chemin, ainsi que pour la navigation des robots et des véhicules autonomes.",
