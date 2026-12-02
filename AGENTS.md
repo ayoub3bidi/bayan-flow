@@ -144,6 +144,7 @@ See reference doc for full checklists (JS, Python, pseudocode, sound, insight, t
 - **Moderation lists** change in the JS (`ideaModeration.js`) and a new SQL migration together; `ideaModeration.sqlParity.test.js` must stay green
 - **Pro weighting is private** — public list sorts by raw votes; the weighted score appears only in the admin Board tab
 - **Anonymous** visitors can read but not vote or suggest; no realtime (refetch on open)
+- **Free/Pro per idea** — the suggester proposes `is_pro`, the admin decides; only `is_pro` ideas show the "Pro plan" chip
 
 ## Workflow rules
 

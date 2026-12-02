@@ -7,14 +7,15 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select no_plan();
 
--- a: free, b: free, c: pro, d: admin, e: banned, f: free (bulk insert)
+-- a: free, b: free, c: pro, d: admin, e: banned, f: free (bulk insert), g: free (plan per idea)
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000a', 'a@ideas.test'),
   ('00000000-0000-0000-0000-00000000000b', 'b@ideas.test'),
   ('00000000-0000-0000-0000-00000000000c', 'c@ideas.test'),
   ('00000000-0000-0000-0000-00000000000d', 'd@ideas.test'),
   ('00000000-0000-0000-0000-00000000000e', 'e@ideas.test'),
-  ('00000000-0000-0000-0000-00000000000f', 'f@ideas.test');
+  ('00000000-0000-0000-0000-00000000000f', 'f@ideas.test'),
+  ('00000000-0000-0000-0000-000000000010', 'g@ideas.test');
 update public.profiles set plan = 'pro' where id = '00000000-0000-0000-0000-00000000000c';
 update public.profiles set is_admin = true where id = '00000000-0000-0000-0000-00000000000d';
 update public.profiles set is_banned = true where id = '00000000-0000-0000-0000-00000000000e';
@@ -237,6 +238,39 @@ reset role;
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000b","role":"authenticated"}', true);
 select is((select count(*)::int from public.ideas where title = 'Pro idea number 2'), 0, 'others never see rejected ideas');
+reset role;
+
+-- ---------------------------------------------------------------- free / pro per idea
+select is(
+  (select count(*)::int from public.ideas where pro_key is not null and is_pro),
+  8, 'seeded /pro features are marked Pro'
+);
+
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-000000000010","role":"authenticated"}', true);
+select lives_ok(
+  $$ insert into public.ideas (title, body, is_pro)
+     values ('Team classroom seats', 'Let a teacher invite a whole class at once.', true) $$,
+  'a suggester can propose Pro'
+);
+select is(
+  (select is_pro from public.ideas where title = 'Team classroom seats'),
+  true, 'the suggested plan is kept'
+);
+update public.ideas set is_pro = false where title = 'Team classroom seats';
+select is(
+  (select is_pro from public.ideas where title = 'Team classroom seats'),
+  true, 'a non-admin cannot change the plan'
+);
+reset role;
+
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000d","role":"authenticated"}', true);
+update public.ideas set is_pro = false where title = 'Team classroom seats';
+select is(
+  (select is_pro from public.ideas where title = 'Team classroom seats'),
+  false, 'an admin can change the plan'
+);
 reset role;
 
 -- ---------------------------------------------------------------- moderation parity

@@ -1273,7 +1273,8 @@
       "cancel": "Annuler",
       "submit": "Envoyer l’idée",
       "thanks": "Merci ! Nous relisons chaque idée avant qu’elle n’apparaisse ici.",
-      "blocked": "Votre idée n’a pas pu être publiée. Voir la note ci-dessous."
+      "blocked": "Votre idée n’a pas pu être publiée. Voir la note ci-dessous.",
+      "tierLabel": "Gratuit ou réservé au plan Pro ?"
     },
     "upvote": "Voter pour {{title}}",
     "status": {
@@ -1331,12 +1332,20 @@
       "score": "score {{score}}",
       "statusOf": "Statut de {{title}}",
       "published": "Publiée sur le tableau.",
-      "statusChanged": "Statut mis à jour."
+      "statusChanged": "Statut mis à jour.",
+      "tierOf": "Plan pour {{title}}",
+      "tierChanged": "Plan mis à jour."
     },
     "errors": {
       "generic": "Une erreur est survenue. Veuillez réessayer.",
       "creditLimit": "Vous avez utilisé votre suggestion du mois. Vous pourrez en proposer une autre le mois prochain."
-    }
+    },
+    "tier": {
+      "free": "Gratuit",
+      "pro": "Pro"
+    },
+    "proChip": "Plan Pro",
+    "proChipHint": "Prévu pour le plan Pro"
   },
   "graphScenarios": {
     "linearChain": "Chaîne linéaire (A→B→C→D)",

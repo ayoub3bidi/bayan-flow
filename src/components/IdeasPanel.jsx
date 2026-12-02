@@ -264,7 +264,7 @@ function UserView({ board, onRequestSignIn }) {
   const [voteDir, setVoteDir] = useState({});
   const [composing, setComposing] = useState(false);
   const [signInHint, setSignInHint] = useState(false);
-  const [draft, setDraft] = useState({ title: '', body: '' });
+  const [draft, setDraft] = useState({ title: '', body: '', isPro: false });
   const [toast, setToast] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const { isAnonymous, plan, creditsLeft } = board;
@@ -297,7 +297,7 @@ function UserView({ board, onRequestSignIn }) {
     setSubmitting(true);
     try {
       const result = await board.submit(draft);
-      setDraft({ title: '', body: '' });
+      setDraft({ title: '', body: '', isPro: false });
       setComposing(false);
       showToast(
         result.verdict === 'pending'
@@ -441,6 +441,19 @@ function UserView({ board, onRequestSignIn }) {
                       className={`${FIELD_CLASS} resize-none`}
                     />
                   </div>
+                  <div>
+                    <span
+                      id="idea-tier"
+                      className="mb-1.5 block text-xs font-medium text-text-secondary"
+                    >
+                      {t('ideasBoard.suggest.tierLabel')}
+                    </span>
+                    <TierToggle
+                      labelledBy="idea-tier"
+                      value={draft.isPro}
+                      onChange={isPro => setDraft(d => ({ ...d, isPro }))}
+                    />
+                  </div>
                   <div className="flex items-center justify-between gap-3 pt-1">
                     <span className="text-xs text-text-tertiary">
                       {t('ideasBoard.suggest.reviewNote')}
@@ -531,6 +544,7 @@ function UserView({ board, onRequestSignIn }) {
                       {text.title}
                     </h3>
                     <StatusChip status={idea.status} />
+                    {idea.isPro && <ProChip />}
                   </div>
                   <p
                     dir="auto"
@@ -803,6 +817,7 @@ function QueueCard({ board, sub, onDone }) {
   const timeAgo = useTimeAgo();
   const reduceMotion = useReducedMotion();
   const [title, setTitle] = useState(sub.title);
+  const [isPro, setIsPro] = useState(sub.isPro);
   const [mode, setMode] = useState(null); // null | 'reject' | 'merge'
   const [reason, setReason] = useState('');
   const [mergeTarget, setMergeTarget] = useState('');
@@ -841,6 +856,13 @@ function QueueCard({ board, sub, onDone }) {
       <p dir="auto" className="text-sm text-text-secondary leading-snug">
         {sub.body}
       </p>
+      <div className="mt-3">
+        <TierToggle
+          value={isPro}
+          onChange={setIsPro}
+          ariaLabel={t('ideasBoard.admin.tierOf', { title })}
+        />
+      </div>
 
       <AnimatePresence initial={false} mode="wait">
         {mode === 'reject' && (
@@ -950,7 +972,7 @@ function QueueCard({ board, sub, onDone }) {
               disabled={title.trim().length < 3}
               onClick={() => {
                 onDone(
-                  board.approve(sub, title.trim()),
+                  board.approve(sub, title.trim(), isPro),
                   t('ideasBoard.admin.approved')
                 );
               }}
@@ -1089,6 +1111,17 @@ function BoardTab({ board, onDone }) {
                   </span>
                 </p>
               </div>
+              <TierToggle
+                compact
+                value={idea.isPro}
+                ariaLabel={t('ideasBoard.admin.tierOf', { title })}
+                onChange={isPro =>
+                  onDone(
+                    board.setPro(idea.id, isPro),
+                    t('ideasBoard.admin.tierChanged')
+                  )
+                }
+              />
               <Picker
                 variant="chip"
                 value={idea.status}
@@ -1285,6 +1318,60 @@ function StatusChip({ status }) {
     >
       {t(`ideasBoard.status.${status}`)}
     </span>
+  );
+}
+
+function ProChip() {
+  const { t } = useTranslation();
+  return (
+    <span
+      title={t('ideasBoard.proChipHint')}
+      className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold text-amber-600 dark:text-amber-400"
+    >
+      <Crown weight="fill" className="w-3 h-3" aria-hidden />
+      {t('ideasBoard.proChip')}
+      <span className="sr-only">: {t('ideasBoard.proChipHint')}</span>
+    </span>
+  );
+}
+
+/** Free | Pro segmented control. */
+function TierToggle({
+  value,
+  onChange,
+  labelledBy,
+  ariaLabel,
+  compact = false,
+}) {
+  const { t } = useTranslation();
+  const size = compact ? 'px-2 py-1 text-[11px]' : 'px-3 py-1.5 text-xs';
+  return (
+    <div
+      role="radiogroup"
+      aria-labelledby={labelledBy}
+      aria-label={ariaLabel}
+      className="inline-flex shrink-0 rounded-lg border border-border-hover bg-surface p-0.5"
+    >
+      {[false, true].map(pro => (
+        <button
+          key={String(pro)}
+          type="button"
+          role="radio"
+          aria-checked={value === pro}
+          onClick={() => value !== pro && onChange(pro)}
+          className={`inline-flex items-center gap-1 rounded-md font-semibold transition-colors cursor-pointer ${size} ${
+            value === pro
+              ? pro
+                ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+                : 'bg-surface-elevated text-text-primary shadow-sm'
+              : 'text-text-tertiary hover:text-text-primary'
+          }`}
+        >
+          {pro && <Crown weight="fill" className="w-3 h-3" aria-hidden />}
+          {t(pro ? 'ideasBoard.tier.pro' : 'ideasBoard.tier.free')}
+        </button>
+      ))}
+    </div>
   );
 }
 

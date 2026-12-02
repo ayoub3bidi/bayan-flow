@@ -6,7 +6,13 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
-import { renderWithI18n, screen, fireEvent, waitFor } from '../test/testUtils';
+import {
+  renderWithI18n,
+  screen,
+  fireEvent,
+  waitFor,
+  within,
+} from '../test/testUtils';
 import IdeasPanel from './IdeasPanel';
 import * as ideasService from '../services/ideasService';
 
@@ -23,6 +29,7 @@ vi.mock('../services/ideasService', async importOriginal => ({
   removeVote: vi.fn(),
   suggestIdea: vi.fn(),
   approveIdea: vi.fn(),
+  setIdeaPro: vi.fn(),
   rejectIdea: vi.fn(),
 }));
 
@@ -34,6 +41,7 @@ const SEED = {
   body: 'Seed body',
   status: 'considering',
   pro_key: 'presentation',
+  is_pro: true,
   created_at: '2026-01-01T00:00:00Z',
 };
 const PENDING = {
@@ -43,6 +51,7 @@ const PENDING = {
   body: 'Show every recursive call as a tree.',
   status: 'pending',
   pro_key: null,
+  is_pro: true,
   created_at: now,
 };
 
@@ -82,6 +91,25 @@ describe('IdeasPanel', () => {
       expect(ideasService.addVote).not.toHaveBeenCalled();
       fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
       expect(onRequestSignIn).toHaveBeenCalledTimes(1);
+    });
+
+    it('marks only Pro ideas with the Pro plan chip', async () => {
+      ideasService.listIdeas.mockResolvedValue([
+        SEED,
+        {
+          ...PENDING,
+          id: 'free-1',
+          title: 'Free community idea',
+          status: 'considering',
+          is_pro: false,
+        },
+      ]);
+      renderPanel();
+      await screen.findByText('Free community idea');
+      expect(screen.getAllByText('Pro plan')).toHaveLength(1);
+      expect(
+        screen.getByText('Presentation mode').parentElement
+      ).toHaveTextContent('Pro plan');
     });
 
     it('cannot open the suggestion form', async () => {
@@ -139,6 +167,7 @@ describe('IdeasPanel', () => {
       fireEvent.change(screen.getByLabelText('Why would this help you?'), {
         target: { value: 'I want to see every recursive call.' },
       });
+      fireEvent.click(screen.getByRole('radio', { name: 'Pro' }));
       fireEvent.click(screen.getByRole('button', { name: 'Submit idea' }));
 
       expect(
@@ -149,6 +178,7 @@ describe('IdeasPanel', () => {
       expect(ideasService.suggestIdea).toHaveBeenCalledWith({
         title: 'My recursion idea',
         body: 'I want to see every recursive call.',
+        isPro: true,
       });
       expect(
         screen.getByText('Awaiting review · only you can see this')
@@ -213,12 +243,19 @@ describe('IdeasPanel', () => {
       fireEvent.change(screen.getByDisplayValue('Recursion tree view'), {
         target: { value: 'Recursion tree visualizer' },
       });
+      // The suggester picked Pro; the admin overrides it to Free.
+      const plan = screen.getByRole('radiogroup', {
+        name: 'Plan for Recursion tree visualizer',
+      });
+      expect(within(plan).getByRole('radio', { name: 'Pro' })).toBeChecked();
+      fireEvent.click(within(plan).getByRole('radio', { name: 'Free' }));
       fireEvent.click(screen.getByRole('button', { name: 'Approve' }));
 
       await waitFor(() =>
         expect(ideasService.approveIdea).toHaveBeenCalledWith(
           'sub-1',
-          'Recursion tree visualizer'
+          'Recursion tree visualizer',
+          false
         )
       );
       expect(
@@ -265,6 +302,22 @@ describe('IdeasPanel', () => {
       fireEvent.click(screen.getByRole('tab', { name: 'Board' }));
       // 4 votes, 1 of them Pro: 4 + 1 × (3 − 1) = 6
       expect(screen.getByText('score 6')).toBeInTheDocument();
+    });
+
+    it('changes an idea’s plan from the Board tab', async () => {
+      ideasService.setIdeaPro.mockResolvedValue();
+      renderPanel();
+      fireEvent.click(
+        await screen.findByRole('button', { name: /Admin view/ })
+      );
+      fireEvent.click(screen.getByRole('tab', { name: 'Board' }));
+      const plan = screen.getByRole('radiogroup', {
+        name: 'Plan for Presentation mode',
+      });
+      fireEvent.click(within(plan).getByRole('radio', { name: 'Free' }));
+      await waitFor(() =>
+        expect(ideasService.setIdeaPro).toHaveBeenCalledWith('seed-1', false)
+      );
     });
   });
 });

@@ -20,6 +20,7 @@ import {
   rejectIdea,
   removeVote,
   restoreIdea,
+  setIdeaPro,
   setIdeaStatus,
   suggestIdea,
 } from '@/services/ideasService';
@@ -98,6 +99,7 @@ export function useIdeasBoard(isOpen) {
           title: row.title,
           body: row.body,
           status: row.status,
+          isPro: Boolean(row.is_pro),
           votes: totals[row.id]?.votes ?? 0,
           pro: totals[row.id]?.pro ?? 0,
           community: Boolean(row.author_id) && !row.pro_key,
@@ -114,6 +116,7 @@ export function useIdeasBoard(isOpen) {
           title: row.title,
           body: row.body,
           state: row.status,
+          isPro: Boolean(row.is_pro),
           rule: row.moderation_rule,
           reason: row.reason,
           mergedInto: row.merged_into,
@@ -191,11 +194,14 @@ export function useIdeasBoard(isOpen) {
     creditsLeft: Math.max(creditLimit - usedThisMonth, 0),
     toggleVote,
     submit,
-    approve: adminAction((sub, title) => approveIdea(sub.id, title)),
+    approve: adminAction((sub, title, isPro) =>
+      approveIdea(sub.id, title, isPro)
+    ),
     reject: adminAction((sub, reason) => rejectIdea(sub.id, reason)),
     merge: adminAction((sub, ideaId) => mergeIdea(sub.id, ideaId)),
     restore: adminAction(sub => restoreIdea(sub.id)),
     setStatus: adminAction((ideaId, status) => setIdeaStatus(ideaId, status)),
+    setPro: adminAction(setIdeaPro),
     addIdea: adminAction(addIdeaAsAdmin),
   };
 }

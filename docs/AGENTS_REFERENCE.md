@@ -158,20 +158,21 @@ Migrations: `20260710140000_pro_waitlist.sql`, `20260710150000_pro_waitlist_attr
 
 ### Ideas board (`public.ideas`, `public.idea_votes`)
 
-Migration: `supabase/migrations/20261201120000_ideas_board.sql` (rollback SQL in its PR). DB tests: `supabase/tests/ideas.test.sql` (pgTAP; run on a local stack with `supabase test db`, never on the shared project).
+Migrations: `supabase/migrations/20261201120000_ideas_board.sql` (rollback SQL in its PR), `20261202130000_ideas_is_pro.sql`. DB tests: `supabase/tests/ideas.test.sql` (pgTAP; run on a local stack with `supabase test db`, never on the shared project).
 
-| Table        | PK                   | Client access                                                                                                                  |
-| ------------ | -------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `ideas`      | `id`                 | SELECT: anon published only; authenticated published + own + all for admins. INSERT `(title, body, status)`; UPDATE admin only |
-| `idea_votes` | `(idea_id, user_id)` | SELECT / INSERT / DELETE own rows; INSERT only on published ideas                                                              |
+| Table        | PK                   | Client access                                                                                                                          |
+| ------------ | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `ideas`      | `id`                 | SELECT: anon published only; authenticated published + own + all for admins. INSERT `(title, body, status, is_pro)`; UPDATE admin only |
+| `idea_votes` | `(idea_id, user_id)` | SELECT / INSERT / DELETE own rows; INSERT only on published ideas                                                                      |
 
 - Statuses: published = `considering` / `planned` / `in_progress` / `shipped`; private = `pending` / `rejected` / `auto_rejected` / `merged` (author + admins only). Seeded ideas carry `pro_key` and render `pro.features.<key>` translations
+- `is_pro` (Free/Pro plan per idea): the suggester proposes it on insert, admins change it (Queue before approving, Board tab after); seeded ideas are `true`; published Pro ideas show a "Pro plan" chip
 - `ideas_before_insert` (trigger): forces `author_id = auth.uid()`, title 8–80 / body 15–500, runs `idea_moderation_rule()` (`auto_rejected` + `moderation_rule`, never blocks); admins inserting a non-`pending` status publish directly (no author, no credit)
 - `ideas_after_insert` (trigger): monthly credit (calendar month, UTC) — Free 1, Pro 10 by `profiles.plan`; auto-rejected suggestions count; AFTER so bulk inserts are counted
 - `ideas_before_update` (trigger): approve (`pending` → published) adds the author's vote; merge adds it to `merged_into` (must be published)
 - RPCs: `idea_vote_totals()` (counts + Pro counts only, anon + authenticated), `admin_idea_authors()` (name + plan, empty unless admin), `is_admin()` (the only admin gate in RLS)
 - Writes also require `is_active_profile()` (banned users can't suggest or vote)
-- Client: `ideasService.js` → `useIdeasBoard.js` (refetch on open, optimistic votes with rollback, admins load on mount for the tab badge) → `IdeasPanel.jsx` (desktop violet right-edge tab, phone ✦ button in `ControlPanel`); anonymous sign-in bar opens `openGatedFeature('ideas')`
+- Client: `ideasService.js` → `useIdeasBoard.js` (refetch on open, optimistic votes with rollback, admins load on mount for the tab badge) → `IdeasPanel.jsx` (opened from the "Feature ideas" pill in `Header` on desktop, the ✦ button in `ControlPanel` on phones; the panel reports the admin pending count via `onPendingCountChange`); anonymous sign-in bar opens `openGatedFeature('ideas')`
 - Moderation parity: `src/utils/ideaModeration.js` (client copy) ↔ `idea_moderation_rule()`; shared cases in `src/utils/ideaModeration.cases.json`; `ideaModeration.sqlParity.test.js` diffs the word lists and checks every case is in the pgTAP file
 - Analytics: `ideas_panel_opened` (`signed_in`), `idea_suggested` (`verdict`, `rule`), `idea_voted` (`action`)
 

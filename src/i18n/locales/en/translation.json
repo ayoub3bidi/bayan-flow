@@ -1273,7 +1273,8 @@
       "cancel": "Cancel",
       "submit": "Submit idea",
       "thanks": "Thanks! We review every idea before it appears here.",
-      "blocked": "Your idea couldn’t be published. See the note below."
+      "blocked": "Your idea couldn’t be published. See the note below.",
+      "tierLabel": "Should this be free or part of Pro?"
     },
     "upvote": "Upvote {{title}}",
     "status": {
@@ -1331,12 +1332,20 @@
       "score": "score {{score}}",
       "statusOf": "Status of {{title}}",
       "published": "Published to the board.",
-      "statusChanged": "Status updated."
+      "statusChanged": "Status updated.",
+      "tierOf": "Plan for {{title}}",
+      "tierChanged": "Plan updated."
     },
     "errors": {
       "generic": "Something went wrong. Please try again.",
       "creditLimit": "You’ve used this month’s suggestion. You can suggest again next month."
-    }
+    },
+    "tier": {
+      "free": "Free",
+      "pro": "Pro"
+    },
+    "proChip": "Pro plan",
+    "proChipHint": "Planned for the Pro plan"
   },
   "graphScenarios": {
     "linearChain": "Linear Chain (A→B→C→D)",

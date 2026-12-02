@@ -10,6 +10,7 @@ import {
   addIdeaAsAdmin,
   addVote,
   approveIdea,
+  setIdeaPro,
   getVoteTotals,
   listIdeas,
   listMyVotes,
@@ -95,11 +96,12 @@ describe('ideasService', () => {
     });
     supabaseFromMock.mockReturnValue(builder);
     await expect(
-      suggestIdea({ title: '  Idea title  ', body: ' body text ' })
+      suggestIdea({ title: '  Idea title  ', body: ' body text ', isPro: true })
     ).resolves.toEqual(row);
     expect(builder.insert).toHaveBeenCalledWith({
       title: 'Idea title',
       body: 'body text',
+      is_pro: true,
     });
   });
 
@@ -121,11 +123,14 @@ describe('ideasService', () => {
     const builder = createSupabaseQueryBuilder();
     supabaseFromMock.mockReturnValue(builder);
 
-    await approveIdea('i1', ' Better title ');
+    await approveIdea('i1', ' Better title ', true);
     expect(builder.update).toHaveBeenLastCalledWith({
       status: 'considering',
       title: 'Better title',
+      is_pro: true,
     });
+    await setIdeaPro('i1', false);
+    expect(builder.update).toHaveBeenLastCalledWith({ is_pro: false });
     await rejectIdea('i1', '   ');
     expect(builder.update).toHaveBeenLastCalledWith({
       status: 'rejected',

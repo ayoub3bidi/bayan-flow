@@ -1273,7 +1273,8 @@
       "cancel": "إلغاء",
       "submit": "إرسال الفكرة",
       "thanks": "شكرًا لك! نراجع كل فكرة قبل أن تظهر هنا.",
-      "blocked": "تعذّر نشر فكرتك. اطّلع على الملاحظة أدناه."
+      "blocked": "تعذّر نشر فكرتك. اطّلع على الملاحظة أدناه.",
+      "tierLabel": "هل تكون مجانية أم ضمن خطة Pro؟"
     },
     "upvote": "صوّت لـ {{title}}",
     "status": {
@@ -1339,12 +1340,20 @@
       "score": "النقاط {{score}}",
       "statusOf": "حالة {{title}}",
       "published": "نُشرت على اللوحة.",
-      "statusChanged": "تم تحديث الحالة."
+      "statusChanged": "تم تحديث الحالة.",
+      "tierOf": "خطة {{title}}",
+      "tierChanged": "تم تحديث الخطة."
     },
     "errors": {
       "generic": "حدث خطأ ما. حاول مرة أخرى.",
       "creditLimit": "استخدمت اقتراح هذا الشهر. يمكنك الاقتراح مجددًا الشهر القادم."
-    }
+    },
+    "tier": {
+      "free": "مجاني",
+      "pro": "Pro"
+    },
+    "proChip": "خطة Pro",
+    "proChipHint": "مخطط لها ضمن خطة Pro"
   },
   "graphScenarios": {
     "linearChain": "سلسلة خطية (A→B→C→D)",

@@ -24,7 +24,7 @@ export const IDEA_ERRORS = {
 };
 
 const IDEA_COLUMNS =
-  'id, author_id, title, body, status, moderation_rule, reason, merged_into, pro_key, created_at';
+  'id, author_id, title, body, status, moderation_rule, reason, merged_into, pro_key, is_pro, created_at';
 
 function requireClient() {
   const supabase = getSupabaseClient();
@@ -104,10 +104,10 @@ export async function removeVote(ideaId, userId) {
 }
 
 /** The returned row's status/moderation_rule carry the server's verdict. */
-export async function suggestIdea({ title, body }) {
+export async function suggestIdea({ title, body, isPro = false }) {
   const { data, error } = await requireClient()
     .from('ideas')
-    .insert({ title: title.trim(), body: body.trim() })
+    .insert({ title: title.trim(), body: body.trim(), is_pro: Boolean(isPro) })
     .select(IDEA_COLUMNS)
     .single();
   check(error);
@@ -136,8 +136,12 @@ async function updateIdea(id, patch) {
   check(error);
 }
 
-export const approveIdea = (id, title) =>
-  updateIdea(id, { status: 'considering', title: title.trim() });
+export const approveIdea = (id, title, isPro = false) =>
+  updateIdea(id, {
+    status: 'considering',
+    title: title.trim(),
+    is_pro: Boolean(isPro),
+  });
 
 export const rejectIdea = (id, reason = '') =>
   updateIdea(id, { status: 'rejected', reason: reason.trim() || null });
@@ -149,6 +153,9 @@ export const restoreIdea = id =>
   updateIdea(id, { status: 'pending', moderation_rule: null });
 
 export const setIdeaStatus = (id, status) => updateIdea(id, { status });
+
+export const setIdeaPro = (id, isPro) =>
+  updateIdea(id, { is_pro: Boolean(isPro) });
 
 /** Admin publishes directly: no credit, no review. */
 export async function addIdeaAsAdmin({ title, body }) {
