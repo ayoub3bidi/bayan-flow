@@ -3,7 +3,7 @@
  * Licensed under Elastic License 2.0 OR Commercial
  * See LICENSE for details.
  */
-import { GitBranch } from '@phosphor-icons/react';
+import { GitBranch, MegaphoneSimple } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useTheme } from '../hooks/useTheme';
@@ -12,7 +12,17 @@ import LanguageSwitcher from './LanguageSwitcher';
 import GitHubRepoBadge from './GitHubRepoBadge';
 import UserMenu from './UserMenu';
 
-function Header({ hideLanguageSwitcher = false }) {
+/**
+ * @param {Function} [props.onOpenIdeas] - Opens the Ideas board (visualizer only); omitted hides the button
+ * @param {number} [props.ideasBadge] - Admin pending-review count shown on the Ideas button
+ * @param {boolean} [props.ideasDisabled] - Another side panel is open; one panel at a time
+ */
+function Header({
+  hideLanguageSwitcher = false,
+  onOpenIdeas,
+  ideasBadge = 0,
+  ideasDisabled = false,
+}) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
@@ -132,6 +142,37 @@ function Header({ hideLanguageSwitcher = false }) {
           </div>
 
           <div className="flex items-center gap-1 sm:gap-2 md:gap-3">
+            {isAppPage && onOpenIdeas && (
+              <button
+                type="button"
+                onClick={onOpenIdeas}
+                disabled={ideasDisabled}
+                className="relative hidden lg:inline-flex disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-violet-500/10 disabled:hover:border-violet-500/30 items-center gap-1.5 h-9 px-3 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-700 dark:text-violet-300 text-sm font-medium hover:bg-violet-500/20 hover:border-violet-500/50 transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500"
+                aria-label={
+                  ideasBadge
+                    ? t('ideasBoard.tabLabelPending', { count: ideasBadge })
+                    : t('ideasBoard.tabLabel')
+                }
+                title={
+                  ideasDisabled
+                    ? t('ideasBoard.closePanelFirst')
+                    : t('ideasBoard.tabLabel')
+                }
+              >
+                <MegaphoneSimple
+                  size={18}
+                  weight="bold"
+                  aria-hidden="true"
+                  className="shrink-0 rtl:-scale-x-100"
+                />
+                <span>{t('ideasBoard.tabLabel')}</span>
+                {ideasBadge > 0 && (
+                  <span className="absolute -top-1.5 -end-1.5 min-w-5 h-5 px-1 rounded-full bg-rose-500 text-[11px] font-bold leading-5 text-center text-white shadow ring-2 ring-bg">
+                    {ideasBadge}
+                  </span>
+                )}
+              </button>
+            )}
             {isAppPage && (
               <div className="hidden lg:block">
                 <GitHubRepoBadge />

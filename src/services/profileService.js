@@ -31,7 +31,7 @@ export async function getProfile(userId) {
   const { data, error } = await supabase
     .from('profiles')
     .select(
-      'display_name, avatar_url, avatar_preference, plan, email, is_banned'
+      'display_name, avatar_url, avatar_preference, plan, email, is_banned, is_admin'
     )
     .eq('id', userId)
     .maybeSingle();
@@ -97,7 +97,7 @@ export async function updateProfile(userId, { displayName, avatarPreference }) {
     .update(payload)
     .eq('id', userId)
     .select(
-      'display_name, avatar_url, avatar_preference, plan, email, is_banned'
+      'display_name, avatar_url, avatar_preference, plan, email, is_banned, is_admin'
     )
     .single();
 

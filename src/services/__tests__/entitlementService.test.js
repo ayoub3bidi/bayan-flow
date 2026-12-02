@@ -7,6 +7,7 @@ import {
   getUserPlan,
   canAccessAlgorithm,
   getFavoriteSlotLimit,
+  getIdeaCreditLimit,
   canRunVisualization,
   incrementVisualizationCount,
   getRemainingVisualizations,
@@ -106,6 +107,14 @@ describe('entitlementService', () => {
 
     it('should return 100 for pro users', () => {
       expect(getFavoriteSlotLimit({ id: '123', plan: 'pro' })).toBe(100);
+    });
+  });
+
+  describe('getIdeaCreditLimit', () => {
+    it('gives anonymous users no suggestions, Free 1 and Pro 10 a month', () => {
+      expect(getIdeaCreditLimit(null)).toBe(0);
+      expect(getIdeaCreditLimit({ plan: 'free' })).toBe(1);
+      expect(getIdeaCreditLimit({ plan: 'pro' })).toBe(10);
     });
   });
 

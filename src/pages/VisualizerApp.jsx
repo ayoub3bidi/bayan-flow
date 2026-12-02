@@ -4,7 +4,14 @@
  * See LICENSE for details.
  */
 
-import { useState, useRef, useEffect, lazy, Suspense } from 'react';
+import {
+  useState,
+  useRef,
+  useEffect,
+  useCallback,
+  lazy,
+  Suspense,
+} from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import Header from '../components/Header';
@@ -13,6 +20,7 @@ import ControlPanel from '../components/ControlPanel';
 import SettingsPanel from '../components/SettingsPanel';
 import FloatingActionButton from '../components/FloatingActionButton';
 import InsightFloatingActionButton from '../components/InsightFloatingActionButton';
+import IdeasPanel from '../components/IdeasPanel';
 import ExportProgressModal from '../components/ExportProgressModal';
 import ShareExportModal from '../components/ShareExportModal';
 import SignInPromptModal from '../components/SignInPromptModal';
@@ -206,6 +214,9 @@ function App() {
   /** Code panel width while docked beside the visualizer (Blocks/Split), else null. */
   const [codePanelDockWidth, setCodePanelDockWidth] = useState(null);
   const [isInsightPanelOpen, setIsInsightPanelOpen] = useState(false);
+  const [isIdeasPanelOpen, setIsIdeasPanelOpen] = useState(false);
+  const closeIdeasPanel = useCallback(() => setIsIdeasPanelOpen(false), []);
+  const [ideasBadge, setIdeasBadge] = useState(0);
   const insightTriggerRef = useRef(null);
   const wasInsightPanelOpenRef = useRef(false);
   useEffect(() => {
@@ -981,6 +992,7 @@ function App() {
         : undefined,
     onOpenCode: openCodePanel,
     onOpenInsight: openInsightPanel,
+    onOpenIdeas: () => setIsIdeasPanelOpen(true),
     isPanelGated: !isAuthenticated,
     isPanelDisabled: !activeAlgorithmKey,
     insightTriggerRef,
@@ -1029,6 +1041,7 @@ function App() {
                 onOpenSettings={undefined}
                 onOpenCode={undefined}
                 onOpenInsight={undefined}
+                onOpenIdeas={undefined}
               />
             </motion.div>
           ) : (
@@ -1042,7 +1055,11 @@ function App() {
                 isBelowLg ? 'overflow-hidden' : ''
               }`}
             >
-              <Header />
+              <Header
+                onOpenIdeas={() => setIsIdeasPanelOpen(true)}
+                ideasBadge={ideasBadge}
+                ideasDisabled={isPythonPanelOpen || isInsightPanelOpen}
+              />
               <main
                 className={`flex-1 min-h-0 ${
                   isBelowLg
@@ -1136,22 +1153,30 @@ function App() {
                 )}
               </AnimatePresence>
 
-              {!isPythonPanelOpen && !isInsightPanelOpen && (
-                <>
-                  <FloatingActionButton
-                    onClick={openCodePanel}
-                    disabled={!activeAlgorithmKey}
-                    isGated={!isAuthenticated}
-                  />
-                  <InsightFloatingActionButton
-                    ref={insightTriggerRef}
-                    onClick={openInsightPanel}
-                    disabled={!activeAlgorithmKey}
-                    label={t('insight_panel.viewInsight')}
-                    isGated={!isAuthenticated}
-                  />
-                </>
-              )}
+              {!isPythonPanelOpen &&
+                !isInsightPanelOpen &&
+                !isIdeasPanelOpen && (
+                  <>
+                    <FloatingActionButton
+                      onClick={openCodePanel}
+                      disabled={!activeAlgorithmKey}
+                      isGated={!isAuthenticated}
+                    />
+                    <InsightFloatingActionButton
+                      ref={insightTriggerRef}
+                      onClick={openInsightPanel}
+                      disabled={!activeAlgorithmKey}
+                      label={t('insight_panel.viewInsight')}
+                      isGated={!isAuthenticated}
+                    />
+                  </>
+                )}
+              <IdeasPanel
+                isOpen={isIdeasPanelOpen}
+                onClose={closeIdeasPanel}
+                onRequestSignIn={() => openGatedFeature('ideas')}
+                onPendingCountChange={setIdeasBadge}
+              />
             </motion.div>
           )}
         </AnimatePresence>

@@ -75,6 +75,15 @@ export const FAVORITE_REMOVED = 'favorite_removed';
 /** Study note saved */
 export const NOTE_SAVED = 'note_saved';
 
+/** Ideas board panel opened */
+export const IDEAS_PANEL_OPENED = 'ideas_panel_opened';
+
+/** Idea suggested; `verdict` is the server's moderation result */
+export const IDEA_SUGGESTED = 'idea_suggested';
+
+/** Idea upvoted or the upvote removed */
+export const IDEA_VOTED = 'idea_voted';
+
 // ─── Conversion ───────────────────────────────────────────────────────────────
 
 /** Upgrade modal viewed */
@@ -344,4 +353,29 @@ export function trackWaitlistJoined(source, position) {
  */
 export function trackUpgradeLimitHit(limit) {
   captureEvent(UPGRADE_LIMIT_HIT, { limit });
+}
+
+/**
+ * Capture the ideas board being opened.
+ * @param {boolean} isSignedIn
+ */
+export function trackIdeasPanelOpened(isSignedIn) {
+  captureEvent(IDEAS_PANEL_OPENED, { signed_in: isSignedIn });
+}
+
+/**
+ * Capture a suggestion with the server's moderation verdict.
+ * @param {'pending'|'auto_rejected'} verdict
+ * @param {'language'|'link'|null} rule
+ */
+export function trackIdeaSuggested(verdict, rule) {
+  captureEvent(IDEA_SUGGESTED, { verdict, rule });
+}
+
+/**
+ * Capture an upvote or its removal.
+ * @param {'add'|'remove'} action
+ */
+export function trackIdeaVoted(action) {
+  captureEvent(IDEA_VOTED, { action });
 }

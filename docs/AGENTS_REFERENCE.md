@@ -21,7 +21,7 @@
 - Contribution flow: PRs target `develop`, not `main`; PRs to `main` are gated by `.github/workflows/ensure-pr-source-develop.yml`
 - Algorithm inventory: **56** algorithms across **7** categories (14 sorting, 9 pathfinding, 9 searching, 6 tree traversal, 7 graph algorithms, 6 dynamic programming, 5 string)
 - Python parity: **56** `.py` files under `src/algorithms/python/` (one per algorithm)
-- Test surface: **215** test files (~**2,700** tests, per `pnpm vitest run`)
+- Test surface: **222** test files (~**2,900** tests, per `pnpm vitest run`)
 - Source surface: **295** non-test `*.js` / `*.jsx` files under `src/`, **56** Python files under `src/algorithms/python/`, **1** `src/index.css`
 - Path alias: `@/` → `src/` (Vite + Vitest)
 
@@ -97,9 +97,9 @@
 
 - Supabase project: `bayan-flow` (`eu-central-1`); migrations in `supabase/migrations/`
 - Client: `src/lib/supabaseClient.js` (anon key via `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` only)
-- Services: `src/services/authService.js`, `src/services/profileService.js`, `src/services/entitlementService.js`, `src/services/accessService.js`, `src/services/waitlistService.js`, `src/services/favoritesService.js`, `src/services/notesService.js`
-- Hooks: `src/hooks/useFavorites.js`, `src/hooks/useNoteAutosave.js`
-- Constants: `src/constants/personalLearning.js` (favorite slot limits, note length cap)
+- Services: `src/services/authService.js`, `src/services/profileService.js`, `src/services/entitlementService.js`, `src/services/accessService.js`, `src/services/waitlistService.js`, `src/services/favoritesService.js`, `src/services/notesService.js`, `src/services/ideasService.js`
+- Hooks: `src/hooks/useFavorites.js`, `src/hooks/useNoteAutosave.js`, `src/hooks/useIdeasBoard.js`
+- Constants: `src/constants/personalLearning.js` (favorite slot limits, idea credits, note length cap)
 - Components: `src/components/FavoritesDropdown.jsx`, `src/components/AlgorithmNotesTab.jsx`, `src/components/NoteEditor.jsx` (lazy TipTap)
 - Edge Functions (deployed via `deploy-supabase-functions.yml` after green CI):
   - `supabase/functions/before-signup/` — signup ban gate (fail-closed)
@@ -118,17 +118,18 @@
 
 ### `public.profiles` schema
 
-| Column                  | Client writable | Notes                                                                     |
-| ----------------------- | --------------- | ------------------------------------------------------------------------- |
-| `id`                    | no              | PK, FK → `auth.users`                                                     |
-| `email`                 | no              | Set by `handle_new_user` trigger                                          |
-| `plan`                  | no              | `free` \| `pro`; service role / webhook only                              |
-| `provider`              | no              | Set on signup                                                             |
-| `created_at`            | no              |                                                                           |
-| `display_name`          | yes             | Editable on profile settings page                                         |
-| `avatar_url`            | no              | OAuth / trigger-populated HTTPS URL                                       |
-| `avatar_preference`     | yes             | `google` (default) \| `generated`                                         |
-| `welcome_email_sent_at` | no              | Set atomically by `sync-contacts` when claiming the one-time welcome send |
+| Column                  | Client writable | Notes                                                                          |
+| ----------------------- | --------------- | ------------------------------------------------------------------------------ |
+| `id`                    | no              | PK, FK → `auth.users`                                                          |
+| `email`                 | no              | Set by `handle_new_user` trigger                                               |
+| `plan`                  | no              | `free` \| `pro`; service role / webhook only                                   |
+| `provider`              | no              | Set on signup                                                                  |
+| `created_at`            | no              |                                                                                |
+| `display_name`          | yes             | Editable on profile settings page                                              |
+| `avatar_url`            | no              | OAuth / trigger-populated HTTPS URL                                            |
+| `avatar_preference`     | yes             | `google` (default) \| `generated`                                              |
+| `welcome_email_sent_at` | no              | Set atomically by `sync-contacts` when claiming the one-time welcome send      |
+| `is_admin`              | no              | Ideas board moderator; flipped by hand in the dashboard (never in a migration) |
 
 Future (post-0.5.0, not shipped): `username` (unique, set-once RLS), public `/u/:username` route; any referral/billing columns — new migrations then, not restore of dropped scaffolding. Through 0.5.0 Pro remains waitlist-only.
 
@@ -155,6 +156,26 @@ Insert-only RLS for `anon` + `authenticated`; no client SELECT. Public count via
 
 Migrations: `20260710140000_pro_waitlist.sql`, `20260710150000_pro_waitlist_attribution.sql` (if base table applied without attribution columns), `20260710160000_drop_waitlist_pitch_variant.sql`.
 
+### Ideas board (`public.ideas`, `public.idea_votes`)
+
+Migrations: `supabase/migrations/20261201120000_ideas_board.sql` (rollback SQL in its PR), `20261202130000_ideas_is_pro.sql`. DB tests: `supabase/tests/ideas.test.sql` (pgTAP; run on a local stack with `supabase test db`, never on the shared project).
+
+| Table        | PK                   | Client access                                                                                                                          |
+| ------------ | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `ideas`      | `id`                 | SELECT: anon published only; authenticated published + own + all for admins. INSERT `(title, body, status, is_pro)`; UPDATE admin only |
+| `idea_votes` | `(idea_id, user_id)` | SELECT / INSERT / DELETE own rows; INSERT only on published ideas                                                                      |
+
+- Statuses: published = `considering` / `planned` / `in_progress` / `shipped`; private = `pending` / `rejected` / `auto_rejected` / `merged` (author + admins only). Seeded ideas carry `pro_key` and render `pro.features.<key>` translations
+- `is_pro` (Free/Pro plan per idea): the suggester proposes it on insert, admins change it (Queue before approving, Board tab after); seeded ideas are `true`; published Pro ideas show a "Pro plan" chip
+- `ideas_before_insert` (trigger): forces `author_id = auth.uid()`, title 8–80 / body 15–500, runs `idea_moderation_rule()` (`auto_rejected` + `moderation_rule`, never blocks); admins inserting a non-`pending` status publish directly (no author, no credit)
+- `ideas_after_insert` (trigger): monthly credit (calendar month, UTC) — Free 1, Pro 10 by `profiles.plan`; auto-rejected suggestions count; AFTER so bulk inserts are counted
+- `ideas_before_update` (trigger): approve (`pending` → published) adds the author's vote; merge adds it to `merged_into` (must be published)
+- RPCs: `idea_vote_totals()` (counts + Pro counts only, anon + authenticated), `admin_idea_authors()` (name + plan, empty unless admin), `is_admin()` (the only admin gate in RLS)
+- Writes also require `is_active_profile()` (banned users can't suggest or vote)
+- Client: `ideasService.js` → `useIdeasBoard.js` (refetch on open, optimistic votes with rollback, admins load on mount for the tab badge) → `IdeasPanel.jsx` (opened from the "Feature ideas" pill in `Header` on desktop, the ✦ button in `ControlPanel` on phones; the panel reports the admin pending count via `onPendingCountChange`); anonymous sign-in bar opens `openGatedFeature('ideas')`
+- Moderation parity: `src/utils/ideaModeration.js` (client copy) ↔ `idea_moderation_rule()`; shared cases in `src/utils/ideaModeration.cases.json`; `ideaModeration.sqlParity.test.js` diffs the word lists and checks every case is in the pgTAP file
+- Analytics: `ideas_panel_opened` (`signed_in`), `idea_suggested` (`verdict`, `rule`), `idea_voted` (`action`)
+
 ### RLS and column grants
 
 - `profiles_select_own` — `SELECT` where `auth.uid() = id`
@@ -163,7 +184,7 @@ Migrations: `20260710140000_pro_waitlist.sql`, `20260710150000_pro_waitlist_attr
 
 ### Profile service API
 
-- `getProfile(userId)` → `{ display_name, avatar_url, avatar_preference, plan, email }` or null
+- `getProfile(userId)` → `{ display_name, avatar_url, avatar_preference, plan, email, is_banned, is_admin }` or null (`AuthProvider` exposes `profile.isAdmin`, cosmetic only)
 - `updateProfile(userId, { displayName, avatarPreference })` — trims display name; validates `avatarPreference`; never touches `plan`, `avatar_url`, etc.
 
 ### Profile-related tests
@@ -173,6 +194,7 @@ Migrations: `20260710140000_pro_waitlist.sql`, `20260710150000_pro_waitlist_attr
 - `pnpm vitest run src/hooks/useFavorites.test.js src/hooks/useNoteAutosave.test.js`
 - `pnpm vitest run src/components/FavoritesDropdown.test.jsx src/components/AlgorithmNotesTab.test.jsx`
 - `pnpm vitest run src/pages/ProfileSettingsPage.test.jsx`
+- `pnpm vitest run src/services/ideasService.test.js src/components/IdeasPanel.test.jsx src/utils/ideaModeration.test.js src/utils/ideaModeration.sqlParity.test.js`
 - `pnpm vitest run src/contexts/AuthProvider.test.jsx src/utils/resolveUserAvatar.test.js src/components/UserMenu.test.jsx`
 
 ## Architecture Map
@@ -233,6 +255,7 @@ Migrations: `20260710140000_pro_waitlist.sql`, `20260710150000_pro_waitlist_attr
 - `src/components/OutputConsole.jsx`, `src/components/TestCasesPanel.jsx`
 - `src/components/AutoHidingLegend.jsx`, `src/components/SwipeTutorial.jsx`
 - `src/components/SignInPromptModal.jsx`
+- `src/components/IdeasPanel.jsx` — Ideas board side panel / phone sheet (user + admin views)
 - `src/components/ProWaitlistBanner.jsx` — dismissible Pro waitlist CTA (landing + app)
 - `src/components/LanguageSwitcher.jsx`, `src/components/ThemeToggle.jsx`, `src/components/DocumentTitle.jsx`
 - `src/components/GitHubRepoBadge.jsx`

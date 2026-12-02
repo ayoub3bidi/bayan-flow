@@ -48,6 +48,8 @@ function buildProfileView(user, profileRow) {
     avatarSrc: src,
     avatarSource: source,
     plan: profileRow?.plan === 'pro' ? 'pro' : 'free',
+    // Cosmetic only (shows the admin toggle); RLS via public.is_admin() is the gate.
+    isAdmin: profileRow?.is_admin === true,
   };
 }
 

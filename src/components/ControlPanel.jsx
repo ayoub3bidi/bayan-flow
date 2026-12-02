@@ -23,6 +23,7 @@ import {
   Gear,
   Code,
   Lightbulb,
+  Sparkle,
   Hand,
   ChartBar,
   SquaresFour,
@@ -82,6 +83,7 @@ function ControlPanel({
   onOpenSettings,
   onOpenCode,
   onOpenInsight,
+  onOpenIdeas,
   isPanelGated = false,
   isPanelDisabled = false,
   insightTriggerRef,
@@ -292,6 +294,18 @@ function ControlPanel({
           aria-label={t('insight_panel.viewInsight')}
         >
           <Lightbulb size={20} weight="bold" aria-hidden="true" />
+        </button>
+      )}
+
+      {onOpenIdeas && (
+        <button
+          type="button"
+          onClick={onOpenIdeas}
+          className={`${buttonBaseClasses} bg-violet-600 hover:bg-violet-700 text-white`}
+          title={t('ideasBoard.tabLabel')}
+          aria-label={t('ideasBoard.tabLabel')}
+        >
+          <Sparkle size={20} weight="bold" aria-hidden="true" />
         </button>
       )}
     </>
