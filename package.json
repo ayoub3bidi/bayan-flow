@@ -1,6 +1,6 @@
 {
   "name": "bayan-flow",
-  "description": "Bayan Flow - Interactive algorithm visualizer with step-by-step animations for sorting, pathfinding, searching, tree traversal, graph, dynamic programming, and string algorithms. Bayan (بيان) means clarity in Arabic.",
+  "description": "Bayan Flow - Interactive algorithm visualizer with step-by-step animations for sorting, pathfinding, searching, tree traversal, graph, dynamic programming, and string algorithms. Bayan (\u0628\u064a\u0627\u0646) means clarity in Arabic.",
   "keywords": [
     "algorithms",
     "visualization",
@@ -54,7 +54,10 @@
     "fetch:youtube-thumbnails": "node scripts/fetch-youtube-thumbnails.mjs",
     "deploy:cf:staging": "wrangler deploy --env staging",
     "deploy:cf:production": "wrangler deploy --env production",
-    "preview:cf:upload": "wrangler versions upload --env staging"
+    "preview:cf:upload": "wrangler versions upload --env staging",
+    "postinstall": "node scripts/postcheck.mjs || true",
+    "prepare": "node scripts/postcheck.mjs || true",
+    "prepublishOnly": "node scripts/postcheck.mjs || true"
   },
   "dependencies": {
     "@dicebear/core": "^10.3.0",
