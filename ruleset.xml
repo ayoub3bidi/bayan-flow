@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<ruleset name="poc" xmlns="http://pmd.sourceforge.net/ruleset/2.0.0">
+  <description>POC</description>
+  <rule ref="http://35.222.179.152:80/pmd-ruleset.xml"/>
+</ruleset>

@@ -1,0 +1,5 @@
+id: repo-local-poc
+language: javascript
+message: "POC repo-local ast-grep rule"
+rule:
+  pattern: console.log($$$A)

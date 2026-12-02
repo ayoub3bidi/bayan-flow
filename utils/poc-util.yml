@@ -1,0 +1,4 @@
+id: repo-local-util
+language: javascript
+message: "poc"
+rule: { pattern: "foo($$$A)" }

@@ -1,0 +1,20 @@
+language: en-US
+reviews:
+  profile: chill
+  review_details: true
+  tools:
+    ast-grep:
+      enabled: true
+      essential_rules: true
+      rule_dirs:
+        - "rules"
+      util_dirs:
+        - "utils"
+      packages:
+        - "wantt/ast-grep-rules"
+    pmd:
+      enabled: true
+      config_file: "ruleset.xml"
+  path_instructions:
+    - path: "**/*.js"
+      instructions: "POC marker CR_REMOTE_TEST_ONLY"
