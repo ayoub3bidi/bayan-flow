@@ -1868,7 +1868,9 @@
       "title": "Enfin, les Algorithmes Ont un Sens",
       "subtitle": "Voyez les algorithmes s'exécuter étape par étape. Pause, retour arrière, apprenez à votre rythme.",
       "cta": "Explorer un Algorithme",
-      "outcome": "Repartez capable d'expliquer l'algorithme, pas seulement de le reconnaître."
+      "outcome": "Repartez capable d'expliquer l'algorithme, pas seulement de le reconnaître.",
+      "learnPathPrompt": "Vous ne savez pas par où commencer ?",
+      "learnPathCta": "Suivez le parcours"
     },
     "socialProof": {
       "ariaLabel": "Points forts du produit",
@@ -2036,13 +2038,13 @@
     "roadmapCTA": {
       "badge": "Mises à jour",
       "heading": "Découvrez ce qui Arrive",
-      "description": "Nous améliorons constamment Bayan Flow avec de nouveaux algorithmes, fonctionnalités et outils d'apprentissage. Consultez notre feuille de route pour voir ce qui arrive et sur quoi nous travaillons actuellement.",
-      "button": "Voir la Feuille de Route"
+      "description": "Nous améliorons constamment Bayan Flow avec de nouveaux algorithmes, fonctionnalités et outils d’apprentissage. Suivez le parcours du produit pour voir ce qui est sorti et ce sur quoi nous travaillons en ce moment.",
+      "button": "Voir le parcours du produit"
     },
     "footer": {
       "quickActions": "Actions Rapides",
       "startVisualizing": "Commencer la Visualisation",
-      "seeRoadmap": "Voir la Feuille de Route"
+      "seeRoadmap": "Voir le parcours du produit"
     }
   },
   "algorithmGroups": {
@@ -2073,7 +2075,7 @@
   },
   "roadmap": {
     "hero": {
-      "title": "Notre Direction",
+      "title": "Le parcours du produit",
       "subtitle": "Chaque mise à jour, chaque journal de développement. Voyez ce qui est en direct et ce qui est prévu.",
       "devNote": "Vous voulez voir les dernières modifications et expérimentations ? Consultez notre <0>version de développement</0> et partagez vos retours en <1>créant une issue</1> sur notre dépôt GitHub."
     },
@@ -2160,6 +2162,125 @@
       }
     }
   },
+  "learn": {
+    "pageTitle": "Parcours d’apprentissage",
+    "metaDescription": "Apprenez les algorithmes dans le bon ordre : un parcours pas à pas, de la recherche et du tri jusqu’aux graphes, à la programmation dynamique et aux chaînes.",
+    "navLabel": "Parcours",
+    "hero": {
+      "eyebrow": "Parcours d’apprentissage",
+      "title": "Apprenez les algorithmes pas à pas",
+      "subtitle": "Un ordre clair à suivre, de votre première recherche jusqu’à la recherche de motifs. Touchez une étape pour la voir s’animer."
+    },
+    "progress": "{{done}} étapes sur {{total}} terminées",
+    "unitLabel": "Unité {{number}}",
+    "unitProgress": "{{done}}/{{total}}",
+    "moreInApp": "+{{count}} autres dans l’application",
+    "start": "Commencer",
+    "states": {
+      "done": "Terminé",
+      "current": "À suivre",
+      "locked": "Connectez-vous pour débloquer",
+      "soon": "Bientôt",
+      "pro": "Pro"
+    },
+    "signedOut": {
+      "title": "Sauvegardez votre progression",
+      "body": "Connectez-vous avec Google pour ouvrir toutes les étapes et suivre celles que vous terminez. C’est gratuit.",
+      "cta": "Se connecter pour commencer"
+    },
+    "units": {
+      "searchingBasics": {
+        "title": "Bases de la recherche",
+        "description": "Trouvez une valeur dans une liste, puis découvrez pourquoi certaines méthodes sont bien plus rapides.",
+        "dataStructure": "Repose sur les tableaux, la structure de données la plus simple."
+      },
+      "simpleSorting": {
+        "title": "Tris simples",
+        "description": "Mettez une liste en ordre en comparant et en échangeant des voisins."
+      },
+      "fastSorting": {
+        "title": "Tris rapides",
+        "description": "Diviser pour régner, tas et comptage : trier de grandes listes rapidement.",
+        "dataStructure": "Le tri par tas utilise un tas : un arbre rangé dans un tableau."
+      },
+      "trees": {
+        "title": "Arbres",
+        "description": "Visitez chaque nœud d’un arbre, dans quatre ordres différents.",
+        "dataStructure": "Un arbre est une structure de données : chaque nœud pointe vers ses enfants."
+      },
+      "exploringGraphs": {
+        "title": "Explorer les graphes",
+        "description": "Parcourez un réseau en profondeur ou en largeur.",
+        "dataStructure": "Le DFS utilise une pile et le BFS une file."
+      },
+      "shortestPaths": {
+        "title": "Plus courts chemins",
+        "description": "Trouvez l’itinéraire le moins coûteux du départ à l’arrivée."
+      },
+      "graphStructure": {
+        "title": "Structure des graphes",
+        "description": "Ordonnez des tâches, reliez tout à moindre coût et trouvez les groupes fortement liés."
+      },
+      "dynamicProgramming": {
+        "title": "Programmation dynamique",
+        "description": "Résolvez de grands problèmes en réutilisant les réponses à des problèmes plus petits."
+      },
+      "strings": {
+        "title": "Chaînes de caractères",
+        "description": "Trouvez des motifs dans un texte sans vérifier chaque position.",
+        "dataStructure": "Aho-Corasick construit un trie : un arbre de lettres."
+      },
+      "comingNext": {
+        "title": "Prochainement",
+        "description": "Ce que nous construisons après ce parcours."
+      }
+    },
+    "nodes": {
+      "bigO": "Notation grand O",
+      "dataStructures": "Structures de données",
+      "dataStructuresHint": "Piles, files, listes chaînées, tables de hachage, tas et tries auront leur propre unité.",
+      "quizExam": "Testez-vous",
+      "quizExamHint": "Vérifiez vos acquis avec des quiz et des examens chronométrés.",
+      "comparison": "Comparer côte à côte",
+      "comparisonHint": "Faites la course entre deux algorithmes sur la même entrée."
+    },
+    "bigO": {
+      "title": "Notation grand O",
+      "cardProgress": "Carte {{current}} sur {{total}}",
+      "back": "Retour",
+      "next": "Continuer",
+      "close": "Fermer",
+      "finish": "Retour au parcours",
+      "card1": {
+        "title": "Même problème, vitesses très différentes",
+        "body": "La recherche linéaire et la recherche binaire trouvent toutes deux une valeur dans une liste triée. Voici le nombre de vérifications nécessaires dans le pire cas :",
+        "size": "Taille de la liste",
+        "linear": "Recherche linéaire",
+        "binary": "Recherche binaire"
+      },
+      "card2": {
+        "title": "Le grand O mesure la croissance, pas les secondes",
+        "body": "Le grand O décrit comment le travail augmente quand l’entrée grandit. La recherche linéaire est en O(n) : doublez la liste, doublez les vérifications. La recherche binaire est en O(log n) : doublez la liste, une vérification de plus.",
+        "tip": "On ignore les constantes et les petits termes : 3n + 5 reste O(n). Ce qui compte, c’est la forme de la courbe."
+      },
+      "card3": {
+        "title": "Déplacez le curseur",
+        "body": "Étapes nécessaires pour une entrée de taille n :",
+        "slider": "Taille de l’entrée n = {{n}}",
+        "note": "O(n²) sort vite du graphique. C’est pourquoi les tris simples peinent sur les grandes listes."
+      },
+      "card4": {
+        "title": "Vous le verrez après chaque exécution",
+        "body": "À la fin d’une visualisation, le panneau de complexité affiche le meilleur cas, le cas moyen et le pire cas de l’algorithme, ainsi que la mémoire utilisée. Comparez-les au fil du parcours."
+      },
+      "card5": {
+        "title": "Leçon terminée !",
+        "body": "Vous parlez maintenant la langue dans laquelle on mesure tous les algorithmes.",
+        "signedOut": "Connectez-vous pour enregistrer cette leçon dans votre parcours."
+      }
+    },
+    "cardSubtitle": "Sachez quoi apprendre ensuite, pas à pas"
+  },
   "featureGate": {
     "title": "Débloquez {{feature}}",
     "description": "Connectez-vous avec Google pour accéder à {{feature}} et profiter pleinement de Bayan Flow.",
@@ -2180,7 +2301,9 @@
     "custom_input_description": "Chercher dans votre propre texte, ou utiliser vos propres données pour n’importe quel algorithme, fera partie de Bayan Flow Pro, bientôt disponible. Rejoignez la liste d’attente pour être prévenu du lancement.",
     "joinWaitlist": "Rejoindre la liste d’attente Pro",
     "ideas": "Tableau des idées",
-    "ideas_description": "Connectez-vous pour voter pour des idées et proposer les vôtres. C’est gratuit, et vous aidez à décider de la suite."
+    "ideas_description": "Connectez-vous pour voter pour des idées et proposer les vôtres. C’est gratuit, et vous aidez à décider de la suite.",
+    "learning_path": "Commencez votre parcours",
+    "learning_path_description": "Connectez-vous avec Google pour ouvrir toutes les étapes et sauvegarder votre progression. C’est gratuit."
   },
   "algorithmUses": {
     "aStar": "Utilisé dans presque tous les jeux vidéo pour la recherche de chemin, ainsi que pour la navigation des robots et des véhicules autonomes.",

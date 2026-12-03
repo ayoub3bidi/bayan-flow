@@ -20,6 +20,7 @@ import RequireAuth from './components/RequireAuth.jsx';
 
 const VisualizerApp = lazy(() => import('./pages/VisualizerApp.jsx'));
 const Roadmap = lazy(() => import('./pages/Roadmap.jsx'));
+const LearnPage = lazy(() => import('./pages/LearnPage.jsx'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy.jsx'));
 const TermsOfUse = lazy(() => import('./pages/TermsOfUse.jsx'));
 const GoogleAuthCallback = lazy(() => import('./pages/GoogleAuthCallback.jsx'));
@@ -117,7 +118,9 @@ function AppRoutes() {
         <Routes>
           <Route path="/" element={<LandingRoute />} />
           <Route path="/app" element={<VisualizerApp />} />
-          <Route path="/roadmap" element={<Roadmap />} />
+          <Route path="/learn" element={<LearnPage />} />
+          <Route path="/journey" element={<Roadmap />} />
+          <Route path="/roadmap" element={<Navigate to="/journey" replace />} />
           <Route path="/pro" element={<ProComingSoonPage />} />
           <Route path={AUTH_CALLBACK_PATH} element={<GoogleAuthCallback />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />

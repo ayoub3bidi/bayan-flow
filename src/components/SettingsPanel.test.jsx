@@ -6,6 +6,7 @@
 
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, renderWithI18n, screen } from '../test/testUtils';
+import { MemoryRouter } from 'react-router-dom';
 import SettingsPanel from './SettingsPanel';
 import { ALGORITHM_TYPES, VISUALIZATION_MODES } from '../constants';
 
@@ -84,6 +85,38 @@ function getBaseProps(overrides = {}) {
 }
 
 describe('SettingsPanel', () => {
+  it('shows the learning path card with progress when signed in', () => {
+    renderWithI18n(
+      <MemoryRouter>
+        <SettingsPanel
+          {...getBaseProps({
+            isAuthenticated: true,
+            learningPath: { done: 12, total: 40 },
+          })}
+        />
+      </MemoryRouter>
+    );
+    const card = screen.getByRole('link', { name: /Learning path/ });
+    expect(card).toHaveAttribute('href', '/learn');
+    expect(card).toHaveTextContent('12 of 40 steps done');
+  });
+
+  it('invites signed-out visitors to the learning path without progress', () => {
+    renderWithI18n(
+      <MemoryRouter>
+        <SettingsPanel
+          {...getBaseProps({
+            isAuthenticated: false,
+            learningPath: { done: 0, total: 40 },
+          })}
+        />
+      </MemoryRouter>
+    );
+    const card = screen.getByRole('link', { name: /Learning path/ });
+    expect(card).toHaveTextContent('Know what to learn next, step by step');
+    expect(card).not.toHaveTextContent('steps done');
+  });
+
   it('does not render the sound section anymore', () => {
     renderWithI18n(<SettingsPanel {...getBaseProps()} />);
 

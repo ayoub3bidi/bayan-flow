@@ -98,11 +98,20 @@ describe('Hero', () => {
 
     it('should render CTA button', () => {
       renderComponent();
-      const link = screen.getByRole('link');
+      const link = screen.getAllByRole('link')[0];
       expect(link).toBeInTheDocument();
       expect(link).toHaveAttribute('href', '/app');
       expect(link).toHaveAttribute('data-variant', 'cta');
       expect(link).toHaveTextContent(i18n.t('landing.hero.cta'));
+    });
+
+    it('should link to the learning path', () => {
+      renderComponent();
+      expect(
+        screen.getByRole('link', {
+          name: `${i18n.t('landing.hero.learnPathPrompt')} ${i18n.t('landing.hero.learnPathCta')}`,
+        })
+      ).toHaveAttribute('href', '/learn');
     });
 
     it('should render student outcome under the CTA', () => {
@@ -125,7 +134,7 @@ describe('Hero', () => {
       expect(
         screen.getByText(i18n.t('landing.hero.subtitle'))
       ).toBeInTheDocument();
-      expect(screen.getByRole('link')).toHaveTextContent(
+      expect(screen.getAllByRole('link')[0]).toHaveTextContent(
         i18n.t('landing.hero.cta')
       );
       expect(
@@ -139,7 +148,7 @@ describe('Hero', () => {
       expect(
         screen.getByText(i18n.t('landing.hero.subtitle'))
       ).toBeInTheDocument();
-      expect(screen.getByRole('link')).toHaveTextContent(
+      expect(screen.getAllByRole('link')[0]).toHaveTextContent(
         i18n.t('landing.hero.cta')
       );
       expect(
@@ -182,7 +191,7 @@ describe('Hero', () => {
 
     it('should have accessible link', () => {
       renderComponent();
-      const link = screen.getByRole('link');
+      const link = screen.getAllByRole('link')[0];
       expect(link).toBeInTheDocument();
     });
   });

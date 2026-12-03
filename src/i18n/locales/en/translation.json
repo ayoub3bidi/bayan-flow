@@ -1867,7 +1867,9 @@
       "title": "Finally, Algorithms Make Sense",
       "subtitle": "Watch algorithms run step by step. Pause, rewind, and learn at your own pace.",
       "cta": "Explore an Algorithm",
-      "outcome": "Leave able to explain the algorithm, not just recognize it."
+      "outcome": "Leave able to explain the algorithm, not just recognize it.",
+      "learnPathPrompt": "Not sure where to start?",
+      "learnPathCta": "Follow the learning path"
     },
     "socialProof": {
       "ariaLabel": "Product highlights",
@@ -2035,13 +2037,13 @@
     "roadmapCTA": {
       "badge": "Updates",
       "heading": "See What's Next",
-      "description": "We're constantly improving Bayan Flow with new algorithms, features, and learning tools. Check out our roadmap to see what's coming and what we're working on right now.",
-      "button": "View Roadmap"
+      "description": "We’re constantly improving Bayan Flow with new algorithms, features and learning tools. Follow the product journey to see what’s shipped and what we’re working on right now.",
+      "button": "View the Product Journey"
     },
     "footer": {
       "quickActions": "Quick Actions",
       "startVisualizing": "Start Visualizing",
-      "seeRoadmap": "See the Roadmap"
+      "seeRoadmap": "See the Product Journey"
     }
   },
   "algorithmGroups": {
@@ -2072,7 +2074,7 @@
   },
   "roadmap": {
     "hero": {
-      "title": "Where We're Going",
+      "title": "The Product Journey",
       "subtitle": "Every update, every DevLog. See what's live and what's next.",
       "devNote": "Want to see the latest changes and experiments? Check out our <0>dev version</0> and share your feedback by <1>creating an issue</1> on our GitHub repo."
     },
@@ -2086,6 +2088,125 @@
       "readArticle": "Read Article"
     },
     "journeyContinues": "The journey continues..."
+  },
+  "learn": {
+    "pageTitle": "Learning Path",
+    "metaDescription": "Learn algorithms in the right order: a step-by-step path from searching and sorting to graphs, dynamic programming and strings.",
+    "navLabel": "Learning path",
+    "hero": {
+      "eyebrow": "Learning path",
+      "title": "Learn algorithms step by step",
+      "subtitle": "A clear order to follow, from your first search to string matching. Tap a step to watch it come alive."
+    },
+    "progress": "{{done}} of {{total}} steps done",
+    "unitLabel": "Unit {{number}}",
+    "unitProgress": "{{done}}/{{total}}",
+    "moreInApp": "+{{count}} more in the app",
+    "start": "Start",
+    "states": {
+      "done": "Completed",
+      "current": "Up next",
+      "locked": "Sign in to unlock",
+      "soon": "Soon",
+      "pro": "Pro"
+    },
+    "signedOut": {
+      "title": "Save your progress",
+      "body": "Sign in with Google to open every step and keep track of the ones you finish. It’s free.",
+      "cta": "Sign in to start"
+    },
+    "units": {
+      "searchingBasics": {
+        "title": "Searching basics",
+        "description": "Find a value in a list, then see why some ways are much faster.",
+        "dataStructure": "Built on arrays, the simplest data structure."
+      },
+      "simpleSorting": {
+        "title": "Simple sorting",
+        "description": "Put a list in order by comparing and swapping neighbours."
+      },
+      "fastSorting": {
+        "title": "Fast sorting",
+        "description": "Divide and conquer, heaps and counting: sorting big lists quickly.",
+        "dataStructure": "Heap sort runs on a heap: a tree stored inside an array."
+      },
+      "trees": {
+        "title": "Trees",
+        "description": "Visit every node of a tree, in four different orders.",
+        "dataStructure": "A tree is a data structure: each node points to its children."
+      },
+      "exploringGraphs": {
+        "title": "Exploring graphs",
+        "description": "Walk through a network deep first or wide first.",
+        "dataStructure": "DFS keeps a stack and BFS keeps a queue."
+      },
+      "shortestPaths": {
+        "title": "Shortest paths",
+        "description": "Find the cheapest route from the start to the goal."
+      },
+      "graphStructure": {
+        "title": "Graph structure",
+        "description": "Order tasks, connect everything cheaply and find tightly linked groups."
+      },
+      "dynamicProgramming": {
+        "title": "Dynamic programming",
+        "description": "Solve big problems by reusing the answers to smaller ones."
+      },
+      "strings": {
+        "title": "Strings",
+        "description": "Find patterns in text without checking every position.",
+        "dataStructure": "Aho-Corasick builds a trie: a tree of letters."
+      },
+      "comingNext": {
+        "title": "Coming next",
+        "description": "What we’re building after this path."
+      }
+    },
+    "nodes": {
+      "bigO": "Big O notation",
+      "dataStructures": "Data structures",
+      "dataStructuresHint": "Stacks, queues, linked lists, hash tables, heaps and tries are getting their own unit.",
+      "quizExam": "Quiz yourself",
+      "quizExamHint": "Test what you learned with quizzes and timed exams.",
+      "comparison": "Compare side by side",
+      "comparisonHint": "Race two algorithms on the same input."
+    },
+    "bigO": {
+      "title": "Big O notation",
+      "cardProgress": "Card {{current}} of {{total}}",
+      "back": "Back",
+      "next": "Continue",
+      "close": "Close",
+      "finish": "Back to the path",
+      "card1": {
+        "title": "Same problem, very different speed",
+        "body": "Linear search and binary search both find a value in a sorted list. Here is how many checks each one needs in the worst case:",
+        "size": "List size",
+        "linear": "Linear search",
+        "binary": "Binary search"
+      },
+      "card2": {
+        "title": "Big O counts growth, not seconds",
+        "body": "Big O describes how the work grows when the input grows. Linear search is O(n): double the list, double the checks. Binary search is O(log n): double the list, one more check.",
+        "tip": "Constants and small terms are dropped: 3n + 5 is still O(n). What matters is the shape of the curve."
+      },
+      "card3": {
+        "title": "Move the slider",
+        "body": "Steps needed for an input of size n:",
+        "slider": "Input size n = {{n}}",
+        "note": "O(n²) runs off the chart quickly. That is why the simple sorts struggle with big lists."
+      },
+      "card4": {
+        "title": "You’ll see it after every run",
+        "body": "When a visualization finishes, the complexity panel shows the best, average and worst case of the algorithm, and how much memory it uses. Compare them as you move along the path."
+      },
+      "card5": {
+        "title": "Lesson complete!",
+        "body": "You now speak the language every algorithm is measured in.",
+        "signedOut": "Sign in to save this lesson to your path."
+      }
+    },
+    "cardSubtitle": "Know what to learn next, step by step"
   },
   "featureGate": {
     "title": "Unlock {{feature}}",
@@ -2107,7 +2228,9 @@
     "custom_input_description": "Searching your own text, or your own input for any algorithm, is part of Bayan Flow Pro, which is coming soon. Join the waitlist to hear when it launches.",
     "joinWaitlist": "Join the Pro waitlist",
     "ideas": "Ideas board",
-    "ideas_description": "Sign in to upvote ideas and suggest your own. It’s free, and you help decide what gets built next."
+    "ideas_description": "Sign in to upvote ideas and suggest your own. It’s free, and you help decide what gets built next.",
+    "learning_path": "Start your learning path",
+    "learning_path_description": "Sign in with Google to open every step and save your progress as you go. It’s free."
   },
   "algorithmUses": {
     "aStar": "Used in nearly every video game for pathfinding, plus robot and autonomous vehicle navigation.",

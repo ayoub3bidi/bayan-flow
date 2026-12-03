@@ -54,7 +54,7 @@ function Footer() {
     {
       label: t('landing.footer.seeRoadmap'),
       icon: MapPin,
-      href: `/roadmap`,
+      href: `/journey`,
     },
   ];
 

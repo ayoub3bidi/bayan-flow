@@ -507,6 +507,16 @@ vi.mock('../hooks/useFavorites', () => ({
   useFavorites: useFavoritesMock.useFavorites,
 }));
 
+const markLearningNodeCompleteMock = vi.hoisted(() => vi.fn());
+
+vi.mock('../hooks/useLearningProgress', () => ({
+  useLearningProgress: () => ({
+    completed: new Set(),
+    isLoading: false,
+    markComplete: markLearningNodeCompleteMock,
+  }),
+}));
+
 vi.mock('../components/SignInPromptModal', () => ({
   default: ({ feature, isOpen, onClose }) =>
     isOpen ? (
@@ -590,9 +600,9 @@ describe('VisualizerApp', () => {
     resetSoundManagerMock();
   });
 
-  async function renderApp() {
+  async function renderApp(entry = '/app') {
     renderWithI18n(
-      <MemoryRouter initialEntries={['/app']}>
+      <MemoryRouter initialEntries={[entry]}>
         <ThemeProvider>
           <VisualizerApp />
         </ThemeProvider>
@@ -601,6 +611,73 @@ describe('VisualizerApp', () => {
     await screen.findByTestId('python-panel');
     await screen.findByTestId('insight-panel');
   }
+
+  describe('learning path deep links and progress', () => {
+    afterEach(() => {
+      authMock.isLoading = false;
+      sortingVisualization.isComplete = false;
+      sortingVisualization.steps = [];
+    });
+
+    const arrayAlgorithm = () =>
+      (screen.getByTestId('array-visualizer').textContent ?? '').split(':')[0];
+
+    it('opens the linked algorithm', async () => {
+      await renderApp('/app?category=sorting&algo=mergeSort');
+      await waitFor(() => expect(arrayAlgorithm()).toBe('mergeSort'));
+    });
+
+    it('switches category for a cross-category link', async () => {
+      await renderApp('/app?category=graphAlgorithm&algo=kruskalAlgorithm');
+      await waitFor(() =>
+        expect(screen.getByTestId('selected-algorithm')).toHaveTextContent(
+          'kruskalAlgorithm'
+        )
+      );
+    });
+
+    it('ignores a link to an unknown algorithm', async () => {
+      await renderApp('/app?category=sorting&algo=notAnAlgorithm');
+      expect(arrayAlgorithm()).toBe('bubbleSort');
+      expect(
+        screen.queryByTestId('sign-in-prompt-modal')
+      ).not.toBeInTheDocument();
+    });
+
+    it('gates a locked algorithm for anonymous visitors', async () => {
+      authMock.isAuthenticated = false;
+      authMock.user = null;
+      await renderApp('/app?category=sorting&algo=heapSort');
+      expect(await screen.findByTestId('gated-feature')).toHaveTextContent(
+        'algorithm_lock'
+      );
+      expect(arrayAlgorithm()).toBe('bubbleSort');
+    });
+
+    it('waits for auth before applying the link', async () => {
+      authMock.isLoading = true;
+      await renderApp('/app?category=sorting&algo=heapSort');
+      expect(arrayAlgorithm()).toBe('bubbleSort');
+      expect(
+        screen.queryByTestId('sign-in-prompt-modal')
+      ).not.toBeInTheDocument();
+    });
+
+    it('completes the learning node when a run finishes', async () => {
+      sortingVisualization.isComplete = true;
+      await renderApp();
+      expect(markLearningNodeCompleteMock).toHaveBeenCalledWith(
+        'sorting.bubbleSort'
+      );
+    });
+
+    it('does not complete the node for a learner block program', async () => {
+      sortingVisualization.isComplete = true;
+      sortingVisualization.steps = BLOCK_PROGRAM_STEPS;
+      await renderApp();
+      expect(markLearningNodeCompleteMock).not.toHaveBeenCalled();
+    });
+  });
 
   it('renders the registered visualizer for the active category', async () => {
     await renderApp();

@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, vi } from 'vitest';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { fireEvent, render, screen } from '@testing-library/react';
 
 vi.mock('@/hooks/useAuth', () => ({
@@ -35,6 +35,12 @@ vi.mock('@/pages/Roadmap', () => ({
     return <div data-testid="roadmap">Roadmap</div>;
   },
 }));
+
+vi.mock('@/pages/LearnPage', () => ({
+  default: () => <div data-testid="learn-page">Learn</div>,
+}));
+
+const routeProbe = vi.hoisted(() => ({ pathname: null }));
 
 vi.mock('@/pages/ProComingSoonPage', () => ({
   default: () => <div data-testid="pro-page">Pro</div>,
@@ -67,6 +73,11 @@ vi.mock('@/components/RequireAuth', () => ({
 
 import AppRoutes from './AppRoutes';
 import { useAuth } from '@/hooks/useAuth';
+
+function LocationProbe() {
+  routeProbe.pathname = useLocation().pathname;
+  return null;
+}
 
 function renderRoutes(path = '/') {
   return render(
@@ -143,6 +154,38 @@ describe('AppRoutes', () => {
     renderRoutes('/privacy');
 
     await screen.findByTestId('privacy');
+  });
+
+  it('renders LearnPage on /learn for everyone', async () => {
+    vi.mocked(useAuth).mockReturnValue({
+      accessBlock: null,
+      isLoading: false,
+    });
+
+    renderRoutes('/learn');
+
+    await screen.findByTestId('learn-page');
+    expect(screen.queryByTestId('require-auth')).not.toBeInTheDocument();
+  });
+
+  it('renders the product journey on /journey and redirects /roadmap there', async () => {
+    vi.mocked(useAuth).mockReturnValue({
+      accessBlock: null,
+      isLoading: false,
+    });
+
+    const { unmount } = renderRoutes('/journey');
+    await screen.findByTestId('roadmap');
+    unmount();
+
+    render(
+      <MemoryRouter initialEntries={['/roadmap']}>
+        <AppRoutes />
+        <LocationProbe />
+      </MemoryRouter>
+    );
+    await screen.findByTestId('roadmap');
+    expect(routeProbe.pathname).toBe('/journey');
   });
 
   it('renders TermsOfUse on /terms', async () => {

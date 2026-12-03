@@ -12,7 +12,8 @@ import { getCanonicalUrl, buildMetaDescription } from '../constants/siteSeo';
 const ROUTE_TITLE_KEYS = {
   '/privacy': 'legal.privacyTitle',
   '/terms': 'legal.termsTitle',
-  '/roadmap': 'roadmap.hero.title',
+  '/journey': 'roadmap.hero.title',
+  '/learn': 'learn.pageTitle',
   '/pro': 'pro.pageTitle',
   '/app': 'app.pageTitle',
   '/settings/profile': 'profile.pageTitle',
@@ -41,7 +42,14 @@ function getRouteDescriptions(pathname, t) {
     };
   }
 
-  if (pathname === '/roadmap') {
+  if (pathname === '/learn') {
+    return {
+      meta: t('learn.metaDescription'),
+      social: t('learn.metaDescription'),
+    };
+  }
+
+  if (pathname === '/journey') {
     return {
       meta: t('roadmap.hero.subtitle'),
       social: t('roadmap.hero.subtitle'),

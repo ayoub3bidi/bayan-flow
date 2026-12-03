@@ -14,9 +14,9 @@
 - Engines: Node `>=24.11.1`, pnpm `>=8.15.9` · alias `@/` → `src/`
 - Version: `0.5.0` in `package.json` — **56 algorithms** across **7 categories** (14 sorting, 9 pathfinding, 9 searching, 6 tree traversal, 7 graph, 6 dynamic programming, 5 string); optional Google sign-in when Supabase env vars are set
 - **PRs target `develop`**, not `main` (gated by `ensure-pr-source-develop.yml`)
-- **Tests**: 215 test files (~2,700 tests)
-- **Source**: 295 JS/JSX non-test files, 56 Python (one `.py` per algorithm), 1 `.css`
-- **Supabase**: `eu-central-1` region, Postgres 17; 14 migrations — public tables `profiles`, `favorite_algorithms`, `algorithm_notes`, `waitlist`, `keepalive` + abuse tables `banned_ips`, `trusted_ips`, `signup_events`, `signup_pending` (RLS on, no policies = service-role only); 6 edge functions (`before-signup`, `post-signup`, `platform-access`, `delete-account`, `waitlist-welcome`, `sync-contacts`); `keep-supabase-alive.yml` prevents free-tier pausing
+- **Tests**: 226 test files (~2,900 tests)
+- **Source**: 301 JS/JSX non-test files, 56 Python (one `.py` per algorithm), 1 `.css`
+- **Supabase**: `eu-central-1` region, Postgres 17; 17 migrations — public tables `profiles`, `favorite_algorithms`, `algorithm_notes`, `learning_progress`, `waitlist`, `keepalive` + abuse tables `banned_ips`, `trusted_ips`, `signup_events`, `signup_pending` (RLS on, no policies = service-role only); 6 edge functions (`before-signup`, `post-signup`, `platform-access`, `delete-account`, `waitlist-welcome`, `sync-contacts`); `keep-supabase-alive.yml` prevents free-tier pausing
 
 ## Routes
 
@@ -24,7 +24,8 @@
 | ----------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `/`                     | LandingPage (`LandingRoute`)  | Public — a fresh visit with a stored, valid session redirects to `/app` (once per page load; `/#hash` links exempt) |
 | `/app`                  | VisualizerApp                 | Public                                                                                                              |
-| `/roadmap`              | Roadmap                       | Public                                                                                                              |
+| `/learn`                | LearnPage (learning path)     | Public — progress saved only when signed in                                                                         |
+| `/journey`              | Roadmap (Product Journey)     | Public — `/roadmap` redirects here                                                                                  |
 | `/pro`                  | ProComingSoonPage             | Public                                                                                                              |
 | `/privacy`              | PrivacyPolicy (LegalDocument) | Public                                                                                                              |
 | `/terms`                | TermsOfUse (LegalDocument)    | Public                                                                                                              |
@@ -136,6 +137,14 @@ See reference doc for full checklists (JS, Python, pseudocode, sound, insight, t
 - **CSP** — Supabase origin in `connect-src`; Google profile photos in `img-src` (lh3.googleusercontent.com); GIS scripts/connect/frame in respective directives; asserted via `scripts/cspHeaders.js` at build time
 - **Tests** — mock Supabase in Vitest (`src/test/supabaseMock.js`, wired in `src/test/setup.js`); mock includes `authStateChangeCallbackRef` for testing auth state changes
 - **Auth pages:** `GoogleAuthCallback.jsx` (handles OAuth redirect), `PrivacyPolicy.jsx`, `TermsOfUse.jsx` (both use shared `LegalDocument` component with content from `src/content/legal/`)
+
+## Learning path contract (non-negotiable)
+
+- **Path source** — `src/constants/learningPath.js` (units, node order, `+N more` categories); `learningPath.test.js` keeps 39 core + off-path = all algorithms. Node ids (`category.algorithmKey`, `lesson.bigO`) are stored in `learning_progress.node_id`: never rename one
+- **Deep link** — `/app?category=<cat>&algo=<key>`, applied in `VisualizerApp` once auth has settled, then stripped; unknown pairs are ignored; anonymous + locked algorithm → category default + `algorithm_lock` gate
+- **Done** — a run of the algorithm's own steps reaching `isComplete` (never a learner's Blocks program), or the last Big O lesson card; signed-in only via `useLearningProgress`
+- **Storage** — `learning_progress` is insert-only for clients (RLS own rows, `revoke all` + `grant select, insert`), 100-row cap trigger, cascades on account delete; pgTAP in `supabase/tests/learning_progress.test.sql`
+- **Coming next** — Pro nodes link to `/pro?source=app` and only show features `/pro` already lists
 
 ## Ideas board contract (non-negotiable)
 

@@ -68,7 +68,7 @@ describe('RoadmapHero', () => {
 
     it('should display roadmap title', () => {
       render(<RoadmapHero />);
-      expect(screen.getByText("Where We're Going")).toBeInTheDocument();
+      expect(screen.getByText('The Product Journey')).toBeInTheDocument();
     });
 
     it('should display roadmap subtitle', () => {
@@ -242,7 +242,7 @@ describe('RoadmapHero', () => {
 
     it('should have readable text', () => {
       render(<RoadmapHero />);
-      expect(screen.getByText("Where We're Going")).toBeInTheDocument();
+      expect(screen.getByText('The Product Journey')).toBeInTheDocument();
       expect(
         screen.getByText(
           "Every update, every DevLog. See what's live and what's next."
@@ -326,7 +326,7 @@ describe('RoadmapHero', () => {
   describe('Edge Cases', () => {
     it('should render with all translations', () => {
       render(<RoadmapHero />);
-      expect(screen.getByText("Where We're Going")).toBeInTheDocument();
+      expect(screen.getByText('The Product Journey')).toBeInTheDocument();
       expect(
         screen.getByText(
           "Every update, every DevLog. See what's live and what's next."
