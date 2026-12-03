@@ -1869,7 +1869,8 @@
       "subtitle": "Voyez les algorithmes s'exécuter étape par étape. Pause, retour arrière, apprenez à votre rythme.",
       "cta": "Explorer un Algorithme",
       "outcome": "Repartez capable d'expliquer l'algorithme, pas seulement de le reconnaître.",
-      "learnPathLink": "Vous ne savez pas par où commencer ? Suivez le parcours"
+      "learnPathPrompt": "Vous ne savez pas par où commencer ?",
+      "learnPathCta": "Suivez le parcours"
     },
     "socialProof": {
       "ariaLabel": "Points forts du produit",

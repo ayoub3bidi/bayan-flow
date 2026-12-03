@@ -109,7 +109,7 @@ describe('Hero', () => {
       renderComponent();
       expect(
         screen.getByRole('link', {
-          name: i18n.t('landing.hero.learnPathLink'),
+          name: `${i18n.t('landing.hero.learnPathPrompt')} ${i18n.t('landing.hero.learnPathCta')}`,
         })
       ).toHaveAttribute('href', '/learn');
     });

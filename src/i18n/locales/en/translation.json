@@ -1868,7 +1868,8 @@
       "subtitle": "Watch algorithms run step by step. Pause, rewind, and learn at your own pace.",
       "cta": "Explore an Algorithm",
       "outcome": "Leave able to explain the algorithm, not just recognize it.",
-      "learnPathLink": "Not sure where to start? Follow the learning path"
+      "learnPathPrompt": "Not sure where to start?",
+      "learnPathCta": "Follow the learning path"
     },
     "socialProof": {
       "ariaLabel": "Product highlights",
