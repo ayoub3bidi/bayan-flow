@@ -176,16 +176,27 @@ describe('Hero', () => {
       expect(section).toHaveClass('overflow-hidden');
     });
 
-    it('uses a two-column layout with a dominant visualizer column', () => {
+    it('uses a two-column grid with a dominant visualizer column on lg', () => {
       const { container } = renderComponent();
-      const layout = container.querySelector('div[class*="lg:flex-row"]');
-      expect(layout).toBeInTheDocument();
       expect(
-        container.querySelector('div[class*="lg:w-[40%]"]')
+        container.querySelector('div[class*="lg:grid-cols-[2fr_3fr]"]')
       ).toBeInTheDocument();
+      expect(screen.getByTestId('hero-demo-column')).toHaveClass(
+        'lg:col-start-2'
+      );
+    });
+
+    it('places the demo between the copy and the CTA in document order (mobile stack)', () => {
+      renderComponent();
+      const heading = screen.getByRole('heading', { level: 1 });
+      const demo = screen.getByTestId('hero-demo-column');
+      const cta = screen.getAllByRole('link')[0];
       expect(
-        container.querySelector('div[class*="lg:w-[60%]"]')
-      ).toBeInTheDocument();
+        heading.compareDocumentPosition(demo) & Node.DOCUMENT_POSITION_FOLLOWING
+      ).toBeTruthy();
+      expect(
+        demo.compareDocumentPosition(cta) & Node.DOCUMENT_POSITION_FOLLOWING
+      ).toBeTruthy();
     });
   });
 

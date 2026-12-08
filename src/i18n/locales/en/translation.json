@@ -1869,7 +1869,12 @@
       "cta": "Explore an Algorithm",
       "freeNote": "No sign-up needed to try. A free Google account unlocks all {{count}} algorithms.",
       "learnPathPrompt": "Not sure where to start?",
-      "learnPathCta": "Follow the learning path"
+      "learnPathCta": "Follow the learning path",
+      "demo": {
+        "step": "Step {{current}} / {{total}}",
+        "shuffle": "Shuffle",
+        "openInApp": "Open in app"
+      }
     },
     "socialProof": {
       "ariaLabel": "Product highlights",

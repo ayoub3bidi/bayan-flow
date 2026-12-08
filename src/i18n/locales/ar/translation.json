@@ -1878,7 +1878,12 @@
       "cta": "استكشف خوارزمية",
       "freeNote": "لا حاجة للتسجيل للتجربة. حساب Google مجاني يفتح جميع الخوارزميات الـ{{count}}.",
       "learnPathPrompt": "لا تعرف من أين تبدأ؟",
-      "learnPathCta": "اتبع مسار التعلم"
+      "learnPathCta": "اتبع مسار التعلم",
+      "demo": {
+        "step": "الخطوة {{current}} / {{total}}",
+        "shuffle": "إعادة الخلط",
+        "openInApp": "افتح في التطبيق"
+      }
     },
     "socialProof": {
       "ariaLabel": "أبرز مزايا المنتج",

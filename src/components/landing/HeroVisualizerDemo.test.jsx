@@ -6,9 +6,14 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { screen, fireEvent, act, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { renderWithProviders } from '../../test/testUtils';
 import HeroVisualizerDemo from './HeroVisualizerDemo';
-import { HERO_DEMO_SIZE, HERO_STEP_MS } from './heroVisualizerDemoConfig';
+import {
+  HERO_DEMO_SIZE,
+  HERO_LOOP_PAUSE_MS,
+  HERO_STEP_MS,
+} from './heroVisualizerDemoConfig';
 import { ELEMENT_STATES, STATE_COLORS } from '../../constants';
 import i18n from '../../i18n';
 
@@ -34,7 +39,11 @@ vi.mock('../../utils/arrayHelpers', async importOriginal => {
 });
 
 function renderDemo() {
-  return renderWithProviders(<HeroVisualizerDemo />);
+  return renderWithProviders(
+    <MemoryRouter>
+      <HeroVisualizerDemo />
+    </MemoryRouter>
+  );
 }
 
 describe('HeroVisualizerDemo', () => {
@@ -107,31 +116,80 @@ describe('HeroVisualizerDemo', () => {
     expect(demo).toHaveClass('pointer-events-none');
   });
 
-  it('stops after the first sort completes without replaying', async () => {
+  it('pauses on the sorted state, then shuffles and runs again', async () => {
+    const { generateRandomArray } = await import('../../utils/arrayHelpers');
     renderDemo();
     const demo = screen.getByTestId('hero-visualizer-demo');
 
-    await waitFor(() => {
-      expect(demo.getAttribute('data-current-step')).toBe('0');
-    });
-
-    // Enough time for a 6-element bubble sort at FAST speed, plus buffer
     await act(async () => {
       vi.advanceTimersByTime(60 * HERO_STEP_MS);
     });
-
     await waitFor(() => {
       expect(demo.getAttribute('data-complete')).toBe('true');
     });
+    const callsAtComplete = generateRandomArray.mock.calls.length;
 
-    const stepAtComplete = Number(demo.getAttribute('data-current-step'));
+    // Still resting on the sorted state just before the loop pause ends.
+    await act(async () => {
+      vi.advanceTimersByTime(HERO_LOOP_PAUSE_MS - 100);
+    });
+    expect(demo.getAttribute('data-complete')).toBe('true');
 
+    await act(async () => {
+      vi.advanceTimersByTime(200);
+    });
+    await waitFor(() => {
+      expect(demo.getAttribute('data-complete')).toBe('false');
+    });
+    expect(generateRandomArray.mock.calls.length).toBe(callsAtComplete + 1);
+
+    await act(async () => {
+      vi.advanceTimersByTime(HERO_STEP_MS * 2);
+    });
+    await waitFor(() => {
+      expect(Number(demo.getAttribute('data-current-step'))).toBeGreaterThan(0);
+    });
+  });
+
+  it('labels the demo with the algorithm name and step counter', async () => {
+    renderDemo();
+    expect(
+      screen.getByText(i18n.t('algorithms.sorting.bubbleSort'))
+    ).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByTestId('hero-demo-step')).toHaveTextContent(
+        /^Step 1 \/ \d+$/
+      );
+    });
+  });
+
+  it('links to the same algorithm in the app', () => {
+    renderDemo();
+    expect(
+      screen.getByRole('link', { name: i18n.t('landing.hero.demo.openInApp') })
+    ).toHaveAttribute('href', '/app?category=sorting&algo=bubbleSort');
+  });
+
+  it('restarts with new data when Shuffle is pressed', async () => {
+    const { generateRandomArray } = await import('../../utils/arrayHelpers');
+    renderDemo();
+    const demo = screen.getByTestId('hero-visualizer-demo');
     await act(async () => {
       vi.advanceTimersByTime(HERO_STEP_MS * 3);
     });
+    const callsBefore = generateRandomArray.mock.calls.length;
 
-    expect(demo.getAttribute('data-complete')).toBe('true');
-    expect(Number(demo.getAttribute('data-current-step'))).toBe(stepAtComplete);
+    fireEvent.click(
+      screen.getByRole('button', { name: i18n.t('landing.hero.demo.shuffle') })
+    );
+
+    expect(generateRandomArray.mock.calls.length).toBe(callsBefore + 1);
+    await act(async () => {
+      vi.advanceTimersByTime(HERO_STEP_MS * 2);
+    });
+    await waitFor(() => {
+      expect(Number(demo.getAttribute('data-current-step'))).toBeGreaterThan(0);
+    });
   });
 
   it('does not emit sound events during autoplay', async () => {
@@ -156,6 +214,13 @@ describe('HeroVisualizerDemo', () => {
   it('renders a static settled sorted state when reduced motion is preferred', () => {
     reduceMotionRef.current = true;
     renderDemo();
+
+    expect(
+      screen.queryByRole('button', {
+        name: i18n.t('landing.hero.demo.shuffle'),
+      })
+    ).not.toBeInTheDocument();
+    expect(screen.queryByTestId('hero-demo-step')).not.toBeInTheDocument();
 
     const demo = screen.getByTestId('hero-visualizer-demo');
     expect(demo.getAttribute('data-reduced-motion')).toBe('true');

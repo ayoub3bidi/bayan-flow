@@ -1870,7 +1870,12 @@
       "cta": "Explorer un Algorithme",
       "freeNote": "Aucune inscription pour essayer. Un compte Google gratuit débloque les {{count}} algorithmes.",
       "learnPathPrompt": "Vous ne savez pas par où commencer ?",
-      "learnPathCta": "Suivez le parcours"
+      "learnPathCta": "Suivez le parcours",
+      "demo": {
+        "step": "Étape {{current}} / {{total}}",
+        "shuffle": "Mélanger",
+        "openInApp": "Ouvrir dans l'app"
+      }
     },
     "socialProof": {
       "ariaLabel": "Points forts du produit",
