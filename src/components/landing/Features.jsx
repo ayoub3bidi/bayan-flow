@@ -92,7 +92,7 @@ function Features() {
                       {t(`${base}.title`)}
                     </h3>
                     {badge && (
-                      <span className="rounded-full border border-theme-primary/30 bg-theme-primary/10 px-2.5 py-0.5 text-xs font-semibold text-theme-primary">
+                      <span className="rounded-full border border-theme-primary/30 bg-theme-primary/10 px-2.5 py-0.5 text-xs font-semibold text-text-primary">
                         {badge}
                       </span>
                     )}

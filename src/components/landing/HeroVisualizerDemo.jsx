@@ -142,14 +142,14 @@ function HeroVisualizerDemo() {
           )}
           <Link
             to={HERO_APP_LINK}
-            className="group inline-flex min-h-touch items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-theme-primary transition-colors hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/50"
+            className="group inline-flex min-h-touch items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-text-primary transition-colors hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/50"
           >
             {t('landing.hero.demo.openInApp')}
             <ArrowRight
               size={14}
               weight="bold"
               aria-hidden="true"
-              className="transition-transform duration-200 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
+              className="text-theme-primary transition-transform duration-200 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
             />
           </Link>
         </div>

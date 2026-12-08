@@ -81,13 +81,13 @@ function Hero() {
                 <Path size={16} weight="bold" aria-hidden="true" />
                 {t('landing.hero.learnPathPrompt')}
               </span>{' '}
-              <span className="inline-flex items-center gap-1.5 whitespace-nowrap font-semibold text-theme-primary">
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap font-semibold text-text-primary underline decoration-theme-primary/60 underline-offset-4">
                 {t('landing.hero.learnPathCta')}
                 <ArrowRight
                   size={14}
                   weight="bold"
                   aria-hidden="true"
-                  className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
+                  className="shrink-0 text-theme-primary transition-transform duration-200 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
                 />
               </span>
             </Link>
