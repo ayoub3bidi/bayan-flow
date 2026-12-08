@@ -2137,17 +2137,23 @@
         ]
       },
       "6": {
-        "date": "T4 2026",
-        "title": "Programmation dynamique et algorithmes sur les chaînes (0.6.0)",
+        "date": "Décembre 2026",
+        "title": "Blocs, parcours d’apprentissage, programmation dynamique et chaînes (0.6.0)",
         "highlights": [
-          "Programmation dynamique : Fibonacci, sac à dos 0/1, LCS, LIS, distance d’édition et rendu de monnaie",
-          "Moteur de rendu de tableaux/matrices réutilisable pour les visualisations de programmation dynamique"
+          "Deux nouvelles catégories : Programmation dynamique (6) et Algorithmes sur les chaînes (5), portant la bibliothèque à 56 algorithmes, avec des tableaux de programmation dynamique et des vues en bande de caractères et en trie",
+          "Onglet Blocs : construisez chacun des 56 algorithmes avec des blocs à glisser-déposer et regardez votre propre programme s’exécuter pas à pas",
+          "Parcours d’apprentissage guidé sur /learn : 39 algorithmes essentiels et une leçon sur la notation grand O, avec une progression enregistrée dans votre compte",
+          "Tableau des idées : proposez et votez pour ce que Bayan Flow construira ensuite",
+          "Essayez sans compte : 12 exécutions entièrement interactives sur 21 algorithmes",
+          "Vue en barres avec des échanges fluides pour le tri et la recherche, et des commandes de lecture regroupées dans la barre de contrôle",
+          "Export vidéo plus fiable (effets sonores toujours inclus, longues vidéos ramenées à 10 minutes) et chargement des pages plus rapide"
         ]
       },
       "7": {
-        "date": "T1 2027",
+        "date": "Pas encore de date",
         "title": "Plan Pro (0.7.0)",
         "highlights": [
+          "Le travail sur Pro commencera quand plus de 50 personnes auront rejoint la liste d’attente. Inscrivez-vous pour rapprocher ces fonctionnalités",
           "Entrées personnalisées : utilisez vos propres tableaux, graphes, arbres et grilles dans des visualisations guidées",
           "Mode comparaison côte à côte : exécutez deux algorithmes sur le même scénario et inspectez chaque décision",
           "Export vidéo illimité avec contrôle du filigrane (ou personnalisez-le à votre image)",
