@@ -17,20 +17,14 @@ import { readStoredWaitlistEmail } from '@/services/waitlistService';
 import { ANONYMOUS_VISUALIZATION_LIMIT } from '@/services/entitlementService';
 import { ANONYMOUS_ALGORITHM_COUNT } from './landingCounts';
 
-// Feature rows in the Free vs Pro comparison table.
+// Rows in the Free account vs Pro comparison: one summary row, then only the
+// rows where Pro differs (the Features section already covers what both share).
 // `free` / `pro` per row: `true` → green check, `false` → muted dash,
 // a string → i18n key for a text value (`landing.proPreview.table.<key>`).
-// The shared (check/check) rows mirror the Features-section cards above.
-// The video export row uses text cells (not icons): Free is unlimited with a
-// watermark, Pro is watermark-free. No daily export count is advertised.
+// Video export uses text cells: Free is unlimited with a watermark, Pro is
+// watermark-free. No daily export count is advertised.
 const TABLE_ROWS = [
   { key: 'allAlgorithms', free: true, pro: true },
-  { key: 'customization', free: true, pro: true },
-  { key: 'pythonCode', free: true, pro: true },
-  { key: 'sound', free: true, pro: true },
-  { key: 'fullscreen', free: true, pro: true },
-  { key: 'insight', free: true, pro: true },
-  { key: 'pseudocode', free: true, pro: true },
   { key: 'blocks', free: 'blocksFree', pro: 'blocksPro' },
   { key: 'notes', free: 'notesFree', pro: 'notesPro' },
   { key: 'videoExport', free: 'videoExportFree', pro: 'videoExportPro' },

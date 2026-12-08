@@ -1900,8 +1900,9 @@
     },
     "algorithmTypes": {
       "heading": "Explore Algorithm Types",
-      "subheading": "Explore different algorithm categories and see how they work step by step",
-      "available": "Available Algorithms:",
+      "subheading": "Pick any algorithm to open it in the visualizer.",
+      "lockLegend": "Locked algorithms open with a free Google account.",
+      "locked": "Free account required:",
       "sorting": {
         "title": "Sorting Algorithms",
         "description": "Watch how different sorting algorithms organize data step by step. Perfect for understanding comparison-based sorting."
@@ -1987,14 +1988,9 @@
         "included": "Included",
         "notIncluded": "Not included",
         "allAlgorithms": "Visualize All Algorithms",
-        "customization": "Custom array, grid & text sizes",
-        "pythonCode": "Interactive Python Online Editor",
         "blocks": "Block-Based Coding",
         "blocksFree": "Playground for All 56 Algorithms",
         "blocksPro": "Saved & Shareable Programs, Custom Challenges",
-        "sound": "Interactive Sound",
-        "fullscreen": "Full Screen Mode",
-        "insight": "Algorithm Insight",
         "videoExport": "Video Export",
         "videoExportFree": "HD MP4 Exports (With Watermark)",
         "videoExportPro": "Watermark-Free Exports",
@@ -2003,7 +1999,6 @@
         "presentation": "Presentation Mode (Dedicated For Teachers)",
         "quizExam": "Custom Quiz & Exam Generator",
         "embedWidget": "Embeddable Visualizer Widget",
-        "pseudocode": "Step-by-step Pseudocode",
         "notes": "Study Notes",
         "notesFree": "Basic Text Notes per Algorithm",
         "notesPro": "Study Guide Export, Code Snippets & Search"

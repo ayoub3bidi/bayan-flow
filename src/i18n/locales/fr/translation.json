@@ -1901,8 +1901,9 @@
     },
     "algorithmTypes": {
       "heading": "Explorez les Types d'Algorithmes",
-      "subheading": "Plongez dans différentes catégories d'algorithmes et voyez comment ils fonctionnent étape par étape",
-      "available": "Algorithmes Disponibles :",
+      "subheading": "Choisissez un algorithme pour l'ouvrir dans le visualiseur.",
+      "lockLegend": "Les algorithmes verrouillés s'ouvrent avec un compte Google gratuit.",
+      "locked": "Compte gratuit requis :",
       "sorting": {
         "title": "Algorithmes de Tri",
         "description": "Regardez comment différents algorithmes de tri organisent les données étape par étape. Parfait pour comprendre le tri par comparaison."
@@ -1988,14 +1989,9 @@
         "included": "Inclus",
         "notIncluded": "Non inclus",
         "allAlgorithms": "Visualisez tous les algorithmes",
-        "customization": "Tailles de tableau, de grille et de texte personnalisables",
-        "pythonCode": "Python Interactif",
         "blocks": "Programmation par blocs",
         "blocksFree": "Bac à sable pour les 56 algorithmes",
         "blocksPro": "Programmes enregistrés et partageables, défis personnalisés",
-        "sound": "Son Interactif",
-        "fullscreen": "Mode plein écran",
-        "insight": "Aperçu des Algorithmes",
         "videoExport": "Export vidéo",
         "videoExportFree": "Exports MP4 HD (avec filigrane)",
         "videoExportPro": "Exports sans filigrane",
@@ -2004,7 +2000,6 @@
         "presentation": "Mode présentation (dédié aux enseignants)",
         "quizExam": "Générateur de quiz et d'examens personnalisés",
         "embedWidget": "Widget visualiseur intégrable",
-        "pseudocode": "Pseudo-code pas à pas",
         "notes": "Notes d'étude",
         "notesFree": "Notes texte de base sur chaque algorithme",
         "notesPro": "Export en guide de révision, extraits de code et recherche"

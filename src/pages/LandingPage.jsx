@@ -33,8 +33,8 @@ function LandingPage() {
         {SHOW_LANDING_SOCIAL_PROOF ? <SocialProofStrip /> : null}
         <AlgorithmTypes />
         <Features />
-        <ProPreview />
         <ClaritySection />
+        <ProPreview />
         <FAQ />
         <FinalCTA />
       </main>

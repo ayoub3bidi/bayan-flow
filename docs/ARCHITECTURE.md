@@ -153,8 +153,8 @@ LandingPage
 ├── SocialProofStrip
 ├── AlgorithmTypes
 ├── Features
-├── ProPreview
 ├── ClaritySection
+├── ProPreview
 ├── FAQ
 ├── FinalCTA
 └── Footer

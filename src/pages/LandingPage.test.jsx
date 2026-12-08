@@ -139,10 +139,11 @@ describe('LandingPage', () => {
       // Content sections follow curated order (social proof gated)
       const expectedOrder = [
         'hero',
+        'social-proof-strip',
         'algorithm-types',
         'features',
-        'pro-preview',
         'clarity-section',
+        'pro-preview',
         'faq',
         'final-cta',
       ];

@@ -112,38 +112,30 @@ describe('ProPreview', () => {
       expect(screen.getByText('Feature')).toBeInTheDocument();
     });
 
-    it('should render all feature phrases once', () => {
+    it('keeps only the summary row and the rows where Pro differs', () => {
       renderComponent();
-      expect(screen.getByText('Visualize All Algorithms')).toBeInTheDocument();
-      expect(
-        screen.getByText('Custom array, grid & text sizes')
-      ).toBeInTheDocument();
-      expect(
-        screen.getByText('Interactive Python Online Editor')
-      ).toBeInTheDocument();
-      expect(screen.getByText('Interactive Sound')).toBeInTheDocument();
-      expect(screen.getByText('Full Screen Mode')).toBeInTheDocument();
-      expect(screen.getByText('Algorithm Insight')).toBeInTheDocument();
-      expect(screen.getByText('Video Export')).toBeInTheDocument();
-      expect(screen.getByText('Custom Inputs')).toBeInTheDocument();
-      expect(
-        screen.getByText('Algorithms Comparison Mode')
-      ).toBeInTheDocument();
-      expect(
-        screen.getByText('Presentation Mode (Dedicated For Teachers)')
-      ).toBeInTheDocument();
-      expect(
-        screen.getByText('Custom Quiz & Exam Generator')
-      ).toBeInTheDocument();
-      expect(
-        screen.getByText('Embeddable Visualizer Widget')
-      ).toBeInTheDocument();
-      expect(screen.getByText('Step-by-step Pseudocode')).toBeInTheDocument();
-      expect(screen.getByText('Study Notes')).toBeInTheDocument();
-      expect(screen.getByText('Block-Based Coding')).toBeInTheDocument();
-      expect(
-        screen.getByText('Playground for All 56 Algorithms')
-      ).toBeInTheDocument();
+      for (const label of [
+        'Visualize All Algorithms',
+        'Block-Based Coding',
+        'Study Notes',
+        'Video Export',
+        'Custom Inputs',
+        'Algorithms Comparison Mode',
+        'Presentation Mode (Dedicated For Teachers)',
+        'Custom Quiz & Exam Generator',
+        'Embeddable Visualizer Widget',
+      ]) {
+        expect(screen.getByText(label)).toBeInTheDocument();
+      }
+      for (const dropped of [
+        'Interactive Python Online Editor',
+        'Interactive Sound',
+        'Full Screen Mode',
+        'Algorithm Insight',
+        'Step-by-step Pseudocode',
+      ]) {
+        expect(screen.queryByText(dropped)).not.toBeInTheDocument();
+      }
       expect(
         screen.getByText('Saved & Shareable Programs, Custom Challenges')
       ).toBeInTheDocument();
@@ -152,7 +144,7 @@ describe('ProPreview', () => {
     it('should render check icon for features on both plans', () => {
       const { container } = renderComponent();
       const checks = includedIcons(container);
-      expect(checks.length).toBe(19);
+      expect(checks.length).toBe(7);
       checks.forEach(check => {
         expect(check).toHaveClass('text-emerald-500');
       });
@@ -171,7 +163,7 @@ describe('ProPreview', () => {
       const { container } = renderComponent();
       const rows = [...container.querySelectorAll('tbody tr')];
       const pythonRow = rows.find(tr =>
-        tr.textContent.includes('Interactive Python')
+        tr.textContent.includes('Visualize All Algorithms')
       );
       const pythonCells = pythonRow.querySelectorAll('td');
       expect(
@@ -180,21 +172,6 @@ describe('ProPreview', () => {
       expect(
         pythonCells[2].querySelector('svg').getAttribute('aria-label')
       ).toBe('Included');
-    });
-
-    it('should mark pseudocode as included on both plans', () => {
-      const { container } = renderComponent();
-      const rows = [...container.querySelectorAll('tbody tr')];
-      const pseudocodeRow = rows.find(tr =>
-        tr.textContent.includes('Step-by-step Pseudocode')
-      );
-      const cells = pseudocodeRow.querySelectorAll('td');
-      expect(cells[1].querySelector('svg').getAttribute('aria-label')).toBe(
-        'Included'
-      );
-      expect(cells[2].querySelector('svg').getAttribute('aria-label')).toBe(
-        'Included'
-      );
     });
 
     it('should render video export cells as text instead of icons', () => {
@@ -241,7 +218,7 @@ describe('ProPreview', () => {
       const proColumnCells = [...container.querySelectorAll('tbody tr')].map(
         tr => tr.querySelectorAll('td')[2]
       );
-      expect(proColumnCells.length).toBe(15);
+      expect(proColumnCells.length).toBe(9);
     });
   });
 
