@@ -18,9 +18,6 @@ function RoadmapCTA() {
 
   return (
     <Section className="relative overflow-hidden">
-      {/* Gradient transition to footer background */}
-      <div className="absolute inset-0 bg-linear-to-b from-transparent via-(--color-glass-bg)/30 to-(--color-glass-bg) pointer-events-none" />
-
       <Container className="relative z-10">
         <motion.div
           {...marketingEnter(reduceMotion)}

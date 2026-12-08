@@ -52,7 +52,7 @@ describe('ClaritySection', () => {
 
     it('should have rounded corners', () => {
       const { container } = renderWithI18n(<ClaritySection />);
-      const rounded = container.querySelector('div[class*="rounded-3xl"]');
+      const rounded = container.querySelector('div[class*="rounded-2xl"]');
       expect(rounded).toBeInTheDocument();
     });
 
@@ -62,18 +62,11 @@ describe('ClaritySection', () => {
       expect(overflow).toBeInTheDocument();
     });
 
-    it('should have gradient border effect', () => {
+    it('should not render decorative gradient glow', () => {
       const { container } = renderWithI18n(<ClaritySection />);
-      const gradient = container.querySelector(
-        'div[class*="bg-linear-to-br"][class*="from-blue-500"]'
-      );
-      expect(gradient).toBeInTheDocument();
-    });
-
-    it('should have padding border', () => {
-      const { container } = renderWithI18n(<ClaritySection />);
-      const bordered = container.querySelector('div[class*="p-1"]');
-      expect(bordered).toBeInTheDocument();
+      expect(
+        container.querySelector('div[class*="from-blue-500"]')
+      ).not.toBeInTheDocument();
     });
   });
 
@@ -99,7 +92,7 @@ describe('ClaritySection', () => {
     it('should have proper gap between elements', () => {
       const { container } = renderWithI18n(<ClaritySection />);
       const gap = container.querySelector(
-        'div[class*="gap-12"][class*="lg:gap-20"]'
+        'div[class*="gap-12"][class*="lg:gap-16"]'
       );
       expect(gap).toBeInTheDocument();
     });
@@ -112,6 +105,11 @@ describe('ClaritySection', () => {
   });
 
   describe('Text Content', () => {
+    it('should use the shared landing heading style', () => {
+      const { container } = renderWithI18n(<ClaritySection />);
+      expect(container.querySelector('h2.landing-h2')).toBeInTheDocument();
+    });
+
     it('should have h2 heading', () => {
       const { container } = renderWithI18n(<ClaritySection />);
       const h2 = container.querySelector('h2');
@@ -152,42 +150,6 @@ describe('ClaritySection', () => {
       const { container } = renderWithI18n(<ClaritySection />);
       const fullWidth = container.querySelector('div[class*="w-full"]');
       expect(fullWidth).toBeInTheDocument();
-    });
-
-    it('should have group hover effects', () => {
-      const { container } = renderWithI18n(<ClaritySection />);
-      const group = container.querySelector('div[class*="group"]');
-      expect(group).toBeInTheDocument();
-    });
-  });
-
-  describe('Decorative Elements', () => {
-    it('should render glow particles', () => {
-      const { container } = renderWithI18n(<ClaritySection />);
-      const glows = container.querySelectorAll(
-        'div[class*="rounded-full"][class*="blur-3xl"]'
-      );
-      expect(glows.length).toBeGreaterThan(0);
-    });
-
-    it('should have animated glow elements', () => {
-      const { container } = renderWithI18n(<ClaritySection />);
-      const glowBlue = container.querySelector(
-        'div[class*="bg-blue-500"][class*="rounded-full"]'
-      );
-      const glowPurple = container.querySelector(
-        'div[class*="bg-purple-500"][class*="rounded-full"]'
-      );
-      expect(glowBlue).toBeInTheDocument();
-      expect(glowPurple).toBeInTheDocument();
-    });
-
-    it('should have floating decorative dots', () => {
-      const { container } = renderWithI18n(<ClaritySection />);
-      const dots = container.querySelectorAll(
-        'div[class*="rounded-full"][class*="absolute"]'
-      );
-      expect(dots.length).toBeGreaterThan(0);
     });
   });
 
@@ -281,12 +243,6 @@ describe('ClaritySection', () => {
       ).toBeInTheDocument();
     });
 
-    it('should render with all decorative elements', () => {
-      const { container } = renderWithI18n(<ClaritySection />);
-      const decoratives = container.querySelectorAll('div[class*="absolute"]');
-      expect(decoratives.length).toBeGreaterThan(0);
-    });
-
     it('should handle translation keys', () => {
       renderWithI18n(<ClaritySection />);
       // Component should render with fallback text if translations are missing
@@ -312,7 +268,7 @@ describe('ClaritySection', () => {
     it('should have responsive spacing', () => {
       const { container } = renderWithI18n(<ClaritySection />);
       const spacing = container.querySelector(
-        'div[class*="gap-12"][class*="lg:gap-20"]'
+        'div[class*="gap-12"][class*="lg:gap-16"]'
       );
       expect(spacing).toBeInTheDocument();
     });

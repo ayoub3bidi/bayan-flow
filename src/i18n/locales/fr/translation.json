@@ -1900,38 +1900,31 @@
       "available": "Algorithmes Disponibles :",
       "sorting": {
         "title": "Algorithmes de Tri",
-        "description": "Regardez comment différents algorithmes de tri organisent les données étape par étape. Parfait pour comprendre le tri par comparaison.",
-        "algorithms": "Tri à Bulles, Tri Rapide, Tri par Fusion"
+        "description": "Regardez comment différents algorithmes de tri organisent les données étape par étape. Parfait pour comprendre le tri par comparaison."
       },
       "pathfinding": {
         "title": "Algorithmes de Recherche de Chemin",
-        "description": "Voyez comment les algorithmes de recherche de chemin naviguent à travers les grilles pour trouver le chemin le plus court entre deux points.",
-        "algorithms": "BFS, Dijkstra, Recherche A*, Recherche Bidirectionnelle, Recherche Gloutonne du Meilleur d'Abord, Recherche par Points de Saut, Bellman-Ford, IDA*, D* Lite"
+        "description": "Voyez comment les algorithmes de recherche de chemin naviguent à travers les grilles pour trouver le chemin le plus court entre deux points."
       },
       "searching": {
         "title": "Algorithmes de recherche",
-        "description": "Suivez les recherches sur des données triées étape par étape. Voyez comment chaque comparaison réduit l'intervalle jusqu'à trouver la cible ou conclure à son absence.",
-        "algorithms": "Recherche dichotomique, recherche par sauts, recherche par interpolation, recherche exponentielle"
+        "description": "Suivez les recherches sur des données triées étape par étape. Voyez comment chaque comparaison réduit l'intervalle jusqu'à trouver la cible ou conclure à son absence."
       },
       "treeTraversal": {
         "title": "Parcours d'arbres",
-        "description": "Explorez les ordres classiques de parcours d'arbres et comprenez comment chaque ordre visite les nœuds.",
-        "algorithms": "Parcours infixe, Parcours niveau par niveau, Parcours en largeur en zigzag, Parcours préfixe, Parcours postfixe, Parcours de Morris"
+        "description": "Explorez les ordres classiques de parcours d'arbres et comprenez comment chaque ordre visite les nœuds."
       },
       "graphAlgorithm": {
         "title": "Algorithmes de graphe",
-        "description": "Étudiez l'ordonnancement des dépendances, les composantes fortement connexes, les arbres couvrants minimaux et les plus courts chemins tous couples via des visualisations interactives de graphes et de matrices.",
-        "algorithms": "Tri topologique, Tarjan, Kosaraju, Floyd-Warshall"
+        "description": "Étudiez l'ordonnancement des dépendances, les composantes fortement connexes, les arbres couvrants minimaux et les plus courts chemins tous couples via des visualisations interactives de graphes et de matrices."
       },
       "dynamicProgramming": {
         "title": "Programmation dynamique",
-        "description": "Regardez une table de programmation dynamique se remplir case par case et voyez de quelles cases précédentes chaque nouvelle valeur est construite.",
-        "algorithms": "Fibonacci, rendu de monnaie, plus longue sous-séquence commune, distance d’édition, sac à dos 0/1, plus longue sous-séquence croissante"
+        "description": "Regardez une table de programmation dynamique se remplir case par case et voyez de quelles cases précédentes chaque nouvelle valeur est construite."
       },
       "stringAlgorithms": {
         "title": "Algorithmes sur les chaînes",
-        "description": "Faites glisser un motif le long d’un texte et voyez la table qui décide jusqu’où il peut sauter après chaque différence.",
-        "algorithms": "Knuth-Morris-Pratt (KMP), Rabin-Karp, Boyer-Moore, algorithme Z, Aho-Corasick"
+        "description": "Faites glisser un motif le long d’un texte et voyez la table qui décide jusqu’où il peut sauter après chaque différence."
       }
     },
     "features": {
@@ -1943,8 +1936,7 @@
       },
       "pythonCode": {
         "title": "Python Interactif",
-        "description": "Modifiez, exécutez et voyez la sortie réelle pour chaque algorithme. Tout dans votre navigateur. Apprenez en expérimentant avec du code en direct.",
-        "badge": "Expérimental"
+        "description": "Modifiez, exécutez et voyez la sortie réelle pour chaque algorithme. Tout dans votre navigateur. Apprenez en expérimentant avec du code en direct."
       },
       "blocks": {
         "title": "Construisez avec des blocs",
@@ -1953,8 +1945,7 @@
       },
       "sound": {
         "title": "Son Interactif",
-        "description": "Activez le retour audio pour entendre les algorithmes en action.",
-        "badge": "Expérimental"
+        "description": "Activez le retour audio pour entendre les algorithmes en action."
       },
       "fullscreen": {
         "title": "Plein Écran",
@@ -1991,7 +1982,7 @@
         "included": "Inclus",
         "notIncluded": "Non inclus",
         "allAlgorithms": "Visualisez tous les algorithmes",
-        "customization": "Personnalisable : ajustez la taille du tableau (5-100), de la grille (15×15 à 35×35) ou la longueur du texte",
+        "customization": "Tailles de tableau, de grille et de texte personnalisables",
         "pythonCode": "Python Interactif",
         "blocks": "Programmation par blocs",
         "blocksFree": "Bac à sable pour les 56 algorithmes",

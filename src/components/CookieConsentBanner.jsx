@@ -18,8 +18,9 @@ import {
 } from '../motion/chromeMotion';
 
 /**
- * Cookie consent banner. Mobile: full-width at the top (the visualizer controls
- * own the bottom of the screen). sm+: compact bottom-corner card. On /app it docks
+ * Cookie consent banner. Mobile: full-width at the top on /app (the visualizer
+ * controls own the bottom of the screen) and at the bottom elsewhere (so it
+ * never covers a page's heading). sm+: compact bottom-corner card. On /app it docks
  * to the start corner (playback controls sit bottom-center/end); elsewhere to the
  * end corner (landing CTAs sit on the start side). Click-through outside the card.
  * Renders only when consent has not yet been given.
@@ -28,8 +29,10 @@ export default function CookieConsentBanner() {
   const { t } = useTranslation();
   const { bannerVisible, grantConsent, denyConsent } = useConsent();
   const reduceMotion = useReducedMotion();
-  const dockClass =
-    useLocation().pathname === '/app' ? 'sm:start-0' : 'sm:end-0';
+  const isApp = useLocation().pathname === '/app';
+  const dockClass = isApp
+    ? 'top-0 pt-[max(1rem,env(safe-area-inset-top))] sm:top-auto sm:start-0'
+    : 'bottom-0 pb-[max(1rem,env(safe-area-inset-bottom))] sm:end-0';
 
   return (
     <AnimatePresence>
@@ -37,7 +40,7 @@ export default function CookieConsentBanner() {
         <motion.div
           role="dialog"
           aria-label={t('consent.bannerAriaLabel')}
-          className={`pointer-events-none fixed top-0 inset-x-0 z-50 p-4 pt-[max(1rem,env(safe-area-inset-top))] sm:top-auto sm:bottom-0 sm:inset-x-auto sm:p-6 ${dockClass}`}
+          className={`pointer-events-none fixed inset-x-0 z-50 p-4 sm:bottom-0 sm:inset-x-auto sm:p-6 ${dockClass}`}
           initial={bannerInitial(reduceMotion)}
           animate={bannerAnimate()}
           exit={bannerExit(reduceMotion)}

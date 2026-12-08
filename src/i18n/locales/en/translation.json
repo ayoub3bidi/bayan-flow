@@ -1899,38 +1899,31 @@
       "available": "Available Algorithms:",
       "sorting": {
         "title": "Sorting Algorithms",
-        "description": "Watch how different sorting algorithms organize data step by step. Perfect for understanding comparison-based sorting.",
-        "algorithms": "Bubble Sort, Quick Sort, Merge Sort"
+        "description": "Watch how different sorting algorithms organize data step by step. Perfect for understanding comparison-based sorting."
       },
       "pathfinding": {
         "title": "Pathfinding Algorithms",
-        "description": "See how pathfinding algorithms navigate through grids to find the shortest path between two points.",
-        "algorithms": "BFS, Dijkstra, A* Search, Bidirectional Search, Greedy Best-First Search, Jump Point Search, Bellman-Ford, IDA*, D* Lite"
+        "description": "See how pathfinding algorithms navigate through grids to find the shortest path between two points."
       },
       "searching": {
         "title": "Searching Algorithms",
-        "description": "Follow lookups on sorted data step by step. See how each probe narrows the range until the target is found or ruled out.",
-        "algorithms": "Binary Search, Jump Search, Interpolation Search, Exponential Search"
+        "description": "Follow lookups on sorted data step by step. See how each probe narrows the range until the target is found or ruled out."
       },
       "treeTraversal": {
         "title": "Tree Traversals",
-        "description": "Explore classic tree traversal orders and learn how each visit order explores a tree structure.",
-        "algorithms": "Inorder Traversal, Level-order Traversal, Zigzag Level-order Traversal, Preorder Traversal, Postorder Traversal, Morris Traversal"
+        "description": "Explore classic tree traversal orders and learn how each visit order explores a tree structure."
       },
       "graphAlgorithm": {
         "title": "Graph Algorithms",
-        "description": "Study dependency ordering, strongly connected components, minimum spanning trees, and all-pairs shortest paths through interactive graph and matrix visualizations.",
-        "algorithms": "Topological Sort, Tarjan, Kosaraju, Floyd-Warshall"
+        "description": "Study dependency ordering, strongly connected components, minimum spanning trees, and all-pairs shortest paths through interactive graph and matrix visualizations."
       },
       "dynamicProgramming": {
         "title": "Dynamic Programming",
-        "description": "Watch a DP table fill cell by cell and see which earlier cells each new value is built from.",
-        "algorithms": "Fibonacci, Coin Change, Longest Common Subsequence, Edit Distance, 0/1 Knapsack, Longest Increasing Subsequence"
+        "description": "Watch a DP table fill cell by cell and see which earlier cells each new value is built from."
       },
       "stringAlgorithms": {
         "title": "String Algorithms",
-        "description": "Slide a pattern along a text and see the table that decides how far it can jump after each mismatch.",
-        "algorithms": "Knuth-Morris-Pratt (KMP), Rabin-Karp, Boyer-Moore, Z Algorithm, Aho-Corasick"
+        "description": "Slide a pattern along a text and see the table that decides how far it can jump after each mismatch."
       }
     },
     "features": {
@@ -1942,8 +1935,7 @@
       },
       "pythonCode": {
         "title": "Interactive Python",
-        "description": "Edit, run, and see real output for each algorithm. All in your browser. Learn by experimenting with live code.",
-        "badge": "Experimental"
+        "description": "Edit, run, and see real output for each algorithm. All in your browser. Learn by experimenting with live code."
       },
       "blocks": {
         "title": "Build It With Blocks",
@@ -1952,8 +1944,7 @@
       },
       "sound": {
         "title": "Interactive Sound",
-        "description": "Enable audio feedback to hear algorithms in action.",
-        "badge": "Experimental"
+        "description": "Enable audio feedback to hear algorithms in action."
       },
       "fullscreen": {
         "title": "Full Screen",
@@ -1990,7 +1981,7 @@
         "included": "Included",
         "notIncluded": "Not included",
         "allAlgorithms": "Visualize All Algorithms",
-        "customization": "Customizable: Adjust Array Size (5-100), Grid Size (15×15 to 35×35), or Text Length",
+        "customization": "Custom array, grid & text sizes",
         "pythonCode": "Interactive Python Online Editor",
         "blocks": "Block-Based Coding",
         "blocksFree": "Playground for All 56 Algorithms",

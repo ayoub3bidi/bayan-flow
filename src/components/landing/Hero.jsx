@@ -22,7 +22,7 @@ function Hero() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative pt-12 pb-20 lg:min-h-[85svh] flex items-center justify-center overflow-hidden">
       <Container className="relative z-10 w-full">
         <div className="flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-12 px-4 sm:px-0">
           <motion.div

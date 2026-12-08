@@ -7,7 +7,7 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { Check, X } from '@phosphor-icons/react';
+import { Check, Minus } from '@phosphor-icons/react';
 import Container from '../ui/Container';
 import Section from '../ui/Section';
 import Button from '../ui/Button';
@@ -16,7 +16,7 @@ import { WAITLIST_SOURCES } from '@/constants/waitlist';
 import { readStoredWaitlistEmail } from '@/services/waitlistService';
 
 // Feature rows in the Free vs Pro comparison table.
-// `free` / `pro` per row: `true` → green check, `false` → red x,
+// `free` / `pro` per row: `true` → green check, `false` → muted dash,
 // a string → i18n key for a text value (`landing.proPreview.table.<key>`).
 // The shared (check/check) rows mirror the Features-section cards above.
 // The video export row uses text cells (not icons): Free is unlimited with a
@@ -60,11 +60,11 @@ function ProPreview() {
     if (value === false) {
       return (
         <span className="inline-flex items-center justify-center">
-          <X
+          <Minus
             size={20}
             weight="bold"
             aria-label={t('landing.proPreview.table.notIncluded')}
-            className="text-red-500 dark:text-red-400"
+            className="text-text-secondary"
           />
         </span>
       );
@@ -82,9 +82,6 @@ function ProPreview() {
 
   return (
     <Section className="relative overflow-hidden" id="pro-preview">
-      {/* Subtle transition glow */}
-      <div className="absolute inset-0 bg-linear-to-b from-transparent via-(--color-glass-bg)/40 to-(--color-glass-bg) pointer-events-none" />
-
       <Container className="relative z-10">
         <motion.div
           {...marketingEnter(reduceMotion)}

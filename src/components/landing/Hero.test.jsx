@@ -74,7 +74,7 @@ describe('Hero', () => {
       const { container } = renderComponent();
       const section = container.querySelector('section');
       expect(section).toBeInTheDocument();
-      expect(section).toHaveClass('min-h-screen');
+      expect(section).toHaveClass('lg:min-h-[85svh]');
     });
 
     it('should render Container component', () => {
@@ -162,7 +162,7 @@ describe('Hero', () => {
       const { container } = renderComponent();
       const section = container.querySelector('section');
       expect(section).toHaveClass('relative');
-      expect(section).toHaveClass('min-h-screen');
+      expect(section).toHaveClass('lg:min-h-[85svh]');
       expect(section).toHaveClass('flex');
       expect(section).toHaveClass('items-center');
       expect(section).toHaveClass('justify-center');

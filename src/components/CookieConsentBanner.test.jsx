@@ -56,6 +56,16 @@ describe('CookieConsentBanner', () => {
     expect(screen.getByRole('dialog')).toHaveClass('sm:end-0');
   });
 
+  it('docks to the top on mobile only on /app, bottom elsewhere', () => {
+    const { unmount } = renderBanner('/app');
+    expect(screen.getByRole('dialog')).toHaveClass('top-0');
+    unmount();
+
+    renderBanner('/');
+    expect(screen.getByRole('dialog')).toHaveClass('bottom-0');
+    expect(screen.getByRole('dialog')).not.toHaveClass('top-0');
+  });
+
   it('renders accept and decline buttons', () => {
     renderBanner();
     expect(screen.getByText(i18n.t('consent.acceptAll'))).toBeInTheDocument();

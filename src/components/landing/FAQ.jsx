@@ -27,8 +27,6 @@ function FAQ() {
 
   return (
     <Section className="relative overflow-hidden" id="faq">
-      <div className="absolute inset-0 bg-linear-to-b from-(--color-glass-bg) via-(--color-glass-bg)/40 to-(--color-glass-bg) pointer-events-none" />
-
       <Container className="relative z-10">
         <motion.div
           {...marketingEnter(reduceMotion)}

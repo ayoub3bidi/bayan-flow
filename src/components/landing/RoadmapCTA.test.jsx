@@ -98,20 +98,6 @@ describe('RoadmapCTA', () => {
       expect(section?.className).toContain('overflow-hidden');
     });
 
-    it('should have gradient background layer', () => {
-      const { container } = renderComponent();
-      const gradient = container.querySelector('div[class*="bg-linear-to-b"]');
-      expect(gradient).toBeInTheDocument();
-    });
-
-    it('should apply pointer-events-none to background', () => {
-      const { container } = renderComponent();
-      const background = container.querySelector(
-        'div[class*="pointer-events-none"]'
-      );
-      expect(background).toBeInTheDocument();
-    });
-
     it('should have proper z-index for content', () => {
       const { container } = renderComponent();
       const content = container.querySelector('div[class*="relative"]');

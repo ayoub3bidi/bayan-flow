@@ -114,9 +114,7 @@ describe('ProPreview', () => {
       renderComponent();
       expect(screen.getByText('Visualize All Algorithms')).toBeInTheDocument();
       expect(
-        screen.getByText(
-          'Customizable: Adjust Array Size (5-100), Grid Size (15×15 to 35×35), or Text Length'
-        )
+        screen.getByText('Custom array, grid & text sizes')
       ).toBeInTheDocument();
       expect(
         screen.getByText('Interactive Python Online Editor')
@@ -158,12 +156,12 @@ describe('ProPreview', () => {
       });
     });
 
-    it('should render x icon for features missing on the free plan', () => {
+    it('should render a muted dash for features missing on the free plan', () => {
       const { container } = renderComponent();
       const crosses = excludedIcons(container);
       expect(crosses.length).toBe(5);
       crosses.forEach(cross => {
-        expect(cross).toHaveClass('text-red-500');
+        expect(cross).toHaveClass('text-text-secondary');
       });
     });
 
@@ -296,12 +294,6 @@ describe('ProPreview', () => {
       const { container } = renderComponent();
       const card = container.querySelectorAll('div[class*="backdrop-blur-xl"]');
       expect(card.length).toBe(1);
-    });
-
-    it('should have gradient background layer', () => {
-      const { container } = renderComponent();
-      const gradient = container.querySelector('div[class*="bg-linear-to-b"]');
-      expect(gradient).toBeInTheDocument();
     });
   });
 
