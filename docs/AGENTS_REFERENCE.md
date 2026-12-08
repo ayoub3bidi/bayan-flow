@@ -264,7 +264,7 @@ Migrations: `supabase/migrations/20261201120000_ideas_board.sql` (rollback SQL i
 
 ### Landing and roadmap components
 
-- `src/components/landing/` — `Hero`, `HeroVisualizerDemo`, `AlgorithmTypes`, `Features`, `ProPreview`, `ClaritySection`, `FAQ`, `RoadmapCTA`, `TechPattern`, `SocialProofStrip` (gated by `SHOW_LANDING_SOCIAL_PROOF`)
+- `src/components/landing/` — `Hero`, `HeroVisualizerDemo`, `AlgorithmTypes`, `Features`, `ProPreview`, `ClaritySection`, `FAQ`, `FinalCTA`, `TechPattern`, `SocialProofStrip` (toggle `SHOW_LANDING_SOCIAL_PROOF`), `landingCounts` (registry-derived counts for copy)
 - `src/components/roadmap/` — `RoadmapHero`, `Timeline`, `TimelineItem`
 - `src/components/ui/` — shared `Button`, `Container`, `Section`
 

@@ -9,6 +9,7 @@ import { renderWithProviders, screen } from '../../test/testUtils';
 import { BrowserRouter } from 'react-router-dom';
 import i18n from '../../i18n';
 import Hero from './Hero';
+import { TOTAL_ALGORITHM_COUNT } from './landingCounts';
 
 const reduceMotionRef = { current: false };
 
@@ -114,10 +115,12 @@ describe('Hero', () => {
       ).toHaveAttribute('href', '/learn');
     });
 
-    it('should render student outcome under the CTA', () => {
+    it('should say the free account unlocks every algorithm', () => {
       renderComponent();
       expect(
-        screen.getByText(i18n.t('landing.hero.outcome'))
+        screen.getByText(
+          i18n.t('landing.hero.freeNote', { count: TOTAL_ALGORITHM_COUNT })
+        )
       ).toBeInTheDocument();
     });
 
@@ -138,7 +141,9 @@ describe('Hero', () => {
         i18n.t('landing.hero.cta')
       );
       expect(
-        screen.getByText(i18n.t('landing.hero.outcome'))
+        screen.getByText(
+          i18n.t('landing.hero.freeNote', { count: TOTAL_ALGORITHM_COUNT })
+        )
       ).toBeInTheDocument();
     });
 
@@ -152,7 +157,9 @@ describe('Hero', () => {
         i18n.t('landing.hero.cta')
       );
       expect(
-        screen.getByText(i18n.t('landing.hero.outcome'))
+        screen.getByText(
+          i18n.t('landing.hero.freeNote', { count: TOTAL_ALGORITHM_COUNT })
+        )
       ).toBeInTheDocument();
     });
   });

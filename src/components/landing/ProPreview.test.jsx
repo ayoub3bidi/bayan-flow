@@ -10,6 +10,8 @@ import { BrowserRouter } from 'react-router-dom';
 import i18n from '../../i18n';
 import ProPreview from './ProPreview';
 import { WAITLIST_EMAIL_STORAGE_KEY } from '@/constants/waitlist';
+import { ANONYMOUS_VISUALIZATION_LIMIT } from '@/services/entitlementService';
+import { ANONYMOUS_ALGORITHM_COUNT } from './landingCounts';
 
 // Mock UI components
 vi.mock('../ui/Container', () => ({
@@ -86,7 +88,7 @@ describe('ProPreview', () => {
 
     it('should render plan labels', () => {
       renderComponent();
-      expect(screen.getByText('Free')).toBeInTheDocument();
+      expect(screen.getByText('Free account')).toBeInTheDocument();
       expect(screen.getByText('Pro')).toBeInTheDocument();
     });
   });
@@ -294,6 +296,16 @@ describe('ProPreview', () => {
       const { container } = renderComponent();
       const card = container.querySelectorAll('div[class*="backdrop-blur-xl"]');
       expect(card.length).toBe(1);
+    });
+  });
+
+  describe('Anonymous tier note', () => {
+    it('states the no-account limits from the entitlement constants', () => {
+      renderComponent();
+      const note = screen.getByTestId('pro-preview-tier-note');
+      expect(note).toHaveTextContent(
+        `${ANONYMOUS_ALGORITHM_COUNT} algorithms for ${ANONYMOUS_VISUALIZATION_LIMIT} runs`
+      );
     });
   });
 

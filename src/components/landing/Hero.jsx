@@ -11,6 +11,7 @@ import { ArrowRight, Path } from '@phosphor-icons/react';
 import Button from '../ui/Button';
 import Container from '../ui/Container';
 import HeroVisualizerDemo from './HeroVisualizerDemo';
+import { TOTAL_ALGORITHM_COUNT } from './landingCounts';
 import {
   marketingEnter,
   HOVER_SPRING,
@@ -59,28 +60,22 @@ function Hero() {
                 </Button>
               </motion.div>
               <p className="text-sm text-text-secondary max-w-md">
-                {t('landing.hero.outcome')}
+                {t('landing.hero.freeNote', { count: TOTAL_ALGORITHM_COUNT })}
               </p>
               <Link
                 to="/learn"
-                className="group mt-2 inline-flex max-w-full items-center gap-3 rounded-2xl border border-border-hover bg-surface/70 py-2.5 ps-2.5 pe-4 text-start shadow-sm backdrop-blur-sm transition-colors duration-200 hover:border-theme-primary/50 hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/50"
+                className="group mt-1 inline-flex items-center gap-1.5 rounded-md text-sm text-text-secondary transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/50"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-theme-primary/15 text-theme-primary">
-                  <Path size={20} weight="bold" aria-hidden="true" />
-                </span>
-                <span className="flex flex-col leading-snug">
-                  <span className="text-xs text-text-secondary">
-                    {t('landing.hero.learnPathPrompt')}
-                  </span>{' '}
-                  <span className="text-sm font-semibold text-text-primary">
-                    {t('landing.hero.learnPathCta')}
-                  </span>
+                <Path size={16} weight="bold" aria-hidden="true" />
+                <span>{t('landing.hero.learnPathPrompt')}</span>{' '}
+                <span className="font-semibold text-theme-primary">
+                  {t('landing.hero.learnPathCta')}
                 </span>
                 <ArrowRight
                   size={14}
                   weight="bold"
                   aria-hidden="true"
-                  className="shrink-0 text-text-secondary transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-theme-primary rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
+                  className="shrink-0 text-theme-primary transition-transform duration-200 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
                 />
               </Link>
             </motion.div>

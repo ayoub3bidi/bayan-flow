@@ -6,8 +6,10 @@
 
 import { useTranslation } from 'react-i18next';
 import Container from '../ui/Container';
+import { CATEGORY_COUNT, TOTAL_ALGORITHM_COUNT } from './landingCounts';
 
 const PROOF_ITEM_KEYS = ['algorithms', 'locales', 'depth'];
+const COUNTS = { count: TOTAL_ALGORITHM_COUNT, categories: CATEGORY_COUNT };
 
 /**
  * Honest product signals only — no fake logos or inflated metrics.
@@ -30,9 +32,9 @@ function SocialProofStrip() {
               className="text-center text-sm md:text-base text-text-secondary"
             >
               <span className="block font-semibold text-text-primary mb-0.5">
-                {t(`landing.socialProof.items.${key}.value`)}
+                {t(`landing.socialProof.items.${key}.value`, COUNTS)}
               </span>
-              <span>{t(`landing.socialProof.items.${key}.label`)}</span>
+              <span>{t(`landing.socialProof.items.${key}.label`, COUNTS)}</span>
             </li>
           ))}
         </ul>

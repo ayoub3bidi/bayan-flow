@@ -14,6 +14,8 @@ import Button from '../ui/Button';
 import { marketingEnter } from '../../motion/chromeMotion';
 import { WAITLIST_SOURCES } from '@/constants/waitlist';
 import { readStoredWaitlistEmail } from '@/services/waitlistService';
+import { ANONYMOUS_VISUALIZATION_LIMIT } from '@/services/entitlementService';
+import { ANONYMOUS_ALGORITHM_COUNT } from './landingCounts';
 
 // Feature rows in the Free vs Pro comparison table.
 // `free` / `pro` per row: `true` → green check, `false` → muted dash,
@@ -98,6 +100,15 @@ function ProPreview() {
           </h2>
           <p className="landing-body text-text-secondary max-w-2xl mx-auto">
             {t('landing.proPreview.subheading')}
+          </p>
+          <p
+            data-testid="pro-preview-tier-note"
+            className="mt-6 text-sm text-text-secondary max-w-2xl mx-auto"
+          >
+            {t('landing.proPreview.tierNote', {
+              anon: ANONYMOUS_ALGORITHM_COUNT,
+              runs: ANONYMOUS_VISUALIZATION_LIMIT,
+            })}
           </p>
         </motion.div>
 

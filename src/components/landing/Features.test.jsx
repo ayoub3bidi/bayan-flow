@@ -6,6 +6,7 @@
 
 import { describe, it, expect, vi } from 'vitest';
 import { renderWithI18n, screen } from '../../test/testUtils';
+import i18n from '../../i18n';
 import Features from './Features';
 // Mock UI components
 vi.mock('../ui/Container', () => ({
@@ -40,13 +41,15 @@ describe('Features', () => {
 
     it('should render heading', () => {
       renderWithI18n(<Features />);
-      expect(screen.getByText(/Powerful Features/i)).toBeInTheDocument();
+      expect(
+        screen.getByText(i18n.t('landing.features.heading'))
+      ).toBeInTheDocument();
     });
 
     it('should render subheading', () => {
       renderWithI18n(<Features />);
       expect(
-        screen.getByText(/Everything you need to master algorithms/i)
+        screen.getByText(i18n.t('landing.features.subheading'))
       ).toBeInTheDocument();
     });
 

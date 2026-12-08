@@ -9,10 +9,11 @@ import { renderWithProviders, screen } from '../../test/testUtils';
 import i18n from '../../i18n';
 import SocialProofStrip from './SocialProofStrip';
 import { SHOW_LANDING_SOCIAL_PROOF } from './landingSocialProof';
+import { CATEGORY_COUNT, TOTAL_ALGORITHM_COUNT } from './landingCounts';
 
 describe('landingSocialProof', () => {
-  it('keeps the strip gated off until real proof exists', () => {
-    expect(SHOW_LANDING_SOCIAL_PROOF).toBe(false);
+  it('is enabled now that the strip shows registry-backed facts', () => {
+    expect(SHOW_LANDING_SOCIAL_PROOF).toBe(true);
   });
 });
 
@@ -30,7 +31,10 @@ describe('SocialProofStrip', () => {
 
     expect(screen.getByTestId('social-proof-strip')).toBeInTheDocument();
     expect(
-      screen.getByText(i18n.t('landing.socialProof.items.algorithms.value'))
+      screen.getByText(`${TOTAL_ALGORITHM_COUNT} algorithms`)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(`Across ${CATEGORY_COUNT} categories`)
     ).toBeInTheDocument();
     expect(
       screen.getByText(i18n.t('landing.socialProof.items.locales.value'))

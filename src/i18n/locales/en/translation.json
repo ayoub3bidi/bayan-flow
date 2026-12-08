@@ -1865,9 +1865,9 @@
   "landing": {
     "hero": {
       "title": "Finally, Algorithms Make Sense",
-      "subtitle": "Watch algorithms run step by step. Pause, rewind, and learn at your own pace.",
+      "subtitle": "Watch algorithms run step by step, pause and rewind at your own pace, and leave able to explain them, not just recognize them.",
       "cta": "Explore an Algorithm",
-      "outcome": "Leave able to explain the algorithm, not just recognize it.",
+      "freeNote": "No sign-up needed to try. A free Google account unlocks all {{count}} algorithms.",
       "learnPathPrompt": "Not sure where to start?",
       "learnPathCta": "Follow the learning path"
     },
@@ -1875,8 +1875,8 @@
       "ariaLabel": "Product highlights",
       "items": {
         "algorithms": {
-          "value": "56 algorithms",
-          "label": "Across seven categories"
+          "value": "{{count}} algorithms",
+          "label": "Across {{categories}} categories"
         },
         "locales": {
           "value": "EN · FR · AR",
@@ -1927,8 +1927,8 @@
       }
     },
     "features": {
-      "heading": "Powerful Features",
-      "subheading": "Everything you need to master algorithms",
+      "heading": "See It, Code It, Build It",
+      "subheading": "Watch the logic unfold, read the real code, then build the algorithm yourself.",
       "customization": {
         "title": "Customizable",
         "description": "Adjust array size (5-100) for sorting and searching, grid size (15×15 to 35×35) for pathfinding, or text length for string algorithms, to see how algorithms perform with different data sizes."
@@ -1972,11 +1972,12 @@
       "badgeJoined": "You're on the list",
       "heading": "Go Further with Pro",
       "subheading": "Built for interview prep and classroom teaching: custom inputs, side-by-side comparisons, watermark-free exports, custom quizzes, embeddable visualizers, and more...",
+      "tierNote": "Without an account you can try {{anon}} algorithms for {{runs}} runs. A free account unlocks everything in the Free column.",
       "cta": "Join The Waitlist",
       "ctaJoined": "View Your Spot",
       "table": {
         "feature": "Feature",
-        "freeLabel": "Free",
+        "freeLabel": "Free account",
         "proLabel": "Pro",
         "included": "Included",
         "notIncluded": "Not included",
@@ -2025,11 +2026,12 @@
         }
       }
     },
-    "roadmapCTA": {
-      "badge": "Updates",
-      "heading": "See What's Next",
-      "description": "We’re constantly improving Bayan Flow with new algorithms, features and learning tools. Follow the product journey to see what’s shipped and what we’re working on right now.",
-      "button": "View the Product Journey"
+    "finalCTA": {
+      "heading": "Your First Algorithm Is 30 Seconds Away",
+      "description": "Nothing to install and no credit card. Pick an algorithm and watch it think, one step at a time.",
+      "button": "Explore an Algorithm",
+      "learnPath": "Follow the learning path",
+      "journey": "See what's next"
     },
     "footer": {
       "quickActions": "Quick Actions",

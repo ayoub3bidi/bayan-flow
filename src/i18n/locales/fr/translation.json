@@ -1866,9 +1866,9 @@
   "landing": {
     "hero": {
       "title": "Enfin, les Algorithmes Ont un Sens",
-      "subtitle": "Voyez les algorithmes s'exécuter étape par étape. Pause, retour arrière, apprenez à votre rythme.",
+      "subtitle": "Voyez les algorithmes s'exécuter étape par étape, mettez en pause et revenez en arrière à votre rythme, et repartez capable de les expliquer, pas seulement de les reconnaître.",
       "cta": "Explorer un Algorithme",
-      "outcome": "Repartez capable d'expliquer l'algorithme, pas seulement de le reconnaître.",
+      "freeNote": "Aucune inscription pour essayer. Un compte Google gratuit débloque les {{count}} algorithmes.",
       "learnPathPrompt": "Vous ne savez pas par où commencer ?",
       "learnPathCta": "Suivez le parcours"
     },
@@ -1876,8 +1876,8 @@
       "ariaLabel": "Points forts du produit",
       "items": {
         "algorithms": {
-          "value": "56 algorithmes",
-          "label": "Sur sept catégories"
+          "value": "{{count}} algorithmes",
+          "label": "Sur {{categories}} catégories"
         },
         "locales": {
           "value": "EN · FR · AR",
@@ -1928,8 +1928,8 @@
       }
     },
     "features": {
-      "heading": "Fonctionnalités Puissantes",
-      "subheading": "Tout ce dont vous avez besoin pour maîtriser les algorithmes",
+      "heading": "Voyez, Codez, Construisez",
+      "subheading": "Suivez la logique se dérouler, lisez le vrai code, puis construisez l'algorithme vous-même.",
       "customization": {
         "title": "Personnalisable",
         "description": "Ajustez la taille du tableau (5-100) pour le tri et la recherche, la taille de la grille (15×15 à 35×35) pour la recherche de chemin, ou la longueur du texte pour les algorithmes de chaînes, pour voir comment les algorithmes fonctionnent avec différentes tailles de données."
@@ -1973,11 +1973,12 @@
       "badgeJoined": "Vous êtes sur la liste",
       "heading": "Allez Plus Loin avec Pro",
       "subheading": "Conçu pour la préparation aux entretiens et l'enseignement en classe : entrées personnalisées, comparaisons côte à côte, exports sans filigrane, quiz personnalisés, visualiseurs intégrables, et plus encore, bientôt disponible.",
+      "tierNote": "Sans compte, vous pouvez essayer {{anon}} algorithmes pendant {{runs}} exécutions. Un compte gratuit débloque tout ce qui figure dans la colonne Gratuit.",
       "cta": "Rejoignez la liste d'attente",
       "ctaJoined": "Plan Pro",
       "table": {
         "feature": "Fonctionnalité",
-        "freeLabel": "Gratuit",
+        "freeLabel": "Compte gratuit",
         "proLabel": "Pro",
         "included": "Inclus",
         "notIncluded": "Non inclus",
@@ -2026,11 +2027,12 @@
         }
       }
     },
-    "roadmapCTA": {
-      "badge": "Mises à jour",
-      "heading": "Découvrez ce qui Arrive",
-      "description": "Nous améliorons constamment Bayan Flow avec de nouveaux algorithmes, fonctionnalités et outils d’apprentissage. Suivez le parcours du produit pour voir ce qui est sorti et ce sur quoi nous travaillons en ce moment.",
-      "button": "Voir le parcours du produit"
+    "finalCTA": {
+      "heading": "Votre Premier Algorithme Est à 30 Secondes",
+      "description": "Rien à installer, aucune carte bancaire. Choisissez un algorithme et regardez-le réfléchir, une étape à la fois.",
+      "button": "Explorer un Algorithme",
+      "learnPath": "Suivez le parcours",
+      "journey": "Voir ce qui arrive"
     },
     "footer": {
       "quickActions": "Actions Rapides",
