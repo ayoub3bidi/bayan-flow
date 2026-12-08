@@ -2084,10 +2084,8 @@
       "planned": "Prévu"
     },
     "timeline": {
-      "sampleNote": "Les éléments de la chronologie sont des exemples. Remplacer par le contenu réel de la feuille de route.",
       "readArticle": "Lire l'article"
     },
-    "journeyContinues": "L’aventure continue...",
     "checkpoints": {
       "1": {
         "date": "Novembre 2025",
@@ -2159,6 +2157,28 @@
           "Widget intégrable pour ajouter un visualiseur interactif à votre site de cours, vos diapositives ou votre blog"
         ]
       }
+    },
+    "stats": {
+      "algorithms": "algorithmes",
+      "categories": "catégories",
+      "releases": "versions publiées",
+      "languages": "langues"
+    },
+    "chart": {
+      "heading": "Algorithmes par version",
+      "hint": "Choisissez une version pour y accéder",
+      "bar": "Version {{version}} : {{count}} algorithmes",
+      "barPlanned": "Version {{version}} : à venir"
+    },
+    "nowBuilding": "En construction",
+    "categoryAdded": "Nouveau : {{category}}",
+    "joinWaitlist": "Rejoindre la liste d'attente",
+    "nextSteps": {
+      "heading": "Participez à la suite",
+      "description": "Chaque version part de ce que vous faites avec la précédente. Essayez l'application, suivez les DevLogs ou obtenez un accès anticipé à Pro.",
+      "openApp": "Ouvrir le visualiseur",
+      "joinWaitlist": "Rejoindre la liste d'attente Pro",
+      "watchDevlogs": "Regarder les DevLogs"
     }
   },
   "learn": {

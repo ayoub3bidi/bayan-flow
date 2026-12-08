@@ -6,6 +6,7 @@
 
 import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import {
   ArrowUpRight,
   CheckCircle,
@@ -13,246 +14,197 @@ import {
   Sparkle,
 } from '@phosphor-icons/react';
 import YouTubeFacade from '../YouTubeFacade';
+import Button from '../ui/Button';
 import { extractYoutubeVideoId } from '../../utils/youtubeVideoId';
-import {
-  marketingEnter,
-  HOVER_SPRING,
-  getChromeTransition,
-  CHROME_DURATION_MARKETING,
-  ENTER_Y,
-} from '../../motion/chromeMotion';
+import { marketingEnter } from '../../motion/chromeMotion';
+import { CATEGORY_CONFIG } from '../../registry/categoryConfig';
+import { getNodeAppLink } from '../../constants/learningPath';
+import { releaseAnchorId } from '../../data/roadmapData';
+
+const STATUS = {
+  completed: {
+    icon: CheckCircle,
+    badgeKey: 'roadmap.status.completed',
+    badge: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20',
+    dot: 'bg-emerald-500',
+    card: 'border-border',
+  },
+  'in-progress': {
+    icon: Lightning,
+    badgeKey: 'roadmap.status.inProgress',
+    badge: 'bg-amber-500/10 text-amber-500 border-amber-500/20',
+    dot: 'bg-amber-500',
+    card: 'border-amber-500/40 shadow-lg shadow-amber-500/5',
+    pulse: true,
+  },
+  planned: {
+    icon: Sparkle,
+    badgeKey: 'roadmap.status.planned',
+    badge: 'bg-sky-500/10 text-sky-500 border-sky-500/20',
+    dot: 'bg-sky-500',
+    card: 'border-dashed border-sky-500/40',
+  },
+};
+
+const CHIP_CLASS =
+  'inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs font-medium text-text-primary transition-colors hover:border-theme-primary/60 hover:text-theme-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary/50';
+
+// The version marker beside the card already shows the version.
+const stripVersion = title => title?.replace(/\s*\(\d+\.\d+\.\d+\)\s*$/, '');
 
 function TimelineItem({
+  version,
   date,
   title,
-  highlights,
+  highlights = [],
   videoUrl,
   articleUrl,
+  categoriesAdded = [],
   status,
-  position,
-  index,
+  index = 0,
 }) {
   const { t } = useTranslation();
   const reduceMotion = useReducedMotion();
-  const isLeft = position === 'left';
-  const slideX = isLeft ? -16 : 16;
-  const enter = marketingEnter(reduceMotion, index * 0.05);
-
-  // Status-based styling
-  const statusConfig = {
-    completed: {
-      icon: CheckCircle,
-      badge: t('roadmap.status.completed'),
-      badgeColor: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20',
-      accentColor: 'bg-emerald-500',
-      dotColor: 'bg-emerald-500',
-      opacity: 'opacity-100',
-      borderStyle: 'border-solid',
-      glowColor: 'from-emerald-500 to-teal-500',
-    },
-    'in-progress': {
-      icon: Lightning,
-      badge: t('roadmap.status.inProgress'),
-      badgeColor: 'bg-amber-500/10 text-amber-500 border-amber-500/20',
-      accentColor: 'bg-amber-500',
-      dotColor: 'bg-amber-500',
-      opacity: 'opacity-100',
-      borderStyle: 'border-solid',
-      glowColor: 'from-amber-500 to-orange-500',
-      pulse: true,
-    },
-    planned: {
-      icon: Sparkle,
-      badge: t('roadmap.status.planned'),
-      badgeColor: 'bg-sky-500/10 text-sky-500 border-sky-500/20',
-      accentColor: 'bg-sky-500',
-      dotColor: 'bg-sky-500/60',
-      opacity: 'opacity-60',
-      borderStyle: 'border-dashed',
-      glowColor: 'from-sky-500 to-blue-500',
-    },
-  };
-
-  const config = statusConfig[status] || statusConfig.planned;
+  const config = STATUS[status] || STATUS.planned;
   const StatusIcon = config.icon;
   const youtubeVideoId = extractYoutubeVideoId(videoUrl);
-
-  const itemInitial = reduceMotion
-    ? { opacity: 1, y: 0, x: 0 }
-    : { ...enter.initial, x: slideX };
-  const itemWhileInView = reduceMotion
-    ? { opacity: 1, y: 0, x: 0 }
-    : { ...enter.whileInView, x: 0 };
+  const enter = marketingEnter(reduceMotion, Math.min(index, 2) * 0.05);
 
   return (
-    <motion.div
-      className="relative grid md:grid-cols-2 gap-8 md:gap-12 mb-16 md:mb-20"
-      initial={itemInitial}
-      whileInView={itemWhileInView}
-      viewport={{ once: true, margin: '-100px' }}
+    <motion.li
+      id={version ? releaseAnchorId(version) : undefined}
+      data-testid="timeline-item"
+      data-status={status}
+      className="relative grid md:grid-cols-[8rem_1fr] gap-x-10 ps-10 md:ps-0 pb-12 md:pb-16 scroll-mt-24"
+      initial={enter.initial}
+      whileInView={enter.whileInView}
+      viewport={{ once: true, margin: '-80px' }}
       transition={enter.transition}
     >
-      {/* Content - Left side for left items, right side for right items */}
-      <div className={`${isLeft ? 'md:col-start-1' : 'md:col-start-2'}`}>
-        <motion.div
-          className={`group relative bg-(--color-glass-bg) backdrop-blur-xl border ${config.borderStyle} border-white/10 dark:border-white/5 rounded-2xl p-6 md:p-8 shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden ${config.opacity}`}
-          whileHover={{
-            y: -8,
-            transition: HOVER_SPRING,
-          }}
-        >
-          {/* Gradient glow on hover */}
-          <div
-            className={`absolute inset-0 bg-linear-to-br ${config.glowColor} opacity-0 group-hover:opacity-5 transition-opacity duration-300`}
+      {/* Node on the spine; offset matches the line drawn in Timeline */}
+      <span
+        aria-hidden
+        className={`absolute top-2 start-4 md:start-[9.25rem] -ms-[7px] w-3.5 h-3.5 rounded-full ring-4 ring-bg ${config.dot}`}
+      >
+        {config.pulse && !reduceMotion && (
+          <span
+            className={`absolute inset-0 rounded-full animate-ping ${config.dot}`}
           />
+        )}
+      </span>
 
-          {/* Animated border glow */}
-          <div
-            className={`absolute inset-0 rounded-2xl bg-linear-to-br ${config.glowColor} opacity-0 group-hover:opacity-20 blur-lg transition-opacity duration-300 -z-10`}
-          />
-
-          {/* Shimmer effect on hover */}
-          <div className="absolute inset-0 overflow-hidden rounded-2xl">
-            <motion.div
-              className="absolute inset-0 bg-linear-to-r from-transparent via-white/10 to-transparent"
-              initial={{ x: '-100%' }}
-              whileHover={{ x: '100%' }}
-              transition={getChromeTransition(reduceMotion, 0.6)}
-            />
-          </div>
-
-          {/* Pulsing animation for in-progress items */}
-          {config.pulse && (
-            <motion.div
-              className={`absolute inset-0 rounded-2xl bg-linear-to-br ${config.glowColor} opacity-10`}
-              animate={
-                reduceMotion
-                  ? { opacity: 0.1, scale: 1 }
-                  : { opacity: [0.1, 0.2, 0.1], scale: [1, 1.02, 1] }
-              }
-              transition={
-                reduceMotion
-                  ? { duration: 0 }
-                  : {
-                      duration: 2,
-                      repeat: Infinity,
-                      ease: 'easeInOut',
-                    }
-              }
-            />
-          )}
-
-          <div className="relative">
-            {/* Date Label with Status Badge */}
-            <div className="flex items-center gap-3 mb-4">
-              <div className="inline-flex items-center px-3 py-1 bg-theme-primary-light rounded-full">
-                <span className="text-sm font-semibold text-theme-primary dark:text-white">
-                  {date}
-                </span>
-              </div>
-              <div
-                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border ${config.badgeColor}`}
-              >
-                <StatusIcon weight="bold" className="w-3.5 h-3.5" />
-                <span className="text-xs font-semibold">{config.badge}</span>
-              </div>
-            </div>
-
-            {/* Title */}
-            <h3 className="text-2xl font-bold text-text-primary mb-3">
-              {title}
-            </h3>
-
-            {/* Highlights */}
-            <ul className="space-y-2 mb-5">
-              {highlights.map((highlight, i) => (
-                <li
-                  key={i}
-                  className="flex items-start gap-2.5 text-text-secondary leading-relaxed"
-                >
-                  <span
-                    className={`mt-2 w-1.5 h-1.5 rounded-full shrink-0 ${config.dotColor}`}
-                    aria-hidden
-                  />
-                  <span>{highlight}</span>
-                </li>
-              ))}
-            </ul>
-
-            {/* Optional DevLog article link */}
-            {articleUrl && (
-              <motion.a
-                href={articleUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#3b82f6] dark:text-[#60a5fa] hover:underline mb-4"
-                whileHover={{ x: 2 }}
-                transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-              >
-                {t('roadmap.timeline.readArticle')}
-                <ArrowUpRight size={16} weight="bold" aria-hidden />
-              </motion.a>
-            )}
-
-            {/* Optional YouTube Embed */}
-            {youtubeVideoId && (
-              <motion.div
-                className="relative w-full aspect-video rounded-lg overflow-hidden mt-4 shadow-lg"
-                initial={{
-                  opacity: reduceMotion ? 1 : 0,
-                  y: reduceMotion ? 0 : ENTER_Y,
-                }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={getChromeTransition(
-                  reduceMotion,
-                  CHROME_DURATION_MARKETING
-                )}
-              >
-                <YouTubeFacade
-                  videoId={youtubeVideoId}
-                  title={title}
-                  className="rounded-lg"
-                />
-              </motion.div>
-            )}
-          </div>
-        </motion.div>
+      {/* Version marker (desktop) */}
+      <div className="hidden md:block self-start sticky top-24 text-end">
+        <p className="font-mono text-2xl font-bold text-text-primary">
+          v{version}
+        </p>
+        <p className="text-sm text-text-secondary">{date}</p>
+        {config.pulse && (
+          <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+            {t('roadmap.nowBuilding')}
+          </p>
+        )}
       </div>
 
-      {/* Dot on the timeline - Always in the center on desktop */}
-      <motion.div
-        className={`hidden md:block absolute top-8 left-1/2 -translate-x-1/2 w-4 h-4 ${config.dotColor} rounded-full border-4 border-bg z-10 shadow-lg`}
-        initial={{ scale: reduceMotion ? 1 : 0 }}
-        whileInView={{ scale: 1 }}
-        viewport={{ once: true }}
-        transition={getChromeTransition(
-          reduceMotion,
-          CHROME_DURATION_MARKETING
-        )}
+      <article
+        className={`rounded-2xl border bg-(--color-glass-bg) backdrop-blur-xl p-6 md:p-8 ${config.card} ${
+          youtubeVideoId
+            ? 'lg:grid lg:grid-cols-[1fr_minmax(0,22rem)] lg:gap-8'
+            : ''
+        }`}
       >
-        {/* Pulsing ring for in-progress */}
-        {config.pulse && (
-          <motion.div
-            className={`absolute inset-0 ${config.dotColor} rounded-full`}
-            animate={
-              reduceMotion
-                ? { scale: 1, opacity: 0.5 }
-                : { scale: [1, 2, 1], opacity: [0.5, 0, 0.5] }
-            }
-            transition={
-              reduceMotion
-                ? { duration: 0 }
-                : {
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                  }
-            }
-          />
+        <div>
+          <div className="flex flex-wrap items-center gap-2 mb-4">
+            <span
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border ${config.badge}`}
+            >
+              <StatusIcon weight="bold" className="w-3.5 h-3.5" />
+              <span className="text-xs font-semibold">
+                {t(config.badgeKey)}
+              </span>
+            </span>
+            <span className="md:hidden font-mono text-sm font-semibold text-text-primary">
+              v{version}
+            </span>
+            <span className="md:hidden text-sm text-text-secondary">
+              {date}
+            </span>
+          </div>
+
+          <h3 className="text-2xl font-bold text-text-primary mb-3">
+            {stripVersion(title)}
+          </h3>
+
+          <ul className="space-y-2 mb-5">
+            {highlights.map((highlight, i) => (
+              <li
+                key={i}
+                className="flex items-start gap-2.5 text-text-secondary leading-relaxed"
+              >
+                <span
+                  className={`mt-2 w-1.5 h-1.5 rounded-full shrink-0 ${config.dot}`}
+                  aria-hidden
+                />
+                <span>{highlight}</span>
+              </li>
+            ))}
+          </ul>
+
+          {categoriesAdded.length > 0 && (
+            <div className="flex flex-wrap gap-2 mb-5">
+              {categoriesAdded.map(category => {
+                const {
+                  icon: Icon,
+                  i18nTabKey,
+                  defaultAlgorithm,
+                } = CATEGORY_CONFIG[category];
+                return (
+                  <Link
+                    key={category}
+                    to={getNodeAppLink({
+                      category,
+                      algorithmKey: defaultAlgorithm,
+                    })}
+                    className={CHIP_CLASS}
+                  >
+                    <Icon size={14} weight="bold" aria-hidden />
+                    {t('roadmap.categoryAdded', { category: t(i18nTabKey) })}
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+
+          {articleUrl && (
+            <a
+              href={articleUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#3b82f6] dark:text-[#60a5fa] hover:underline"
+            >
+              {t('roadmap.timeline.readArticle')}
+              <ArrowUpRight size={16} weight="bold" aria-hidden />
+            </a>
+          )}
+
+          {status === 'planned' && (
+            <Button to="/pro" variant="secondary" className="mt-2">
+              {t('roadmap.joinWaitlist')}
+            </Button>
+          )}
+        </div>
+
+        {youtubeVideoId && (
+          <div className="relative w-full aspect-video rounded-lg overflow-hidden mt-6 lg:mt-0 self-center shadow-lg">
+            <YouTubeFacade
+              videoId={youtubeVideoId}
+              title={title}
+              className="rounded-lg"
+            />
+          </div>
         )}
-      </motion.div>
-    </motion.div>
+      </article>
+    </motion.li>
   );
 }
 

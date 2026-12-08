@@ -9,23 +9,42 @@ import { useTranslation, Trans } from 'react-i18next';
 import Container from '../ui/Container';
 import { isProductionMainBranch } from '../../utils/deployContext';
 import { marketingEnter, getChromeTransition } from '../../motion/chromeMotion';
+import {
+  TOTAL_ALGORITHM_COUNT,
+  CATEGORY_COUNT,
+} from '../landing/landingCounts';
+import { roadmapData } from '../../data/roadmapData';
+import ReleaseGrowthChart from './ReleaseGrowthChart';
+
+const RELEASES_SHIPPED = roadmapData.filter(
+  r => r.status === 'completed'
+).length;
 
 function RoadmapHero() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const reduceMotion = useReducedMotion();
   const showDevFeedbackNote = isProductionMainBranch();
+  const languageCount = (i18n.options?.supportedLngs || []).filter(
+    lng => lng !== 'cimode'
+  ).length;
+  const stats = [
+    [TOTAL_ALGORITHM_COUNT, 'algorithms'],
+    [CATEGORY_COUNT, 'categories'],
+    [RELEASES_SHIPPED, 'releases'],
+    [languageCount, 'languages'],
+  ];
 
   return (
     <section
       data-testid="roadmap-hero"
-      className="relative py-20 md:py-32 bg-bg overflow-hidden"
+      className="relative pt-16 pb-12 md:pt-24 md:pb-16 bg-bg overflow-hidden"
     >
       {/* Radial gradient background - matching landing page */}
       <div className="absolute inset-0 radial-gradient-animated" />
 
       <Container className="relative z-10">
         <motion.div
-          className="text-center max-w-3xl mx-auto"
+          className="text-center max-w-4xl mx-auto"
           initial={{ opacity: reduceMotion ? 1 : 0 }}
           animate={{ opacity: 1 }}
           transition={getChromeTransition(reduceMotion, 0.4)}
@@ -76,6 +95,26 @@ function RoadmapHero() {
               />
             </motion.p>
           )}
+
+          <motion.dl
+            className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-2xl mx-auto"
+            {...marketingEnter(reduceMotion, 0.5)}
+          >
+            {stats.map(([value, key]) => (
+              <div key={key} className="flex flex-col-reverse items-center">
+                <dt className="text-sm text-text-secondary">
+                  {t(`roadmap.stats.${key}`)}
+                </dt>
+                <dd className="text-3xl md:text-4xl font-bold tabular-nums text-text-primary">
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </motion.dl>
+
+          <motion.div className="mt-12" {...marketingEnter(reduceMotion, 0.6)}>
+            <ReleaseGrowthChart />
+          </motion.div>
         </motion.div>
       </Container>
     </section>

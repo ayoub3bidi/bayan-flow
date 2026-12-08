@@ -11,6 +11,9 @@
  *
  * Fields:
  * - id: Unique identifier
+ * - version: Semver of the release (drives the growth chart and anchors)
+ * - algorithmCount: Algorithms in the library once shipped (null if unknown yet)
+ * - categoriesAdded: ALGORITHM_TYPES keys introduced by the release
  * - date: Release date or expected date
  * - title: Checkpoint title
  * - highlights: Bullet points summarizing what was/will be accomplished
@@ -22,6 +25,9 @@
 export const roadmapData = [
   {
     id: 1,
+    version: '0.1.0',
+    algorithmCount: 6,
+    categoriesAdded: ['sorting', 'pathfinding'],
     date: 'November 2025',
     title: 'Initial Release (0.1.0)',
     highlights: [
@@ -36,6 +42,9 @@ export const roadmapData = [
   },
   {
     id: 2,
+    version: '0.2.0',
+    algorithmCount: 6,
+    categoriesAdded: [],
     date: 'December 2025',
     title: 'UX, Accessibility & Localization (0.2.0)',
     highlights: [
@@ -52,6 +61,9 @@ export const roadmapData = [
   },
   {
     id: 3,
+    version: '0.3.0',
+    algorithmCount: 23,
+    categoriesAdded: [],
     date: 'March 2026',
     title: 'Algorithm Library Expansion (0.3.0)',
     highlights: [
@@ -65,6 +77,9 @@ export const roadmapData = [
   },
   {
     id: 4,
+    version: '0.4.0',
+    algorithmCount: 32,
+    categoriesAdded: ['searching'],
     date: 'April 2026',
     title: 'Searching & Educational Tooling (0.4.0)',
     highlights: [
@@ -80,6 +95,9 @@ export const roadmapData = [
   },
   {
     id: 5,
+    version: '0.5.0',
+    algorithmCount: 45,
+    categoriesAdded: ['treeTraversal', 'graphAlgorithm'],
     date: 'September 2026',
     title: 'Tree Traversals & Graph Algorithms (0.5.0)',
     highlights: [
@@ -96,6 +114,9 @@ export const roadmapData = [
   },
   {
     id: 6,
+    version: '0.6.0',
+    algorithmCount: 56,
+    categoriesAdded: ['dynamicProgramming', 'stringAlgorithms'],
     date: 'Q4 2026',
     title: 'Dynamic Programming & String Algorithms (0.6.0)',
     highlights: [
@@ -110,6 +131,9 @@ export const roadmapData = [
   },
   {
     id: 7,
+    version: '0.7.0',
+    algorithmCount: null,
+    categoriesAdded: [],
     date: 'Q1 2027',
     title: 'Pro Plan (0.7.0)',
     highlights: [
@@ -126,3 +150,7 @@ export const roadmapData = [
     status: 'planned',
   },
 ];
+
+/** DOM id of a release card, so the growth chart can scroll to it. */
+export const releaseAnchorId = version =>
+  `release-v${version.replaceAll('.', '-')}`;

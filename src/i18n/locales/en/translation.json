@@ -2083,10 +2083,30 @@
       "planned": "Planned"
     },
     "timeline": {
-      "sampleNote": "Timeline items are samples. Replace with actual roadmap content.",
       "readArticle": "Read Article"
     },
-    "journeyContinues": "The journey continues..."
+    "stats": {
+      "algorithms": "algorithms",
+      "categories": "categories",
+      "releases": "releases shipped",
+      "languages": "languages"
+    },
+    "chart": {
+      "heading": "Algorithms per release",
+      "hint": "Pick a release to jump to it",
+      "bar": "Version {{version}}: {{count}} algorithms",
+      "barPlanned": "Version {{version}}: coming next"
+    },
+    "nowBuilding": "Now building",
+    "categoryAdded": "New: {{category}}",
+    "joinWaitlist": "Join the waitlist",
+    "nextSteps": {
+      "heading": "Be part of what comes next",
+      "description": "Every release starts from what people do with the last one. Try it, follow the DevLogs, or get early access to Pro.",
+      "openApp": "Open the visualizer",
+      "joinWaitlist": "Join the Pro waitlist",
+      "watchDevlogs": "Watch the DevLogs"
+    }
   },
   "learn": {
     "pageTitle": "Learning Path",
