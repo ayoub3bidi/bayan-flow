@@ -52,4 +52,14 @@ describe('YouTubeFacade', () => {
 
     expect(document.querySelector('iframe')).toBeInTheDocument();
   });
+
+  it('uses a custom poster when posterSrc is given', () => {
+    const { container } = render(
+      <YouTubeFacade videoId="ZwcT68ZRD0U" title="Demo" posterSrc="/p.webp" />
+    );
+    expect(container.querySelector('img[src="/p.webp"]')).toBeInTheDocument();
+    expect(
+      container.querySelector('img[src="/thumbnails/ZwcT68ZRD0U.jpg"]')
+    ).not.toBeInTheDocument();
+  });
 });

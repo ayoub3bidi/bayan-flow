@@ -1935,18 +1935,23 @@
     "features": {
       "heading": "See It, Code It, Build It",
       "subheading": "Watch the logic unfold, read the real code, then build the algorithm yourself.",
-      "customization": {
-        "title": "Customizable",
-        "description": "Adjust array size (5-100) for sorting and searching, grid size (15×15 to 35×35) for pathfinding, or text length for string algorithms, to see how algorithms perform with different data sizes."
-      },
-      "pythonCode": {
-        "title": "Interactive Python",
-        "description": "Edit, run, and see real output for each algorithm. All in your browser. Learn by experimenting with live code."
-      },
-      "blocks": {
-        "title": "Build It With Blocks",
-        "description": "Snap blocks together to build any of the 56 algorithms, then watch your own program run in the visualizer, step by step.",
-        "badge": "New"
+      "spotlights": {
+        "control": {
+          "title": "Go at Your Own Pace",
+          "description": "Step forward and back one operation at a time, scrub the timeline, or let it play from 0.5× to 8×. Change the input size and watch how the work grows.",
+          "alt": "Bubble Sort paused at step 10, with the two swapped bars highlighted and the playback controls below"
+        },
+        "python": {
+          "title": "Run the Real Python",
+          "description": "Every algorithm comes with runnable Python. Edit it, run it in your browser, and check it against test cases. Your code never leaves your device.",
+          "alt": "Bubble Sort in the Python editor, with its run output below"
+        },
+        "blocks": {
+          "title": "Build It With Blocks",
+          "badge": "New",
+          "description": "Snap blocks together to write any of the {{count}} algorithms, see the Python they produce, then watch your own program run in the visualizer.",
+          "alt": "Bubble Sort built from blocks, with the generated Python below"
+        }
       },
       "sound": {
         "title": "Interactive Sound",

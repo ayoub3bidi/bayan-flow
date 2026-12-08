@@ -1936,18 +1936,23 @@
     "features": {
       "heading": "Voyez, Codez, Construisez",
       "subheading": "Suivez la logique se dérouler, lisez le vrai code, puis construisez l'algorithme vous-même.",
-      "customization": {
-        "title": "Personnalisable",
-        "description": "Ajustez la taille du tableau (5-100) pour le tri et la recherche, la taille de la grille (15×15 à 35×35) pour la recherche de chemin, ou la longueur du texte pour les algorithmes de chaînes, pour voir comment les algorithmes fonctionnent avec différentes tailles de données."
-      },
-      "pythonCode": {
-        "title": "Python Interactif",
-        "description": "Modifiez, exécutez et voyez la sortie réelle pour chaque algorithme. Tout dans votre navigateur. Apprenez en expérimentant avec du code en direct."
-      },
-      "blocks": {
-        "title": "Construisez avec des blocs",
-        "description": "Assemblez des blocs pour construire n'importe lequel des 56 algorithmes, puis regardez votre propre programme s'exécuter dans le visualiseur, étape par étape.",
-        "badge": "Nouveau"
+      "spotlights": {
+        "control": {
+          "title": "À Votre Rythme",
+          "description": "Avancez et reculez d'une opération à la fois, parcourez la chronologie ou lancez la lecture de 0,5× à 8×. Changez la taille de l'entrée et voyez le travail augmenter.",
+          "alt": "Tri à bulles en pause à l'étape 10, les deux barres échangées en surbrillance et les commandes de lecture en dessous"
+        },
+        "python": {
+          "title": "Exécutez le Vrai Python",
+          "description": "Chaque algorithme est fourni avec du Python exécutable. Modifiez-le, exécutez-le dans votre navigateur et vérifiez-le avec des cas de test. Votre code ne quitte jamais votre appareil.",
+          "alt": "Tri à bulles dans l'éditeur Python, avec le résultat de l'exécution en dessous"
+        },
+        "blocks": {
+          "title": "Construisez-le avec des Blocs",
+          "badge": "Nouveau",
+          "description": "Assemblez des blocs pour écrire n'importe lequel des {{count}} algorithmes, voyez le Python qu'ils produisent, puis regardez votre propre programme s'exécuter dans le visualiseur.",
+          "alt": "Tri à bulles construit avec des blocs, avec le Python généré en dessous"
+        }
       },
       "sound": {
         "title": "Son Interactif",

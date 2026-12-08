@@ -15,12 +15,14 @@ import { Play } from '@phosphor-icons/react';
  * @param {string} props.title
  * @param {string} [props.className]
  * @param {string} [props.embedParams] - Extra query params (without leading &)
+ * @param {string} [props.posterSrc] - Poster image; defaults to the local YouTube thumbnail
  */
 export function YouTubeFacade({
   videoId,
   title,
   className = '',
   embedParams = '',
+  posterSrc,
 }) {
   const [isActivated, setIsActivated] = useState(false);
 
@@ -59,7 +61,7 @@ export function YouTubeFacade({
       aria-label={`Play video: ${title}`}
     >
       <img
-        src={`/thumbnails/${videoId}.jpg`}
+        src={posterSrc ?? `/thumbnails/${videoId}.jpg`}
         alt=""
         loading="lazy"
         width={480}

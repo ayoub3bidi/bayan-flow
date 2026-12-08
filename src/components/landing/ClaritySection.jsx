@@ -44,6 +44,7 @@ function ClaritySection() {
                 videoId={YOUTUBE_VIDEO_ID}
                 title={t('landing.clarity.videoTitle')}
                 embedParams="modestbranding=1"
+                posterSrc="/landing/demo-poster.webp"
                 className="rounded-2xl"
               />
             </div>
