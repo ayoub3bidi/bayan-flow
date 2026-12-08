@@ -1880,16 +1880,16 @@
       "ariaLabel": "Product highlights",
       "items": {
         "algorithms": {
-          "value": "{{count}} algorithms",
-          "label": "Across {{categories}} categories"
+          "label": "Algorithms",
+          "caption": "Each one runs step by step"
         },
-        "locales": {
-          "value": "EN · FR · AR",
-          "label": "Including full Arabic RTL"
+        "categories": {
+          "label": "Categories",
+          "caption": "From sorting to dynamic programming"
         },
-        "depth": {
-          "value": "Step · insight · export",
-          "label": "Learn by watching it think"
+        "languages": {
+          "label": "Languages",
+          "caption": "Including full Arabic RTL"
         }
       }
     },
@@ -1903,6 +1903,7 @@
       "subheading": "Pick any algorithm to open it in the visualizer.",
       "lockLegend": "Locked algorithms open with a free Google account.",
       "locked": "Free account required:",
+      "count": "{{count}} algorithms",
       "sorting": {
         "title": "Sorting Algorithms",
         "description": "Watch how different sorting algorithms organize data step by step. Perfect for understanding comparison-based sorting."

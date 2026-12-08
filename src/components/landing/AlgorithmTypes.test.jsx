@@ -76,6 +76,22 @@ describe('AlgorithmTypes', () => {
     }
   });
 
+  it('shows each category count as a decorative watermark with an accessible equivalent', () => {
+    renderComponent();
+    for (const type of ALGORITHM_TYPE_LIST) {
+      const count = CATEGORY_CONFIG[type].algorithmKeys.length;
+      const watermark = screen.getByTestId(`algorithm-type-count-${type}`);
+      expect(watermark).toHaveAttribute('aria-hidden', 'true');
+      expect(watermark).toHaveTextContent(String(count));
+      expect(
+        within(screen.getByTestId(`algorithm-type-${type}`)).getByRole(
+          'heading',
+          { level: 3 }
+        )
+      ).toHaveTextContent(i18n.t('landing.algorithmTypes.count', { count }));
+    }
+  });
+
   it('marks exactly the non-allowlisted algorithms as locked for signed-out visitors', () => {
     renderComponent();
     expect(screen.getByTestId('algorithm-lock-legend')).toBeInTheDocument();

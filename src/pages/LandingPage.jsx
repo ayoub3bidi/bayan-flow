@@ -20,10 +20,7 @@ import { SHOW_LANDING_SOCIAL_PROOF } from '../components/landing/landingSocialPr
 function LandingPage() {
   return (
     <div className="min-h-screen relative overflow-x-clip">
-      {/* Animated Tech Pattern */}
-      <div className="relative">
-        <TechPattern />
-      </div>
+      <TechPattern />
 
       <Header />
 

@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { renderWithProviders, screen } from '../../test/testUtils';
+import { renderWithProviders, screen, within } from '../../test/testUtils';
 import i18n from '../../i18n';
 import SocialProofStrip from './SocialProofStrip';
 import { SHOW_LANDING_SOCIAL_PROOF } from './landingSocialProof';
@@ -26,28 +26,40 @@ describe('SocialProofStrip', () => {
     await i18n.changeLanguage('en');
   });
 
-  it('renders honest product signals without fake metrics', () => {
+  it.each([
+    ['algorithms', TOTAL_ALGORITHM_COUNT],
+    ['categories', CATEGORY_COUNT],
+    ['languages', 3],
+  ])('renders the %s tile with its registry-backed number', (key, count) => {
     renderWithProviders(<SocialProofStrip />);
-
-    expect(screen.getByTestId('social-proof-strip')).toBeInTheDocument();
-    expect(
-      screen.getByText(`${TOTAL_ALGORITHM_COUNT} algorithms`)
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(`Across ${CATEGORY_COUNT} categories`)
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(i18n.t('landing.socialProof.items.locales.value'))
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(i18n.t('landing.socialProof.items.depth.value'))
-    ).toBeInTheDocument();
+    const tile = screen.getByTestId(`social-proof-${key}`);
+    // The rolling digit columns are aria-hidden; the real value is exposed once.
+    expect(tile.querySelector('.sr-only')).toHaveTextContent(
+      new RegExp(`^${count}$`)
+    );
+    expect(tile).toHaveTextContent(
+      i18n.t(`landing.socialProof.items.${key}.label`)
+    );
+    expect(tile).toHaveTextContent(
+      i18n.t(`landing.socialProof.items.${key}.caption`)
+    );
   });
 
-  it('exposes an accessible region label', () => {
+  it('renders each icon as a decorative watermark', () => {
     renderWithProviders(<SocialProofStrip />);
-    expect(
-      screen.getByLabelText(i18n.t('landing.socialProof.ariaLabel'))
-    ).toBeInTheDocument();
+    for (const key of ['algorithms', 'categories', 'languages']) {
+      expect(screen.getByTestId(`social-proof-icon-${key}`)).toHaveAttribute(
+        'aria-hidden',
+        'true'
+      );
+    }
+  });
+
+  it('renders three tiles inside an accessible region', () => {
+    renderWithProviders(<SocialProofStrip />);
+    const region = screen.getByLabelText(
+      i18n.t('landing.socialProof.ariaLabel')
+    );
+    expect(within(region).getAllByRole('listitem')).toHaveLength(3);
   });
 });

@@ -32,10 +32,10 @@ describe('ClaritySection', () => {
       expect(document.querySelector('iframe')).not.toBeInTheDocument();
     });
 
-    it('should use a real app frame as the video poster', () => {
+    it("should use the video's YouTube thumbnail as the poster", () => {
       const { container } = renderWithI18n(<ClaritySection />);
       const thumb = container.querySelector(
-        'img[src="/landing/demo-poster.webp"]'
+        'img[src="/thumbnails/EmyTsj1DzA4.webp"]'
       );
       expect(thumb).toBeInTheDocument();
     });

@@ -83,23 +83,35 @@ function AlgorithmTypes() {
               data-testid={`algorithm-type-${category.type}`}
               {...marketingEnter(reduceMotion, index * 0.05)}
               viewport={{ once: true, amount: 0.2 }}
-              className={`flex flex-col rounded-2xl border border-border bg-(--color-glass-bg) p-6 shadow-sm ${getTileSpanClass(index, categories.length)}`}
+              className={`group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-(--color-glass-bg) p-6 shadow-sm ${getTileSpanClass(index, categories.length)}`}
             >
-              <div className="mb-3 flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                data-testid={`algorithm-type-count-${category.type}`}
+                className="landing-h2 pointer-events-none select-none absolute -top-6 end-3 text-[8rem]! leading-none! tabular-nums text-theme-primary opacity-[0.07] transition duration-300 group-hover:translate-y-1 group-hover:opacity-[0.14] dark:opacity-[0.09] dark:group-hover:opacity-[0.16]"
+              >
+                {category.algorithms.length}
+              </span>
+              <div className="relative mb-3 flex items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-theme-primary/10 text-theme-primary">
                   <category.Icon size={20} weight="bold" aria-hidden="true" />
                 </span>
                 <h3 className="text-lg font-bold text-text-primary">
                   {category.title}
+                  <span className="sr-only">
+                    {' '}
+                    (
+                    {t('landing.algorithmTypes.count', {
+                      count: category.algorithms.length,
+                    })}
+                    )
+                  </span>
                 </h3>
-                <span className="ms-auto text-xs tabular-nums text-text-secondary">
-                  {category.algorithms.length}
-                </span>
               </div>
-              <p className="mb-4 text-sm leading-relaxed text-text-secondary">
+              <p className="relative mb-4 text-sm leading-relaxed text-text-secondary">
                 {category.description}
               </p>
-              <ul className="mt-auto flex flex-wrap gap-2 list-none p-0">
+              <ul className="relative mt-auto flex flex-wrap gap-2 list-none p-0">
                 {category.algorithms.map(algo => (
                   <li key={algo.key}>
                     <Link to={algo.href} className={CHIP_CLASS}>

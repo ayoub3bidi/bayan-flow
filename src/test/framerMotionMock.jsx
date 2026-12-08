@@ -123,6 +123,8 @@ export function createFramerMotionMock(overrides = {}) {
     useMotionValue: initial => ({ get: () => initial, set: vi.fn() }),
     useTransform: () => ({ get: () => 0 }),
     useReducedMotion: () => false,
+    // Imperative tweens finish instantly in tests: count-ups render their final value.
+    animate: () => ({ stop: vi.fn() }),
     ...overrides,
   };
 }

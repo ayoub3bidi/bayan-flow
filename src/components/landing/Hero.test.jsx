@@ -179,7 +179,7 @@ describe('Hero', () => {
     it('uses a two-column grid with a dominant visualizer column on lg', () => {
       const { container } = renderComponent();
       expect(
-        container.querySelector('div[class*="lg:grid-cols-[2fr_3fr]"]')
+        container.querySelector('div[class*="lg:grid-cols-[4fr_5fr]"]')
       ).toBeInTheDocument();
       expect(screen.getByTestId('hero-demo-column')).toHaveClass(
         'lg:col-start-2'

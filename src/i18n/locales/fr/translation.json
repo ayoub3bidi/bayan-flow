@@ -1881,16 +1881,16 @@
       "ariaLabel": "Points forts du produit",
       "items": {
         "algorithms": {
-          "value": "{{count}} algorithmes",
-          "label": "Sur {{categories}} catégories"
+          "label": "Algorithmes",
+          "caption": "Chacun s'exécute pas à pas"
         },
-        "locales": {
-          "value": "EN · FR · AR",
-          "label": "Dont l'arabe RTL complet"
+        "categories": {
+          "label": "Catégories",
+          "caption": "Du tri à la programmation dynamique"
         },
-        "depth": {
-          "value": "Pas · insight · export",
-          "label": "Apprenez en le regardant réfléchir"
+        "languages": {
+          "label": "Langues",
+          "caption": "Dont l'arabe RTL complet"
         }
       }
     },
@@ -1904,6 +1904,7 @@
       "subheading": "Choisissez un algorithme pour l'ouvrir dans le visualiseur.",
       "lockLegend": "Les algorithmes verrouillés s'ouvrent avec un compte Google gratuit.",
       "locked": "Compte gratuit requis :",
+      "count": "{{count}} algorithmes",
       "sorting": {
         "title": "Algorithmes de Tri",
         "description": "Regardez comment différents algorithmes de tri organisent les données étape par étape. Parfait pour comprendre le tri par comparaison."
