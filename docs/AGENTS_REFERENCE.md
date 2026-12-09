@@ -7,7 +7,7 @@
 
 - Product: `Bayan Flow` (Bayan / بيان = clarity in Arabic)
 - Package name: `bayan-flow`
-- App type: client-side React SPA with routes `/`, `/app`, `/learn`, `/journey` (`/roadmap` redirects), `/pro`, `/settings/profile`, `/privacy`, `/terms`
+- App type: client-side React SPA with routes `/`, `/app`, `/learn`, `/journey` (`/roadmap` redirects), `/v` (video short link → `/` with UTM tags), `/pro`, `/settings/profile`, `/privacy`, `/terms`
 - Version target in `package.json`: `0.5.0`
 - License: `Elastic-2.0 OR Commercial` (see `LICENSE`, `COMMERCIAL_LICENSE.md`, `TRADEMARK.md`, `NOTICE`)
 - Repository/homepage:
@@ -85,7 +85,7 @@
 - Pseudocode: localized strings and syntax highlighting inside `PythonCodePanel` (`pseudocodeHighlight.js`, `pseudocode/localize.js`) — not a separate overlay
 - Auto-hiding color legend on visualizers (`AutoHidingLegend`)
 - Complexity panel after completion; exported video includes a complexity segment
-- Video export: horizontal/vertical orientation, MP4/H.264 via `@remotion/web-renderer`, progress modal, watermark, export audio cues via `@remotion/media`
+- Video export: horizontal/vertical orientation, MP4/H.264 via `@remotion/web-renderer`, progress modal, corner watermark, 1.5 s hook card, live operation counters, 2 s closing card (brand + `bayanflow.com/v`, a route that redirects to `/?utm_source=video_export&utm_medium=video`), export audio cues via `@remotion/media`; locked Pro options in the modal (race mode, code track, branding, export studio) link to `/pro?source=app` and fire `export_pro_option_clicked` (`option`)
 - Landing page with hero, features, algorithm-type grid, GitHub repo badge (Octokit live stats)
 - Product Journey page (`/journey`, formerly `/roadmap`) driven by `src/data/roadmapData.js`
 - Learning path (`/learn`): Duolingo-style units from `src/constants/learningPath.js`, deep links into `/app`, a Big O lesson, progress in Supabase `learning_progress`
@@ -111,7 +111,7 @@
   - `supabase/functions/delete-account/` — self-service account deletion
 - Shared email HTML: `supabase/functions/_shared/transactionalEmails.ts`
 - **Not in 0.5.0:** LemonSqueezy webhook, subscriptions / usage_events / referrals / user_sessions tables (dropped via `20260720180000_drop_premature_saas_scaffolding.sql`); no viz-limit email, weekly digest, Pro nudge, or referral invite sends (Pro nudge + referral templates may exist in Resend as parked drafts for later)
-- Analytics: `src/services/analytics.js`, `src/services/analyticsEvents.js` — PostHog SPA pageviews + growth events `waitlist_joined`, `upgrade_limit_hit`; surveys disabled in SDK. PostHog inits on mount via `PostHogProvider` (cookieless until consent, `setAnalyticsConsent()` on banner choice); `posthog-js` is a lazy `import()` after the DNT/GPC/env/localhost gates, and calls made before it loads are queued and flushed after consent is applied. Funnel events: `visualization_started` (once per run, `is_authenticated`), `upgrade_modal_viewed` (`trigger`), `sign_in_clicked` (`source`), `sign_in_completed` (`is_new_user`), `video_export_completed`, `video_shared` (`platform`). Dev and prod share PostHog project 517091 — filter insights on `$host`
+- Analytics: `src/services/analytics.js`, `src/services/analyticsEvents.js` — PostHog SPA pageviews + growth events `waitlist_joined`, `upgrade_limit_hit`; surveys disabled in SDK. PostHog inits on mount via `PostHogProvider` (cookieless until consent, `setAnalyticsConsent()` on banner choice); `posthog-js` is a lazy `import()` after the DNT/GPC/env/localhost gates, and calls made before it loads are queued and flushed after consent is applied. Funnel events: `visualization_started` (once per run, `is_authenticated`), `upgrade_modal_viewed` (`trigger`), `sign_in_clicked` (`source`), `sign_in_completed` (`is_new_user`), `video_export_completed`, `video_shared` (`platform`), `export_pro_option_clicked` (`option`: `race` / `codeTrack` / `branding` / `studio`). Dev and prod share PostHog project 517091 — filter insights on `$host`
 - Context: `src/contexts/AuthProvider.jsx`, `src/hooks/useAuth.js`
 - Avatar resolution: `src/utils/resolveUserAvatar.js` (`resolveUserAvatar`, `resolveDisplayName`, DiceBear notionists style). DiceBear is lazy: `resolveUserAvatar` returns `src: ''` for generated avatars and `generateAvatarDataUri()` is async
 - Components: `src/components/UserMenu.jsx`, `src/components/UserAvatar.jsx`, `src/components/RequireAuth.jsx`
@@ -286,7 +286,8 @@ Migrations: `supabase/migrations/20261201120000_ideas_board.sql` (rollback SQL i
 ### Video export
 
 - `src/video/useVideoExporter.js`, `src/video/AlgorithmVideo.jsx`
-- Scenes: `SortingScene`, `PathfindingScene`, `SearchingVideoScene`, `GraphSearchingScene`, `TreeTraversalScene`, `GraphAlgorithmVideoScene`, `GraphAlgorithmScene`, `GraphAlgorithmMatrixScene`, `ComplexityScene`
+- Scenes: `IntroScene` (hook card), `SortingScene`, `PathfindingScene`, `SearchingVideoScene`, `GraphSearchingScene`, `TreeTraversalScene`, `GraphAlgorithmVideoScene`, `GraphAlgorithmScene`, `GraphAlgorithmMatrixScene`, `ComplexityScene`, `EndCardScene` (closing card + `CounterPills`)
+- `src/video/buildExportCounters.js` — running operation totals per step, counted from `getSoundEventsForStep()` (compare, swap, visit, edgeConsider, matrixUpdate, patternShift); computed once in `useVideoExporter` and passed as `inputProps.counters`
 - `src/video/VideoWatermarkOverlay.jsx`
 - `src/video/exportLanguage.js`, `src/video/videoExportTheme.js`, `src/video/constants.js`
 - `src/video/audio/buildExportSoundCues.js`, `src/video/audio/exportAudioAssets.js`, `src/video/audio/mixExportAudio.js`
@@ -523,8 +524,9 @@ Migrations: `supabase/migrations/20261201120000_ideas_board.sql` (rollback SQL i
 - Graph algorithm and Floyd-Warshall matrix sound parity must cover both interactive visualization and Remotion export.
 - Export uses `@remotion/web-renderer`, supports horizontal and vertical orientations, and renders MP4/H.264 when the browser supports it.
 - Export audio is pre-mixed into one WAV before rendering (`buildExportAudioUrl()` in `src/video/audio/mixExportAudio.js`) and played by a single `@remotion/media` `<Audio>` in `AlgorithmVideo`.
-- `AlgorithmVideo` adds title, step counter, localized description, watermark, optional export audio, and final complexity scene.
+- `AlgorithmVideo` plays, in order: hook card (`INTRO_DURATION_FRAMES`), the steps (title, step counter, localized description, up to 2 counter pills), complexity scene (`COMPLEXITY_DURATION_FRAMES`), closing card (`END_CARD_DURATION_FRAMES`). Each segment after the hook card sits in a Remotion `<Sequence>`, so scenes and the sound track read frames from their own start (the mixed WAV starts with step 1). `getExportTiming()` counts all three fixed segments against `MAX_EXPORT_SECONDS`. The watermark is a top-right corner badge inside the header bar (no large centred label; bottom corners would cover bars and grids) and is hidden on the closing card. Counters also count array steps that highlight a comparison when a higher-priority sound (pivot, target found) replaced the compare event.
 - `buildExportSoundCues()` should schedule cues from `getSoundEventsForStep()` and must not special-case translated copy.
+- Export pills and rounded bars: give the element a fixed `height` and set `borderRadius` to half of it. `@remotion/web-renderer` draws `borderRadius: 999` as an oval, not a pill. Text that may wrap uses `textWrap: 'balance'`, which the renderer honours.
 - Step text is translated at render, never at step build: `getAlgorithmDescription()` / `describeText()` (`src/utils/algorithmTranslations.js`) return a `{ key, params }` descriptor (params may nest descriptors), and every caption and badge goes through `resolveStepDescription(value, lng?)`. The visualizers resolve on each render, so switching language re-translates the current step; Remotion scenes pass the normalized export language (`exportLanguage.js`). Literal strings (e.g. DP `a = "…"` badges) pass through. Tests read text with `stepText()` (`src/test/stepText.js`).
 
 ## CI, Deployment, And Build-Time Env

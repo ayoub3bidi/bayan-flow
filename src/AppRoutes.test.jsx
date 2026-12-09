@@ -40,7 +40,7 @@ vi.mock('@/pages/LearnPage', () => ({
   default: () => <div data-testid="learn-page">Learn</div>,
 }));
 
-const routeProbe = vi.hoisted(() => ({ pathname: null }));
+const routeProbe = vi.hoisted(() => ({ pathname: null, search: null }));
 
 vi.mock('@/pages/ProComingSoonPage', () => ({
   default: () => <div data-testid="pro-page">Pro</div>,
@@ -75,7 +75,9 @@ import AppRoutes from './AppRoutes';
 import { useAuth } from '@/hooks/useAuth';
 
 function LocationProbe() {
-  routeProbe.pathname = useLocation().pathname;
+  const location = useLocation();
+  routeProbe.pathname = location.pathname;
+  routeProbe.search = location.search;
   return null;
 }
 
@@ -186,6 +188,23 @@ describe('AppRoutes', () => {
     );
     await screen.findByTestId('roadmap');
     expect(routeProbe.pathname).toBe('/journey');
+  });
+
+  it('sends the /v video link to the landing page with UTM tags', async () => {
+    vi.mocked(useAuth).mockReturnValue({
+      accessBlock: null,
+      isLoading: false,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/v']}>
+        <AppRoutes />
+        <LocationProbe />
+      </MemoryRouter>
+    );
+    await screen.findByTestId('landing-page');
+    expect(routeProbe.pathname).toBe('/');
+    expect(routeProbe.search).toBe('?utm_source=video_export&utm_medium=video');
   });
 
   it('renders TermsOfUse on /terms', async () => {

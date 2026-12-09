@@ -452,7 +452,12 @@
     "settingsSheetTitle": "Algorithm settings",
     "moreActions": "More actions",
     "exportNoSteps": "There is nothing to export yet. Run the visualization first.",
-    "exportFailedRetry": "Something went wrong while creating the video. Please try again."
+    "exportFailedRetry": "Something went wrong while creating the video. Please try again.",
+    "exportProTitle": "Coming with Pro",
+    "exportProRace": "Race mode",
+    "exportProCodeTrack": "Code track",
+    "exportProBranding": "Your branding",
+    "exportProStudio": "Export studio"
   },
   "info": {
     "step": "Step {{current}} of {{total}}",
@@ -467,7 +472,29 @@
     "noSteps": "No steps to display",
     "complexityUnavailable": "Complexity data not available",
     "performance": "Performance",
-    "operations": "Operations"
+    "operations": "Operations",
+    "hook": {
+      "sorting": "How many comparisons does it take to sort this?",
+      "searching": "How fast can it find the target?",
+      "pathfinding": "How many cells will it explore to find the path?",
+      "treeTraversal": "In what order will it visit every node?",
+      "graphAlgorithm": "How does it work through this graph?",
+      "dynamicProgramming": "How do small answers build the big one?",
+      "stringAlgorithms": "How quickly can it find the pattern?",
+      "default": "Watch it run, step by step."
+    },
+    "counters": {
+      "comparisons": "Comparisons",
+      "swaps": "Swaps",
+      "visited": "Visited",
+      "edgesChecked": "Edges checked",
+      "cellsFilled": "Cells filled",
+      "shifts": "Shifts",
+      "final": "Final count"
+    },
+    "endCard": {
+      "tagline": "{{count}} algorithms, visualized step by step. Free to start."
+    }
   },
   "shareExport": {
     "title": "Share your visualization",

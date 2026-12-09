@@ -452,7 +452,12 @@
     "settingsSheetTitle": "إعدادات الخوارزمية",
     "moreActions": "المزيد من الإجراءات",
     "exportNoSteps": "لا يوجد شيء لتصديره بعد. شغّل التصوّر أولًا.",
-    "exportFailedRetry": "حدث خطأ أثناء إنشاء الفيديو. يرجى المحاولة مرة أخرى."
+    "exportFailedRetry": "حدث خطأ أثناء إنشاء الفيديو. يرجى المحاولة مرة أخرى.",
+    "exportProTitle": "قريبًا مع Pro",
+    "exportProRace": "وضع السباق",
+    "exportProCodeTrack": "مسار الكود",
+    "exportProBranding": "علامتك التجارية",
+    "exportProStudio": "استوديو التصدير"
   },
   "info": {
     "step": "الخطوة {{current}} من {{total}}",
@@ -467,7 +472,29 @@
     "noSteps": "لا توجد خطوات لعرضها",
     "complexityUnavailable": "بيانات التعقيد غير متوفرة",
     "performance": "الأداء",
-    "operations": "العمليات"
+    "operations": "العمليات",
+    "hook": {
+      "sorting": "كم مقارنة يحتاج لترتيب هذه القائمة؟",
+      "searching": "ما مدى سرعة إيجاد العنصر المطلوب؟",
+      "pathfinding": "كم خلية سيستكشف ليجد المسار؟",
+      "treeTraversal": "بأي ترتيب سيزور كل عقدة؟",
+      "graphAlgorithm": "كيف يعمل على هذا الرسم البياني؟",
+      "dynamicProgramming": "كيف تبني الإجابات الصغيرة الإجابة الكبيرة؟",
+      "stringAlgorithms": "ما مدى سرعة إيجاد النمط؟",
+      "default": "شاهده يعمل خطوة بخطوة."
+    },
+    "counters": {
+      "comparisons": "المقارنات",
+      "swaps": "التبديلات",
+      "visited": "الزيارات",
+      "edgesChecked": "الحواف المفحوصة",
+      "cellsFilled": "الخلايا المملوءة",
+      "shifts": "الإزاحات",
+      "final": "الحصيلة النهائية"
+    },
+    "endCard": {
+      "tagline": "{{count}} خوارزمية، مشروحة خطوة بخطوة. ابدأ مجانًا."
+    }
   },
   "shareExport": {
     "title": "شارك التصور البصري الخاص بك",
