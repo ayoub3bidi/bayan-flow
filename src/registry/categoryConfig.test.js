@@ -6,6 +6,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { CATEGORY_CONFIG } from './categoryConfig';
+import { CATEGORY_META } from './categoryMeta';
 import { ALGORITHM_TYPES } from '../constants';
 
 describe('CATEGORY_CONFIG', () => {
@@ -72,6 +73,21 @@ describe('CATEGORY_CONFIG', () => {
             'stringAlgorithms',
           ]).toContain(CATEGORY_CONFIG[type].complexityDataset);
         });
+      });
+    });
+  });
+});
+
+describe('CATEGORY_META', () => {
+  it('covers exactly the CATEGORY_CONFIG categories', () => {
+    expect(Object.keys(CATEGORY_META)).toEqual(Object.keys(CATEGORY_CONFIG));
+  });
+
+  // Landing, SEO and counts read CATEGORY_META; it must never drift from the runtime config.
+  Object.keys(CATEGORY_META).forEach(type => {
+    it(`"${type}" matches CATEGORY_CONFIG field for field`, () => {
+      Object.entries(CATEGORY_META[type]).forEach(([field, value]) => {
+        expect(CATEGORY_CONFIG[type][field], `${type}.${field}`).toEqual(value);
       });
     });
   });
