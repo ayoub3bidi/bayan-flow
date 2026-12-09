@@ -213,7 +213,7 @@ describe('DocumentTitle', () => {
   it('should set canonical and og:url for the active route', () => {
     render(
       <I18nextProvider i18n={i18n}>
-        <MemoryRouter initialEntries={['/roadmap']}>
+        <MemoryRouter initialEntries={['/journey']}>
           <DocumentTitle />
         </MemoryRouter>
       </I18nextProvider>
@@ -221,15 +221,15 @@ describe('DocumentTitle', () => {
 
     expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
       'href',
-      'https://bayanflow.com/roadmap'
+      'https://bayanflow.com/journey'
     );
     expect(document.querySelector('meta[property="og:url"]')).toHaveAttribute(
       'content',
-      'https://bayanflow.com/roadmap'
+      'https://bayanflow.com/journey'
     );
     expect(document.querySelector('meta[name="twitter:url"]')).toHaveAttribute(
       'content',
-      'https://bayanflow.com/roadmap'
+      'https://bayanflow.com/journey'
     );
     expect(document.querySelector('meta[name="description"]')).toHaveAttribute(
       'content',
@@ -319,18 +319,18 @@ describe('DocumentTitle', () => {
   it('should update hreflang links when route changes', () => {
     render(
       <I18nextProvider i18n={i18n}>
-        <MemoryRouter initialEntries={['/roadmap']}>
+        <MemoryRouter initialEntries={['/journey']}>
           <DocumentTitle />
         </MemoryRouter>
       </I18nextProvider>
     );
 
     const en = document.querySelector('link[rel="alternate"][hreflang="en"]');
-    expect(en.getAttribute('href')).toBe('https://bayanflow.com/roadmap');
+    expect(en.getAttribute('href')).toBe('https://bayanflow.com/journey');
 
     const fr = document.querySelector('link[rel="alternate"][hreflang="fr"]');
     expect(fr.getAttribute('href')).toBe(
-      'https://bayanflow.com/roadmap?lang=fr'
+      'https://bayanflow.com/journey?lang=fr'
     );
   });
 });

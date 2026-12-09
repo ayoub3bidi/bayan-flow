@@ -39,8 +39,8 @@ vi.mock('../components/landing/ClaritySection', () => ({
   default: () => <div data-testid="clarity-section">ClaritySection</div>,
 }));
 
-vi.mock('../components/landing/RoadmapCTA', () => ({
-  default: () => <div data-testid="roadmap-cta">RoadmapCTA</div>,
+vi.mock('../components/landing/FinalCTA', () => ({
+  default: () => <div data-testid="final-cta">FinalCTA</div>,
 }));
 
 vi.mock('../components/landing/TechPattern', () => ({
@@ -74,16 +74,21 @@ describe('LandingPage', () => {
       expect(screen.getByTestId('pro-preview')).toBeInTheDocument();
       expect(screen.getByTestId('clarity-section')).toBeInTheDocument();
       expect(screen.getByTestId('faq')).toBeInTheDocument();
-      expect(screen.getByTestId('roadmap-cta')).toBeInTheDocument();
+      expect(screen.getByTestId('final-cta')).toBeInTheDocument();
       expect(screen.getByTestId('header')).toBeInTheDocument();
       expect(screen.getByTestId('footer')).toBeInTheDocument();
     });
 
-    it('keeps the social proof strip gated off until proof is ready', () => {
-      expect(SHOW_LANDING_SOCIAL_PROOF).toBe(false);
+    it('renders the social proof strip when enabled', () => {
+      expect(SHOW_LANDING_SOCIAL_PROOF).toBe(true);
+      renderComponent();
+      expect(screen.getByTestId('social-proof-strip')).toBeInTheDocument();
+    });
+
+    it('does not show the Pro waitlist banner on the landing page', () => {
       renderComponent();
       expect(
-        screen.queryByTestId('social-proof-strip')
+        screen.queryByRole('region', { name: /pro plan/i })
       ).not.toBeInTheDocument();
     });
 
@@ -134,12 +139,13 @@ describe('LandingPage', () => {
       // Content sections follow curated order (social proof gated)
       const expectedOrder = [
         'hero',
+        'social-proof-strip',
         'algorithm-types',
         'features',
-        'pro-preview',
         'clarity-section',
+        'pro-preview',
         'faq',
-        'roadmap-cta',
+        'final-cta',
       ];
       const sectionIndexes = expectedOrder.map(id => testIds.indexOf(id));
       expect(sectionIndexes).toEqual([...sectionIndexes].sort((a, b) => a - b));

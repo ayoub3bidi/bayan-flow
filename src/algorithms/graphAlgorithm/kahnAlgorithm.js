@@ -5,10 +5,10 @@
  */
 
 import { GRAPH_EDGE_STATES, GRAPH_NODE_STATES } from '../../constants/index.js';
-import i18n from '../../i18n/index.js';
 import {
   ALGORITHM_STEPS,
   getAlgorithmDescription,
+  describeText,
 } from '../../utils/algorithmTranslations.js';
 import {
   buildEdgeIdByEndpoints,
@@ -56,7 +56,7 @@ function formatInDegreeBadge(ids, labels, inDegree) {
   const pairs = ids
     .map(id => `${labels[id] ?? id}:${inDegree[id] ?? 0}`)
     .join(', ');
-  return i18n.t('visualization.inDegreeBadge', {
+  return describeText('visualization.inDegreeBadge', {
     pairs,
     defaultValue: `In-degrees: ${pairs}`,
   });

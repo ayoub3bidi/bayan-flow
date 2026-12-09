@@ -42,6 +42,10 @@ export const CODE_PANEL_OPENED = 'code_panel_opened';
 /** Algorithm insight panel opened */
 export const INSIGHT_PANEL_OPENED = 'insight_panel_opened';
 
+/** Blocks tab (block-based code) */
+export const BLOCKS_TAB_OPENED = 'blocks_tab_opened';
+export const BLOCKS_PROGRAM_RUN = 'blocks_program_run';
+
 /** Video export started */
 export const VIDEO_EXPORT_STARTED = 'video_export_started';
 
@@ -50,6 +54,7 @@ export const VIDEO_EXPORT_COMPLETED = 'video_export_completed';
 
 /** Video shared from export preview */
 export const VIDEO_SHARED = 'video_shared';
+export const EXPORT_PRO_OPTION_CLICKED = 'export_pro_option_clicked';
 
 // ─── Auth ─────────────────────────────────────────────────────────────────────
 
@@ -70,6 +75,26 @@ export const FAVORITE_REMOVED = 'favorite_removed';
 
 /** Study note saved */
 export const NOTE_SAVED = 'note_saved';
+
+/** Ideas board panel opened */
+export const IDEAS_PANEL_OPENED = 'ideas_panel_opened';
+
+/** Idea suggested; `verdict` is the server's moderation result */
+export const IDEA_SUGGESTED = 'idea_suggested';
+
+/** Idea upvoted or the upvote removed */
+export const IDEA_VOTED = 'idea_voted';
+
+// ─── Learning path ────────────────────────────────────────────────────────────
+
+/** /learn page viewed */
+export const LEARNING_PATH_VIEWED = 'learning_path_viewed';
+
+/** Node clicked on /learn; `state` is done/current/upcoming/soon/pro */
+export const LEARNING_NODE_CLICKED = 'learning_node_clicked';
+
+/** Learning path node completed for the first time */
+export const LEARNING_NODE_COMPLETED = 'learning_node_completed';
 
 // ─── Conversion ───────────────────────────────────────────────────────────────
 
@@ -107,12 +132,14 @@ export function trackAlgorithmViewed(algorithmKey, category) {
 export function trackVisualizationStarted(
   algorithmKey,
   category,
-  isAuthenticated
+  isAuthenticated,
+  source = 'algorithm'
 ) {
   captureEvent(VISUALIZATION_STARTED, {
     algorithm_key: algorithmKey,
     category,
     is_authenticated: isAuthenticated,
+    source,
   });
 }
 
@@ -188,6 +215,24 @@ export function trackCodePanelOpened(algorithmKey) {
 }
 
 /**
+ * Capture the code panel's Blocks tab being opened.
+ * @param {string} algorithmKey
+ * @param {boolean} supported - false when the tab shows "coming soon".
+ */
+export function trackBlocksTabOpened(algorithmKey, supported) {
+  captureEvent(BLOCKS_TAB_OPENED, { algorithm_key: algorithmKey, supported });
+}
+
+/**
+ * Capture a block program run.
+ * @param {string} algorithmKey
+ * @param {boolean} success - The program sorted the array / found the target.
+ */
+export function trackBlocksProgramRun(algorithmKey, success) {
+  captureEvent(BLOCKS_PROGRAM_RUN, { algorithm_key: algorithmKey, success });
+}
+
+/**
  * Capture an insight panel opened event.
  * @param {string} algorithmKey
  */
@@ -222,6 +267,18 @@ export function trackVideoExportCompleted(algorithmKey) {
  */
 export function trackVideoShared(platform, algorithmKey) {
   captureEvent(VIDEO_SHARED, { platform, algorithm_key: algorithmKey });
+}
+
+/**
+ * Capture a click on a locked Pro option in the export modal (fake door).
+ * @param {'race'|'codeTrack'|'branding'|'studio'} option
+ * @param {string} algorithmKey
+ */
+export function trackExportProOptionClicked(option, algorithmKey) {
+  captureEvent(EXPORT_PRO_OPTION_CLICKED, {
+    option,
+    algorithm_key: algorithmKey,
+  });
 }
 
 /**
@@ -320,4 +377,63 @@ export function trackWaitlistJoined(source, position) {
  */
 export function trackUpgradeLimitHit(limit) {
   captureEvent(UPGRADE_LIMIT_HIT, { limit });
+}
+
+/**
+ * Capture the ideas board being opened.
+ * @param {boolean} isSignedIn
+ */
+export function trackIdeasPanelOpened(isSignedIn) {
+  captureEvent(IDEAS_PANEL_OPENED, { signed_in: isSignedIn });
+}
+
+/**
+ * Capture a suggestion with the server's moderation verdict.
+ * @param {'pending'|'auto_rejected'} verdict
+ * @param {'language'|'link'|null} rule
+ */
+export function trackIdeaSuggested(verdict, rule) {
+  captureEvent(IDEA_SUGGESTED, { verdict, rule });
+}
+
+/**
+ * Capture an upvote or its removal.
+ * @param {'add'|'remove'} action
+ */
+export function trackIdeaVoted(action) {
+  captureEvent(IDEA_VOTED, { action });
+}
+
+/**
+ * Capture the learning path page being viewed.
+ * @param {boolean} isSignedIn
+ * @param {number} completedCount
+ */
+export function trackLearningPathViewed(isSignedIn, completedCount) {
+  captureEvent(LEARNING_PATH_VIEWED, {
+    signed_in: isSignedIn,
+    completed_count: completedCount,
+  });
+}
+
+/**
+ * Capture a click on a learning path node.
+ * @param {string} nodeId
+ * @param {'done'|'current'|'upcoming'|'soon'|'pro'} state
+ * @param {boolean} isSignedIn
+ */
+export function trackLearningNodeClicked(nodeId, state, isSignedIn) {
+  captureEvent(LEARNING_NODE_CLICKED, {
+    node_id: nodeId,
+    state,
+    signed_in: isSignedIn,
+  });
+}
+
+/**
+ * Capture a learning path node completed for the first time.
+ * @param {string} nodeId
+ */
+export function trackLearningNodeCompleted(nodeId) {
+  captureEvent(LEARNING_NODE_COMPLETED, { node_id: nodeId });
 }

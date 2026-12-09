@@ -9,6 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { VISUALIZATION_MODES } from '../constants/index.js';
 import { useGraphAlgorithmVisualization } from './useGraphAlgorithmVisualization.js';
 import { GRAPH_REPRESENTATIONS } from '../registry/graphAlgorithmRegistry.js';
+import { stepText } from '../test/stepText.js';
 
 const { soundManager } = vi.hoisted(() => ({
   soundManager: {
@@ -47,7 +48,10 @@ describe('useGraphAlgorithmVisualization', () => {
     expect(result.current.weighted).toBe(false);
     expect(result.current.representation).toBe(GRAPH_REPRESENTATIONS.NODE_LINK);
     expect(result.current.scenarioOptions).toHaveLength(6);
-    expect(result.current.description.length).toBeGreaterThan(0);
+    expect(stepText(result.current.description).length).toBeGreaterThan(0);
+    // The graph a Blocks program runs on.
+    expect(result.current.graphContext.nodes).toHaveLength(6);
+    expect(result.current.graphContext.adjacency).toBeDefined();
   });
 
   it('regenerates graph structure and resets playback', async () => {
@@ -107,7 +111,7 @@ describe('useGraphAlgorithmVisualization', () => {
     expect(result.current.directed).toBe(true);
     expect(result.current.weighted).toBe(false);
     expect(result.current.scenarioOptions).toHaveLength(7);
-    expect(result.current.description.length).toBeGreaterThan(0);
+    expect(stepText(result.current.description).length).toBeGreaterThan(0);
   });
 
   it('loads Kruskal steps with weighted undirected graph metadata', async () => {
@@ -127,7 +131,7 @@ describe('useGraphAlgorithmVisualization', () => {
     expect(result.current.directed).toBe(false);
     expect(result.current.weighted).toBe(true);
     expect(result.current.scenarioOptions).toHaveLength(3);
-    expect(result.current.description.length).toBeGreaterThan(0);
+    expect(stepText(result.current.description).length).toBeGreaterThan(0);
   });
 
   it('loads Prim steps with connected weighted graph metadata', async () => {
@@ -147,7 +151,7 @@ describe('useGraphAlgorithmVisualization', () => {
     expect(result.current.directed).toBe(false);
     expect(result.current.weighted).toBe(true);
     expect(result.current.scenarioOptions).toHaveLength(2);
-    expect(result.current.description.length).toBeGreaterThan(0);
+    expect(stepText(result.current.description).length).toBeGreaterThan(0);
   });
 
   it('loads Tarjan steps with SCC scenarios', async () => {

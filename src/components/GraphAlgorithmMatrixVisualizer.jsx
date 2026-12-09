@@ -7,38 +7,16 @@
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { resolveStepDescription } from '../utils/resolveStepDescription.js';
 import ComplexityPanel from './ComplexityPanel';
+import AutoHidingLegend from './AutoHidingLegend';
 import { getGraphMatrixLayout } from '../utils/graphMatrixLayout.js';
+import { getMatrixCellStyle } from '../utils/matrixCellStyles.js';
 
 const INTERACTIVE_MATRIX_VIEWPORT = Object.freeze({
   width: 960,
   height: 520,
 });
-
-function getMatrixCellStyle(state) {
-  if (state === 'current') {
-    return {
-      fill: '#fed7aa',
-      textColor: '#9a3412',
-    };
-  }
-  if (state === 'updated') {
-    return {
-      fill: '#bbf7d0',
-      textColor: '#166534',
-    };
-  }
-  if (state === 'considering') {
-    return {
-      fill: '#bfdbfe',
-      textColor: '#1d4ed8',
-    };
-  }
-  return {
-    fill: 'var(--color-bg)',
-    textColor: 'var(--color-text-primary)',
-  };
-}
 
 function GraphAlgorithmMatrixVisualizer({
   matrix = null,
@@ -47,8 +25,14 @@ function GraphAlgorithmMatrixVisualizer({
   isComplete,
   algorithm,
   complexityDataset = 'graphAlgorithm',
+  cornerLabel,
+  ariaLabel,
+  legendItems = null,
+  viewport = INTERACTIVE_MATRIX_VIEWPORT,
 }) {
   const { t } = useTranslation();
+  // Resolved on each render, so a language switch re-translates the current step.
+  const descriptionText = resolveStepDescription(description);
   const [showComplexityPanel, setShowComplexityPanel] = useState(false);
 
   useEffect(() => {
@@ -88,8 +72,8 @@ function GraphAlgorithmMatrixVisualizer({
   const layout = getGraphMatrixLayout({
     rowCount,
     columnCount,
-    viewportWidth: INTERACTIVE_MATRIX_VIEWPORT.width,
-    viewportHeight: INTERACTIVE_MATRIX_VIEWPORT.height,
+    viewportWidth: viewport.width,
+    viewportHeight: viewport.height,
     sidePadding: 40,
     topSafeArea: 28,
     bottomSafeArea: 24,
@@ -105,14 +89,27 @@ function GraphAlgorithmMatrixVisualizer({
 
   return (
     <div className="w-full h-full rounded-xl shadow-2xl overflow-hidden relative bg-surface flex flex-col px-3 pb-24 pt-4 sm:px-5 sm:pb-28 sm:pt-6">
-      <div className="mb-3 flex min-h-14 shrink-0 flex-wrap content-start justify-center gap-2 sm:mb-4 sm:min-h-16">
+      {legendItems ? (
+        <AutoHidingLegend
+          legendItems={legendItems.map(item => ({
+            ...item,
+            color: getMatrixCellStyle(item.state).fill,
+          }))}
+          isComplete={isComplete}
+        />
+      ) : null}
+      {/* With a legend, side padding keeps long badges clear of its top-right button. */}
+      <div
+        className={`mb-3 flex min-h-14 shrink-0 flex-wrap content-start justify-center gap-2 sm:mb-4 sm:min-h-16 ${legendItems ? 'px-12' : ''}`}
+      >
         {badgeItems.length > 0 &&
           badgeItems.map(badge => (
             <span
               key={badge.id}
+              dir="ltr"
               className="inline-flex items-center rounded-full border border-gray-300 bg-surface-elevated px-3 py-1 text-xs font-mono font-semibold text-text-primary shadow-sm"
             >
-              {badge.text}
+              {resolveStepDescription(badge.text)}
             </span>
           ))}
       </div>
@@ -121,6 +118,7 @@ function GraphAlgorithmMatrixVisualizer({
           <div
             data-testid="graph-matrix-frame"
             data-density={layout.density}
+            dir="ltr"
             className="flex-1 min-h-0 w-full overflow-hidden rounded-xl border border-[var(--color-border-strong)] bg-surface-elevated px-2 py-3 sm:px-4 sm:py-5"
           >
             <svg
@@ -128,7 +126,7 @@ function GraphAlgorithmMatrixVisualizer({
               preserveAspectRatio="xMidYMid meet"
               className="h-full w-full"
               role="img"
-              aria-label={t('visualization.graphMatrix')}
+              aria-label={ariaLabel ?? t('visualization.graphMatrix')}
             >
               <text
                 x={layout.startX + layout.labelColumnWidth / 2}
@@ -138,11 +136,11 @@ function GraphAlgorithmMatrixVisualizer({
                 fontWeight="700"
                 textAnchor="middle"
               >
-                {t('visualization.matrixCorner')}
+                {cornerLabel ?? t('visualization.matrixCorner')}
               </text>
               {columnLabels.map((label, columnIndex) => (
                 <text
-                  key={`col-${label}`}
+                  key={`col-${columnIndex}`}
                   x={
                     layout.gridStartX +
                     columnIndex * layout.cellSize +
@@ -158,7 +156,7 @@ function GraphAlgorithmMatrixVisualizer({
                 </text>
               ))}
               {cells.map((row, rowIndex) => (
-                <g key={`row-${rowLabels[rowIndex] ?? rowIndex}`}>
+                <g key={`row-${rowIndex}`}>
                   <text
                     x={layout.startX + layout.labelColumnWidth / 2}
                     y={
@@ -196,7 +194,9 @@ function GraphAlgorithmMatrixVisualizer({
                           height={layout.drawCellSize}
                           rx={layout.cellRadius}
                           fill={cellStyle.fill}
-                          stroke="var(--color-border-strong)"
+                          stroke={
+                            cellStyle.stroke ?? 'var(--color-border-strong)'
+                          }
                           strokeWidth="2.5"
                         />
                         <text
@@ -230,7 +230,7 @@ function GraphAlgorithmMatrixVisualizer({
       </div>
       {description ? (
         <motion.div
-          key={description}
+          key={descriptionText}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
@@ -238,7 +238,7 @@ function GraphAlgorithmMatrixVisualizer({
         >
           <div className="rounded-full border-2 border-gray-200 bg-surface-elevated px-4 py-3 shadow-xl">
             <p className="text-center text-xs font-semibold text-text-primary sm:text-sm">
-              {t(description)}
+              {descriptionText}
             </p>
           </div>
         </motion.div>

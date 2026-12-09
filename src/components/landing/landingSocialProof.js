@@ -5,8 +5,7 @@
  */
 
 /**
- * Flip to true when there is honest social proof worth showing
- * (stars, Shorts strip, real testimonials). Until then LandingPage
- * does not mount SocialProofStrip.
+ * The strip shows honest product facts (counts come from the registry).
+ * Set to false to unmount it from LandingPage.
  */
-export const SHOW_LANDING_SOCIAL_PROOF = false;
+export const SHOW_LANDING_SOCIAL_PROOF = true;

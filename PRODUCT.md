@@ -10,11 +10,11 @@ web
 
 ## Users
 
-Computer science students, self-taught developers, and educators who need to *see* algorithms execute step by step. Primary context: studying or teaching on a laptop or tablet; secondary: curious visitors landing from search or social who want a quick demo before signing in.
+Computer science students, self-taught developers, and educators who need to _see_ algorithms execute step by step. Primary context: studying or teaching on a laptop or tablet; secondary: curious visitors landing from search or social who want a quick demo before signing in.
 
 ## Product Purpose
 
-Bayan Flow (بيان = clarity) makes 45 algorithms across sorting, pathfinding, searching, tree traversal, and graph categories understandable through synchronized visuals, complexity analysis, optional Python execution, and exportable walkthroughs. Success means a learner finishes a run understanding *what happened* and *why*, not just watching pixels move.
+Bayan Flow (بيان = clarity) makes 56 algorithms across sorting, pathfinding, searching, tree traversal, graph, dynamic programming, and string matching categories understandable through synchronized visuals, complexity analysis, optional Python execution, and exportable walkthroughs. Success means a learner finishes a run understanding _what happened_ and _why_, not just watching pixels move.
 
 ## Positioning
 

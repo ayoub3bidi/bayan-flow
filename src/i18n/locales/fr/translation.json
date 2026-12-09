@@ -4,7 +4,6 @@
     "backToHome": "Retour à l'accueil",
     "save": "Enregistrer",
     "close": "Fermer",
-    "coming_soon": "Bientôt disponible…",
     "cancel": "Annuler"
   },
   "app": {
@@ -20,11 +19,9 @@
   "auth": {
     "sign_in_google": "Se connecter avec Google",
     "sign_out": "Se déconnecter",
-    "signed_in_as": "Connecté en tant que {{name}}",
     "account_menu_label": "Menu du compte pour {{name}}",
     "completing_sign_in": "Finalisation de la connexion…",
     "signing_in": "Connexion en cours…",
-    "account_settings": "Paramètres du compte",
     "settings": "Paramètres"
   },
   "accessBan": {
@@ -88,11 +85,15 @@
     "features": {
       "customInput": {
         "title": "Entrées personnalisées",
-        "body": "Importez vos tableaux, graphes, arbres et grilles dans des visualisations guidées."
+        "body": "Importez vos tableaux, graphes, arbres, grilles, textes et problèmes de programmation dynamique dans des visualisations guidées."
       },
       "comparison": {
         "title": "Comparaison côte à côte",
         "body": "Lancez deux algorithmes sur le même scénario et inspectez chaque décision."
+      },
+      "blocks": {
+        "title": "Les blocs en classe",
+        "body": "Enregistrez et partagez vos programmes en blocs, et créez des défis personnalisés pour vos élèves en plus du bac à sable gratuit."
       },
       "export": {
         "title": "Export vidéo illimité",
@@ -180,7 +181,15 @@
     "removeFavorite": "Retirer {{name}} des favoris",
     "useCases": "Cas d'usage",
     "comingSoonBadge": "Bientôt",
-    "categoryComingSoon": "{{name}} — bientôt disponible"
+    "dpInputSize": "Taille du problème",
+    "sizePresets": {
+      "small": "Petit",
+      "medium": "Moyen",
+      "large": "Grand"
+    },
+    "stringInputSize": "Longueur du texte",
+    "customTextInput": "Utiliser votre propre texte",
+    "proComingSoonBadge": "Pro · bientôt"
   },
   "modes": {
     "sorting": "Tri",
@@ -294,7 +303,33 @@
       "tarjanAlgorithm": "Démarrage de l'algorithme des composantes fortement connexes de Tarjan",
       "kosarajuAlgorithm": "Démarrage de l'algorithme des composantes fortement connexes de Kosaraju",
       "floydWarshallAlgorithm": "Démarrage du plus court chemin tous couples de Floyd-Warshall",
-      "idaStar": "Recherche IDA*"
+      "idaStar": "Recherche IDA*",
+      "fibonacci": "Démarrage de la tabulation de Fibonacci",
+      "coinChange": "Démarrage du rendu de monnaie (nombre minimal de pièces)",
+      "lcs": "Démarrage de la plus longue sous-séquence commune",
+      "editDistance": "Démarrage de la distance d’édition (Levenshtein)",
+      "knapsack": "Démarrage du sac à dos 0/1",
+      "lis": "Démarrage de la plus longue sous-séquence croissante",
+      "kmp": "Démarrage de la recherche KMP",
+      "rabinKarp": "Démarrage de la recherche Rabin-Karp",
+      "boyerMoore": "Démarrage de la recherche Boyer-Moore",
+      "zAlgorithm": "Démarrage de la recherche par l’algorithme Z",
+      "ahoCorasick": "Démarrage de la recherche Aho-Corasick"
+    },
+    "dynamicProgramming": {
+      "fibonacci": "Fibonacci (tabulation)",
+      "coinChange": "Rendu de monnaie (pièces minimales)",
+      "lcs": "Plus longue sous-séquence commune",
+      "editDistance": "Distance d’édition (Levenshtein)",
+      "knapsack": "Sac à dos 0/1",
+      "lis": "Plus longue sous-séquence croissante"
+    },
+    "stringAlgorithms": {
+      "kmp": "Knuth-Morris-Pratt (KMP)",
+      "rabinKarp": "Rabin-Karp",
+      "boyerMoore": "Boyer-Moore (règle du mauvais caractère)",
+      "zAlgorithm": "Algorithme Z",
+      "ahoCorasick": "Aho-Corasick"
     }
   },
   "complexity": {
@@ -342,7 +377,18 @@
     "primAlgorithm": "O((V + E) log V)",
     "tarjanAlgorithm": "O(V + E)",
     "kosarajuAlgorithm": "O(V + E)",
-    "floydWarshallAlgorithm": "O(V³)"
+    "floydWarshallAlgorithm": "O(V³)",
+    "fibonacci": "O(n)",
+    "coinChange": "O(n · amount)",
+    "lcs": "O(mn)",
+    "editDistance": "O(mn)",
+    "knapsack": "O(nW)",
+    "lis": "O(n²)",
+    "kmp": "O(n + m)",
+    "rabinKarp": "O(n + m)",
+    "boyerMoore": "O(n + m)",
+    "zAlgorithm": "O(n + m)",
+    "ahoCorasick": "O(n + m + z)"
   },
   "gridSizes": {
     "small": "Petit (15×15)",
@@ -381,12 +427,10 @@
     "exportPreview": "Vidéo prête",
     "exportPreviewDesc": "Prévisualisez, téléchargez ou partagez votre vidéo.",
     "downloadVideo": "Télécharger",
-    "shareVideo": "Partager",
-    "shareOnX": "Partager sur X",
-    "copyLink": "Copier le lien",
-    "linkCopied": "Copié !",
     "closePreview": "Fermer",
     "goFullScreen": "Plein Écran (F)",
+    "fullScreenUnavailableBlocks": "Le plein écran est indisponible quand l’onglet Blocs est ouvert",
+    "exportUnavailableBlocks": "Fermez l’onglet Blocs pour exporter la vidéo de l’algorithme",
     "exitFullScreen": "Quitter le Plein Écran (Esc)",
     "ascending": "Ordre d'entrée aléatoire (appuyez pour ordre décroissant)",
     "descending": "Ordre d'entrée décroissant (appuyez pour aléatoire)",
@@ -399,9 +443,13 @@
     "openSettings": "Paramètres",
     "closeSettings": "Fermer les paramètres",
     "settingsSheetTitle": "Paramètres de l'algorithme",
-    "moreActions": "Plus d’actions",
     "exportNoSteps": "Il n'y a encore rien à exporter. Lancez d'abord la visualisation.",
-    "exportFailedRetry": "Une erreur s'est produite lors de la création de la vidéo. Veuillez réessayer."
+    "exportFailedRetry": "Une erreur s'est produite lors de la création de la vidéo. Veuillez réessayer.",
+    "exportProTitle": "Bientôt avec Pro",
+    "exportProRace": "Mode course",
+    "exportProCodeTrack": "Piste de code",
+    "exportProBranding": "Votre marque",
+    "exportProStudio": "Studio d'export"
   },
   "info": {
     "step": "Étape {{current}} sur {{total}}",
@@ -416,7 +464,29 @@
     "noSteps": "Aucune étape à afficher",
     "complexityUnavailable": "Données de complexité indisponibles",
     "performance": "Performance",
-    "operations": "Opérations"
+    "operations": "Opérations",
+    "hook": {
+      "sorting": "Combien de comparaisons pour trier ceci ?",
+      "searching": "En combien de temps trouve-t-il la cible ?",
+      "pathfinding": "Combien de cases explorera-t-il pour trouver le chemin ?",
+      "treeTraversal": "Dans quel ordre visitera-t-il chaque nœud ?",
+      "graphAlgorithm": "Comment parcourt-il ce graphe ?",
+      "dynamicProgramming": "Comment de petites réponses construisent-elles la grande ?",
+      "stringAlgorithms": "À quelle vitesse trouve-t-il le motif ?",
+      "default": "Regardez-le s'exécuter, étape par étape."
+    },
+    "counters": {
+      "comparisons": "Comparaisons",
+      "swaps": "Échanges",
+      "visited": "Visités",
+      "edgesChecked": "Arêtes examinées",
+      "cellsFilled": "Cases remplies",
+      "shifts": "Décalages",
+      "final": "Bilan"
+    },
+    "endCard": {
+      "tagline": "{{count}} algorithmes, visualisés étape par étape. Gratuit pour commencer."
+    }
   },
   "shareExport": {
     "title": "Partagez votre visualisation",
@@ -442,7 +512,6 @@
     "linearScale": "Linéaire",
     "logScale": "Log",
     "toggleScale": "Basculer l'échelle logarithmique",
-    "close": "Fermer",
     "axisLabels": "Axe X : Taille d'entrée • Axe Y : Opérations ({{complexity}})",
     "inputSize": "Taille d'Entrée (n)",
     "operations": "Opérations ({{scale}})",
@@ -453,15 +522,13 @@
   },
   "swipe_tutorial": {
     "title": "Glisser pour Naviguer",
-    "subtitle": "Utilisez les gestes de glissement pour contrôler la visualisation",
-    "leftSwipe": "Glissez à gauche pour l'étape suivante",
-    "rightSwipe": "Glissez à droite pour l'étape précédente",
     "gotIt": "Compris !"
   },
   "python_code": {
     "title": "Implémentation Python",
     "tabPython": "Python",
     "tabPseudocode": "Pseudo-code",
+    "tabBlocks": "Blocs",
     "noPseudocode": "Le pseudo-code n'est pas disponible pour cet algorithme.",
     "close": "Fermer",
     "loading": "Chargement...",
@@ -496,7 +563,39 @@
     "input_label": "Entrée :",
     "expected_label": "Attendu :",
     "error_label": "Erreur :",
-    "actual_label": "Obtenu :"
+    "actual_label": "Obtenu :",
+    "blocks": {
+      "exit": "Quitter les blocs",
+      "reset_blocks": "Réinitialiser",
+      "reset_confirm": "Cliquez à nouveau pour réinitialiser",
+      "run_sorted": "✓ Votre programme a trié le tableau en {{count}} étapes. Regardez-le dans le visualiseur.",
+      "run_not_sorted": "✗ Votre programme est terminé, mais le tableau n'est pas encore trié ({{count}} étapes). Avancez pas à pas pour voir où ça coince.",
+      "run_values_changed": "✗ Votre tableau est dans l'ordre, mais ses valeurs ont changé ({{count}} étapes). Un tri ne fait que déplacer les valeurs : avancez pas à pas pour voir où elles sont écrasées.",
+      "run_gave_up": "Le tri Bogo a abandonné après 1000 mélanges ({{count}} étapes), comme la visualisation. Votre programme est correct : un mélange aléatoire ne trie presque jamais plus de 8 éléments environ. Essayez un tableau plus petit.",
+      "run_found": "✓ Votre programme a trouvé {{target}} à l’indice {{index}} en {{count}} étapes. Regardez-le dans le visualiseur.",
+      "run_not_found": "✗ Votre programme est terminé, mais il n'a pas retourné l'indice de {{target}} ({{count}} étapes). Avancez pas à pas pour voir où ça coince.",
+      "loop_error": "Votre boucle ne s'arrête jamais : vérifiez que chaque tour la rapproche de la fin, pour que sa condition finisse par l'arrêter.",
+      "runtime_error": "Votre programme s'est arrêté sur une erreur : {{error}}",
+      "load_failed": "L'éditeur de blocs n'a pas pu se charger. Vérifiez votre connexion et réessayez.",
+      "load_retry": "Réessayer",
+      "workspaceLabel": "Espace de travail des blocs",
+      "toolbox": "Blocs",
+      "coming_soon": "Les blocs arrivent bientôt pour cet algorithme",
+      "coming_soon_desc": "Les blocs arrivent bientôt pour cet algorithme.",
+      "soon_badge": "Bientôt",
+      "resize_split": "Redimensionner les blocs et le Python",
+      "run_path_found": "✓ Votre programme a trouvé un chemin de {{length}} cases en {{count}} étapes. Regardez-le dans le visualiseur.",
+      "run_path_not_found": "✗ Votre programme s’est terminé sans retourner de chemin du départ à l’arrivée ({{count}} étapes). Avancez pas à pas pour voir où il se trompe.",
+      "run_path_longer": "✓ Votre programme a trouvé un chemin valide de {{length}} cases en {{count}} étapes, mais ce n’est pas le plus court : le plus court compte {{shortest}} cases. C’est normal pour la recherche gloutonne ; pour les autres algorithmes, avancez pas à pas pour voir où il fait un détour.",
+      "run_tree_ok": "✓ Votre programme a visité les {{length}} nœuds dans le bon ordre en {{count}} étapes. Regardez-le dans le visualiseur.",
+      "run_tree_wrong_order": "✗ Votre programme a renvoyé {{got}}, mais l’ordre attendu est {{expected}} ({{count}} étapes). Avancez pas à pas pour voir où il se trompe.",
+      "run_tree_threads_left": "✗ Votre programme a visité les nœuds dans le bon ordre, mais il a laissé {{threads}} fil(s) temporaire(s) dans l’arbre ({{count}} étapes). Morris doit retirer chaque fil pour restaurer l’arbre.",
+      "run_graph_ok": "✓ Votre programme a renvoyé une réponse correcte en {{count}} étapes. Regardez-le dans le visualiseur.",
+      "run_graph_wrong": "✗ Votre programme a renvoyé {{got}}, mais la réponse attendue est {{expected}} ({{count}} étapes). Parcourez-le pas à pas pour voir où il se trompe.",
+      "run_graph_no_return": "✗ Votre programme est terminé sans renvoyer de réponse ({{count}} étapes). Ajoutez un bloc « renvoyer » avec votre résultat.",
+      "run_input_changed": "L'entrée a changé pendant l'exécution de votre programme. Relancez-le pour le voir sur la nouvelle entrée.",
+      "run_graph_path_longer": "✓ Votre programme a trouvé un chemin valide de {{length}} nœuds en {{count}} étapes, mais un BFS doit trouver un plus court chemin : {{shortest}} nœuds. Parcourez-le pas à pas pour voir où il fait un détour."
+    }
   },
   "notes_panel": {
     "placeholder": "Qu'avez-vous appris sur {{algorithmName}} ?",
@@ -1028,8 +1127,241 @@
         "facts_1": "Espace auxiliaire en O(1) : pas de pile explicite ni de file.",
         "facts_2": "Les fils sont retirés avant la fin du parcours ; la forme finale de l’arbre est inchangée.",
         "facts_3": "La visualisation représente chaque fil temporaire par une arête supplémentaire sur l’étape concernée."
+      },
+      "fibonacci": {
+        "history": "Léonard de Pise, dit Fibonacci, a fait connaître la suite en Europe dans son Liber Abaci de 1202, à travers un problème de reproduction de lapins ; des savants indiens comme Pingala, Virahanka et Hemachandra l’avaient décrite des siècles plus tôt. La méthode par tabulation vient de Richard Bellman, qui a développé la programmation dynamique dans les années 1950.",
+        "intuition": "La récursion naïve F(n) = F(n-1) + F(n-2) résout les mêmes sous-problèmes encore et encore. La tabulation inverse la démarche : écrire F(0) et F(1) dans une table, puis remplir chaque case suivante à partir des deux cases précédentes. Chaque valeur est calculée une fois puis réutilisée.",
+        "realWorldUses_0": "Problèmes de dénombrement, comme monter un escalier par pas de 1 ou 2 marches",
+        "realWorldUses_1": "L’analyse de la recherche de Fibonacci et des tas de Fibonacci",
+        "realWorldUses_2": "Apprendre à passer d’une récurrence à une table, la base de tout problème de programmation dynamique",
+        "realWorldUses_3": "Modéliser des croissances, des populations de lapins aux spirales des plantes",
+        "facts_0": "La récursion naïve fait 331 160 281 appels pour calculer F(40) ; la table n’a besoin que de 41 cases.",
+        "facts_1": "Seules les deux dernières cases sont lues, la table peut donc se réduire à deux variables et un espace en O(1).",
+        "facts_2": "F(n) croît comme φⁿ/√5, où φ ≈ 1,618 est le nombre d’or.",
+        "facts_3": "L’exponentiation de matrice ou le « fast doubling » calcule F(n) avec seulement O(log n) opérations arithmétiques."
+      },
+      "coinChange": {
+        "history": "Le rendu de monnaie est un cas particulier du problème du sac à dos non borné, où chaque pièce peut servir autant de fois qu’on veut. Richard Bellman, qui a introduit la programmation dynamique dans les années 1950 et publié le livre Dynamic Programming en 1957, a donné la méthode qui le résout avec une table : la réponse pour un montant se construit à partir des réponses pour des montants plus petits.",
+        "intuition": "Si la dernière pièce utilisée pour le montant a est c, le reste est une façon optimale de former a − c. Donc dp[a] vaut 1 plus le plus petit dp[a − c] parmi les pièces qui conviennent. En remplissant la table à partir de 0, chaque valeur nécessaire est déjà calculée.",
+        "realWorldUses_0": "Caisses enregistreuses et distributeurs qui rendent la monnaie avec le moins de pièces possible",
+        "realWorldUses_1": "Vérifier si un système monétaire est « canonique », c’est-à-dire si le rendu glouton est toujours optimal",
+        "realWorldUses_2": "Répartir des ressources qui existent en tailles fixes, comme des emballages ou des lots",
+        "realWorldUses_3": "Un problème d’entretien classique pour passer de la pensée gloutonne à la programmation dynamique",
+        "facts_0": "L’algorithme glouton échoue pour les pièces {1, 3, 4} et le montant 6 : il choisit 4 + 1 + 1 (trois pièces), alors que 3 + 3 en utilise deux.",
+        "facts_1": "Pour des systèmes comme 1, 2, 5, 10, 20 et 50 centimes, la règle gloutonne se trouve être optimale.",
+        "facts_2": "O(n · amount) est pseudo-polynomial : il croît avec la valeur du montant, pas avec le nombre de chiffres nécessaires pour l’écrire.",
+        "facts_3": "Remplacer le minimum par une somme transforme la même table en nombre de façons de former le montant."
+      },
+      "lcs": {
+        "history": "Le problème de la plus longue sous-séquence commune a été résolu par une table par plusieurs chercheurs, indépendamment, vers 1970. Needleman et Wunsch ont utilisé l’idée pour aligner des séquences de protéines en 1970, puis Robert Wagner et Michael Fischer ont publié en 1974 la méthode générale de correction d’une chaîne en une autre, dont la LCS est un cas particulier. En 1975, Dan Hirschberg a montré comment retrouver la sous-séquence avec un espace seulement linéaire.",
+        "intuition": "Comparez les dernières lettres des deux préfixes. Si elles sont égales, cette lettre termine une plus longue sous-séquence commune : la réponse est la case diagonale + 1. Sinon, l’une des deux lettres est écartée : on prend le meilleur entre retirer la lettre de a (case du dessus) et retirer celle de b (case de gauche). En remontant depuis le coin inférieur droit selon ces choix, on lit la sous-séquence.",
+        "realWorldUses_0": "Les outils de diff comme diff sous Unix et git comparent les fichiers ligne par ligne avec des algorithmes de type LCS",
+        "realWorldUses_1": "La bio-informatique compare des séquences d’ADN et de protéines pour mesurer leur parenté",
+        "realWorldUses_2": "La détection de plagiat et de quasi-doublons mesure ce que deux textes ont en commun",
+        "realWorldUses_3": "Les fusions en gestion de versions alignent les changements de deux branches grâce aux sous-séquences communes",
+        "facts_0": "Une sous-séquence garde l’ordre des lettres mais peut en sauter : « ACE » est une sous-séquence de « ABCDE », mais pas une sous-chaîne.",
+        "facts_1": "La LCS n’est pas toujours unique : « ABCBDAB » et « BDCABA » ont plusieurs sous-séquences communes de longueur 4, comme « BCBA » et « BDAB ».",
+        "facts_2": "La méthode de Hirschberg (1975) trouve la sous-séquence en espace O(min(m, n)) en coupant le problème en deux.",
+        "facts_3": "La distance d’édition utilise la même table à deux chaînes avec d’autres coûts : insertion, suppression et remplacement."
+      },
+      "editDistance": {
+        "history": "Vladimir Levenshtein a défini cette distance en 1965 en étudiant des codes capables de corriger des symboles supprimés, insérés ou inversés. La méthode par table utilisée aujourd’hui a été publiée par Robert Wagner et Michael Fischer en 1974 sous le nom de problème de correction d’une chaîne en une autre, et plusieurs chercheurs l’ont trouvée indépendamment à la même époque, dont Needleman et Wunsch pour l’alignement de protéines en 1970.",
+        "intuition": "Regardez les dernières lettres des deux préfixes. Si elles sont égales, rien ne change : on recopie la case diagonale. Sinon, la dernière étape est l’une de trois modifications : remplacer la lettre de a par celle de b (diagonale), supprimer la lettre de a (case du dessus) ou insérer la lettre de b (case de gauche). On prend la moins chère et on ajoute 1. En remontant depuis le coin inférieur droit selon ces choix, on obtient la liste des modifications.",
+        "realWorldUses_0": "Les correcteurs orthographiques et l’autocorrection proposent les mots du dictionnaire les plus proches d’une faute de frappe",
+        "realWorldUses_1": "La recherche approximative retrouve noms et produits même quand la requête contient des fautes",
+        "realWorldUses_2": "La bio-informatique aligne des séquences d’ADN et de protéines avec des versions pondérées de la même table",
+        "realWorldUses_3": "La reconnaissance de la parole et de l’écriture se mesure au taux d’erreur sur les mots, une distance d’édition entre mots",
+        "facts_0": "Passer de « kitten » à « sitting » demande 3 modifications : k→s, e→i et l’insertion de g.",
+        "facts_1": "C’est une distance au sens mathématique : symétrique et respectant l’inégalité triangulaire, transformer a en b coûte autant que b en a.",
+        "facts_2": "Deux lignes suffisent pour la distance seule, l’espace descend alors à O(min(m, n)).",
+        "facts_3": "Autoriser l’échange de deux lettres voisines donne la distance de Damerau-Levenshtein, qui détecte la plupart des fautes de frappe."
+      },
+      "knapsack": {
+        "history": "Richard Bellman a fondé la programmation dynamique au début des années 1950, et son livre Dynamic Programming de 1957 résout des problèmes d’allocation de type sac à dos avec la même récurrence étape par étape que cette table. Le nom « problème du sac à dos » est souvent attribué au mathématicien Tobias Dantzig, et en 1957 George Dantzig a étudié la version où les objets sont fractionnables, qu’une règle gloutonne résout.",
+        "intuition": "Parcourez les objets un par un. Pour l’objet i et la capacité w, il n’y a que deux choix : le laisser, et la meilleure valeur est celle sans lui (la case du dessus), ou, s’il tient, le prendre : sa valeur plus la meilleure valeur pour la capacité restante, avec les objets précédents seulement (la case du dessus, décalée de son poids vers la gauche). On garde la plus grande. Prendre lit la ligne du dessus, donc chaque objet sert au plus une fois. Pour lister les objets, remontez depuis le coin inférieur droit : là où une case diffère de celle du dessus, l’objet a été pris.",
+        "realWorldUses_0": "La planification budgétaire choisit les projets ou fonctionnalités qui rapportent le plus pour un budget fixe",
+        "realWorldUses_1": "Le chargement de cargaisons et de conteneurs choisit quoi expédier sous une limite de poids",
+        "realWorldUses_2": "La gestion de portefeuille sélectionne des investissements sous un plafond de dépenses",
+        "realWorldUses_3": "Les ordonnanceurs placent des tâches dans une mémoire, un disque ou des créneaux limités",
+        "facts_0": "Avec les poids [1, 3, 4, 5], les valeurs [1, 4, 5, 7] et W = 7, la meilleure valeur est 9 : prendre les objets de poids 3 et 4.",
+        "facts_1": "O(nW) est pseudo-polynomial : cela croît avec la valeur de W, donc de façon exponentielle en son nombre de chiffres. La version décisionnelle est NP-complète et figurait parmi les 21 problèmes de Karp en 1972.",
+        "facts_2": "Une seule ligne suffit pour la meilleure valeur : on parcourt w de W jusqu’au poids de l’objet pour que chaque objet serve encore une fois, et l’espace descend à O(W).",
+        "facts_3": "Quand les objets sont fractionnables (sac à dos fractionnaire), trier par valeur par unité de poids et prendre goulûment est optimal. Pour des objets 0/1, cette règle gloutonne peut échouer."
+      },
+      "lis": {
+        "history": "Les plus longues sous-séquences croissantes ont été étudiées en combinatoire bien avant les ordinateurs : le théorème d’Erdős–Szekeres (1935) garantit de longues sous-suites monotones dans toute suite assez longue, et en 1961 Craige Schensted a relié la longueur de la LIS aux tableaux de Young. En 1975, Michael Fredman a montré comment calculer cette longueur en O(n log n) comparaisons, et qu’une méthode par comparaisons ne peut guère faire mieux.",
+        "intuition": "dp[i] répond à une petite question : quelle est la plus longue sous-séquence croissante qui se termine exactement en a[i] ? C’est soit a[i] seul (longueur 1), soit une sous-séquence qui se termine sur un a[j] antérieur et plus petit, prolongée par a[i]. On parcourt donc chaque j avant i, on garde ceux où a[j] < a[i], et on prend le meilleur dp[j] + 1. La réponse est la plus grande valeur de dp, et en revenant vers une case antérieure dont le dp vaut un de moins et la valeur est plus petite, on reconstruit la sous-séquence.",
+        "realWorldUses_0": "Repérer la plus longue tendance haussière dans des prix, des scores ou des mesures",
+        "realWorldUses_1": "Le tri par patience range des cartes en piles et trouve la LIS en O(n log n)",
+        "realWorldUses_2": "Les problèmes d’empilement de boîtes, d’enveloppes ou de bâtiments se ramènent à une LIS après un tri",
+        "realWorldUses_3": "Le patience diff aligne les lignes présentes une seule fois dans les deux fichiers grâce à une LIS",
+        "facts_0": "[10, 9, 2, 5, 3, 7, 101, 18] a une LIS de longueur 4, par exemple 2, 3, 7, 18.",
+        "facts_1": "Garder la plus petite dernière valeur possible pour chaque longueur et la chercher par dichotomie donne O(n log n), la méthode du tri par patience.",
+        "facts_2": "Le théorème d’Erdős–Szekeres affirme que n² + 1 nombres distincts contiennent une sous-suite croissante ou décroissante de longueur n + 1.",
+        "facts_3": "Pour une permutation aléatoire de n nombres, la LIS mesure environ 2√n, comme l’ont montré Vershik et Kerov ainsi que Logan et Shepp en 1977."
+      },
+      "kmp": {
+        "history": "Donald Knuth et Vaughan Pratt, et indépendamment James H. Morris, ont trouvé l’algorithme vers 1970 ; tous trois l’ont publié ensemble en 1977 dans le SIAM Journal on Computing. Morris y est arrivé en écrivant un éditeur de texte, où relire le texte après chaque différence était trop lent.",
+        "intuition": "Après une différence avec j caractères reconnus, la méthode naïve décale le motif d’un cran et recommence. KMP connaît déjà ces j caractères : ce sont les j premiers caractères du motif lui-même. LPS[j-1] indique combien d’entre eux forment aussi un préfixe, donc le motif glisse directement vers cet alignement et le pointeur du texte ne recule jamais.",
+        "realWorldUses_0": "La fonction Rechercher des éditeurs de texte et des outils en ligne de commande",
+        "realWorldUses_1": "Repérer des motifs d’ADN dans de longues séquences génomiques",
+        "realWorldUses_2": "Détecter des signatures d’octets dans le trafic réseau",
+        "realWorldUses_3": "Trouver les répétitions et la période d’une chaîne avec la table LPS",
+        "facts_0": "KMP fait au plus 2n comparaisons de caractères pour parcourir un texte de longueur n.",
+        "facts_1": "La table LPS s’appelle aussi fonction d’échec ou fonction préfixe.",
+        "facts_2": "Boyer-Moore a été publié la même année, en 1977, et va souvent plus vite en pratique sur les grands alphabets.",
+        "facts_3": "Pour une chaîne de longueur n, n − LPS[n−1] est la longueur de sa plus petite période."
+      },
+      "rabinKarp": {
+        "history": "Richard M. Karp et Michael O. Rabin ont publié l’algorithme en 1987 dans l’IBM Journal of Research and Development, sous le titre « Efficient randomized pattern-matching algorithms ». Leur version tire le modulo premier au hasard, si bien qu’aucun texte fixé à l’avance ne peut provoquer beaucoup de fausses correspondances.",
+        "intuition": "Comparer une fenêtre entière au motif coûte m étapes, alors que comparer deux nombres n’en coûte qu’une. On donne à chaque fenêtre un hachage, un nombre calculé à partir de ses caractères. Un même texte donne toujours le même hachage : une fenêtre dont le hachage diffère peut donc être écartée aussitôt. Avancer d’un cran retire un seul caractère et en ajoute un autre, donc le hachage suivant se déduit du précédent en O(1) au lieu d’être recalculé.",
+        "realWorldUses_0": "Détection de plagiat en hachant des morceaux de documents de longueur fixe",
+        "realWorldUses_1": "Recherche de nombreux motifs de même longueur en un seul passage",
+        "realWorldUses_2": "Comparaison de sous-chaînes en O(1) avec des hachages de préfixes en programmation compétitive",
+        "realWorldUses_3": "Repérage des blocs dupliqués dans les fichiers et les sauvegardes par découpage à hachage roulant",
+        "facts_0": "Les deux auteurs ont reçu le prix Turing : Rabin en 1976 et Karp en 1985.",
+        "facts_1": "Avec un modulo q bien choisi, une fenêtre différente du motif n’a le même hachage qu’environ une fois sur q.",
+        "facts_2": "rsync utilise une somme de contrôle roulante fondée sur la même idée pour retrouver les blocs communs à deux fichiers.",
+        "facts_3": "Ici les lettres sont des chiffres (A = 1, B = 2, C = 3) en base 10 et le modulo vaut 13 : le hachage est la fenêtre lue comme un nombre, modulo 13."
+      },
+      "boyerMoore": {
+        "history": "Robert S. Boyer et J Strother Moore ont publié l’algorithme en 1977 dans Communications of the ACM, sous le titre « A fast string searching algorithm ». La version complète a deux règles, mauvais caractère et bon suffixe, et prend le plus grand décalage ; cette visualisation montre la règle du mauvais caractère seule.",
+        "intuition": "On compare la fenêtre en partant de sa droite. Si le caractère du texte à cet endroit n’est pas du tout dans le motif, aucun alignement qui le couvre ne peut correspondre : le motif saute entièrement par-dessus. S’il est dans le motif, on glisse le motif juste assez pour placer sa dernière occurrence sous ce caractère. Plus le motif est long, plus chaque saut va loin ; c’est pourquoi Boyer-Moore peut lire moins de caractères que n’en contient le texte.",
+        "realWorldUses_0": "Recherche dans un fichier dans les éditeurs de texte",
+        "realWorldUses_1": "grep et les autres outils de recherche en ligne de commande",
+        "realWorldUses_2": "Recherche dans de longs textes sur de grands alphabets, où la plupart des caractères ne sont pas dans le motif",
+        "realWorldUses_3": "La base de la variante Boyer-Moore-Horspool fournie par de nombreuses bibliothèques standard",
+        "facts_0": "GNU grep parcourt le texte par sauts à la manière de Boyer-Moore, une des raisons de sa vitesse sur les gros fichiers.",
+        "facts_1": "La règle du bon suffixe, laissée de côté ici, décale selon la partie du motif déjà reconnue, un peu comme la table LPS de KMP. Avec les deux règles, trouver la première occurrence est linéaire dans le pire cas.",
+        "facts_2": "Boyer-Moore-Horspool (1980) ne garde qu’une table du mauvais caractère, lue pour le dernier caractère de la fenêtre ; c’est la version qu’utilisent de nombreuses bibliothèques.",
+        "facts_3": "Il va plus vite quand le motif s’allonge : un caractère absent du motif lui permet d’avancer d’une longueur de motif entière."
+      },
+      "zAlgorithm": {
+        "history": "Michael G. Main et Richard J. Lorentz ont utilisé ce calcul en temps linéaire dès 1984, comme étape de prétraitement de leur algorithme qui trouve toutes les répétitions d’une chaîne. Dan Gusfield a remarqué qu’il donne à lui seul un algorithme de recherche de motif simple et qu’il permet d’expliquer d’autres algorithmes comme Boyer-Moore et KMP. Il l’a appelé le « prétraitement fondamental » dans son manuel de 1997, Algorithms on Strings, Trees, and Sequences, qui l’a fait connaître.",
+        "intuition": "On colle le motif, un séparateur et le texte en une seule chaîne. Puis, à chaque position, on se demande jusqu’où la chaîne à partir de là coïncide avec son propre début. Là où cette longueur vaut la longueur du motif, le motif commence. L’astuce est la Z-box : le passage le plus à droite dont on sait déjà qu’il recopie le début. Une position à l’intérieur voit les mêmes caractères qu’une position proche du début, donc sa valeur peut être recopiée au lieu d’être mesurée à nouveau ; on ne compare des caractères qu’au-delà du bord de la boîte.",
+        "realWorldUses_0": "Recherche exacte de motif en temps linéaire",
+        "realWorldUses_1": "Trouver les périodes et les préfixes répétés d’une chaîne",
+        "realWorldUses_2": "Compression de chaînes et bords d’une chaîne",
+        "realWorldUses_3": "Un outil classique de la programmation compétitive",
+        "facts_0": "Le séparateur ne doit apparaître ni dans le motif ni dans le texte. Il arrête chaque valeur Z à la longueur du motif, si bien que Z[i] = m signifie exactement « occurrence ».",
+        "facts_1": "R, l’extrémité droite de la Z-box, ne fait qu’avancer. Chaque comparaison réussie la pousse vers la droite, d’où un travail total linéaire.",
+        "facts_2": "Le tableau Z et la table LPS de KMP (la fonction préfixe) contiennent la même information, et l’un se convertit en l’autre en temps linéaire.",
+        "facts_3": "Gusfield construit la table du bon suffixe de Boyer-Moore à partir du tableau Z du motif renversé."
+      },
+      "ahoCorasick": {
+        "history": "Alfred V. Aho et Margaret J. Corasick, des Bell Labs, ont publié l’algorithme en 1975 dans l’article « Efficient string matching: an aid to bibliographic search ». Il servait à accélérer un programme de recherche bibliographique qui cherchait de nombreux mots-clés dans de longues listes de références, et il l’a rendu plusieurs fois plus rapide. Aho a ensuite repris la même idée dans l’outil Unix fgrep.",
+        "intuition": "On range tous les motifs dans un seul trie, si bien que les motifs qui commencent pareil partagent un chemin. Lire le texte fait descendre dans le trie, un caractère à la fois. Quand le caractère suivant n’a pas d’arête, on ne repart pas de zéro : on suit un lien d’échec vers le nœud du plus long suffixe déjà lu qui est encore le début d’un motif, et on réessaie depuis là. C’est la fonction d’échec de KMP, étendue à tout un ensemble de motifs, et le texte n’est lu qu’une fois.",
+        "realWorldUses_0": "Détection de signatures dans les antivirus et les systèmes de détection d’intrusion",
+        "realWorldUses_1": "Filtrage de mots-clés et modération de contenu",
+        "realWorldUses_2": "Chercher de nombreuses chaînes fixes à la fois, comme fgrep sous Unix",
+        "realWorldUses_3": "Recherche de motifs génétiques dans des séquences d’ADN",
+        "facts_0": "Avec un seul motif, le trie est un simple chemin et les liens d’échec sont exactement la table LPS de KMP.",
+        "facts_1": "Les liens d’échec sont calculés en largeur : le lien d’un nœud ne dépend que de ceux des nœuds moins profonds, déjà connus.",
+        "facts_2": "Un nœud signale aussi chaque motif trouvé le long de sa chaîne d’échec. C’est ainsi que lire « she » signale aussi « he ».",
+        "facts_3": "Remplir une transition pour chaque caractère fait du trie un automate complet, sans parcours de liens d’échec, au prix d’une mémoire en O(m · σ)."
       }
     }
+  },
+  "ideasBoard": {
+    "tabLabel": "Idées de fonctionnalités",
+    "tabLabelPending": "Idées de fonctionnalités, {{count}} en attente de validation",
+    "closePanelFirst": "Fermez le panneau ouvert pour voir les idées",
+    "title": "Façonnez la suite",
+    "subtitle": "Votez pour ce que vous voulez qu’on construise. Les idées les plus votées passent en premier.",
+    "close": "Fermer",
+    "adminTitle": "Gérer les idées",
+    "adminSubtitle": "Vous seul voyez cette vue.",
+    "adminView": "Vue admin",
+    "userView": "Vue utilisateur",
+    "signIn": {
+      "lead": "Votre avis compte pour nous.",
+      "body": "Connectez-vous pour voter et partager vos idées. C’est gratuit.",
+      "cta": "Se connecter"
+    },
+    "suggest": {
+      "trigger": "Proposer une idée",
+      "credits": "{{left}}/{{total}} restante(s) ce mois-ci",
+      "titleLabel": "Titre",
+      "titlePlaceholder": "ex. Vue pas à pas de la récursion",
+      "bodyLabel": "En quoi cela vous aiderait-il ?",
+      "bodyPlaceholder": "Dites-nous ce que vous cherchez à apprendre ou à enseigner.",
+      "reviewNote": "Nous relisons chaque idée avant sa publication.",
+      "cancel": "Annuler",
+      "submit": "Envoyer l’idée",
+      "thanks": "Merci ! Nous relisons chaque idée avant qu’elle n’apparaisse ici.",
+      "blocked": "Votre idée n’a pas pu être publiée. Voir la note ci-dessous.",
+      "tierLabel": "Gratuit ou réservé au plan Pro ?"
+    },
+    "upvote": "Voter pour {{title}}",
+    "status": {
+      "considering": "À l’étude",
+      "planned": "Prévu",
+      "in_progress": "En cours",
+      "shipped": "Disponible"
+    },
+    "proVotes_one": "{{count}} vote Pro",
+    "proVotes_other": "{{count}} votes Pro",
+    "community": "Suggestion de la communauté",
+    "proFooter": "Plusieurs de ces idées sont prévues pour le forfait Pro.",
+    "proFooterLink": "Voir ce qui arrive",
+    "mine": {
+      "pending": "En attente de validation · visible par vous seul",
+      "notPlanned": "Non retenue",
+      "merged": "Fusionnée avec « {{title}} » · votre vote y a été transféré"
+    },
+    "reasons": {
+      "language": "Ne respecte pas nos règles de la communauté.",
+      "link": "Les liens ne sont pas autorisés dans les suggestions."
+    },
+    "plan": {
+      "free": "Gratuit",
+      "pro": "Pro"
+    },
+    "admin": {
+      "queue": "File d’attente ({{count}})",
+      "board": "Tableau",
+      "caughtUp": "Tout est à jour",
+      "caughtUpHint": "Les nouvelles suggestions apparaîtront ici.",
+      "autoFiltered": "Filtrées automatiquement ({{count}})",
+      "autoFilteredHint": "Bloquées automatiquement pour grossièretés ou liens. Restaurez-en une si le filtre s’est trompé.",
+      "restore": "Restaurer",
+      "restored": "Remise dans la file d’attente.",
+      "editTitle": "Modifiez le titre avant d’approuver",
+      "rejectReason": "Raison visible par l’auteur (facultatif)",
+      "duplicateOf": "Doublon de…",
+      "duplicate": "Doublon",
+      "reject": "Refuser",
+      "confirmReject": "Confirmer le refus",
+      "approve": "Approuver",
+      "merge": "Fusionner",
+      "cancel": "Annuler",
+      "approved": "Approuvée et publiée.",
+      "rejected": "Refusée. L’auteur voit « Non retenue ».",
+      "merged": "Fusionnée. Le vote de l’auteur a été transféré.",
+      "rankHint": "Classement selon un score privé : chaque vote Pro compte {{weight}}×. Les utilisateurs ne voient que le nombre de votes.",
+      "addIdea": "Ajouter une idée vous-même",
+      "addTitle": "Titre",
+      "addBody": "Courte description",
+      "publish": "Publier",
+      "votes_one": "{{count}} vote",
+      "votes_other": "{{count}} votes",
+      "score": "score {{score}}",
+      "statusOf": "Statut de {{title}}",
+      "published": "Publiée sur le tableau.",
+      "statusChanged": "Statut mis à jour.",
+      "tierOf": "Plan pour {{title}}",
+      "tierChanged": "Plan mis à jour."
+    },
+    "errors": {
+      "generic": "Une erreur est survenue. Veuillez réessayer.",
+      "creditLimit": "Vous avez utilisé votre suggestion du mois. Vous pourrez en proposer une autre le mois prochain."
+    },
+    "tier": {
+      "free": "Gratuit",
+      "pro": "Pro"
+    },
+    "proChip": "Plan Pro",
+    "proChipHint": "Prévu pour le plan Pro"
   },
   "graphScenarios": {
     "linearChain": "Chaîne linéaire (A→B→C→D)",
@@ -1066,6 +1398,8 @@
     "contact": "Contact",
     "contactEmailAria": "Envoyer un e-mail au fondateur de Bayan Flow à contact@bayanflow.com",
     "enjoying": "Vous appréciez ce projet ? Soutenez mon travail !",
+    "mortakazLabel": "Retrouvez-nous sur",
+    "mortakazAria": "Soutenir Bayan Flow sur Mortakaz. Ouvre la page du projet dans un nouvel onglet.",
     "allRightsReserved": "Tous droits réservés",
     "youtubeAria": "Bayan Flow sur YouTube, ouvrir la chaîne dans un nouvel onglet",
     "instagramAria": "Bayan Flow sur Instagram, ouvrir le profil dans un nouvel onglet",
@@ -1140,6 +1474,20 @@
       "outputOrder": "Ordre topologique",
       "result": "Résultat / ensemble sélectionné",
       "cycle": "Cycle détecté"
+    },
+    "dynamicProgramming": {
+      "current": "Case en cours",
+      "dependency": "Cases lues",
+      "updated": "Tout juste écrite",
+      "path": "Réponse"
+    },
+    "stringAlgorithms": {
+      "match": "Caractères identiques",
+      "mismatch": "Différence",
+      "found": "Occurrence trouvée",
+      "dependency": "Valeur de table utilisée pour le saut",
+      "collision": "Fausse correspondance de hachage",
+      "current": "Nœud courant du trie"
     }
   },
   "visualization": {
@@ -1172,11 +1520,14 @@
     "sccStackBadge": "Pile CFC : {{order}}",
     "lowLinkBadge": "Indice/low-link : {{pairs}}",
     "sccListBadge": "CFC : {{components}}",
+    "finishOrderBadge": "Ordre de fin : {{order}}",
     "finishStackBadge": "Pile de fin : {{order}}",
     "passBadge": "Passage {{pass}}",
     "matrixIntermediateBadge": "Intermédiaire : {{node}}",
     "pathUpdateBadge": "Chemin mis à jour : {{path}}",
-    "negativeCycleBadge": "Cycle négatif détecté"
+    "negativeCycleBadge": "Cycle négatif détecté",
+    "dpTable": "Table de programmation dynamique",
+    "charStrip": "Bande du texte et du motif"
   },
   "languages": {
     "en": "English",
@@ -1190,6 +1541,14 @@
     "swapping": "Échange {{a}} et {{b}}",
     "bubblePassComplete": "Passe {{pass}} terminée. Élément à la position {{position}} est à la bonne place.",
     "bubbleEarlyTermination": "Tableau trié ! Arrêt anticipé après {{pass}} passes ({{totalPasses}} passes totales économisées).",
+    "blocksRead": "Lecture de arr[{{index}}] = {{value}}",
+    "blocksWrite": "Écriture de {{value}} dans arr[{{index}}]",
+    "blocksShuffle": "Mélange de tout le tableau",
+    "blocksCheck": "Vérification : le tableau est-il trié ?",
+    "blocksNotSorted": "Votre programme est terminé, mais le tableau n'est pas encore trié. Vérifiez vos blocs et relancez.",
+    "blocksValuesChanged": "Votre tableau est dans l'ordre, mais ses valeurs ont changé. Un tri ne fait que déplacer les valeurs.",
+    "blocksNotFound": "Votre programme a retourné -1, mais {{target}} est dans le tableau. Vérifiez vos blocs et relancez.",
+    "blocksWrongIndex": "Votre programme a retourné l'indice {{index}}, mais {{target}} ne s'y trouve pas. Vérifiez vos blocs et relancez.",
     "pivotSelected": "Pivot sélectionné : {{pivot}} à l'index {{index}}",
     "pivotPlaced": "Pivot {{pivot}} placé à la position correcte {{position}}",
     "dividing": "Division du tableau : [{{start}}...{{mid}}] et [{{midNext}}...{{end}}]",
@@ -1368,29 +1727,185 @@
     "searchFibonacciStart": "Recherche de {{target}} par recherche de Fibonacci sur le tableau trié (pas de division, les sondes suivent des pas de taille Fibonacci).",
     "searchFibonacciProbe": "Sonde à l'index {{probe}} : valeur {{value}}. Fenêtre active [{{offset}}, {{windowEnd}}]. Cible {{target}}.",
     "searchFibonacciFound": "{{target}} trouvé à l'index {{probe}}.",
-    "searchFibonacciNotFound": "La cible {{target}} n'est pas dans le tableau."
+    "searchFibonacciNotFound": "La cible {{target}} n'est pas dans le tableau.",
+    "blocksOpen": "Ajout de la case ({{row}}, {{col}}) à la frontière",
+    "blocksNoPath": "Votre programme a retourné [], alors qu’un chemin existe entre le départ et l’arrivée. Vérifiez vos blocs et relancez.",
+    "blocksInvalidPath": "Votre programme a retourné une liste qui n’est pas un chemin du départ à l’arrivée : chaque case doit toucher la précédente. Vérifiez vos blocs et relancez.",
+    "blocksPathLonger": "Chemin trouvé : {{length}} cases, mais le plus court en compte {{shortest}}. Valide, mais pas le plus court.",
+    "blocksTreePush": "Ajout du nœud {{node}} à la file",
+    "blocksTreePop": "Retrait du nœud {{node}} de la file",
+    "blocksTreeComplete": "Parcours terminé. Ordre final : {{order}}",
+    "blocksTreeWrongOrder": "Votre ordre : {{got}}. Attendu : {{expected}}",
+    "blocksTreeThreadsLeft": "Bon ordre, mais {{count}} fil(s) reste(nt) dans l’arbre : retirez chaque fil pour le restaurer.",
+    "blocksGraphEdge": "Examen de l’arête {{from}} → {{to}}",
+    "blocksGraphPush": "Ajout de {{item}}",
+    "blocksGraphPop": "Retrait de {{item}}",
+    "blocksGraphMark": "Entrée dans le nœud {{node}}",
+    "blocksGraphOutput": "Ajout de {{node}} à la réponse",
+    "blocksGraphComponent": "Composante fortement connexe trouvée : {{component}}",
+    "blocksGraphComplete": "Terminé. Votre réponse est correcte : {{answer}}",
+    "blocksGraphNoOrder": "Votre programme a renvoyé None : le graphe contient un cycle, il n’existe donc pas d’ordre topologique. Correct !",
+    "blocksGraphWrong": "Votre réponse : {{got}}. Attendu : {{expected}}",
+    "blocksGraphNoReturn": "Votre programme est terminé sans renvoyer de réponse. Attendu : {{expected}}",
+    "blocksGraphPathLonger": "Chemin trouvé : {{length}} nœuds, mais le plus court en a {{shortest}}. Valide, mais pas le plus court.",
+    "blocksMatrixWrite": "La distance {{from}} → {{to}} passe à {{value}}",
+    "fibonacciStart": "Tabulation de Fibonacci : remplir une table de {{count}} cases de gauche à droite, à partir des cas de base F(0) et F(1).",
+    "fibonacciBase": "Cas de base : F({{i}}) = {{value}}.",
+    "fibonacciRead": "Pour remplir F({{i}}), lire les deux cases dont elle dépend : F({{a}}) = {{va}} et F({{b}}) = {{vb}}.",
+    "fibonacciWrite": "F({{i}}) = F({{a}}) + F({{b}}) = {{va}} + {{vb}} = {{value}}.",
+    "fibonacciDone": "Terminé : F({{n}}) = {{value}}. Chaque case a été calculée une seule fois, le travail est donc en O(n).",
+    "coinChangeStart": "Rendu de monnaie : trouver le plus petit nombre de pièces parmi {{coins}} pour chaque montant de 0 à {{amount}}.",
+    "coinChangeBase": "Cas de base : dp[0] = 0, aucune pièce ne forme le montant 0.",
+    "coinChangeRead": "Pour remplir dp[{{a}}], lire dp[{{a}} − c] pour chaque pièce c qui convient : {{options}}.",
+    "coinChangeWrite": "dp[{{a}}] = dp[{{from}}] + 1 = {{value}} (dernière pièce : {{coin}}).",
+    "coinChangeUnreachable": "Aucune pièce ne convient ou toutes les options valent ∞, donc dp[{{a}}] = ∞ : le montant {{a}} est impossible.",
+    "coinChangeDone": "Terminé : le montant {{amount}} demande au moins {{value}} pièces. Chaque case a essayé chaque pièce une fois, le travail est donc en O(n · amount).",
+    "coinChangeImpossible": "Terminé : dp[{{amount}}] = ∞, le montant {{amount}} ne peut pas être formé avec ces pièces.",
+    "lcsStart": "LCS : trouver la plus longue suite de lettres présente, dans l’ordre, dans a = « {{a}} » et b = « {{b}} ».",
+    "lcsBase": "Cas de base : la ligne 0 et la colonne 0 valent 0, un préfixe vide n’a rien en commun.",
+    "lcsReadMatch": "a[{{i}}] = b[{{j}}] = '{{letter}}' : les lettres sont égales, lire la case diagonale dp[{{i}} − 1][{{j}} − 1] = {{value}}.",
+    "lcsReadSkip": "'{{x}}' ≠ '{{y}}' : on écarte une lettre. Lire la case du dessus, {{up}}, et celle de gauche, {{left}}.",
+    "lcsWrite": "dp[{{i}}][{{j}}] = {{formula}} = {{value}}.",
+    "lcsBacktrackMatch": "Remontée en ({{i}}, {{j}}) : les lettres sont égales, '{{letter}}' fait partie de la LCS. Déplacement en diagonale.",
+    "lcsBacktrackMove": "Remontée en ({{i}}, {{j}}) : pas d’égalité, suivre le plus grand voisin {{direction}}.",
+    "lcsDone": "Terminé : LCS = « {{value}} », longueur {{length}}. Chaque case a été remplie une fois, le travail est donc en O(mn).",
+    "editDistanceStart": "Distance d’édition : le plus petit nombre d’insertions, suppressions et remplacements pour transformer a = « {{a}} » en b = « {{b}} ».",
+    "editDistanceBase": "Cas de base : dp[i][0] = i (supprimer chaque lettre) et dp[0][j] = j (insérer chaque lettre).",
+    "editDistanceReadMatch": "a[{{i}}] = b[{{j}}] = '{{letter}}' : les lettres sont égales, aucune modification. Lire la case diagonale dp[{{i}} − 1][{{j}} − 1] = {{value}}.",
+    "editDistanceReadEdit": "'{{x}}' ≠ '{{y}}' : une modification est nécessaire. Lire remplacer ↖ {{diag}}, supprimer ↑ {{up}} et insérer ← {{left}}.",
+    "editDistanceWrite": "dp[{{i}}][{{j}}] = {{formula}} = {{value}}.",
+    "editDistanceBacktrackKeep": "Remontée en ({{i}}, {{j}}) : '{{x}}' est identique, on le garde. Déplacement en diagonale.",
+    "editDistanceBacktrackSub": "Remontée en ({{i}}, {{j}}) : remplacer '{{x}}' par '{{y}}'. Déplacement en diagonale.",
+    "editDistanceBacktrackDelete": "Remontée en ({{i}}, {{j}}) : supprimer '{{x}}' de a. Déplacement vers le haut.",
+    "editDistanceBacktrackInsert": "Remontée en ({{i}}, {{j}}) : insérer '{{y}}' de b. Déplacement vers la gauche.",
+    "editDistanceDone": "Terminé : la distance d’édition vaut {{value}}. Chaque case a été remplie une fois, le travail est donc en O(mn).",
+    "knapsackStart": "Sac à dos 0/1 : choisir parmi {{n}} objets, chacun pris au plus une fois, pour la plus grande valeur avec un poids total ≤ W = {{capacity}}.",
+    "knapsackBase": "Cas de base : dp[0][w] = 0 (aucun objet) et dp[i][0] = 0 (aucune capacité).",
+    "knapsackReadSkipOnly": "L’objet {{i}} pèse {{weight}} > w = {{w}}, il ne peut pas être pris. Lire la case du dessus : laisser ↑ {{skip}}.",
+    "knapsackReadChoice": "L’objet {{i}} (poids {{weight}}, valeur {{value}}) tient dans w = {{w}}. Lire laisser ↑ {{skip}} et prendre = {{value}} + dp[{{i}} − 1][{{w}} − {{weight}}] = {{value}} + {{prev}}.",
+    "knapsackWrite": "dp[{{i}}][{{w}}] = {{formula}} = {{value}}.",
+    "knapsackBacktrackTake": "Remontée en ({{i}}, {{w}}) : {{value}} ≠ {{above}} au-dessus, l’objet {{i}} a donc été pris. Déplacement vers le haut et de {{weight}} vers la gauche.",
+    "knapsackBacktrackSkip": "Remontée en ({{i}}, {{w}}) : {{value}} = {{above}} au-dessus, l’objet {{i}} a donc été laissé. Déplacement vers le haut.",
+    "knapsackDone": "Terminé : la meilleure valeur est {{value}} (objets : {{items}}). Chaque case a été remplie une fois, le travail est donc en O(nW).",
+    "lisStart": "Plus longue sous-séquence croissante : la plus longue suite de valeurs strictement croissantes, pas forcément voisines, parmi {{n}} nombres. dp[i] est la longueur de la plus longue qui se termine en a[i].",
+    "lisBase": "Cas de base : chaque élément seul forme une sous-séquence croissante, donc dp[i] = 1 pour tout i.",
+    "lisCompareSkip": "a[{{j}}] = {{x}} ≥ a[{{i}}] = {{y}} : {{y}} ne peut pas suivre {{x}} dans une sous-séquence croissante.",
+    "lisCompareNoGain": "a[{{j}}] = {{x}} < a[{{i}}] = {{y}}, mais dp[{{j}}] + 1 = {{dpj}} + 1 n’est pas plus long que dp[{{i}}] = {{dpi}}.",
+    "lisCompareExtend": "a[{{j}}] = {{x}} < a[{{i}}] = {{y}} : on prolonge la sous-séquence qui se termine en {{j}}. dp[{{j}}] + 1 = {{dpj}} + 1 > dp[{{i}}] = {{dpi}}.",
+    "lisWrite": "dp[{{i}}] = {{value}}.",
+    "lisBacktrackEnd": "Remontée : dp est maximal en i = {{i}} ({{value}}), une plus longue sous-séquence se termine donc là.",
+    "lisBacktrackStep": "Remontée : la case antérieure la plus proche avec dp = {{value}} et une valeur plus petite que a[{{from}}] est i = {{i}} (a[{{i}}] = {{x}}).",
+    "lisDone": "Terminé : la plus longue sous-séquence croissante a une longueur de {{length}}. Chaque paire (j, i) a été comparée une fois, le travail est donc en O(n²).",
+    "blocksDpRead": "Lecture de dp[{{index}}] = {{value}}",
+    "blocksDpWrite": "Écriture de {{value}} dans dp[{{index}}]",
+    "kmpPhaseLps": "Phase 1 : construire LPS",
+    "kmpPhaseSearch": "Phase 2 : rechercher",
+    "kmpLpsStart": "Phase 1 : construire la table LPS de « {{pattern}} ». LPS[i] est la longueur du plus long préfixe propre de P[0..i] qui en est aussi un suffixe. LPS[0] vaut toujours 0.",
+    "kmpLpsMatch": "P[{{i}}] = P[{{len}}] = '{{a}}' : le bord s’allonge, donc LPS[{{i}}] = {{value}}.",
+    "kmpLpsMismatch": "P[{{i}}] = '{{a}}' ≠ P[{{len}}] = '{{b}}' : ce bord ne peut pas s’allonger.",
+    "kmpLpsFallback": "Repli sur le bord plus court suivant : LPS[{{prev}}] = {{value}}. Le préfixe glisse vers la droite et rien n’est comparé à nouveau.",
+    "kmpLpsZero": "P[{{i}}] = '{{a}}' ≠ P[0] = '{{b}}' et il n’y a pas de bord plus court, donc LPS[{{i}}] = 0.",
+    "kmpSearchStart": "Phase 2 : faire glisser le motif (longueur {{m}}) le long du texte (longueur {{n}}). LPS = {{lps}} indique jusqu’où sauter après une différence.",
+    "kmpMatch": "T[{{i}}] = P[{{j}}] = '{{a}}' : identiques, les deux pointeurs avancent.",
+    "kmpMismatch": "T[{{i}}] = '{{a}}' ≠ P[{{j}}] = '{{b}}' : différence.",
+    "kmpShift": "Saut avec LPS[{{prev}}] = {{value}} : le préfixe de longueur {{value}} correspond déjà, donc le motif avance de {{skipped}} et le pointeur du texte ne bouge pas.",
+    "kmpShiftRestart": "LPS[{{prev}}] = 0 : aucun préfixe reconnu n’est réutilisable, donc le motif avance de {{skipped}} et compare P[0] au même caractère du texte.",
+    "kmpFound": "Occurrence à l’indice {{index}} : T[{{index}}..{{end}}] est égal au motif.",
+    "kmpShiftAfterFound": "On continue avec LPS[{{prev}}] = {{value}} : le suffixe trouvé, de longueur {{value}}, peut commencer l’occurrence suivante, donc aucun chevauchement n’est manqué.",
+    "kmpDone": "Terminé : occurrences en {{matches}} ({{count}} au total). Le pointeur du texte n’a jamais reculé, donc le travail est en O(n + m).",
+    "kmpNotFound": "Terminé : « {{pattern}} » n’apparaît pas dans le texte. Le pointeur du texte n’a jamais reculé, donc le travail est en O(n + m).",
+    "rabinKarpStart": "On lit chaque lettre comme un chiffre (A = 1, B = 2, C = 3) : « {{pattern}} » devient {{digits}}, et {{digits}} mod {{mod}} = {{hash}}. C’est le hachage du motif ; chaque fenêtre du texte reçoit le sien de la même façon.",
+    "rabinKarpFirstSkip": "Fenêtre 0 « {{window}} » : {{digits}} mod {{mod}} = {{hash}} ≠ {{patternHash}}. Les hachages diffèrent, elle ne peut donc pas correspondre et aucun caractère n’est comparé.",
+    "rabinKarpFirstHit": "Fenêtre 0 « {{window}} » : {{digits}} mod {{mod}} = {{hash}}, comme le hachage du motif. On vérifie ses caractères.",
+    "rabinKarpRollSkip": "On fait rouler le hachage : on retire '{{out}}', on ajoute '{{in}}'. La fenêtre {{s}} « {{window}} » a pour hachage {{hash}} ≠ {{patternHash}} : on la passe sans lire ses caractères.",
+    "rabinKarpRollHit": "On fait rouler le hachage : on retire '{{out}}', on ajoute '{{in}}'. La fenêtre {{s}} « {{window}} » a pour hachage {{hash}}, comme le motif. On vérifie ses caractères.",
+    "rabinKarpVerifyMatch": "T[{{i}}] = P[{{j}}] = '{{a}}' : toujours égaux.",
+    "rabinKarpFalseMatch": "T[{{i}}] = '{{a}}' ≠ P[{{j}}] = '{{b}}' : fausse correspondance de hachage. La fenêtre {{s}} a le même hachage {{hash}} que le motif mais un texte différent ; c’est pourquoi chaque égalité de hachage est vérifiée.",
+    "rabinKarpFound": "Occurrence à l’indice {{index}} : T[{{index}}..{{end}}] est égal au motif.",
+    "rabinKarpDone": "Terminé : occurrences en {{matches}} ({{count}} au total). Fausses correspondances de hachage : {{falseHits}}. Les caractères n’ont été lus que là où les hachages étaient égaux, O(n + m) en moyenne.",
+    "rabinKarpNotFound": "Terminé : « {{pattern}} » n’apparaît pas dans le texte. Fausses correspondances de hachage : {{falseHits}}. Les caractères n’ont été lus que là où les hachages étaient égaux, O(n + m) en moyenne.",
+    "boyerMooreStart": "On construit la table des dernières occurrences de « {{pattern}} » : {{table}} (−1 = absent du motif). Chaque fenêtre est comparée de droite à gauche ; en cas de différence, la table décide de la longueur du saut.",
+    "boyerMooreMatch": "T[{{i}}] = P[{{j}}] = '{{a}}' : égaux, on recule d’une case.",
+    "boyerMooreMismatch": "T[{{i}}] = '{{a}}' ≠ P[{{j}}] = '{{b}}' : différents. On cherche '{{a}}' dans la table.",
+    "boyerMooreShift": "last['{{c}}'] = {{k}} : on décale de {{j}} − {{k}} = {{shift}}, pour aligner le dernier '{{c}}' du motif sur le '{{c}}' du texte.",
+    "boyerMooreShiftAbsent": "'{{c}}' n’est pas dans le motif (last = −1), donc aucun alignement qui le couvre ne peut correspondre : le motif saute par-dessus, de {{j}} + 1 = {{shift}}.",
+    "boyerMooreShiftOne": "last['{{c}}'] = {{k}} est à droite de la différence : l’aligner ferait reculer le motif. On décale de 1 à la place.",
+    "boyerMooreShiftPastEnd": "last['{{c}}'] = {{k}} : un décalage de {{shift}} ferait dépasser le motif au-delà de la fin du texte, donc la recherche s’arrête.",
+    "boyerMooreFound": "Occurrence à l’indice {{index}} : T[{{index}}..{{end}}] est égal au motif.",
+    "boyerMooreShiftAfterFound": "Pour continuer, on lit le caractère juste après l’occurrence : last['{{c}}'] = {{k}}, donc on décale de {{m}} − last['{{c}}'] = {{shift}}. Aucun décalage plus petit ne peut faire correspondre ce caractère.",
+    "boyerMooreDone": "Terminé : occurrences en {{matches}} ({{count}} au total), avec {{comparisons}} comparaisons de caractères pour un texte de {{n}}. Les vérifications de droite à gauche et les sauts de la table évitent de lire une partie du texte.",
+    "boyerMooreNotFound": "Terminé : « {{pattern}} » n’apparaît pas dans le texte. {{comparisons}} comparaisons de caractères pour un texte de {{n}} : les sauts de la table ont évité le reste.",
+    "zStart": "On joint le motif, un séparateur et le texte : S = « {{s}} ». Z[i] compte combien de caractères à partir de la position i coïncident avec le début de S, et une valeur Z de {{m}} (la longueur du motif) est une occurrence. L et R délimitent la Z-box, la partie la plus à droite dont on sait déjà qu’elle coïncide avec le début.",
+    "zCopy": "i = {{i}} est dans la Z-box [{{L}}, {{R}}], donc S[{{i}}..] commence comme S[{{k}}..]. Z[{{k}}] = {{z}} est plus court que les {{room}} caractères restants dans la boîte, donc Z[{{i}}] = {{z}}, recopié sans comparaison.",
+    "zExtend": "i = {{i}} est dans la Z-box [{{L}}, {{R}}] et Z[{{k}}] = {{v}} atteint le bord de la boîte : les {{room}} premiers caractères coïncident déjà. On compare à partir de S[{{next}}], juste après la boîte.",
+    "zMatch": "S[{{p}}] = S[{{k}}] = '{{a}}' : égaux, la correspondance depuis {{i}} fait maintenant {{z}}.",
+    "zMismatch": "S[{{p}}] = '{{a}}' ≠ S[{{k}}] = '{{b}}' : la correspondance depuis {{i}} s’arrête ici.",
+    "zSet": "Z[{{i}}] = {{z}}. La Z-box ne change pas.",
+    "zSetBox": "Z[{{i}}] = {{z}}. Cette correspondance va plus à droite que l’ancienne boîte : la Z-box devient [{{L}}, {{R}}].",
+    "zFound": "Z[{{i}}] = {{m}}, la longueur du motif : le motif apparaît dans le texte à l’indice {{index}} (T[{{index}}..{{end}}]).",
+    "zDone": "Terminé : occurrences en {{matches}} ({{count}} au total), avec {{comparisons}} comparaisons de caractères pour une chaîne combinée de {{total}}. Les valeurs recopiées depuis la Z-box n’en ont demandé aucune.",
+    "zNotFound": "Terminé : « {{pattern}} » n’apparaît pas dans le texte, aucune valeur Z n’a atteint la longueur du motif. {{comparisons}} comparaisons de caractères pour une chaîne combinée de {{total}}.",
+    "acPhaseBuild": "Phase 1 : construire le trie",
+    "acPhaseFail": "Phase 2 : liens d’échec",
+    "acPhaseSearch": "Phase 3 : recherche",
+    "acStart": "On cherche {{count}} motifs à la fois ({{patterns}}). On les range d’abord tous dans un seul trie, à partir de la racine vide ε.",
+    "acInsertFollow": "Motif P{{p}} : « {{prefix}} » a déjà un fils '{{c}}', on le suit jusqu’à « {{word}} ». Les motifs qui commencent pareil partagent ce chemin.",
+    "acInsertNew": "Motif P{{p}} : « {{prefix}} » n’a pas encore de fils '{{c}}', on ajoute le nœud « {{word}} ».",
+    "acInsertEnd": "« {{pattern}} » se termine ici : ce nœud marque la fin de P{{p}}.",
+    "acFailRoot": "« {{node}} » ne fait qu’un caractère, son seul suffixe propre est vide : son lien d’échec mène à la racine ε.",
+    "acFailHop": "Lien d’échec de « {{node}} » : « {{from}} » n’a pas de fils '{{c}}', on suit son propre lien d’échec vers « {{to}} ».",
+    "acFailSet": "Lien d’échec de « {{node}} » → « {{fail}} » : le plus long suffixe de « {{node}} » présent dans le trie.",
+    "acFailSetOutput": "Lien d’échec de « {{node}} » → « {{fail}} ». « {{fail}} » termine {{outputs}}, donc atteindre « {{node}} » le signalera aussi.",
+    "acSearchStart": "On lit maintenant le texte « {{text}} » une seule fois, depuis la racine. La ligne du bas montre le nœud du trie courant, aligné sur les caractères qu’il a reconnus.",
+    "acGoto": "T[{{i}}] = '{{c}}' : « {{from}} » a un fils '{{c}}', on passe à « {{state}} ».",
+    "acNoEdge": "T[{{i}}] = '{{c}}' : « {{state}} » n’a pas de fils '{{c}}'.",
+    "acFollowFail": "On suit le lien d’échec de « {{from}} » vers « {{to}} », le plus long suffixe encore dans le trie. Les caractères reconnus glissent vers la droite, rien n’est relu.",
+    "acRootSkip": "T[{{i}}] = '{{c}}' : aucun motif ne commence par '{{c}}', on reste à la racine et on continue.",
+    "acFound": "« {{state}} » est la fin de P{{p}} : « {{pattern}} » apparaît à l’indice {{index}} (T[{{index}}..{{end}}]).",
+    "acOutputLink": "« {{state}} » se termine par P{{p}} via sa chaîne d’échec : « {{pattern}} » apparaît à l’indice {{index}} (T[{{index}}..{{end}}]).",
+    "acDone": "Terminé : {{count}} occurrences {{matches}}, sous la forme (indice, motif), en une seule lecture du texte.",
+    "acNotFound": "Terminé : aucun des motifs ({{patterns}}) n’apparaît dans le texte.",
+    "blocksStringMatch": "{{left}} = '{{a}}' et {{right}} = '{{b}}' sont identiques.",
+    "blocksStringMismatch": "{{left}} = '{{a}}' et {{right}} = '{{b}}' diffèrent.",
+    "blocksStringLpsRead": "Lecture de lps[{{index}}] = {{value}} : le motif peut sauter.",
+    "blocksStringLpsWrite": "Écriture de {{value}} dans lps[{{index}}]",
+    "blocksStringHashWrite": "Écriture de {{value}} dans hashes[{{index}}]",
+    "blocksStringLastRead": "On cherche text[{{index}}] = '{{char}}' dans last : {{value}}. Le motif peut sauter.",
+    "blocksStringZRead": "Lecture de z[{{index}}] = {{value}} : dans la Z-box, cette valeur est recopiée au lieu d’être comparée à nouveau.",
+    "blocksStringZWrite": "Écriture de {{value}} dans z[{{index}}]",
+    "blocksStringAcNode": "Lecture de goto[{{index}}] : les fils du nœud « {{node}} ».",
+    "blocksStringAcFailRead": "Lecture de fail[{{index}}] : le lien d’échec de « {{node}} » mène à « {{target}} ».",
+    "blocksStringAcTextRead": "Lecture de text[{{index}}] = '{{value}}'.",
+    "blocksStringAcState": "Lecture de out[{{index}}] : on est au nœud « {{node}} », où aucun motif ne se termine."
   },
   "landing": {
     "hero": {
       "title": "Enfin, les Algorithmes Ont un Sens",
-      "subtitle": "Voyez les algorithmes s'exécuter étape par étape. Pause, retour arrière, apprenez à votre rythme.",
+      "subtitle": "Voyez les algorithmes s'exécuter étape par étape, mettez en pause et revenez en arrière à votre rythme, et repartez capable de les expliquer, pas seulement de les reconnaître.",
       "cta": "Explorer un Algorithme",
-      "outcome": "Repartez capable d'expliquer l'algorithme, pas seulement de le reconnaître."
+      "freeNote": "Aucune inscription pour essayer. Un compte Google gratuit débloque les {{count}} algorithmes.",
+      "learnPathPrompt": "Vous ne savez pas par où commencer ?",
+      "learnPathCta": "Suivez le parcours",
+      "demo": {
+        "step": "Étape {{current}} / {{total}}",
+        "shuffle": "Mélanger",
+        "openInApp": "Ouvrir dans l'app"
+      }
     },
     "socialProof": {
       "ariaLabel": "Points forts du produit",
       "items": {
         "algorithms": {
-          "value": "45 algorithmes",
-          "label": "Sur cinq catégories"
+          "label": "Algorithmes",
+          "caption": "Chacun s'exécute pas à pas"
         },
-        "locales": {
-          "value": "EN · FR · AR",
-          "label": "Dont l'arabe RTL complet"
+        "categories": {
+          "label": "Catégories",
+          "caption": "Du tri à la programmation dynamique"
         },
-        "depth": {
-          "value": "Pas · insight · export",
-          "label": "Apprenez en le regardant réfléchir"
+        "languages": {
+          "label": "Langues",
+          "caption": "Dont l'arabe RTL complet"
         }
       }
     },
@@ -1401,50 +1916,63 @@
     },
     "algorithmTypes": {
       "heading": "Explorez les Types d'Algorithmes",
-      "subheading": "Plongez dans différentes catégories d'algorithmes et voyez comment ils fonctionnent étape par étape",
-      "available": "Algorithmes Disponibles :",
+      "subheading": "Choisissez un algorithme pour l'ouvrir dans le visualiseur.",
+      "lockLegend": "Les algorithmes verrouillés s'ouvrent avec un compte Google gratuit.",
+      "locked": "Compte gratuit requis :",
+      "count": "{{count}} algorithmes",
       "sorting": {
         "title": "Algorithmes de Tri",
-        "description": "Regardez comment différents algorithmes de tri organisent les données étape par étape. Parfait pour comprendre le tri par comparaison.",
-        "algorithms": "Tri à Bulles, Tri Rapide, Tri par Fusion"
+        "description": "Regardez comment différents algorithmes de tri organisent les données étape par étape. Parfait pour comprendre le tri par comparaison."
       },
       "pathfinding": {
         "title": "Algorithmes de Recherche de Chemin",
-        "description": "Voyez comment les algorithmes de recherche de chemin naviguent à travers les grilles pour trouver le chemin le plus court entre deux points.",
-        "algorithms": "BFS, Dijkstra, Recherche A*, Recherche Bidirectionnelle, Recherche Gloutonne du Meilleur d'Abord, Recherche par Points de Saut, Bellman-Ford, IDA*, D* Lite"
+        "description": "Voyez comment les algorithmes de recherche de chemin naviguent à travers les grilles pour trouver le chemin le plus court entre deux points."
       },
       "searching": {
         "title": "Algorithmes de recherche",
-        "description": "Suivez les recherches sur des données triées étape par étape. Voyez comment chaque comparaison réduit l'intervalle jusqu'à trouver la cible ou conclure à son absence.",
-        "algorithms": "Recherche dichotomique, recherche par sauts, recherche par interpolation, recherche exponentielle"
+        "description": "Suivez les recherches sur des données triées étape par étape. Voyez comment chaque comparaison réduit l'intervalle jusqu'à trouver la cible ou conclure à son absence."
       },
       "treeTraversal": {
         "title": "Parcours d'arbres",
-        "description": "Explorez les ordres classiques de parcours d'arbres et comprenez comment chaque ordre visite les nœuds.",
-        "algorithms": "Parcours infixe, Parcours niveau par niveau, Parcours en largeur en zigzag, Parcours préfixe, Parcours postfixe, Parcours de Morris"
+        "description": "Explorez les ordres classiques de parcours d'arbres et comprenez comment chaque ordre visite les nœuds."
       },
       "graphAlgorithm": {
         "title": "Algorithmes de graphe",
-        "description": "Étudiez l'ordonnancement des dépendances, les composantes fortement connexes, les arbres couvrants minimaux et les plus courts chemins tous couples via des visualisations interactives de graphes et de matrices.",
-        "algorithms": "Tri topologique, Tarjan, Kosaraju, Floyd-Warshall"
+        "description": "Étudiez l'ordonnancement des dépendances, les composantes fortement connexes, les arbres couvrants minimaux et les plus courts chemins tous couples via des visualisations interactives de graphes et de matrices."
+      },
+      "dynamicProgramming": {
+        "title": "Programmation dynamique",
+        "description": "Regardez une table de programmation dynamique se remplir case par case et voyez de quelles cases précédentes chaque nouvelle valeur est construite."
+      },
+      "stringAlgorithms": {
+        "title": "Algorithmes sur les chaînes",
+        "description": "Faites glisser un motif le long d’un texte et voyez la table qui décide jusqu’où il peut sauter après chaque différence."
       }
     },
     "features": {
-      "heading": "Fonctionnalités Puissantes",
-      "subheading": "Tout ce dont vous avez besoin pour maîtriser les algorithmes",
-      "customization": {
-        "title": "Personnalisable",
-        "description": "Ajustez la taille du tableau (5-100) pour le tri et la recherche, ou la taille de la grille (15×15 à 35×35) pour la recherche de chemin, pour voir comment les algorithmes fonctionnent avec différentes tailles de données."
-      },
-      "pythonCode": {
-        "title": "Python Interactif",
-        "description": "Modifiez, exécutez et voyez la sortie réelle pour chaque algorithme. Tout dans votre navigateur. Apprenez en expérimentant avec du code en direct.",
-        "badge": "Expérimental"
+      "heading": "Voyez, Codez, Construisez",
+      "subheading": "Suivez la logique se dérouler, lisez le vrai code, puis construisez l'algorithme vous-même.",
+      "spotlights": {
+        "control": {
+          "title": "À Votre Rythme",
+          "description": "Avancez et reculez d'une opération à la fois, parcourez la chronologie ou lancez la lecture de 0,5× à 8×. Changez la taille de l'entrée et voyez le travail augmenter.",
+          "alt": "Tri à bulles en pause à l'étape 10, les deux barres échangées en surbrillance et les commandes de lecture en dessous"
+        },
+        "python": {
+          "title": "Exécutez le Vrai Python",
+          "description": "Chaque algorithme est fourni avec du Python exécutable. Modifiez-le, exécutez-le dans votre navigateur et vérifiez-le avec des cas de test. Votre code ne quitte jamais votre appareil.",
+          "alt": "Tri à bulles dans l'éditeur Python, avec le résultat de l'exécution en dessous"
+        },
+        "blocks": {
+          "title": "Construisez-le avec des Blocs",
+          "badge": "Nouveau",
+          "description": "Assemblez des blocs pour écrire n'importe lequel des {{count}} algorithmes, voyez le Python qu'ils produisent, puis regardez votre propre programme s'exécuter dans le visualiseur.",
+          "alt": "Tri à bulles construit avec des blocs, avec le Python généré en dessous"
+        }
       },
       "sound": {
         "title": "Son Interactif",
-        "description": "Activez le retour audio pour entendre les algorithmes en action.",
-        "badge": "Expérimental"
+        "description": "Activez le retour audio pour entendre les algorithmes en action."
       },
       "fullscreen": {
         "title": "Plein Écran",
@@ -1472,20 +2000,19 @@
       "badgeJoined": "Vous êtes sur la liste",
       "heading": "Allez Plus Loin avec Pro",
       "subheading": "Conçu pour la préparation aux entretiens et l'enseignement en classe : entrées personnalisées, comparaisons côte à côte, exports sans filigrane, quiz personnalisés, visualiseurs intégrables, et plus encore, bientôt disponible.",
+      "tierNote": "Sans compte, vous pouvez essayer {{anon}} algorithmes pendant {{runs}} exécutions. Un compte gratuit débloque tout ce qui figure dans la colonne Gratuit.",
       "cta": "Rejoignez la liste d'attente",
       "ctaJoined": "Plan Pro",
       "table": {
         "feature": "Fonctionnalité",
-        "freeLabel": "Gratuit",
+        "freeLabel": "Compte gratuit",
         "proLabel": "Pro",
         "included": "Inclus",
         "notIncluded": "Non inclus",
-        "allAlgorithms": "Visualisez les 45 algorithmes",
-        "customization": "Personnalisable : ajustez la taille du tableau (5-100) ou de la grille (15×15 à 35×35)",
-        "pythonCode": "Python Interactif",
-        "sound": "Son Interactif",
-        "fullscreen": "Mode plein écran",
-        "insight": "Aperçu des Algorithmes",
+        "allAlgorithms": "Visualisez tous les algorithmes",
+        "blocks": "Programmation par blocs",
+        "blocksFree": "Bac à sable pour les 56 algorithmes",
+        "blocksPro": "Programmes enregistrés et partageables, défis personnalisés",
         "videoExport": "Export vidéo",
         "videoExportFree": "Exports MP4 HD (avec filigrane)",
         "videoExportPro": "Exports sans filigrane",
@@ -1494,7 +2021,6 @@
         "presentation": "Mode présentation (dédié aux enseignants)",
         "quizExam": "Générateur de quiz et d'examens personnalisés",
         "embedWidget": "Widget visualiseur intégrable",
-        "pseudocode": "Pseudo-code pas à pas",
         "notes": "Notes d'étude",
         "notesFree": "Notes texte de base sur chaque algorithme",
         "notesPro": "Export en guide de révision, extraits de code et recherche"
@@ -1522,16 +2048,17 @@
         }
       }
     },
-    "roadmapCTA": {
-      "badge": "Mises à jour",
-      "heading": "Découvrez ce qui Arrive",
-      "description": "Nous améliorons constamment Bayan Flow avec de nouveaux algorithmes, fonctionnalités et outils d'apprentissage. Consultez notre feuille de route pour voir ce qui arrive et sur quoi nous travaillons actuellement.",
-      "button": "Voir la Feuille de Route"
+    "finalCTA": {
+      "heading": "Votre Premier Algorithme Est à 30 Secondes",
+      "description": "Rien à installer, aucune carte bancaire. Choisissez un algorithme et regardez-le réfléchir, une étape à la fois.",
+      "button": "Explorer un Algorithme",
+      "learnPath": "Suivez le parcours",
+      "journey": "Voir ce qui arrive"
     },
     "footer": {
       "quickActions": "Actions Rapides",
       "startVisualizing": "Commencer la Visualisation",
-      "seeRoadmap": "Voir la Feuille de Route"
+      "seeRoadmap": "Voir le parcours du produit"
     }
   },
   "algorithmGroups": {
@@ -1554,11 +2081,15 @@
     "topologicalOrdering": "Ordonnancement topologique",
     "minimumSpanningTree": "Arbre couvrant minimal",
     "stronglyConnectedComponents": "Composantes fortement connexes",
-    "allPairsShortestPath": "Plus court chemin tous couples"
+    "allPairsShortestPath": "Plus court chemin tous couples",
+    "oneDimensionalDp": "Tables à une dimension",
+    "twoDimensionalDp": "Tables à deux dimensions",
+    "singlePatternMatching": "Motif unique",
+    "multiPatternMatching": "Plusieurs motifs"
   },
   "roadmap": {
     "hero": {
-      "title": "Notre Direction",
+      "title": "Le parcours du produit",
       "subtitle": "Chaque mise à jour, chaque journal de développement. Voyez ce qui est en direct et ce qui est prévu.",
       "devNote": "Vous voulez voir les dernières modifications et expérimentations ? Consultez notre <0>version de développement</0> et partagez vos retours en <1>créant une issue</1> sur notre dépôt GitHub."
     },
@@ -1568,10 +2099,8 @@
       "planned": "Prévu"
     },
     "timeline": {
-      "sampleNote": "Les éléments de la chronologie sont des exemples. Remplacer par le contenu réel de la feuille de route.",
       "readArticle": "Lire l'article"
     },
-    "journeyContinues": "L’aventure continue...",
     "checkpoints": {
       "1": {
         "date": "Novembre 2025",
@@ -1623,17 +2152,23 @@
         ]
       },
       "6": {
-        "date": "T4 2026",
-        "title": "Programmation dynamique et algorithmes sur les chaînes (0.6.0)",
+        "date": "Décembre 2026",
+        "title": "Blocs, parcours d’apprentissage, programmation dynamique et chaînes (0.6.0)",
         "highlights": [
-          "Programmation dynamique : Fibonacci (mémoïsation vs tabulation), sac à dos 0/1, LCS, LIS, distance d’édition et rendu de monnaie",
-          "Moteur de rendu de tableaux/matrices réutilisable pour les visualisations de programmation dynamique"
+          "Deux nouvelles catégories : Programmation dynamique (6) et Algorithmes sur les chaînes (5), portant la bibliothèque à 56 algorithmes, avec des tableaux de programmation dynamique et des vues en bande de caractères et en trie",
+          "Onglet Blocs : construisez chacun des 56 algorithmes avec des blocs à glisser-déposer et regardez votre propre programme s’exécuter pas à pas",
+          "Parcours d’apprentissage guidé sur /learn : 39 algorithmes essentiels et une leçon sur la notation grand O, avec une progression enregistrée dans votre compte",
+          "Tableau des idées : proposez et votez pour ce que Bayan Flow construira ensuite",
+          "Essayez sans compte : 12 exécutions entièrement interactives sur 21 algorithmes",
+          "Vue en barres avec des échanges fluides pour le tri et la recherche, et des commandes de lecture regroupées dans la barre de contrôle",
+          "Export vidéo plus percutant : une carte d’accroche en ouverture, des compteurs d’opérations en direct et une carte de fin avec un lien court vers Bayan Flow, effets sonores toujours inclus, et chargement des pages plus rapide"
         ]
       },
       "7": {
-        "date": "T1 2027",
+        "date": "Pas encore de date",
         "title": "Plan Pro (0.7.0)",
         "highlights": [
+          "Le travail sur Pro commencera quand plus de 50 personnes auront rejoint la liste d’attente. Inscrivez-vous pour rapprocher ces fonctionnalités",
           "Entrées personnalisées : utilisez vos propres tableaux, graphes, arbres et grilles dans des visualisations guidées",
           "Mode comparaison côte à côte : exécutez deux algorithmes sur le même scénario et inspectez chaque décision",
           "Export vidéo illimité avec contrôle du filigrane (ou personnalisez-le à votre image)",
@@ -1643,24 +2178,172 @@
           "Widget intégrable pour ajouter un visualiseur interactif à votre site de cours, vos diapositives ou votre blog"
         ]
       }
+    },
+    "stats": {
+      "algorithms": "algorithmes",
+      "categories": "catégories",
+      "releases": "versions publiées",
+      "languages": "langues"
+    },
+    "chart": {
+      "heading": "Algorithmes par version",
+      "hint": "Choisissez une version pour y accéder",
+      "bar": "Version {{version}} : {{count}} algorithmes",
+      "barPlanned": "Version {{version}} : à venir"
+    },
+    "nowBuilding": "En construction",
+    "categoryAdded": "Nouveau : {{category}}",
+    "joinWaitlist": "Rejoindre la liste d'attente",
+    "nextSteps": {
+      "heading": "Participez à la suite",
+      "description": "Chaque version part de ce que vous faites avec la précédente. Essayez l'application, suivez les DevLogs ou obtenez un accès anticipé à Pro.",
+      "openApp": "Ouvrir le visualiseur",
+      "joinWaitlist": "Rejoindre la liste d'attente Pro",
+      "watchDevlogs": "Regarder les DevLogs"
     }
+  },
+  "learn": {
+    "pageTitle": "Parcours d’apprentissage",
+    "metaDescription": "Apprenez les algorithmes dans le bon ordre : un parcours pas à pas, de la recherche et du tri jusqu’aux graphes, à la programmation dynamique et aux chaînes.",
+    "navLabel": "Parcours",
+    "hero": {
+      "eyebrow": "Parcours d’apprentissage",
+      "title": "Apprenez les algorithmes pas à pas",
+      "subtitle": "Un ordre clair à suivre, de votre première recherche jusqu’à la recherche de motifs. Touchez une étape pour la voir s’animer."
+    },
+    "progress": "{{done}} étapes sur {{total}} terminées",
+    "unitLabel": "Unité {{number}}",
+    "unitProgress": "{{done}}/{{total}}",
+    "moreInApp": "+{{count}} autres dans l’application",
+    "start": "Commencer",
+    "states": {
+      "done": "Terminé",
+      "current": "À suivre",
+      "locked": "Connectez-vous pour débloquer",
+      "soon": "Bientôt",
+      "pro": "Pro"
+    },
+    "signedOut": {
+      "title": "Sauvegardez votre progression",
+      "body": "Connectez-vous avec Google pour ouvrir toutes les étapes et suivre celles que vous terminez. C’est gratuit.",
+      "cta": "Se connecter pour commencer"
+    },
+    "units": {
+      "searchingBasics": {
+        "title": "Bases de la recherche",
+        "description": "Trouvez une valeur dans une liste, puis découvrez pourquoi certaines méthodes sont bien plus rapides.",
+        "dataStructure": "Repose sur les tableaux, la structure de données la plus simple."
+      },
+      "simpleSorting": {
+        "title": "Tris simples",
+        "description": "Mettez une liste en ordre en comparant et en échangeant des voisins."
+      },
+      "fastSorting": {
+        "title": "Tris rapides",
+        "description": "Diviser pour régner, tas et comptage : trier de grandes listes rapidement.",
+        "dataStructure": "Le tri par tas utilise un tas : un arbre rangé dans un tableau."
+      },
+      "trees": {
+        "title": "Arbres",
+        "description": "Visitez chaque nœud d’un arbre, dans quatre ordres différents.",
+        "dataStructure": "Un arbre est une structure de données : chaque nœud pointe vers ses enfants."
+      },
+      "exploringGraphs": {
+        "title": "Explorer les graphes",
+        "description": "Parcourez un réseau en profondeur ou en largeur.",
+        "dataStructure": "Le DFS utilise une pile et le BFS une file."
+      },
+      "shortestPaths": {
+        "title": "Plus courts chemins",
+        "description": "Trouvez l’itinéraire le moins coûteux du départ à l’arrivée."
+      },
+      "graphStructure": {
+        "title": "Structure des graphes",
+        "description": "Ordonnez des tâches, reliez tout à moindre coût et trouvez les groupes fortement liés."
+      },
+      "dynamicProgramming": {
+        "title": "Programmation dynamique",
+        "description": "Résolvez de grands problèmes en réutilisant les réponses à des problèmes plus petits."
+      },
+      "strings": {
+        "title": "Chaînes de caractères",
+        "description": "Trouvez des motifs dans un texte sans vérifier chaque position.",
+        "dataStructure": "Aho-Corasick construit un trie : un arbre de lettres."
+      },
+      "comingNext": {
+        "title": "Prochainement",
+        "description": "Ce que nous construisons après ce parcours."
+      }
+    },
+    "nodes": {
+      "bigO": "Notation grand O",
+      "dataStructures": "Structures de données",
+      "dataStructuresHint": "Piles, files, listes chaînées, tables de hachage, tas et tries auront leur propre unité.",
+      "quizExam": "Testez-vous",
+      "quizExamHint": "Vérifiez vos acquis avec des quiz et des examens chronométrés.",
+      "comparison": "Comparer côte à côte",
+      "comparisonHint": "Faites la course entre deux algorithmes sur la même entrée."
+    },
+    "bigO": {
+      "title": "Notation grand O",
+      "cardProgress": "Carte {{current}} sur {{total}}",
+      "back": "Retour",
+      "next": "Continuer",
+      "close": "Fermer",
+      "finish": "Retour au parcours",
+      "card1": {
+        "title": "Même problème, vitesses très différentes",
+        "body": "La recherche linéaire et la recherche binaire trouvent toutes deux une valeur dans une liste triée. Voici le nombre de vérifications nécessaires dans le pire cas :",
+        "size": "Taille de la liste",
+        "linear": "Recherche linéaire",
+        "binary": "Recherche binaire"
+      },
+      "card2": {
+        "title": "Le grand O mesure la croissance, pas les secondes",
+        "body": "Le grand O décrit comment le travail augmente quand l’entrée grandit. La recherche linéaire est en O(n) : doublez la liste, doublez les vérifications. La recherche binaire est en O(log n) : doublez la liste, une vérification de plus.",
+        "tip": "On ignore les constantes et les petits termes : 3n + 5 reste O(n). Ce qui compte, c’est la forme de la courbe."
+      },
+      "card3": {
+        "title": "Déplacez le curseur",
+        "body": "Étapes nécessaires pour une entrée de taille n :",
+        "slider": "Taille de l’entrée n = {{n}}",
+        "note": "O(n²) sort vite du graphique. C’est pourquoi les tris simples peinent sur les grandes listes."
+      },
+      "card4": {
+        "title": "Vous le verrez après chaque exécution",
+        "body": "À la fin d’une visualisation, le panneau de complexité affiche le meilleur cas, le cas moyen et le pire cas de l’algorithme, ainsi que la mémoire utilisée. Comparez-les au fil du parcours."
+      },
+      "card5": {
+        "title": "Leçon terminée !",
+        "body": "Vous parlez maintenant la langue dans laquelle on mesure tous les algorithmes.",
+        "signedOut": "Connectez-vous pour enregistrer cette leçon dans votre parcours."
+      }
+    },
+    "cardSubtitle": "Sachez quoi apprendre ensuite, pas à pas"
   },
   "featureGate": {
     "title": "Débloquez {{feature}}",
     "description": "Connectez-vous avec Google pour accéder à {{feature}} et profiter pleinement de Bayan Flow.",
     "signIn": "Se connecter avec Google",
     "dismiss": "Plus tard",
-    "code": "Panneau de code",
+    "code": "Panneau de code et blocs",
     "insight": "Aperçu de l'algorithme",
     "export": "Exportation vidéo",
     "sound": "Son",
     "fullscreen": "Mode plein écran",
     "algorithm_lock": "Débloquer {{algorithmName}}",
-    "algorithm_lock_description": "Connectez-vous pour accéder aux 45 algorithmes répartis dans 5 catégories.",
+    "algorithm_lock_description": "Connectez-vous pour accéder aux 56 algorithmes répartis dans 7 catégories.",
     "session_limit": "Continuer à apprendre",
     "session_limit_description": "Vous avez exploré {{limit}} visualisations. Connectez-vous pour continuer avec un accès illimité.",
     "favorite": "Algorithmes favoris",
-    "favorite_description": "Connectez-vous pour marquer des algorithmes et y revenir rapidement depuis vos favoris."
+    "favorite_description": "Connectez-vous pour marquer des algorithmes et y revenir rapidement depuis vos favoris.",
+    "custom_input": "Utilisez votre propre texte et vos motifs",
+    "custom_input_description": "Chercher dans votre propre texte, ou utiliser vos propres données pour n’importe quel algorithme, fera partie de Bayan Flow Pro, bientôt disponible. Rejoignez la liste d’attente pour être prévenu du lancement.",
+    "joinWaitlist": "Rejoindre la liste d’attente Pro",
+    "ideas": "Tableau des idées",
+    "ideas_description": "Connectez-vous pour voter pour des idées et proposer les vôtres. C’est gratuit, et vous aidez à décider de la suite.",
+    "learning_path": "Commencez votre parcours",
+    "learning_path_description": "Connectez-vous avec Google pour ouvrir toutes les étapes et sauvegarder votre progression. C’est gratuit."
   },
   "algorithmUses": {
     "aStar": "Utilisé dans presque tous les jeux vidéo pour la recherche de chemin, ainsi que pour la navigation des robots et des véhicules autonomes.",
@@ -1707,7 +2390,18 @@
     "ternarySearch": "Une question de suivi courante qui compare les sondes supplémentaires au nombre de comparaisons.",
     "timSort": "Le tri intégré de Python et Java, la référence pour les données réelles comportant des séquences ordonnées.",
     "topologicalSort": "Ordonne les étapes de build et les prérequis de cours, rendant la résolution des dépendances claire.",
-    "zigzagLevelOrderTraversal": "La variante en spirale qui conserve les garanties du BFS, souvent vue dans les problèmes LeetCode."
+    "zigzagLevelOrderTraversal": "La variante en spirale qui conserve les garanties du BFS, souvent vue dans les problèmes LeetCode.",
+    "fibonacci": "Le premier problème de programmation dynamique : transformer une récurrence en une table remplie une seule fois, de gauche à droite.",
+    "coinChange": "Le moins de pièces pour un montant : chaque case prend la meilleure de plusieurs cases précédentes, une par pièce.",
+    "lcs": "Deux chaînes sur les axes d’une table 2D, remplie case par case, puis parcourue depuis le coin pour lire les lettres communes.",
+    "editDistance": "La même table à deux chaînes que la LCS, mais chaque case compte des modifications : garder, remplacer, supprimer ou insérer.",
+    "knapsack": "Les objets en lignes et les capacités en colonnes : chaque case laisse ou prend un objet, puis une remontée depuis le coin liste ce qui a été emporté.",
+    "lis": "Le tableau est placé au-dessus d’une seule ligne dp : chaque case parcourt les valeurs précédentes, puis une remontée extrait la plus longue suite croissante.",
+    "kmp": "Recherche de motif en temps linéaire : après une différence, le motif saute grâce à ce qu’il a déjà reconnu au lieu de tout recommencer.",
+    "rabinKarp": "Recherche de motif par hachage : on compare un nombre par fenêtre du texte, et on ne lit les caractères que s’il est égal à celui du motif.",
+    "boyerMoore": "Recherche de motif par la droite : en cas de différence, une table des dernières positions fait sauter au motif le texte qu’il n’a pas besoin de lire.",
+    "zAlgorithm": "Recherche de motif avec un seul tableau : on joint motif et texte, on mesure jusqu’où chaque position coïncide avec le début, et on recopie les valeurs à l’intérieur d’une correspondance connue au lieu de comparer à nouveau.",
+    "ahoCorasick": "Chercher de nombreux motifs à la fois : on construit leur trie, on relie chaque nœud à son plus long suffixe dans le trie, et on lit le texte en une seule passe."
   },
   "algorithmTips": {
     "aStar": "La réponse à donner pour les questions de recherche de chemin en entretien. La citer montre que vous connaissez plus que le BFS.",
@@ -1754,7 +2448,18 @@
     "ternarySearch": "Une question de suivi classique qui vérifie que vous comprenez vraiment le binary search.",
     "timSort": "Le tri derrière Python et Java. Mentionnez-le pour montrer que vous savez ce qui alimente de vraies bases de code.",
     "topologicalSort": "Les problèmes de planification de cours et de dépendances sont des questions d'entretien courantes.",
-    "zigzagLevelOrderTraversal": "La variante en spirale est un favori de LeetCode qui teste le BFS avec gestion de direction."
+    "zigzagLevelOrderTraversal": "La variante en spirale est un favori de LeetCode qui teste le BFS avec gestion de direction.",
+    "fibonacci": "Fibonacci. On attend de vous que vous passiez d’une récursion en O(2^n) à une table en O(n), puis à deux variables.",
+    "coinChange": "Rendu de monnaie. Montrez pourquoi l’algorithme glouton échoue (pièces 1, 3, 4 et montant 6), puis écrivez la table en O(n · amount).",
+    "lcs": "LCS. Dessinez la table 2D, expliquez les cas égal et différent, puis remontez depuis le coin pour retrouver la chaîne.",
+    "editDistance": "Distance d’édition. Nommez les trois opérations derrière les trois cases voisines, puis citez l’astuce des deux lignes en espace O(min(m, n)).",
+    "knapsack": "Sac à dos 0/1. Montrez les cases laisser et prendre, expliquez pourquoi prendre lit la ligne du dessus (chaque objet une fois), puis citez la version à une ligne en O(W) qui parcourt w à rebours.",
+    "lis": "LIS. Construisez d’abord la table en O(n²) et expliquez pourquoi dp[i] signifie « se terminant en i », puis citez la version en O(n log n) qui cherche par dichotomie les plus petites fins.",
+    "kmp": "KMP. Sachez construire la table LPS (fonction préfixe) à la main et expliquer pourquoi le pointeur du texte ne recule jamais.",
+    "rabinKarp": "Rabin-Karp. Sachez faire rouler un hachage à la main (retirer le caractère de gauche, ajouter celui de droite) et expliquer pourquoi une égalité de hachage doit encore être vérifiée.",
+    "boyerMoore": "Boyer-Moore. Sachez construire la table des dernières occurrences à la main, calculer un décalage max(1, j − last[c]) et citer la règle du bon suffixe qu’ajoute l’algorithme complet.",
+    "zAlgorithm": "Algorithme Z. Sachez remplir un tableau Z à la main, expliquer la règle recopier-ou-prolonger dans la Z-box [L, R], et dire pourquoi R, qui ne fait qu’avancer, rend l’algorithme linéaire.",
+    "ahoCorasick": "Aho-Corasick. Sachez construire à la main le trie et les liens d’échec de quelques motifs, expliquer pourquoi les liens d’échec se calculent en largeur, et dire pourquoi les sorties sont fusionnées le long de la chaîne d’échec."
   },
   "a11y": {
     "loadingPage": "Chargement de la page",
@@ -1765,5 +2470,172 @@
     "algorithmVisualization": "Visualisation de l’algorithme",
     "namedVisualization": "Visualisation de l’algorithme {{name}}",
     "algorithmSettings": "Paramètres de l’algorithme"
+  },
+  "blocks": {
+    "BF_DEFINE": "définir %1",
+    "BF_RETURN": "retourner arr",
+    "BF_DEFINE_TOOLTIP": "Votre fonction de tri. Placez les étapes à l’intérieur ; elle retourne arr trié.",
+    "BF_DEFINE_SEARCH": "définir %1",
+    "BF_RETURN_NOT_FOUND": "retourner -1",
+    "BF_DEFINE_SEARCH_TOOLTIP": "Votre fonction de recherche. Retournez l’indice de target ; arrivée à la fin, elle retourne -1 (introuvable).",
+    "BF_FOR_RANGE": "pour %1 dans range( %2 , %3 )",
+    "BF_FOR_RANGE_TOOLTIP": "Répète les étapes internes en comptant du premier nombre jusqu’au second (exclu).",
+    "BF_DO": "faire %1",
+    "BF_COMPARE": "arr[ %1 ] %2 arr[ %3 ]",
+    "BF_COMPARE_TOOLTIP": "Compare deux éléments du tableau.",
+    "BF_SWAP": "échanger arr[ %1 ] et arr[ %2 ]",
+    "BF_SWAP_TOOLTIP": "Échange deux éléments du tableau.",
+    "BF_COMPARE_TARGET": "arr[ %1 ] %2 target",
+    "BF_COMPARE_TARGET_TOOLTIP": "Compare un élément du tableau avec la cible.",
+    "BF_RETURN_VALUE": "retourner %1",
+    "BF_RETURN_VALUE_TOOLTIP": "Arrête la fonction et renvoie cette valeur (un indice ou un chemin).",
+    "BF_FLOORDIV": "%1 // %2",
+    "BF_FLOORDIV_TOOLTIP": "Divise et arrondit à l’entier inférieur.",
+    "BF_LEN": "len(arr)",
+    "BF_LEN_TOOLTIP": "Le nombre d’éléments du tableau.",
+    "BF_GET": "arr[ %1 ]",
+    "BF_SET": "arr[ %1 ] = %2",
+    "BF_TARGET": "target",
+    "BF_ARR_MAX": "max(arr)",
+    "BF_ARR_MIN": "min(arr)",
+    "BF_MIN": "min( %1 , %2 )",
+    "BF_MAX": "max( %1 , %2 )",
+    "BF_SQRT": "int( %1 ** 0.5 )",
+    "BF_ZEROS": "[0] * %1",
+    "BF_FILL": "[ %1 ] * %2",
+    "BF_BUCKETS": "[[] for _ in range( %1 )]",
+    "BF_SLICE": "arr[ %1 : %2 ]",
+    "BF_LIST_GET": "%1 [ %2 ]",
+    "BF_LIST_SET": "%1 [ %2 ] = %3",
+    "BF_APPEND": "%1 .append( %2 )",
+    "BF_LIST_LEN": "len( %1 )",
+    "BF_SORT_LIST": "%1 .sort()",
+    "BF_DEFINE_HELPER": "définir %1",
+    "BF_DEFINE_HELPER_TOOLTIP": "Une fonction auxiliaire appelée par la fonction principale. Elle peut aussi s’appeler elle-même.",
+    "BF_CALL_TOOLTIP": "Exécute une fonction auxiliaire.",
+    "BF_GET_TOOLTIP": "Lit un élément du tableau.",
+    "BF_SET_TOOLTIP": "Écrit une valeur à une position du tableau.",
+    "BF_SHUFFLE": "mélanger arr",
+    "BF_SHUFFLE_TOOLTIP": "Range les éléments du tableau dans un ordre aléatoire.",
+    "BF_IS_SORTED": "arr est trié",
+    "BF_IS_SORTED_TOOLTIP": "Vrai quand chaque élément est ≤ au suivant.",
+    "BF_TARGET_TOOLTIP": "La valeur que la recherche cherche.",
+    "BF_ARR_MAX_TOOLTIP": "La plus grande valeur du tableau.",
+    "BF_ARR_MIN_TOOLTIP": "La plus petite valeur du tableau.",
+    "BF_MIN_TOOLTIP": "Le plus petit de deux nombres.",
+    "BF_MAX_TOOLTIP": "Le plus grand de deux nombres.",
+    "BF_SQRT_TOOLTIP": "La racine carrée, arrondie à l’entier inférieur.",
+    "BF_ZEROS_TOOLTIP": "Une nouvelle liste contenant autant de zéros.",
+    "BF_FILL_TOOLTIP": "Une nouvelle liste contenant autant de copies d’une même valeur.",
+    "BF_BUCKETS_TOOLTIP": "Une liste d’autant de listes vides (seaux).",
+    "BF_SLICE_TOOLTIP": "Une copie du tableau du premier indice jusqu’au second (exclu).",
+    "BF_LIST_GET_TOOLTIP": "Lit un élément d’une liste auxiliaire.",
+    "BF_LIST_SET_TOOLTIP": "Écrit une valeur dans une liste auxiliaire.",
+    "BF_APPEND_TOOLTIP": "Ajoute une valeur à la fin d’une liste auxiliaire.",
+    "BF_LIST_LEN_TOOLTIP": "Le nombre d’éléments d’une liste auxiliaire.",
+    "BF_SORT_LIST_TOOLTIP": "Trie une petite liste auxiliaire (ici : un seau) avec le tri intégré de Python.",
+    "BF_DEFINE_PATH": "définir %1",
+    "BF_RETURN_NO_PATH": "retourner []",
+    "BF_DEFINE_PATH_TOOLTIP": "Votre fonction de recherche de chemin. Renvoyez le chemin du départ à l’arrivée sous forme de liste de cases ; atteindre la fin renvoie [] (aucun chemin).",
+    "BF_START": "start",
+    "BF_START_TOOLTIP": "La case de départ (ligne, colonne).",
+    "BF_END": "end",
+    "BF_END_TOOLTIP": "La case d’arrivée (ligne, colonne).",
+    "BF_NEIGHBORS": "voisins de %1",
+    "BF_NEIGHBORS_TOOLTIP": "Les cases à côté de celle-ci (haut, bas, gauche, droite) qui sont dans la grille et ne sont pas des murs.",
+    "BF_WALKABLE": "%1 est praticable",
+    "BF_WALKABLE_TOOLTIP": "Vrai quand la case est dans la grille et n’est pas un mur.",
+    "BF_MANHATTAN": "manhattan( %1 , %2 )",
+    "BF_MANHATTAN_TOOLTIP": "Distance sur la grille entre deux cases : écart de lignes plus écart de colonnes.",
+    "BF_CELL": "( %1 , %2 )",
+    "BF_CELL_TOOLTIP": "Une case à partir de sa ligne et de sa colonne.",
+    "BF_ROW": "ligne de %1",
+    "BF_ROW_TOOLTIP": "La ligne d’une case (ou d’une direction).",
+    "BF_COL": "colonne de %1",
+    "BF_COL_TOOLTIP": "La colonne d’une case (ou d’une direction).",
+    "BF_DIRECTIONS": "haut, bas, gauche, droite",
+    "BF_DIRECTIONS_TOOLTIP": "Les quatre déplacements sous forme (pas de ligne, pas de colonne).",
+    "BF_PUSH": "%1 .append( %2 )",
+    "BF_PUSH_TOOLTIP": "Ajoute une case à la frontière. Elle devient ouverte sur la grille.",
+    "BF_PUSH_PRIORITY": "ajouter %3 dans %1 avec la priorité %2",
+    "BF_PUSH_PRIORITY_TOOLTIP": "Ajoute une case à une file de priorité. La plus petite priorité sort en premier. Elle devient ouverte sur la grille.",
+    "BF_POP": "%1 .pop(0)",
+    "BF_POP_TOOLTIP": "Retire la plus ancienne case de la file. Elle est explorée sur la grille.",
+    "BF_POP_MIN": "retirer la plus petite de %1",
+    "BF_POP_MIN_TOOLTIP": "Retire de la file la case de plus petite priorité. Elle est explorée sur la grille.",
+    "BF_POP_LAST": "%1 .pop()",
+    "BF_POP_LAST_TOOLTIP": "Retire la dernière case du chemin (retour arrière). Elle quitte le chemin sur la grille.",
+    "BF_RELAX": "%1 [ %2 ] = %3",
+    "BF_RELAX_TOOLTIP": "Enregistre un meilleur coût pour une case. Elle devient ouverte sur la grille.",
+    "BF_NEW_DICT": "{}",
+    "BF_NEW_DICT_TOOLTIP": "Un nouveau dictionnaire vide (case → valeur).",
+    "BF_DICT_GET_OR": "%1 .get( %2 , %3 )",
+    "BF_DICT_GET_OR_TOOLTIP": "La valeur enregistrée pour une clé, ou la valeur par défaut s’il n’y en a pas.",
+    "BF_IN": "%1 %2 %3",
+    "BF_IN_TOOLTIP": "Si une valeur est (ou n’est pas) dans une liste ou un dictionnaire.",
+    "BF_INFINITY": "infini",
+    "BF_INFINITY_TOOLTIP": "Un nombre plus grand que tous les autres.",
+    "BF_PAIR": "( %1 , %2 )",
+    "BF_PAIR_TOOLTIP": "Deux valeurs ensemble. Les paires se comparent par la première valeur, puis la seconde.",
+    "BF_REVERSE": "%1 .reverse()",
+    "BF_REVERSE_TOOLTIP": "Inverse une liste sur place.",
+    "BF_GRID": "grid",
+    "BF_GRID_TOOLTIP": "La grille : 0 est une case libre, 1 un mur.",
+    "BF_ROWS": "len(grid)",
+    "BF_ROWS_TOOLTIP": "Le nombre de lignes de la grille.",
+    "BF_COLS": "len(grid[0])",
+    "BF_COLS_TOOLTIP": "Le nombre de colonnes de la grille.",
+    "BF_DEFINE_TREE": "définir %1",
+    "BF_DEFINE_TREE_TOOLTIP": "Votre fonction de parcours. Renvoyez les valeurs des nœuds dans l’ordre où vous les visitez.",
+    "BF_ROOT": "root",
+    "BF_ROOT_TOOLTIP": "Le nœud racine de l’arbre. Chaque nœud a une valeur, un enfant gauche et un enfant droit.",
+    "BF_CHILD": "%1 [ %2 ]",
+    "BF_CHILD_TOOLTIP": "L’enfant gauche ou droit d’un nœud (None s’il n’en a pas).",
+    "BF_NODE_VALUE": "%1 [ \"value\" ]",
+    "BF_NODE_VALUE_TOOLTIP": "La valeur stockée dans un nœud.",
+    "BF_VISIT": "%1 .append( %2 [ \"value\" ] )",
+    "BF_VISIT_TOOLTIP": "Visiter un nœud : ajouter sa valeur au résultat. Il devient vert dans l’arbre.",
+    "BF_SET_CHILD": "%1 [ %2 ] = %3",
+    "BF_SET_CHILD_TOOLTIP": "Faire pointer le lien gauche ou droit d’un nœud ailleurs (Morris s’en sert pour ses fils temporaires).",
+    "BF_IS": "%1 %2 %3",
+    "BF_IS_TOOLTIP": "Si deux choses sont exactement le même nœud (ou toutes deux None). Utilisez-le pour comparer des nœuds.",
+    "BF_DEFINE_GRAPH": "définir %1",
+    "BF_DEFINE_GRAPH_TOOLTIP": "Votre fonction de graphe. Les nœuds sont nommés par leurs étiquettes (A, B, …) ; renvoyez la réponse demandée par l’algorithme.",
+    "BF_GRAPH": "graph",
+    "BF_GRAPH_TOOLTIP": "Le graphe sous forme de dictionnaire : chaque nœud est associé à la liste de ses voisins.",
+    "BF_NODES": "nodes",
+    "BF_NODES_TOOLTIP": "La liste des étiquettes des nœuds, dans l’ordre.",
+    "BF_EDGES": "edges",
+    "BF_EDGES_TOOLTIP": "La liste des arêtes sous la forme [départ, arrivée, poids].",
+    "BF_GOAL": "goal",
+    "BF_GOAL_TOOLTIP": "Le nœud que la recherche doit trouver.",
+    "BF_FOR_NEIGHBOR": "pour %1 %2 %3 [ %4 ]",
+    "BF_FOR_NEIGHBOR_TOOLTIP": "Répéter les étapes internes pour chaque voisin d’un nœud. Chaque arête s’allume dans le graphe.",
+    "BF_IN_ORDER": "dans",
+    "BF_IN_REVERSED": "dans l’ordre inverse de",
+    "BF_FOR_EDGE": "pour %1 dans %2",
+    "BF_FOR_EDGE_TOOLTIP": "Répéter les étapes internes pour chaque arête d’une liste. Chaque arête s’allume dans le graphe.",
+    "BF_SORT_BY_WEIGHT": "trier( %1 , par poids )",
+    "BF_SORT_BY_WEIGHT_TOOLTIP": "Une copie des arêtes, de la plus légère à la plus lourde.",
+    "BF_MARK": "%1 .add( %2 )",
+    "BF_MARK_TOOLTIP": "Ajouter un nœud à un ensemble. Le nœud s’allume dans le graphe.",
+    "BF_EMIT": "%1 .append( %2 )",
+    "BF_EMIT_TOOLTIP": "Ajouter un nœud, une arête ou une composante à la réponse. Il est mis en évidence dans le graphe.",
+    "BF_NEW_SET": "set()",
+    "BF_NEW_SET_TOOLTIP": "Un nouvel ensemble vide.",
+    "BF_SET_REMOVE": "%1 .remove( %2 )",
+    "BF_SET_REMOVE_TOOLTIP": "Retirer une valeur d’un ensemble.",
+    "BF_POP_TOP": "%1 .pop()",
+    "BF_POP_TOP_TOOLTIP": "Retirer le dernier nœud de la pile. Il est exploré dans le graphe.",
+    "BF_MATRIX": "matrice n × n remplie d’infini, n = %1",
+    "BF_MATRIX_TOOLTIP": "Un tableau carré de distances, toutes infinies (aucun chemin connu pour l’instant).",
+    "BF_CELL_GET": "%1 [ %2 ][ %3 ]",
+    "BF_CELL_GET_TOOLTIP": "Lire une case d’une table (une distance ou une valeur dp). La case s’allume dans le tableau.",
+    "BF_CELL_SET": "%1 [ %2 ][ %3 ] = %4",
+    "BF_CELL_SET_TOOLTIP": "Écrire une case d’une table (une distance ou une valeur dp). La case est mise à jour dans le tableau.",
+    "BF_DEFINE_STRING": "définir %1",
+    "BF_DEFINE_STRING_TOOLTIP": "Votre fonction de recherche dans une chaîne. Les lectures de text[i], pattern[j] et s[i], les lectures et écritures de lps[k], hashes[s], z[i] ou fail[node], et les lectures de goto[node] ou out[node], s’affichent sur la bande et le trie ; renvoyez la liste des occurrences.",
+    "BF_DEFINE_DP": "définir %1",
+    "BF_DEFINE_DP_TOOLTIP": "Votre fonction de programmation dynamique. Remplissez la table dp case par case puis renvoyez la réponse ; les lectures et écritures de dp[i] ou dp[i][j] s’affichent dans la table."
   }
 }

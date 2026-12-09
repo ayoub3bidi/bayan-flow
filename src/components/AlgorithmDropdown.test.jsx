@@ -227,3 +227,89 @@ describe('AlgorithmDropdown', () => {
     });
   });
 });
+
+describe('AlgorithmDropdown closing', () => {
+  const findOption = label =>
+    screen.getAllByRole('button').find(btn => btn.textContent?.includes(label));
+  const toggle = () =>
+    screen
+      .getAllByRole('button')
+      .find(btn => btn.hasAttribute('aria-expanded'));
+
+  it('closes and refocuses the toggle after an unlocked pick', () => {
+    const setIsDropdownOpen = vi.fn();
+    renderWithI18n(
+      <AlgorithmDropdown
+        {...defaultProps}
+        isDropdownOpen={true}
+        setIsDropdownOpen={setIsDropdownOpen}
+        user={{ id: 'user-1' }}
+        categoryType="sorting"
+      />
+    );
+
+    fireEvent.click(findOption('Quick Sort'));
+
+    expect(setIsDropdownOpen).toHaveBeenCalledWith(false);
+    expect(toggle()).toHaveFocus();
+  });
+
+  it('closes after a locked pick', () => {
+    const setIsDropdownOpen = vi.fn();
+    renderWithI18n(
+      <AlgorithmDropdown
+        {...defaultProps}
+        isDropdownOpen={true}
+        setIsDropdownOpen={setIsDropdownOpen}
+        user={null}
+        categoryType="sorting"
+        onLockedAlgorithmClick={vi.fn()}
+      />
+    );
+
+    fireEvent.click(findOption('Quick Sort'));
+
+    expect(setIsDropdownOpen).toHaveBeenCalledWith(false);
+  });
+
+  it('stays open when an algorithm is starred', () => {
+    const setIsDropdownOpen = vi.fn();
+    renderWithI18n(
+      <AlgorithmDropdown
+        {...defaultProps}
+        isDropdownOpen={true}
+        setIsDropdownOpen={setIsDropdownOpen}
+        user={{ id: 'user-1' }}
+        isAuthenticated={true}
+        categoryType="sorting"
+        onToggleFavorite={vi.fn()}
+      />
+    );
+
+    fireEvent.click(
+      screen.getByRole('button', { name: /add bubble sort to favorites/i })
+    );
+
+    expect(setIsDropdownOpen).not.toHaveBeenCalled();
+  });
+
+  it('closes on Escape without letting the key reach outer dialogs', () => {
+    const setIsDropdownOpen = vi.fn();
+    const outerEscape = vi.fn();
+    document.addEventListener('keydown', outerEscape);
+    renderWithI18n(
+      <AlgorithmDropdown
+        {...defaultProps}
+        isDropdownOpen={true}
+        setIsDropdownOpen={setIsDropdownOpen}
+      />
+    );
+
+    fireEvent.keyDown(toggle(), { key: 'Escape' });
+    document.removeEventListener('keydown', outerEscape);
+
+    expect(setIsDropdownOpen).toHaveBeenCalledWith(false);
+    expect(toggle()).toHaveFocus();
+    expect(outerEscape).not.toHaveBeenCalled();
+  });
+});

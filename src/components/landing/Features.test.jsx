@@ -4,292 +4,111 @@
  * See LICENSE for details.
  */
 
-import { describe, it, expect, vi } from 'vitest';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, it, expect, afterEach } from 'vitest';
+import { within } from '@testing-library/react';
 import { renderWithI18n, screen } from '../../test/testUtils';
+import i18n from '../../i18n';
 import Features from './Features';
-// Mock UI components
-vi.mock('../ui/Container', () => ({
-  default: ({ children }) => <div>{children}</div>,
-}));
+import { TOTAL_ALGORITHM_COUNT } from './landingCounts';
 
-vi.mock('../ui/Section', () => ({
-  default: ({ children, className = '' }) => (
-    <section className={className}>{children}</section>
-  ),
-}));
-
-// Mock @phosphor-icons/react
-vi.mock('@phosphor-icons/react', () => ({
-  SlidersHorizontal: () => <svg data-testid="sliders-icon" />,
-  Code: () => <svg data-testid="code-icon" />,
-  SpeakerHigh: () => <svg data-testid="volume-icon" />,
-  ArrowsOut: () => <svg data-testid="maximize-icon" />,
-  Lightbulb: () => <svg data-testid="lightbulb-icon" />,
-  VideoCamera: () => <svg data-testid="video-icon" />,
-  TextAlignLeft: () => <svg data-testid="pseudocode-icon" />,
-  NotePencil: () => <svg data-testid="notes-icon" />,
-}));
+const SPOTLIGHT_KEYS = ['control', 'python', 'blocks'];
+const MORE_KEYS = [
+  'pseudocode',
+  'insight',
+  'notes',
+  'sound',
+  'fullscreen',
+  'videoExport',
+];
 
 describe('Features', () => {
-  describe('Rendering', () => {
-    it('should render section element', () => {
-      const { container } = renderWithI18n(<Features />);
-      expect(container.querySelector('section')).toBeInTheDocument();
-    });
-
-    it('should render heading', () => {
-      renderWithI18n(<Features />);
-      expect(screen.getByText(/Powerful Features/i)).toBeInTheDocument();
-    });
-
-    it('should render subheading', () => {
-      renderWithI18n(<Features />);
-      expect(
-        screen.getByText(/Everything you need to master algorithms/i)
-      ).toBeInTheDocument();
-    });
-
-    it('should render all feature cards', () => {
-      const { container } = renderWithI18n(<Features />);
-      const featureCards = container.querySelectorAll('div[class*="group"]');
-      expect(featureCards.length).toBeGreaterThanOrEqual(4);
-    });
+  afterEach(async () => {
+    await i18n.changeLanguage('en');
   });
 
-  describe('Feature Content', () => {
-    it('should display customization feature', () => {
-      renderWithI18n(<Features />);
-      expect(screen.getByTestId('sliders-icon')).toBeInTheDocument();
-    });
-
-    it('should display python code feature', () => {
-      renderWithI18n(<Features />);
-      expect(screen.getByTestId('code-icon')).toBeInTheDocument();
-    });
-
-    it('should display sound feature', () => {
-      renderWithI18n(<Features />);
-      expect(screen.getByTestId('volume-icon')).toBeInTheDocument();
-    });
-
-    it('should display fullscreen feature', () => {
-      renderWithI18n(<Features />);
-      expect(screen.getByTestId('maximize-icon')).toBeInTheDocument();
-    });
-
-    it('should display algorithm insight feature', () => {
-      renderWithI18n(<Features />);
-      expect(screen.getByTestId('lightbulb-icon')).toBeInTheDocument();
-    });
-
-    it('should display video export feature', () => {
-      renderWithI18n(<Features />);
-      expect(screen.getByTestId('video-icon')).toBeInTheDocument();
-    });
-
-    it('should display pseudocode feature', () => {
-      renderWithI18n(<Features />);
-      expect(screen.getByTestId('pseudocode-icon')).toBeInTheDocument();
-    });
-
-    it('should display personal notes feature', () => {
-      renderWithI18n(<Features />);
-      expect(screen.getByTestId('notes-icon')).toBeInTheDocument();
-    });
-
-    it('should include all eight features from array', () => {
-      const { container } = renderWithI18n(<Features />);
-      const icons = container.querySelectorAll('[data-testid$="-icon"]');
-      expect(icons.length).toBe(8);
-    });
+  it('renders the heading and subheading', () => {
+    renderWithI18n(<Features />);
+    expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: i18n.t('landing.features.heading'),
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(i18n.t('landing.features.subheading'))
+    ).toBeInTheDocument();
   });
 
-  describe('Styling', () => {
-    it('should apply section styling', () => {
-      const { container } = renderWithI18n(<Features />);
-      const section = container.querySelector('section');
-      expect(section).toHaveClass('relative', 'overflow-hidden');
-    });
-
-    it('should apply glass morphism to cards', () => {
-      const { container } = renderWithI18n(<Features />);
-      const cards = container.querySelectorAll(
-        'div[class*="backdrop-blur-xl"]'
-      );
-      expect(cards.length).toBeGreaterThan(0);
-    });
-
-    it('should apply gradient to cards', () => {
-      const { container } = renderWithI18n(<Features />);
-      const gradients = container.querySelectorAll(
-        'div[class*="bg-linear-to-br"]'
-      );
-      expect(gradients.length).toBeGreaterThan(0);
-    });
-
-    it('should apply grid layout', () => {
-      const { container } = renderWithI18n(<Features />);
-      const grid = container.querySelector('div[class*="grid"]');
-      expect(grid).toBeInTheDocument();
-      expect(grid).toHaveClass('sm:grid-cols-2', 'lg:grid-cols-3');
-    });
-
-    it('should apply hover effects to cards', () => {
-      const { container } = renderWithI18n(<Features />);
-      const cards = container.querySelectorAll(
-        'div[class*="hover:shadow-2xl"]'
-      );
-      expect(cards.length).toBeGreaterThan(0);
-    });
-  });
-
-  describe('Icon Display', () => {
-    it('should render all icons within cards', () => {
-      const { container } = renderWithI18n(<Features />);
-      const icons = container.querySelectorAll('[data-testid$="-icon"]');
-      icons.forEach(icon => {
-        expect(icon.parentElement).toBeInTheDocument();
+  it('renders three spotlights in order, each with a lazy, sized screenshot', () => {
+    renderWithI18n(<Features />);
+    const articles = screen.getAllByTestId(/^feature-spotlight-/);
+    expect(articles.map(a => a.dataset.testid)).toEqual(
+      SPOTLIGHT_KEYS.map(k => `feature-spotlight-${k}`)
+    );
+    for (const key of SPOTLIGHT_KEYS) {
+      const article = screen.getByTestId(`feature-spotlight-${key}`);
+      const img = within(article).getByRole('img', {
+        name: i18n.t(`landing.features.spotlights.${key}.alt`),
       });
-    });
+      expect(img).toHaveAttribute('loading', 'lazy');
+      expect(img).toHaveAttribute('width');
+      expect(img).toHaveAttribute('height');
+    }
+  });
 
-    it('should have proper spacing around icons', () => {
-      const { container } = renderWithI18n(<Features />);
-      const iconContainers = container.querySelectorAll(
-        'div[class*="flex"][class*="gap-"]'
+  it('ships every spotlight image it references', () => {
+    renderWithI18n(<Features />);
+    for (const img of screen.getAllByRole('img')) {
+      const file = resolve(
+        process.cwd(),
+        'public',
+        img.getAttribute('src').slice(1)
       );
-      expect(iconContainers.length).toBeGreaterThan(0);
-    });
+      expect(existsSync(file)).toBe(true);
+    }
   });
 
-  describe('Animation', () => {
-    it('should render with animation container', () => {
-      const { container } = renderWithI18n(<Features />);
-      expect(container.querySelector('div')).toBeInTheDocument();
-    });
-
-    it('should apply stagger effect to cards', () => {
-      const { container } = renderWithI18n(<Features />);
-      const cards = container.querySelectorAll('div[class*="group"]');
-      expect(cards.length).toBeGreaterThan(0);
-    });
-
-    it('should have heading animation', () => {
-      const { container } = renderWithI18n(<Features />);
-      const heading = container.querySelector('h2');
-      expect(heading).toBeInTheDocument();
-    });
+  it('alternates the screenshot side on the middle spotlight', () => {
+    renderWithI18n(<Features />);
+    const textCol = key =>
+      screen.getByTestId(`feature-spotlight-${key}`).firstElementChild;
+    expect(textCol('control')).not.toHaveClass('lg:order-last');
+    expect(textCol('python')).toHaveClass('lg:order-last');
+    expect(textCol('blocks')).not.toHaveClass('lg:order-last');
   });
 
-  describe('Card Structure', () => {
-    it('should have proper card hierarchy', () => {
-      const { container } = renderWithI18n(<Features />);
-      const cards = container.querySelectorAll('div[class*="rounded-2xl"]');
-      expect(cards.length).toBeGreaterThanOrEqual(4);
-    });
-
-    it('should have glow effects on cards', () => {
-      const { container } = renderWithI18n(<Features />);
-      const glows = container.querySelectorAll('div[class*="blur-lg"]');
-      expect(glows.length).toBeGreaterThan(0);
-    });
-
-    it('should have shimmer effect', () => {
-      const { container } = renderWithI18n(<Features />);
-      const shimmers = container.querySelectorAll('div[class*="via-white/10"]');
-      expect(shimmers.length).toBeGreaterThan(0);
-    });
-
-    it('should have border styling', () => {
-      const { container } = renderWithI18n(<Features />);
-      const bordered = container.querySelectorAll(
-        'div[class*="border-white/10"]'
-      );
-      expect(bordered.length).toBeGreaterThan(0);
-    });
+  it('shows the New badge only on Blocks and interpolates the algorithm count', () => {
+    renderWithI18n(<Features />);
+    const blocks = screen.getByTestId('feature-spotlight-blocks');
+    expect(
+      within(blocks).getByText(
+        i18n.t('landing.features.spotlights.blocks.badge')
+      )
+    ).toBeInTheDocument();
+    expect(blocks).toHaveTextContent(`${TOTAL_ALGORITHM_COUNT} algorithms`);
+    expect(
+      within(screen.getByTestId('feature-spotlight-control')).queryByText(
+        i18n.t('landing.features.spotlights.blocks.badge')
+      )
+    ).not.toBeInTheDocument();
   });
 
-  describe('Responsive Design', () => {
-    it('should adapt grid for small screens', () => {
-      const { container } = renderWithI18n(<Features />);
-      const grid = container.querySelector('div[class*="sm:grid-cols-2"]');
-      expect(grid).toBeInTheDocument();
-    });
-
-    it('should adapt grid for large screens', () => {
-      const { container } = renderWithI18n(<Features />);
-      const grid = container.querySelector('div[class*="lg:grid-cols-3"]');
-      expect(grid).toBeInTheDocument();
-    });
-
-    it('should maintain proper gap between cards', () => {
-      const { container } = renderWithI18n(<Features />);
-      const grid = container.querySelector('div[class*="gap-"]');
-      expect(grid).toBeInTheDocument();
-    });
+  it('lists the remaining features compactly', () => {
+    renderWithI18n(<Features />);
+    for (const key of MORE_KEYS) {
+      expect(
+        screen.getByText(i18n.t(`landing.features.${key}.title`))
+      ).toBeInTheDocument();
+    }
   });
 
-  describe('Text Content', () => {
-    it('should have proper text hierarchy', () => {
-      const { container } = renderWithI18n(<Features />);
-      const heading = container.querySelector('h2');
-      expect(heading).toBeInTheDocument();
-      expect(heading).toHaveClass('landing-h2');
-    });
-
-    it('should display body text with proper styling', () => {
-      const { container } = renderWithI18n(<Features />);
-      const bodyText = container.querySelector('p[class*="landing-body"]');
-      expect(bodyText).toBeInTheDocument();
-    });
-
-    it('should have centered text layout', () => {
-      const { container } = renderWithI18n(<Features />);
-      const centerText = container.querySelector('div[class*="text-center"]');
-      expect(centerText).toBeInTheDocument();
-    });
-
-    it('should have max-width constraint on subheading', () => {
-      const { container } = renderWithI18n(<Features />);
-      const subheading = container.querySelector('p[class*="max-w-2xl"]');
-      expect(subheading).toBeInTheDocument();
-    });
-  });
-
-  describe('Accessibility', () => {
-    it('should have semantic section element', () => {
-      const { container } = renderWithI18n(<Features />);
-      expect(container.querySelector('section')).toBeInTheDocument();
-    });
-
-    it('should have proper heading structure', () => {
-      const { container } = renderWithI18n(<Features />);
-      const h2 = container.querySelector('h2');
-      expect(h2).toBeInTheDocument();
-    });
-
-    it('should have proper color contrast for text', () => {
-      const { container } = renderWithI18n(<Features />);
-      const textElements = container.querySelectorAll('[class*="text-text-"]');
-      expect(textElements.length).toBeGreaterThan(0);
-    });
-  });
-
-  describe('Edge Cases', () => {
-    it('should render correctly with all translations', () => {
-      const { container } = renderWithI18n(<Features />);
-      expect(container.querySelector('section')).toBeInTheDocument();
-    });
-
-    it('should handle missing gradient gracefully', () => {
-      const { container } = renderWithI18n(<Features />);
-      const cards = container.querySelectorAll('div[class*="rounded-2xl"]');
-      expect(cards.length).toBeGreaterThanOrEqual(4);
-    });
-
-    it('should render even if feature data is empty', () => {
-      const { container } = renderWithI18n(<Features />);
-      // Component should still render structure
-      expect(container.querySelector('section')).toBeInTheDocument();
-    });
+  it.each(['fr', 'ar'])('renders %s copy', async lng => {
+    await i18n.changeLanguage(lng);
+    renderWithI18n(<Features />);
+    expect(
+      screen.getByText(i18n.t('landing.features.spotlights.python.title'))
+    ).toBeInTheDocument();
   });
 });

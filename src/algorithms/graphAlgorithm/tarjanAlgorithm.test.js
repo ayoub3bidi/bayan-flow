@@ -7,6 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import { GRAPH_NODE_STATES } from '../../constants/index.js';
 import { tarjanAlgorithm, tarjanAlgorithmPure } from './tarjanAlgorithm.js';
+import { stepText } from '../../test/stepText.js';
 
 const nodes = [
   { id: '0', label: 'A', x: 0.12, y: 0.25 },
@@ -87,7 +88,7 @@ describe('tarjanAlgorithm visualization', () => {
 
     expect(steps.length).toBeGreaterThan(4);
     expect(last.graphArtifacts.badges).toHaveLength(3);
-    expect(last.description.length).toBeGreaterThan(0);
+    expect(stepText(last.description).length).toBeGreaterThan(0);
     expect(Object.values(last.nodeStates)).toContain(GRAPH_NODE_STATES.PATH);
   });
 });

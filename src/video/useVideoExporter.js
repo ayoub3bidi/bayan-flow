@@ -14,12 +14,15 @@ import {
   VIDEO_HEIGHT_VERTICAL,
   getExportTiming,
   COMPLEXITY_DURATION_FRAMES,
+  INTRO_DURATION_FRAMES,
+  END_CARD_DURATION_FRAMES,
   DEFAULT_VIDEO_WATERMARK,
   DEFAULT_EXPORT_AUDIO_VOLUME,
 } from './constants.js';
 import { ALGORITHM_TYPES, ARRAY_VIEWS } from '../constants/index.js';
 import { normalizeExportLanguage } from './exportLanguage.js';
 import { buildExportAudioUrl } from './audio/mixExportAudio.js';
+import { buildExportCounters } from './buildExportCounters.js';
 import i18n from '../i18n/index.js';
 import { PRODUCTION_ORIGIN } from '../constants/siteSeo.js';
 
@@ -188,7 +191,10 @@ export function useVideoExporter() {
 
       const mainDurationInFrames = exportSteps.length * framesPerStep;
       const durationInFrames =
-        mainDurationInFrames + COMPLEXITY_DURATION_FRAMES;
+        INTRO_DURATION_FRAMES +
+        mainDurationInFrames +
+        COMPLEXITY_DURATION_FRAMES +
+        END_CARD_DURATION_FRAMES;
 
       const watermark = {
         ...DEFAULT_VIDEO_WATERMARK,
@@ -216,6 +222,13 @@ export function useVideoExporter() {
           arrayView === ARRAY_VIEWS.BOXES
             ? ARRAY_VIEWS.BOXES
             : ARRAY_VIEWS.BARS,
+        counters: buildExportCounters({
+          algorithmType: algorithmType ?? ALGORITHM_TYPES.SORTING,
+          algorithmKey: algorithmKey ?? '',
+          steps: exportSteps,
+        }),
+        introFrames: INTRO_DURATION_FRAMES,
+        endCardFrames: END_CARD_DURATION_FRAMES,
       };
 
       setExportErrorMessage(null);

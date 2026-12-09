@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, vi } from 'vitest';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { fireEvent, render, screen } from '@testing-library/react';
 
 vi.mock('@/hooks/useAuth', () => ({
@@ -35,6 +35,12 @@ vi.mock('@/pages/Roadmap', () => ({
     return <div data-testid="roadmap">Roadmap</div>;
   },
 }));
+
+vi.mock('@/pages/LearnPage', () => ({
+  default: () => <div data-testid="learn-page">Learn</div>,
+}));
+
+const routeProbe = vi.hoisted(() => ({ pathname: null, search: null }));
 
 vi.mock('@/pages/ProComingSoonPage', () => ({
   default: () => <div data-testid="pro-page">Pro</div>,
@@ -67,6 +73,13 @@ vi.mock('@/components/RequireAuth', () => ({
 
 import AppRoutes from './AppRoutes';
 import { useAuth } from '@/hooks/useAuth';
+
+function LocationProbe() {
+  const location = useLocation();
+  routeProbe.pathname = location.pathname;
+  routeProbe.search = location.search;
+  return null;
+}
 
 function renderRoutes(path = '/') {
   return render(
@@ -143,6 +156,55 @@ describe('AppRoutes', () => {
     renderRoutes('/privacy');
 
     await screen.findByTestId('privacy');
+  });
+
+  it('renders LearnPage on /learn for everyone', async () => {
+    vi.mocked(useAuth).mockReturnValue({
+      accessBlock: null,
+      isLoading: false,
+    });
+
+    renderRoutes('/learn');
+
+    await screen.findByTestId('learn-page');
+    expect(screen.queryByTestId('require-auth')).not.toBeInTheDocument();
+  });
+
+  it('renders the product journey on /journey and redirects /roadmap there', async () => {
+    vi.mocked(useAuth).mockReturnValue({
+      accessBlock: null,
+      isLoading: false,
+    });
+
+    const { unmount } = renderRoutes('/journey');
+    await screen.findByTestId('roadmap');
+    unmount();
+
+    render(
+      <MemoryRouter initialEntries={['/roadmap']}>
+        <AppRoutes />
+        <LocationProbe />
+      </MemoryRouter>
+    );
+    await screen.findByTestId('roadmap');
+    expect(routeProbe.pathname).toBe('/journey');
+  });
+
+  it('sends the /v video link to the landing page with UTM tags', async () => {
+    vi.mocked(useAuth).mockReturnValue({
+      accessBlock: null,
+      isLoading: false,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/v']}>
+        <AppRoutes />
+        <LocationProbe />
+      </MemoryRouter>
+    );
+    await screen.findByTestId('landing-page');
+    expect(routeProbe.pathname).toBe('/');
+    expect(routeProbe.search).toBe('?utm_source=video_export&utm_medium=video');
   });
 
   it('renders TermsOfUse on /terms', async () => {

@@ -5,7 +5,9 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { roadmapData } from './roadmapData';
+import { roadmapData, releaseAnchorId } from './roadmapData';
+import { TOTAL_ALGORITHM_COUNT } from '../components/landing/landingCounts';
+import { CATEGORY_CONFIG } from '../registry/categoryConfig';
 
 describe('roadmapData', () => {
   describe('Data Structure', () => {
@@ -135,6 +137,38 @@ describe('roadmapData', () => {
         entry => entry.status === 'completed'
       );
       expect(completed.length).toBeGreaterThan(0);
+    });
+  });
+
+  describe('Growth chart fields', () => {
+    const counts = roadmapData
+      .map(r => r.algorithmCount)
+      .filter(c => c != null);
+
+    it('latest known algorithm count matches the registry', () => {
+      expect(counts.at(-1)).toBe(TOTAL_ALGORITHM_COUNT);
+    });
+
+    it('algorithm counts never shrink between releases', () => {
+      counts
+        .slice(1)
+        .forEach((c, i) => expect(c).toBeGreaterThanOrEqual(counts[i]));
+    });
+
+    it('every added category exists, and each is added once', () => {
+      const added = roadmapData.flatMap(r => r.categoriesAdded);
+      added.forEach(cat => expect(CATEGORY_CONFIG[cat]).toBeDefined());
+      expect(new Set(added).size).toBe(added.length);
+    });
+
+    it('versions are unique semver strings', () => {
+      const versions = roadmapData.map(r => r.version);
+      versions.forEach(v => expect(v).toMatch(/^\d+\.\d+\.\d+$/));
+      expect(new Set(versions).size).toBe(versions.length);
+    });
+
+    it('builds DOM-safe anchor ids', () => {
+      expect(releaseAnchorId('0.5.0')).toBe('release-v0-5-0');
     });
   });
 });

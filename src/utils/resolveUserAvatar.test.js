@@ -28,7 +28,7 @@ describe('resolveUserAvatar', () => {
     });
 
     expect(result.source).toBe('generated');
-    expect(result.src.startsWith('data:image/svg+xml')).toBe(true);
+    expect(result.src).toBe('');
   });
 
   it('falls back to profile URL when metadata is missing', () => {
@@ -40,28 +40,20 @@ describe('resolveUserAvatar', () => {
     expect(result.source).toBe('profile');
   });
 
-  it('generates deterministic DiceBear fallback from email', () => {
-    const first = resolveUserAvatar({ email: 'user@example.com' });
-    const second = resolveUserAvatar({ email: 'user@example.com' });
-
-    expect(first.source).toBe('generated');
-    expect(first.src).toBe(second.src);
-    expect(first.src.startsWith('data:image/svg+xml')).toBe(true);
-  });
-
-  it('generates DiceBear fallback when no inputs provided', () => {
+  it('falls back to a generated avatar when no URL is available', () => {
     const result = resolveUserAvatar({});
-    expect(result.source).toBe('generated');
-    expect(result.src.startsWith('data:image/svg+xml')).toBe(true);
+    expect(result).toEqual({ src: '', source: 'generated' });
   });
 
-  it('generateAvatarDataUri returns data URI', () => {
-    const uri = generateAvatarDataUri('seed@example.com', 48);
-    expect(uri.startsWith('data:image/svg+xml')).toBe(true);
+  it('generateAvatarDataUri is deterministic per seed', async () => {
+    const first = await generateAvatarDataUri('seed@example.com', 48);
+    const second = await generateAvatarDataUri('seed@example.com', 48);
+    expect(first.startsWith('data:image/svg+xml')).toBe(true);
+    expect(first).toBe(second);
   });
 
-  it('generateAvatarDataUri handles empty seed', () => {
-    const uri = generateAvatarDataUri('', 64);
+  it('generateAvatarDataUri handles empty seed', async () => {
+    const uri = await generateAvatarDataUri('', 64);
     expect(uri.startsWith('data:image/svg+xml')).toBe(true);
   });
 

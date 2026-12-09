@@ -4,7 +4,7 @@
 
 ## What Is It
 
-Bayan Flow is a free, client-side single-page application that visualizes 45 algorithms across five categories. All computation runs in the browser — no server-side APIs.
+Bayan Flow is a free, client-side single-page application that visualizes 56 algorithms across seven categories. All computation runs in the browser — no server-side APIs.
 
 ## Quick Links
 
@@ -18,6 +18,7 @@ Bayan Flow is a free, client-side single-page application that visualizes 45 alg
 ## Agent Integration
 
 Bayan Flow supports agent discovery via:
+
 - HTTP Link headers (RFC 8288)
 - .well-known API catalog (RFC 9727)
 - MCP server card for tool access

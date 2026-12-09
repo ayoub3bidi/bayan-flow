@@ -107,6 +107,17 @@
   --color-pc-lineno: #64748b;
 }
 
+/* Blocks tab — Monaco decoration for the active block's Python lines (comparing amber) */
+.bf-active-line {
+  background-color: rgb(251 191 36 / 0.25);
+}
+
+/* The docked Blocks panel (z-60) leaves the page usable: keep the header's
+   language and account menus above it. Not on modal/mobile panels. */
+body:has([data-docked]) header[role='banner'] {
+  z-index: 61;
+}
+
 /* Pseudocode syntax — classes used inside dangerouslySetInnerHTML (must not rely on Tailwind JIT) */
 .pseudocode-view {
   background-color: var(--color-pc-bg);
@@ -621,6 +632,143 @@ body {
     transparent 100%
   );
   background-size: 200% 200%;
+}
+
+/* -- Landing ambient background (TechPattern) --
+ * Static dot grid + two drifting glows. Glow A holds a lit copy of the grid that
+ * counter-translates with the same keyframes, so the lit dots stay aligned with the
+ * grid while the glow moves: transform-only, no per-frame repaint. */
+.landing-ambient {
+  --ambient-dot-gap: 24px;
+  --ambient-glow-size: 70vmax;
+  --ambient-dot-alpha: 22%;
+  --ambient-glow-alpha: 0.14;
+}
+
+.dark .landing-ambient {
+  --ambient-dot-alpha: 16%;
+  --ambient-glow-alpha: 0.22;
+}
+
+.landing-ambient__dots,
+.landing-ambient__lit {
+  position: absolute;
+  background-size: var(--ambient-dot-gap) var(--ambient-dot-gap);
+}
+
+.landing-ambient__dots {
+  inset: 0;
+  background-image: radial-gradient(
+    color-mix(
+        in srgb,
+        var(--color-text-secondary) var(--ambient-dot-alpha),
+        transparent
+      )
+      1px,
+    transparent 1.5px
+  );
+  mask-image: radial-gradient(
+    ellipse 90% 80% at 50% 35%,
+    black 35%,
+    transparent 100%
+  );
+}
+
+.landing-ambient__glow {
+  position: absolute;
+  top: calc(var(--ambient-glow-size) / -2);
+  left: calc(var(--ambient-glow-size) / -2);
+  width: var(--ambient-glow-size);
+  height: var(--ambient-glow-size);
+  border-radius: 9999px;
+  opacity: var(--ambient-glow-alpha);
+  will-change: transform;
+}
+
+.landing-ambient__glow--a {
+  background: radial-gradient(circle, var(--color-primary) 0%, transparent 65%);
+  mask-image: radial-gradient(circle, black 0%, transparent 65%);
+  animation: ambient-drift-a 45s ease-in-out infinite alternate;
+}
+
+.landing-ambient__glow--b {
+  background: radial-gradient(circle, var(--color-accent) 0%, transparent 65%);
+  animation: ambient-drift-b 60s ease-in-out infinite alternate;
+}
+
+/* Lit grid: re-anchored to the viewport origin, then cancels glow A's drift. */
+.landing-ambient__lit {
+  top: calc(var(--ambient-glow-size) / 2);
+  left: calc(var(--ambient-glow-size) / 2);
+  width: 100vw;
+  height: 100vh;
+  background-image: radial-gradient(
+    var(--color-primary) 1.25px,
+    transparent 1.75px
+  );
+  will-change: transform;
+  animation: ambient-drift-a-inverse 45s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-drift-a {
+  0% {
+    transform: translate3d(15vw, 20vh, 0);
+  }
+  33% {
+    transform: translate3d(70vw, 35vh, 0);
+  }
+  66% {
+    transform: translate3d(35vw, 80vh, 0);
+  }
+  100% {
+    transform: translate3d(85vw, 60vh, 0);
+  }
+}
+
+@keyframes ambient-drift-a-inverse {
+  0% {
+    transform: translate3d(-15vw, -20vh, 0);
+  }
+  33% {
+    transform: translate3d(-70vw, -35vh, 0);
+  }
+  66% {
+    transform: translate3d(-35vw, -80vh, 0);
+  }
+  100% {
+    transform: translate3d(-85vw, -60vh, 0);
+  }
+}
+
+@keyframes ambient-drift-b {
+  0% {
+    transform: translate3d(85vw, 15vh, 0);
+  }
+  50% {
+    transform: translate3d(20vw, 65vh, 0);
+  }
+  100% {
+    transform: translate3d(65vw, 95vh, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Freeze at the first keyframe rather than the off-screen origin. */
+  .landing-ambient * {
+    animation: none !important;
+  }
+
+  .landing-ambient__glow--a {
+    transform: translate3d(15vw, 20vh, 0);
+  }
+
+  .landing-ambient__lit {
+    transform: translate3d(-15vw, -20vh, 0);
+  }
+
+  .landing-ambient__glow--b {
+    transform: translate3d(85vw, 15vh, 0);
+  }
 }
 
 /* -- Pro sorting animation (decorative, /pro page) -- */

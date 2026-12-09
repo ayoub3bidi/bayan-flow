@@ -4,17 +4,24 @@
  * See LICENSE for details.
  */
 
-import { Avatar, Style } from '@dicebear/core';
-import notionists from '@dicebear/styles/notionists.json';
+/** @type {Promise<{ Avatar: typeof import('@dicebear/core').Avatar, style: import('@dicebear/core').Style }> | null} */
+let dicebearPromise = null;
 
-/** @type {Style | null} */
-let notionistsStyle = null;
-
-function getNotionistsStyle() {
-  if (!notionistsStyle) {
-    notionistsStyle = new Style(notionists);
+// DiceBear is ~500 kB minified; load it only when a generated avatar is shown.
+function loadDicebear() {
+  if (!dicebearPromise) {
+    dicebearPromise = Promise.all([
+      import('@dicebear/core'),
+      import('@dicebear/styles/notionists.json'),
+    ]).then(([{ Avatar, Style }, notionists]) => ({
+      Avatar,
+      style: new Style(notionists.default),
+    }));
+    dicebearPromise.catch(() => {
+      dicebearPromise = null;
+    });
   }
-  return notionistsStyle;
+  return dicebearPromise;
 }
 
 /**
@@ -43,42 +50,30 @@ function isHttpUrl(url) {
  * Deterministic DiceBear avatar (client-side SVG data URI).
  * @param {string} seed
  * @param {number} [size]
- * @returns {string}
+ * @returns {Promise<string>}
  */
-export function generateAvatarDataUri(seed, size = 64) {
+export async function generateAvatarDataUri(seed, size = 64) {
   const normalizedSeed = (seed ?? 'bayan-flow').trim() || 'bayan-flow';
-  return new Avatar(getNotionistsStyle(), {
+  const { Avatar, style } = await loadDicebear();
+  return new Avatar(style, {
     seed: normalizedSeed,
     size,
   }).toDataUri();
 }
 
 /**
- * Deterministic seed for DiceBear avatars.
- * @param {string | null | undefined} email
- * @returns {string}
- */
-function resolveAvatarSeed(email) {
-  return (email ?? 'bayan-flow').trim() || 'bayan-flow';
-}
-
-/**
  * Resolve avatar URL: preference → Google/session metadata → DB profile → DiceBear fallback.
- * @param {{ metadataUrl?: string | null, profileUrl?: string | null, email?: string | null, size?: number, avatarPreference?: AvatarPreference | null }} params
+ * A generated avatar comes back with an empty `src`; render it with `generateAvatarDataUri`.
+ * @param {{ metadataUrl?: string | null, profileUrl?: string | null, avatarPreference?: AvatarPreference | null }} params
  * @returns {ResolvedAvatar}
  */
 export function resolveUserAvatar({
   metadataUrl,
   profileUrl,
-  email,
-  size = 64,
   avatarPreference = 'google',
 }) {
   if (avatarPreference === 'generated') {
-    return {
-      src: generateAvatarDataUri(resolveAvatarSeed(email), size),
-      source: 'generated',
-    };
+    return { src: '', source: 'generated' };
   }
 
   if (isHttpUrl(metadataUrl)) {
@@ -89,10 +84,7 @@ export function resolveUserAvatar({
     return { src: profileUrl.trim(), source: 'profile' };
   }
 
-  return {
-    src: generateAvatarDataUri(resolveAvatarSeed(email), size),
-    source: 'generated',
-  };
+  return { src: '', source: 'generated' };
 }
 
 /**

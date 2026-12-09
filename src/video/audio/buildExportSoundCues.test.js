@@ -16,6 +16,8 @@ import {
 } from '../../constants/index.js';
 import { GRAPH_REPRESENTATIONS } from '../../registry/graphAlgorithmRegistry.js';
 import { SOUND_EVENT_KINDS } from '../../utils/soundEvents.js';
+import { fibonacci } from '../../algorithms/dynamicProgramming/fibonacci.js';
+import { kmp } from '../../algorithms/stringAlgorithms/kmp.js';
 
 const FPS_STEP = 45;
 
@@ -205,6 +207,43 @@ describe('buildExportSoundCues', () => {
     });
     expect(cues).toEqual([
       { fromFrame: 0, kind: SOUND_EVENT_KINDS.MATRIX_UPDATE },
+    ]);
+  });
+
+  it('dynamic programming: Fibonacci export cues follow its table reads and writes', () => {
+    const cues = buildExportSoundCues({
+      algorithmType: ALGORITHM_TYPES.DYNAMIC_PROGRAMMING,
+      algorithmKey: 'fibonacci',
+      steps: fibonacci({ n: 2 }),
+      framesPerStep: FPS_STEP,
+    });
+    expect(cues.map(cue => cue.kind)).toEqual([
+      SOUND_EVENT_KINDS.MATRIX_UPDATE,
+      SOUND_EVENT_KINDS.MATRIX_UPDATE,
+      SOUND_EVENT_KINDS.MATRIX_CONSIDER,
+      SOUND_EVENT_KINDS.MATRIX_UPDATE,
+      SOUND_EVENT_KINDS.COMPLETE,
+    ]);
+  });
+
+  it('string algorithms: KMP export cues follow LPS writes, comparisons, matches and jumps', () => {
+    const cues = buildExportSoundCues({
+      algorithmType: ALGORITHM_TYPES.STRING_ALGORITHMS,
+      algorithmKey: 'kmp',
+      steps: kmp({ text: 'ABAB', pattern: 'AB' }),
+      framesPerStep: FPS_STEP,
+    });
+    expect(cues.map(cue => cue.kind)).toEqual([
+      SOUND_EVENT_KINDS.MATRIX_UPDATE,
+      SOUND_EVENT_KINDS.MATRIX_UPDATE,
+      SOUND_EVENT_KINDS.COMPARE,
+      SOUND_EVENT_KINDS.COMPARE,
+      SOUND_EVENT_KINDS.TARGET_FOUND,
+      SOUND_EVENT_KINDS.PATTERN_SHIFT,
+      SOUND_EVENT_KINDS.COMPARE,
+      SOUND_EVENT_KINDS.COMPARE,
+      SOUND_EVENT_KINDS.TARGET_FOUND,
+      SOUND_EVENT_KINDS.COMPLETE,
     ]);
   });
 

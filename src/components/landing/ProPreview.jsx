@@ -7,28 +7,25 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { Check, X } from '@phosphor-icons/react';
+import { Check, Minus } from '@phosphor-icons/react';
 import Container from '../ui/Container';
 import Section from '../ui/Section';
 import Button from '../ui/Button';
 import { marketingEnter } from '../../motion/chromeMotion';
 import { WAITLIST_SOURCES } from '@/constants/waitlist';
 import { readStoredWaitlistEmail } from '@/services/waitlistService';
+import { ANONYMOUS_VISUALIZATION_LIMIT } from '@/services/entitlementService';
+import { ANONYMOUS_ALGORITHM_COUNT } from './landingCounts';
 
-// Feature rows in the Free vs Pro comparison table.
-// `free` / `pro` per row: `true` → green check, `false` → red x,
+// Rows in the Free account vs Pro comparison: one summary row, then only the
+// rows where Pro differs (the Features section already covers what both share).
+// `free` / `pro` per row: `true` → green check, `false` → muted dash,
 // a string → i18n key for a text value (`landing.proPreview.table.<key>`).
-// The shared (check/check) rows mirror the Features-section cards above.
-// The video export row uses text cells (not icons): Free is unlimited with a
-// watermark, Pro is watermark-free. No daily export count is advertised.
+// Video export uses text cells: Free is unlimited with a watermark, Pro is
+// watermark-free. No daily export count is advertised.
 const TABLE_ROWS = [
   { key: 'allAlgorithms', free: true, pro: true },
-  { key: 'customization', free: true, pro: true },
-  { key: 'pythonCode', free: true, pro: true },
-  { key: 'sound', free: true, pro: true },
-  { key: 'fullscreen', free: true, pro: true },
-  { key: 'insight', free: true, pro: true },
-  { key: 'pseudocode', free: true, pro: true },
+  { key: 'blocks', free: 'blocksFree', pro: 'blocksPro' },
   { key: 'notes', free: 'notesFree', pro: 'notesPro' },
   { key: 'videoExport', free: 'videoExportFree', pro: 'videoExportPro' },
   { key: 'customInput', free: false, pro: true },
@@ -59,11 +56,11 @@ function ProPreview() {
     if (value === false) {
       return (
         <span className="inline-flex items-center justify-center">
-          <X
+          <Minus
             size={20}
             weight="bold"
             aria-label={t('landing.proPreview.table.notIncluded')}
-            className="text-red-500 dark:text-red-400"
+            className="text-text-secondary"
           />
         </span>
       );
@@ -81,9 +78,6 @@ function ProPreview() {
 
   return (
     <Section className="relative overflow-hidden" id="pro-preview">
-      {/* Subtle transition glow */}
-      <div className="absolute inset-0 bg-linear-to-b from-transparent via-(--color-glass-bg)/40 to-(--color-glass-bg) pointer-events-none" />
-
       <Container className="relative z-10">
         <motion.div
           {...marketingEnter(reduceMotion)}
@@ -100,6 +94,15 @@ function ProPreview() {
           </h2>
           <p className="landing-body text-text-secondary max-w-2xl mx-auto">
             {t('landing.proPreview.subheading')}
+          </p>
+          <p
+            data-testid="pro-preview-tier-note"
+            className="mt-6 text-sm text-text-secondary max-w-2xl mx-auto"
+          >
+            {t('landing.proPreview.tierNote', {
+              anon: ANONYMOUS_ALGORITHM_COUNT,
+              runs: ANONYMOUS_VISUALIZATION_LIMIT,
+            })}
           </p>
         </motion.div>
 

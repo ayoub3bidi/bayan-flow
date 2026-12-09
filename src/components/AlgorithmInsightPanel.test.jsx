@@ -56,6 +56,24 @@ describe('AlgorithmInsightPanel', () => {
     expect(container.querySelectorAll('svg').length).toBeGreaterThanOrEqual(1);
   });
 
+  it('renders Fibonacci insight copy for the dynamic programming category', () => {
+    renderWithI18n(
+      <AlgorithmInsightPanel
+        isOpen={true}
+        onClose={vi.fn()}
+        algorithmKey="fibonacci"
+        algorithmName="Fibonacci (Tabulation)"
+        categoryType={ALGORITHM_TYPES.DYNAMIC_PROGRAMMING}
+        user={{ id: 'user-1' }}
+      />
+    );
+
+    expect(screen.getAllByText(/Liber Abaci/).length).toBeGreaterThan(0);
+    expect(
+      screen.getAllByText(/two variables and O\(1\) space/).length
+    ).toBeGreaterThan(0);
+  });
+
   it('calls onClose when the mobile close button is clicked', () => {
     stubMatchMedia(true);
     const onClose = vi.fn();
@@ -196,6 +214,85 @@ describe('AlgorithmInsightPanel', () => {
     const nameElements = screen.getAllByText('Insertion Sort');
     expect(nameElements.length).toBeGreaterThan(0);
     expect(screen.getAllByRole('tablist').length).toBeGreaterThan(0);
+  });
+
+  it('closes on Escape on desktop', async () => {
+    const onClose = vi.fn();
+    renderWithI18n(
+      <AlgorithmInsightPanel
+        isOpen={true}
+        onClose={onClose}
+        algorithmKey="bubbleSort"
+        algorithmName="Bubble Sort"
+        categoryType={ALGORITHM_TYPES.SORTING}
+        user={{ id: 'user-1' }}
+      />
+    );
+
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+
+    await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
+  });
+
+  it('closes on Escape from the My Notes tab', async () => {
+    const onClose = vi.fn();
+    renderWithI18n(
+      <AlgorithmInsightPanel
+        isOpen={true}
+        onClose={onClose}
+        algorithmKey="bubbleSort"
+        algorithmName="Bubble Sort"
+        categoryType={ALGORITHM_TYPES.SORTING}
+        user={{ id: 'user-1' }}
+      />
+    );
+
+    fireEvent.click(screen.getAllByText('My Notes')[0]);
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+
+    await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
+  });
+
+  it('ignores Escape pressed inside another dialog', async () => {
+    const onClose = vi.fn();
+    renderWithI18n(
+      <>
+        <div role="dialog">
+          <button type="button">other</button>
+        </div>
+        <AlgorithmInsightPanel
+          isOpen={true}
+          onClose={onClose}
+          algorithmKey="bubbleSort"
+          algorithmName="Bubble Sort"
+          categoryType={ALGORITHM_TYPES.SORTING}
+          user={{ id: 'user-1' }}
+        />
+      </>
+    );
+
+    fireEvent.keyDown(screen.getByText('other'), { key: 'Escape' });
+    await new Promise(resolve => setTimeout(resolve, 0));
+
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it('does not listen for Escape while closed', () => {
+    const onClose = vi.fn();
+    renderWithI18n(
+      <AlgorithmInsightPanel
+        isOpen={false}
+        onClose={onClose}
+        algorithmKey="bubbleSort"
+        algorithmName="Bubble Sort"
+        categoryType={ALGORITHM_TYPES.SORTING}
+        user={{ id: 'user-1' }}
+      />
+    );
+
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+
+    expect(onClose).not.toHaveBeenCalled();
   });
 
   it('flushes notes when closing from notes tab via backdrop', async () => {

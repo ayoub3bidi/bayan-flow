@@ -11,6 +11,9 @@
  *
  * Fields:
  * - id: Unique identifier
+ * - version: Semver of the release (drives the growth chart and anchors)
+ * - algorithmCount: Algorithms in the library once shipped (null if unknown yet)
+ * - categoriesAdded: ALGORITHM_TYPES keys introduced by the release
  * - date: Release date or expected date
  * - title: Checkpoint title
  * - highlights: Bullet points summarizing what was/will be accomplished
@@ -22,6 +25,9 @@
 export const roadmapData = [
   {
     id: 1,
+    version: '0.1.0',
+    algorithmCount: 6,
+    categoriesAdded: ['sorting', 'pathfinding'],
     date: 'November 2025',
     title: 'Initial Release (0.1.0)',
     highlights: [
@@ -36,6 +42,9 @@ export const roadmapData = [
   },
   {
     id: 2,
+    version: '0.2.0',
+    algorithmCount: 6,
+    categoriesAdded: [],
     date: 'December 2025',
     title: 'UX, Accessibility & Localization (0.2.0)',
     highlights: [
@@ -52,6 +61,9 @@ export const roadmapData = [
   },
   {
     id: 3,
+    version: '0.3.0',
+    algorithmCount: 23,
+    categoriesAdded: [],
     date: 'March 2026',
     title: 'Algorithm Library Expansion (0.3.0)',
     highlights: [
@@ -65,6 +77,9 @@ export const roadmapData = [
   },
   {
     id: 4,
+    version: '0.4.0',
+    algorithmCount: 32,
+    categoriesAdded: ['searching'],
     date: 'April 2026',
     title: 'Searching & Educational Tooling (0.4.0)',
     highlights: [
@@ -80,6 +95,9 @@ export const roadmapData = [
   },
   {
     id: 5,
+    version: '0.5.0',
+    algorithmCount: 45,
+    categoriesAdded: ['treeTraversal', 'graphAlgorithm'],
     date: 'September 2026',
     title: 'Tree Traversals & Graph Algorithms (0.5.0)',
     highlights: [
@@ -96,21 +114,33 @@ export const roadmapData = [
   },
   {
     id: 6,
-    date: 'Q4 2026',
-    title: 'Dynamic Programming & String Algorithms (0.6.0)',
+    version: '0.6.0',
+    algorithmCount: 56,
+    categoriesAdded: ['dynamicProgramming', 'stringAlgorithms'],
+    date: 'December 2026',
+    title: 'Blocks, Learning Path, DP & Strings (0.6.0)',
     highlights: [
-      'Dynamic Programming: Fibonacci (memoization vs tabulation), 0/1 Knapsack, LCS, LIS, Edit Distance, and Coin Change',
-      'Reusable table/matrix renderer for DP visualizations',
+      'Two new categories: Dynamic Programming (6) and String Algorithms (5), bringing the library to 56 algorithms, with DP tables plus character-strip and trie renderers',
+      'Blocks tab: build every one of the 56 algorithms from drag-and-drop blocks and watch your own program run step by step',
+      'Guided learning path at /learn: 39 core algorithms and a Big O lesson, with progress saved to your account',
+      'Ideas board: suggest and vote on what Bayan Flow builds next',
+      'Try before signing in: 12 fully interactive runs across 21 algorithms, no account needed',
+      'Bar view with smooth swaps for sorting and searching, plus playback controls moved into the control bar',
+      'Sharper video export: an opening hook card, live operation counters and a closing card with a short link back to Bayan Flow, with sound always included, plus faster page loads',
     ],
     videoUrl: '',
     articleUrl: '',
-    status: 'planned',
+    status: 'completed',
   },
   {
     id: 7,
-    date: 'Q1 2027',
+    version: '0.7.0',
+    algorithmCount: null,
+    categoriesAdded: [],
+    date: 'No date yet',
     title: 'Pro Plan (0.7.0)',
     highlights: [
+      'Work on Pro starts once more than 50 people join the waitlist. Join it to bring these features closer',
       'Custom algorithm inputs: bring your own arrays, graphs, trees, and grids into guided visualizations',
       'Side-by-side comparison mode: run two algorithms against the same scenario and inspect each decision',
       'Unlimited video export with watermark control (or customize it to your own branding)',
@@ -124,3 +154,7 @@ export const roadmapData = [
     status: 'planned',
   },
 ];
+
+/** DOM id of a release card, so the growth chart can scroll to it. */
+export const releaseAnchorId = version =>
+  `release-v${version.replaceAll('.', '-')}`;

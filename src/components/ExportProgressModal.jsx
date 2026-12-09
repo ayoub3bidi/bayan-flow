@@ -5,7 +5,13 @@
  */
 
 import { useTranslation } from 'react-i18next';
-import { SpinnerGap, Square, DownloadSimple, X } from '@phosphor-icons/react';
+import {
+  SpinnerGap,
+  Square,
+  DownloadSimple,
+  X,
+  LockSimple,
+} from '@phosphor-icons/react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   fadeOverlayTransition,
@@ -15,6 +21,14 @@ import {
   modalPanelTransition,
 } from '../motion/chromeMotion';
 import { getExportTiming } from '../video/constants';
+
+/** Locked Pro export options: each links to the waitlist to measure demand. */
+const PRO_EXPORT_OPTIONS = [
+  { key: 'race', label: 'controls.exportProRace' },
+  { key: 'codeTrack', label: 'controls.exportProCodeTrack' },
+  { key: 'branding', label: 'controls.exportProBranding' },
+  { key: 'studio', label: 'controls.exportProStudio' },
+];
 
 function formatDuration(totalSeconds) {
   const seconds = Math.ceil(totalSeconds);
@@ -37,6 +51,7 @@ function formatDuration(totalSeconds) {
  * @param {Function} onDownload - Called when user clicks Download
  * @param {Function} onOrientationSelect - Called when user selects orientation (horizontal | vertical)
  * @param {number} [stepCount] - Steps to export; shows the video length and blocks over-limit runs
+ * @param {Function} [onProOptionClick] - Called with the option key when a locked Pro option is clicked
  */
 function ExportProgressModal({
   open,
@@ -49,6 +64,7 @@ function ExportProgressModal({
   onOrientationSelect,
   errorMessage = null,
   stepCount,
+  onProOptionClick,
 }) {
   const { t } = useTranslation();
   const reduceMotion = useReducedMotion();
@@ -191,6 +207,26 @@ function ExportProgressModal({
                         })}
                   </p>
                 )}
+                <div className="col-span-2 border-t border-gray-200 dark:border-gray-700 pt-4">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-text-secondary mb-2 text-center">
+                    {t('controls.exportProTitle')}
+                  </p>
+                  <div className="flex flex-wrap justify-center gap-2">
+                    {PRO_EXPORT_OPTIONS.map(({ key, label }) => (
+                      <a
+                        key={key}
+                        href="/pro?source=app"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => onProOptionClick?.(key)}
+                        className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-full border border-gray-200 dark:border-gray-700 text-sm text-text-secondary hover:border-teal-500 hover:text-text-primary transition-colors"
+                      >
+                        <LockSimple size={14} weight="bold" aria-hidden />
+                        {t(label)}
+                      </a>
+                    ))}
+                  </div>
+                </div>
               </div>
             ) : isPreview ? (
               <div className="space-y-4">

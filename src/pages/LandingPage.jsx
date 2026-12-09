@@ -10,23 +10,17 @@ import Features from '../components/landing/Features';
 import ProPreview from '../components/landing/ProPreview';
 import ClaritySection from '../components/landing/ClaritySection';
 import FAQ from '../components/landing/FAQ';
-import RoadmapCTA from '../components/landing/RoadmapCTA';
+import FinalCTA from '../components/landing/FinalCTA';
 import TechPattern from '../components/landing/TechPattern';
 import SocialProofStrip from '../components/landing/SocialProofStrip';
 import Footer from '../components/Footer';
 import Header from '../components/Header';
-import ProWaitlistBanner from '../components/ProWaitlistBanner';
 import { SHOW_LANDING_SOCIAL_PROOF } from '../components/landing/landingSocialProof';
 
 function LandingPage() {
   return (
     <div className="min-h-screen relative overflow-x-clip">
-      <ProWaitlistBanner source="landing" />
-
-      {/* Animated Tech Pattern */}
-      <div className="relative">
-        <TechPattern />
-      </div>
+      <TechPattern />
 
       <Header />
 
@@ -36,10 +30,10 @@ function LandingPage() {
         {SHOW_LANDING_SOCIAL_PROOF ? <SocialProofStrip /> : null}
         <AlgorithmTypes />
         <Features />
-        <ProPreview />
         <ClaritySection />
+        <ProPreview />
         <FAQ />
-        <RoadmapCTA />
+        <FinalCTA />
       </main>
       <Footer />
     </div>

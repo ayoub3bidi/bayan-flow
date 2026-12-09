@@ -15,6 +15,7 @@ import {
 } from '../constants/index.js';
 import { GRAPH_REPRESENTATIONS } from '../registry/graphAlgorithmRegistry.js';
 import { SOUND_EVENT_KINDS, getSoundEventsForStep } from './soundEvents.js';
+import { kmp } from '../algorithms/stringAlgorithms/kmp.js';
 
 describe('getSoundEventsForStep', () => {
   it('detects pathfinding path-found from state instead of description text', () => {
@@ -122,6 +123,28 @@ describe('getSoundEventsForStep', () => {
         },
       })
     ).toEqual([{ kind: SOUND_EVENT_KINDS.MATRIX_UPDATE }]);
+  });
+
+  it('maps DP table reads, writes and the final answer to matrix cues', () => {
+    const dp = (cellStates, stepIndex = 0, totalSteps = 5) =>
+      getSoundEventsForStep({
+        algorithmType: ALGORITHM_TYPES.DYNAMIC_PROGRAMMING,
+        algorithmKey: 'fibonacci',
+        step: { matrix: { cellStates: [cellStates] } },
+        stepIndex,
+        totalSteps,
+      });
+
+    expect(dp(['dependency', 'dependency', 'current'])).toEqual([
+      { kind: SOUND_EVENT_KINDS.MATRIX_CONSIDER },
+    ]);
+    expect(dp(['dependency', 'dependency', 'updated'])).toEqual([
+      { kind: SOUND_EVENT_KINDS.MATRIX_UPDATE },
+    ]);
+    expect(dp(['default', 'path'], 4)).toEqual([
+      { kind: SOUND_EVENT_KINDS.COMPLETE },
+    ]);
+    expect(dp(['default', 'default'])).toEqual([]);
   });
 
   it('distinguishes frequent visits from frontier expansion and no-result milestones', () => {
@@ -380,5 +403,24 @@ describe('getSoundEventsForStep', () => {
         totalSteps: 3,
       })
     ).toEqual([{ kind: SOUND_EVENT_KINDS.NO_RESULT }]);
+  });
+
+  it('string algorithms: a run with no match ends on noResult and comparisons rise in pitch', () => {
+    const steps = kmp({ text: 'AABAAB', pattern: 'AAA' });
+    const eventsAt = index =>
+      getSoundEventsForStep({
+        algorithmType: 'stringAlgorithms',
+        algorithmKey: 'kmp',
+        step: steps[index],
+        stepIndex: index,
+        totalSteps: steps.length,
+      });
+    expect(eventsAt(steps.length - 1)).toEqual([
+      { kind: SOUND_EVENT_KINDS.NO_RESULT },
+    ]);
+    const compares = steps
+      .map((_, index) => eventsAt(index)[0])
+      .filter(event => event?.kind === SOUND_EVENT_KINDS.COMPARE);
+    expect(compares[0].value).toBeLessThan(compares[1].value);
   });
 });

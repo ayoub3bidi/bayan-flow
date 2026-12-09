@@ -659,6 +659,195 @@ const KOSARAJU_ALGORITHM_TEST_CASES = [
   },
 ];
 
+const COIN_CHANGE_TEST_CASES = [
+  {
+    id: 'coin-greedy-fails',
+    name: 'Greedy fails: coins [1, 3, 4], amount 6',
+    input: '([1, 3, 4], 6)',
+    expected: '2',
+  },
+  {
+    id: 'coin-classic',
+    name: 'Coins [1, 2, 5], amount 11',
+    input: '([1, 2, 5], 11)',
+    expected: '3',
+  },
+  {
+    id: 'coin-impossible',
+    name: 'Impossible: coins [2], amount 3',
+    input: '([2], 3)',
+    expected: '-1',
+  },
+  {
+    id: 'coin-zero',
+    name: 'Amount 0 needs no coins',
+    input: '([5], 0)',
+    expected: '0',
+  },
+  {
+    id: 'coin-no-one',
+    name: 'No coin 1: coins [3, 7], amount 20',
+    input: '([3, 7], 20)',
+    expected: '4',
+  },
+];
+
+const LCS_TEST_CASES = [
+  {
+    id: 'lcs-classic',
+    name: 'Classic: "ABCBDAB" and "BDCABA"',
+    input: '("ABCBDAB", "BDCABA")',
+    expected: "'BCBA'",
+  },
+  {
+    id: 'lcs-disjoint',
+    name: 'No shared letter: "ABC" and "DEF"',
+    input: '("ABC", "DEF")',
+    expected: "''",
+  },
+  {
+    id: 'lcs-empty',
+    name: 'Empty first string',
+    input: '("", "ABC")',
+    expected: "''",
+  },
+  {
+    id: 'lcs-identical',
+    name: 'Identical strings',
+    input: '("ABCD", "ABCD")',
+    expected: "'ABCD'",
+  },
+  {
+    id: 'lcs-gaps',
+    name: 'Letters with gaps: "AGGTAB" and "GXTXAYB"',
+    input: '("AGGTAB", "GXTXAYB")',
+    expected: "'GTAB'",
+  },
+];
+
+const EDIT_DISTANCE_TEST_CASES = [
+  {
+    id: 'edit-distance-classic',
+    name: 'Classic: "kitten" to "sitting"',
+    input: '("kitten", "sitting")',
+    expected: '3',
+  },
+  {
+    id: 'edit-distance-empty',
+    name: 'Empty source string',
+    input: '("", "abc")',
+    expected: '3',
+  },
+  {
+    id: 'edit-distance-identical',
+    name: 'Identical strings',
+    input: '("ABCD", "ABCD")',
+    expected: '0',
+  },
+  {
+    id: 'edit-distance-shift',
+    name: 'Shifted letters: "flaw" to "lawn"',
+    input: '("flaw", "lawn")',
+    expected: '2',
+  },
+  {
+    id: 'edit-distance-long',
+    name: 'Longer words: "intention" to "execution"',
+    input: '("intention", "execution")',
+    expected: '5',
+  },
+];
+
+const KNAPSACK_TEST_CASES = [
+  {
+    id: 'knapsack-classic',
+    name: 'Classic: weights [1, 3, 4, 5], values [1, 4, 5, 7], W = 7',
+    input: '([1, 3, 4, 5], [1, 4, 5, 7], 7)',
+    expected: '9',
+  },
+  {
+    id: 'knapsack-nothing-fits',
+    name: 'Every item is heavier than the capacity',
+    input: '([6, 7, 8], [5, 6, 7], 5)',
+    expected: '0',
+  },
+  {
+    id: 'knapsack-all-fit',
+    name: 'Every item fits together',
+    input: '([1, 2, 3], [4, 5, 6], 10)',
+    expected: '15',
+  },
+  {
+    id: 'knapsack-zero-capacity',
+    name: 'Zero capacity',
+    input: '([1, 2], [3, 4], 0)',
+    expected: '0',
+  },
+  {
+    id: 'knapsack-not-greedy',
+    name: 'Best value per weight is not the best choice',
+    input: '([1, 3, 4], [15, 20, 30], 4)',
+    expected: '35',
+  },
+];
+
+const LIS_TEST_CASES = [
+  {
+    id: 'lis-classic',
+    name: 'Classic: [10, 9, 2, 5, 3, 7, 101, 18]',
+    input: '[10, 9, 2, 5, 3, 7, 101, 18]',
+    expected: '4',
+  },
+  {
+    id: 'lis-decreasing',
+    name: 'Strictly decreasing',
+    input: '[5, 4, 3, 2, 1]',
+    expected: '1',
+  },
+  {
+    id: 'lis-equal',
+    name: 'All equal (strictly increasing needs distinct steps)',
+    input: '[7, 7, 7, 7]',
+    expected: '1',
+  },
+  {
+    id: 'lis-sorted',
+    name: 'Already sorted',
+    input: '[1, 2, 3, 4, 5, 6]',
+    expected: '6',
+  },
+  {
+    id: 'lis-empty',
+    name: 'Empty array',
+    input: '[]',
+    expected: '0',
+  },
+];
+
+const FIBONACCI_TEST_CASES = [
+  {
+    id: 'fib-zero',
+    name: 'n = 0 (only the base case)',
+    input: '0',
+    expected: '[0]',
+  },
+  { id: 'fib-one', name: 'n = 1', input: '1', expected: '[0, 1]' },
+  { id: 'fib-two', name: 'n = 2', input: '2', expected: '[0, 1, 1]' },
+  {
+    id: 'fib-ten',
+    name: 'n = 10',
+    input: '10',
+    expected: '[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]',
+  },
+  {
+    id: 'fib-twenty-last',
+    name: 'n = 20 ends with 6765',
+    input: '20',
+    expected:
+      '[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765]',
+  },
+];
+
 const FLOYD_WARSHALL_ALGORITHM_TEST_CASES = [
   {
     id: 'floyd-positive',
@@ -752,7 +941,202 @@ const IDA_STAR_TEST_CASES = [
   },
 ];
 
+const RABIN_KARP_TEST_CASES = [
+  {
+    id: 'rabin-karp-two-matches',
+    name: 'Two matches: "ABABCABAB" and "ABAB"',
+    input: '("ABABCABAB", "ABAB")',
+    expected: '[0, 5]',
+  },
+  {
+    id: 'rabin-karp-overlapping',
+    name: 'Overlapping matches: "AAAA" and "AA"',
+    input: '("AAAA", "AA")',
+    expected: '[0, 1, 2]',
+  },
+  {
+    id: 'rabin-karp-false-hash-match',
+    name: 'False hash match: "CCC" shares the hash of "AAB"',
+    input: '("CCCBAAB", "AAB")',
+    expected: '[4]',
+  },
+  {
+    id: 'rabin-karp-no-match',
+    name: 'No match',
+    input: '("ABCABC", "CBA")',
+    expected: '[]',
+  },
+  {
+    id: 'rabin-karp-whole-text',
+    name: 'Pattern equals the text',
+    input: '("ABC", "ABC")',
+    expected: '[0]',
+  },
+  {
+    id: 'rabin-karp-pattern-longer',
+    name: 'Pattern longer than the text',
+    input: '("AB", "ABC")',
+    expected: '[]',
+  },
+];
+
+const Z_ALGORITHM_TEST_CASES = [
+  {
+    id: 'z-algorithm-two-matches',
+    name: 'Two matches: "ABABCABAB" and "ABAB"',
+    input: '("ABABCABAB", "ABAB")',
+    expected: '[0, 5]',
+  },
+  {
+    id: 'z-algorithm-overlapping',
+    name: 'Overlapping matches: "AAAA" and "AA"',
+    input: '("AAAA", "AA")',
+    expected: '[0, 1, 2]',
+  },
+  {
+    id: 'z-algorithm-copy-from-box',
+    name: 'Values copied from the Z-box: "AABXAABXAAB" and "AABX"',
+    input: '("AABXAABXAAB", "AABX")',
+    expected: '[0, 4]',
+  },
+  {
+    id: 'z-algorithm-no-match',
+    name: 'No match',
+    input: '("ABCABC", "CBA")',
+    expected: '[]',
+  },
+  {
+    id: 'z-algorithm-whole-text',
+    name: 'Pattern equals the text',
+    input: '("ABC", "ABC")',
+    expected: '[0]',
+  },
+  {
+    id: 'z-algorithm-pattern-longer',
+    name: 'Pattern longer than the text',
+    input: '("AB", "ABC")',
+    expected: '[]',
+  },
+];
+
+const AHO_CORASICK_TEST_CASES = [
+  {
+    id: 'aho-corasick-classic',
+    name: 'he / she / his / hers in "AHISHERS"',
+    input: '("AHISHERS", ["HE", "SHE", "HIS", "HERS"])',
+    expected: '[[1, 2], [3, 1], [4, 0], [4, 3]]',
+  },
+  {
+    id: 'aho-corasick-output-link',
+    name: 'A pattern inside another, reached through a failure link',
+    input: '("USHERS", ["HE", "SHE"])',
+    expected: '[[1, 1], [2, 0]]',
+  },
+  {
+    id: 'aho-corasick-overlapping',
+    name: 'Overlapping matches: "AAAA" with "AA" and "A"',
+    input: '("AAAA", ["AA", "A"])',
+    expected: '[[0, 0], [0, 1], [1, 0], [1, 1], [2, 0], [2, 1], [3, 1]]',
+  },
+  {
+    id: 'aho-corasick-chained',
+    name: 'Patterns that overlap end to start',
+    input: '("ABCABCA", ["ABC", "BCA", "CA"])',
+    expected: '[[0, 0], [1, 1], [2, 2], [3, 0], [4, 1], [5, 2]]',
+  },
+  {
+    id: 'aho-corasick-no-match',
+    name: 'No match',
+    input: '("ABCABC", ["CBA", "BB"])',
+    expected: '[]',
+  },
+  {
+    id: 'aho-corasick-pattern-longer',
+    name: 'Pattern longer than the text',
+    input: '("AB", ["ABC"])',
+    expected: '[]',
+  },
+];
+
+const BOYER_MOORE_TEST_CASES = [
+  {
+    id: 'boyer-moore-two-matches',
+    name: 'Two matches: "ABABCABAB" and "ABAB"',
+    input: '("ABABCABAB", "ABAB")',
+    expected: '[0, 5]',
+  },
+  {
+    id: 'boyer-moore-overlapping',
+    name: 'Overlapping matches: "AAAA" and "AA"',
+    input: '("AAAA", "AA")',
+    expected: '[0, 1, 2]',
+  },
+  {
+    id: 'boyer-moore-missing-character',
+    name: 'Jump past a character missing from the pattern',
+    input: '("ACCABACAB", "CAB")',
+    expected: '[2, 6]',
+  },
+  {
+    id: 'boyer-moore-no-match',
+    name: 'No match',
+    input: '("ABCABC", "CBA")',
+    expected: '[]',
+  },
+  {
+    id: 'boyer-moore-whole-text',
+    name: 'Pattern equals the text',
+    input: '("ABC", "ABC")',
+    expected: '[0]',
+  },
+  {
+    id: 'boyer-moore-pattern-longer',
+    name: 'Pattern longer than the text',
+    input: '("AB", "ABC")',
+    expected: '[]',
+  },
+];
+
 /** Map algorithm key -> { functionName, testCases } */
+const KMP_TEST_CASES = [
+  {
+    id: 'kmp-two-matches',
+    name: 'Two matches: "ABABCABAB" and "ABAB"',
+    input: '("ABABCABAB", "ABAB")',
+    expected: '[0, 5]',
+  },
+  {
+    id: 'kmp-overlapping',
+    name: 'Overlapping matches: "AAAA" and "AA"',
+    input: '("AAAA", "AA")',
+    expected: '[0, 1, 2]',
+  },
+  {
+    id: 'kmp-no-match',
+    name: 'No match',
+    input: '("ABCABC", "CBA")',
+    expected: '[]',
+  },
+  {
+    id: 'kmp-whole-text',
+    name: 'Pattern equals the text',
+    input: '("ABC", "ABC")',
+    expected: '[0]',
+  },
+  {
+    id: 'kmp-pattern-longer',
+    name: 'Pattern longer than the text',
+    input: '("AB", "ABC")',
+    expected: '[]',
+  },
+  {
+    id: 'kmp-fallback',
+    name: 'Needs LPS fallbacks: "AABAACAADAABAABA" and "AABA"',
+    input: '("AABAACAADAABAABA", "AABA")',
+    expected: '[0, 9, 12]',
+  },
+];
+
 export const algorithmTestCases = {
   bubbleSort: {
     functionName: 'bubble_sort',
@@ -909,6 +1293,50 @@ export const algorithmTestCases = {
   floydWarshallAlgorithm: {
     functionName: 'floyd_warshall_algorithm',
     testCases: FLOYD_WARSHALL_ALGORITHM_TEST_CASES,
+  },
+  fibonacci: {
+    functionName: 'fibonacci',
+    testCases: FIBONACCI_TEST_CASES,
+  },
+  coinChange: {
+    functionName: 'coin_change',
+    testCases: COIN_CHANGE_TEST_CASES,
+  },
+  lcs: {
+    functionName: 'longest_common_subsequence',
+    testCases: LCS_TEST_CASES,
+  },
+  editDistance: {
+    functionName: 'edit_distance',
+    testCases: EDIT_DISTANCE_TEST_CASES,
+  },
+  knapsack: {
+    functionName: 'knapsack',
+    testCases: KNAPSACK_TEST_CASES,
+  },
+  lis: {
+    functionName: 'longest_increasing_subsequence',
+    testCases: LIS_TEST_CASES,
+  },
+  kmp: {
+    functionName: 'kmp_search',
+    testCases: KMP_TEST_CASES,
+  },
+  rabinKarp: {
+    functionName: 'rabin_karp_search',
+    testCases: RABIN_KARP_TEST_CASES,
+  },
+  boyerMoore: {
+    functionName: 'boyer_moore_search',
+    testCases: BOYER_MOORE_TEST_CASES,
+  },
+  zAlgorithm: {
+    functionName: 'z_algorithm_search',
+    testCases: Z_ALGORITHM_TEST_CASES,
+  },
+  ahoCorasick: {
+    functionName: 'aho_corasick_search',
+    testCases: AHO_CORASICK_TEST_CASES,
   },
   levelOrderTraversal: {
     functionName: 'level_order_traversal',

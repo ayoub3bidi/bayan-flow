@@ -15,7 +15,7 @@ We take the security of Bayan Flow seriously. If you discover a security vulnera
 ### How to Report
 
 1. **Do not** create a public GitHub issue for security vulnerabilities
-2. Send an email to [contact@bayanflow.com](mailto:contact@bayanflow.com) with:
+2. Report privately through [GitHub private vulnerability reporting](https://github.com/ayoub3bidi/bayan-flow/security/advisories/new) (Security tab → Report a vulnerability), or send an email to [contact@bayanflow.com](mailto:contact@bayanflow.com) with:
    - A clear description of the vulnerability
    - Steps to reproduce the issue
    - Potential impact assessment
@@ -62,6 +62,13 @@ We appreciate security researchers who help keep Bayan Flow safe. With your perm
 - Use dependency scanning tools
 - Keep dependencies updated
 - Follow the principle of least privilege
+
+### For Maintainers: Reviewing Outside Pull Requests
+
+- Read the full diff on GitHub before anything else
+- Never check out an untrusted PR and run `pnpm install`, lint, build, or tests on it locally
+- Treat these changes as high-risk: `package.json` scripts (`postinstall`, `prepare`), tool configs that import code (`eslint.config.js`, `vite.config.js`), `.gitmodules`, bot configs (`.coderabbit.yaml`), and anything under `.github/`
+- Approve workflow runs for outside contributors only after the diff has been reviewed
 
 ## Security Features
 

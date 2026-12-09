@@ -4,7 +4,6 @@
     "backToHome": "Back to Home",
     "save": "Save",
     "close": "Close",
-    "coming_soon": "Coming soon…",
     "cancel": "Cancel"
   },
   "app": {
@@ -20,11 +19,9 @@
   "auth": {
     "sign_in_google": "Sign in with Google",
     "sign_out": "Sign out",
-    "signed_in_as": "Signed in as {{name}}",
     "account_menu_label": "Account menu for {{name}}",
     "completing_sign_in": "Completing sign-in…",
     "signing_in": "Signing in…",
-    "account_settings": "Account settings",
     "settings": "Settings"
   },
   "accessBan": {
@@ -88,11 +85,15 @@
     "features": {
       "customInput": {
         "title": "Custom algorithm inputs",
-        "body": "Bring your own arrays, graphs, trees, and grids into guided visualizations."
+        "body": "Bring your own arrays, graphs, trees, grids, texts, and DP problems into guided visualizations."
       },
       "comparison": {
         "title": "Side-by-side comparison mode",
         "body": "Run two algorithms against the same scenario and inspect each decision."
+      },
+      "blocks": {
+        "title": "Blocks for the classroom",
+        "body": "Save and share block programs, and build custom challenges for your students on top of the free Blocks playground."
       },
       "export": {
         "title": "Unlimited video export",
@@ -180,7 +181,15 @@
     "removeFavorite": "Remove {{name}} from favorites",
     "useCases": "Use cases",
     "comingSoonBadge": "Soon",
-    "categoryComingSoon": "{{name}} — coming soon"
+    "dpInputSize": "Problem size",
+    "sizePresets": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    },
+    "stringInputSize": "Text length",
+    "customTextInput": "Use your own text",
+    "proComingSoonBadge": "Pro · coming soon"
   },
   "modes": {
     "sorting": "Sorting",
@@ -294,7 +303,33 @@
       "primAlgorithm": "Starting Prim's minimum spanning tree algorithm",
       "tarjanAlgorithm": "Starting Tarjan's strongly connected components algorithm",
       "kosarajuAlgorithm": "Starting Kosaraju's strongly connected components algorithm",
-      "floydWarshallAlgorithm": "Starting Floyd-Warshall all-pairs shortest paths"
+      "floydWarshallAlgorithm": "Starting Floyd-Warshall all-pairs shortest paths",
+      "fibonacci": "Starting Fibonacci tabulation",
+      "coinChange": "Starting coin change (minimum coins)",
+      "lcs": "Starting longest common subsequence",
+      "editDistance": "Starting edit distance (Levenshtein)",
+      "knapsack": "Starting 0/1 knapsack",
+      "lis": "Starting longest increasing subsequence",
+      "kmp": "Starting KMP search",
+      "rabinKarp": "Starting Rabin-Karp search",
+      "boyerMoore": "Starting Boyer-Moore search",
+      "zAlgorithm": "Starting Z algorithm search",
+      "ahoCorasick": "Starting Aho-Corasick search"
+    },
+    "dynamicProgramming": {
+      "fibonacci": "Fibonacci (Tabulation)",
+      "coinChange": "Coin Change (Minimum Coins)",
+      "lcs": "Longest Common Subsequence",
+      "editDistance": "Edit Distance (Levenshtein)",
+      "knapsack": "0/1 Knapsack",
+      "lis": "Longest Increasing Subsequence"
+    },
+    "stringAlgorithms": {
+      "kmp": "Knuth-Morris-Pratt (KMP)",
+      "rabinKarp": "Rabin-Karp",
+      "boyerMoore": "Boyer-Moore (bad character rule)",
+      "zAlgorithm": "Z Algorithm",
+      "ahoCorasick": "Aho-Corasick"
     }
   },
   "complexity": {
@@ -342,7 +377,18 @@
     "primAlgorithm": "O((V + E) log V)",
     "tarjanAlgorithm": "O(V + E)",
     "kosarajuAlgorithm": "O(V + E)",
-    "floydWarshallAlgorithm": "O(V³)"
+    "floydWarshallAlgorithm": "O(V³)",
+    "fibonacci": "O(n)",
+    "coinChange": "O(n · amount)",
+    "lcs": "O(mn)",
+    "editDistance": "O(mn)",
+    "knapsack": "O(nW)",
+    "lis": "O(n²)",
+    "kmp": "O(n + m)",
+    "rabinKarp": "O(n + m)",
+    "boyerMoore": "O(n + m)",
+    "zAlgorithm": "O(n + m)",
+    "ahoCorasick": "O(n + m + z)"
   },
   "gridSizes": {
     "small": "Small (15×15)",
@@ -381,12 +427,10 @@
     "exportPreview": "Video ready",
     "exportPreviewDesc": "Preview, download, or share your video.",
     "downloadVideo": "Download",
-    "shareVideo": "Share",
-    "shareOnX": "Share on X",
-    "copyLink": "Copy Link",
-    "linkCopied": "Copied!",
     "closePreview": "Close",
     "goFullScreen": "Go Full Screen (F)",
+    "fullScreenUnavailableBlocks": "Full screen is unavailable while the Blocks tab is open",
+    "exportUnavailableBlocks": "Close the Blocks tab to export the algorithm's video",
     "exitFullScreen": "Exit Full Screen (Esc)",
     "ascending": "Random input order (tap for descending input)",
     "descending": "Descending input order (tap for random input)",
@@ -399,9 +443,13 @@
     "openSettings": "Settings",
     "closeSettings": "Close settings",
     "settingsSheetTitle": "Algorithm settings",
-    "moreActions": "More actions",
     "exportNoSteps": "There is nothing to export yet. Run the visualization first.",
-    "exportFailedRetry": "Something went wrong while creating the video. Please try again."
+    "exportFailedRetry": "Something went wrong while creating the video. Please try again.",
+    "exportProTitle": "Coming with Pro",
+    "exportProRace": "Race mode",
+    "exportProCodeTrack": "Code track",
+    "exportProBranding": "Your branding",
+    "exportProStudio": "Export studio"
   },
   "info": {
     "step": "Step {{current}} of {{total}}",
@@ -416,7 +464,29 @@
     "noSteps": "No steps to display",
     "complexityUnavailable": "Complexity data not available",
     "performance": "Performance",
-    "operations": "Operations"
+    "operations": "Operations",
+    "hook": {
+      "sorting": "How many comparisons does it take to sort this?",
+      "searching": "How fast can it find the target?",
+      "pathfinding": "How many cells will it explore to find the path?",
+      "treeTraversal": "In what order will it visit every node?",
+      "graphAlgorithm": "How does it work through this graph?",
+      "dynamicProgramming": "How do small answers build the big one?",
+      "stringAlgorithms": "How quickly can it find the pattern?",
+      "default": "Watch it run, step by step."
+    },
+    "counters": {
+      "comparisons": "Comparisons",
+      "swaps": "Swaps",
+      "visited": "Visited",
+      "edgesChecked": "Edges checked",
+      "cellsFilled": "Cells filled",
+      "shifts": "Shifts",
+      "final": "Final count"
+    },
+    "endCard": {
+      "tagline": "{{count}} algorithms, visualized step by step. Free to start."
+    }
   },
   "shareExport": {
     "title": "Share your visualization",
@@ -442,7 +512,6 @@
     "linearScale": "Linear",
     "logScale": "Log",
     "toggleScale": "Toggle logarithmic scale",
-    "close": "Close",
     "axisLabels": "X-axis: Input size • Y-axis: Operations ({{complexity}})",
     "inputSize": "Input Size (n)",
     "operations": "Operations ({{scale}})",
@@ -453,15 +522,13 @@
   },
   "swipe_tutorial": {
     "title": "Swipe to Navigate",
-    "subtitle": "Use swipe gestures to control the visualization",
-    "leftSwipe": "Swipe left for next step",
-    "rightSwipe": "Swipe right for previous step",
     "gotIt": "Got it!"
   },
   "python_code": {
     "title": "Python Implementation",
     "tabPython": "Python",
     "tabPseudocode": "Pseudocode",
+    "tabBlocks": "Blocks",
     "noPseudocode": "Pseudocode is not available for this algorithm.",
     "close": "Close",
     "loading": "Loading...",
@@ -496,7 +563,39 @@
     "input_label": "Input:",
     "expected_label": "Expected:",
     "error_label": "Error:",
-    "actual_label": "Actual:"
+    "actual_label": "Actual:",
+    "blocks": {
+      "exit": "Exit Blocks",
+      "reset_blocks": "Reset",
+      "reset_confirm": "Click again to reset",
+      "run_sorted": "✓ Your program sorted the array in {{count}} steps. Watch it play in the visualizer.",
+      "run_not_sorted": "✗ Your program finished, but the array is not sorted yet ({{count}} steps). Step through it to see where it goes wrong.",
+      "run_values_changed": "✗ Your array is in order, but its values changed ({{count}} steps). A sort may only move values around: step through it to see where they get overwritten.",
+      "run_gave_up": "Bogo sort gave up after 1000 shuffles ({{count}} steps), just like the visualization. Your program is fine: random shuffling almost never sorts more than about 8 elements. Try a smaller array.",
+      "run_found": "✓ Your program found {{target}} at index {{index}} in {{count}} steps. Watch it play in the visualizer.",
+      "run_not_found": "✗ Your program finished, but it did not return the index of {{target}} ({{count}} steps). Step through it to see where it goes wrong.",
+      "loop_error": "Your loop never ends: make sure each pass moves it closer to the end, so its condition eventually stops it.",
+      "runtime_error": "Your program stopped with an error: {{error}}",
+      "load_failed": "The blocks editor couldn't load. Check your connection and try again.",
+      "load_retry": "Try again",
+      "workspaceLabel": "Blocks workspace",
+      "toolbox": "Blocks",
+      "coming_soon": "Blocks coming soon for this algorithm",
+      "coming_soon_desc": "Blocks are coming soon for this algorithm.",
+      "soon_badge": "Soon",
+      "resize_split": "Resize blocks and Python",
+      "run_path_found": "✓ Your program found a path of {{length}} cells in {{count}} steps. Watch it play in the visualizer.",
+      "run_path_not_found": "✗ Your program finished, but it did not return a path from start to end ({{count}} steps). Step through it to see where it goes wrong.",
+      "run_path_longer": "✓ Your program found a valid path of {{length}} cells in {{count}} steps, but it isn’t the shortest: the shortest path has {{shortest}} cells. That’s expected for greedy search; for the other algorithms, step through to see where it takes a detour.",
+      "run_tree_ok": "✓ Your program visited all {{length}} nodes in the right order in {{count}} steps. Watch it play in the visualizer.",
+      "run_tree_wrong_order": "✗ Your program returned {{got}}, but the expected order is {{expected}} ({{count}} steps). Step through it to see where it goes wrong.",
+      "run_tree_threads_left": "✗ Your program visited the nodes in the right order, but it left {{threads}} temporary thread(s) in the tree ({{count}} steps). Morris must remove each thread to restore the tree.",
+      "run_graph_ok": "✓ Your program returned a correct answer in {{count}} steps. Watch it play in the visualizer.",
+      "run_graph_wrong": "✗ Your program returned {{got}}, but the expected answer is {{expected}} ({{count}} steps). Step through it to see where it goes wrong.",
+      "run_graph_no_return": "✗ Your program finished without returning an answer ({{count}} steps). Add a return block with your result.",
+      "run_input_changed": "The input changed while your program ran. Run it again to see it on the new input.",
+      "run_graph_path_longer": "✓ Your program found a valid path of {{length}} nodes in {{count}} steps, but BFS should find a shortest one: {{shortest}} nodes. Step through to see where it takes a detour."
+    }
   },
   "notes_panel": {
     "placeholder": "What did you learn about {{algorithmName}}?",
@@ -1028,8 +1127,241 @@
         "facts_1": "Extra space is only O(1) pointers: no recursion stack, no explicit stack, no queue.",
         "facts_2": "Threads are removed before the walk ends; the tree ends with the same shape it started with.",
         "facts_3": "The visualization draws each temporary thread as an extra edge for that step."
+      },
+      "fibonacci": {
+        "history": "Leonardo of Pisa, known as Fibonacci, introduced the sequence to Europe in his 1202 book Liber Abaci through a puzzle about breeding rabbits; Indian scholars such as Pingala, Virahanka and Hemachandra had described it centuries earlier. The tabulation method comes from Richard Bellman, who developed dynamic programming in the 1950s.",
+        "intuition": "The naive recursion F(n) = F(n-1) + F(n-2) solves the same subproblems over and over. Tabulation turns this around: write F(0) and F(1) into a table, then fill each next cell from the two cells before it. Every value is computed once and reused.",
+        "realWorldUses_0": "Counting problems such as climbing stairs with 1- or 2-step moves",
+        "realWorldUses_1": "The analysis of Fibonacci search and Fibonacci heaps",
+        "realWorldUses_2": "Teaching the step from a recurrence to a table, used by every DP problem",
+        "realWorldUses_3": "Modeling growth patterns, from rabbit populations to the spirals of plants",
+        "facts_0": "Naive recursion makes 331,160,281 calls to compute F(40); the table needs 41 cells.",
+        "facts_1": "Only the last two cells are ever read, so the table can shrink to two variables and O(1) space.",
+        "facts_2": "F(n) grows like φⁿ/√5, where φ ≈ 1.618 is the golden ratio.",
+        "facts_3": "Matrix exponentiation or fast doubling computes F(n) with only O(log n) arithmetic operations."
+      },
+      "coinChange": {
+        "history": "Making change is a special case of the unbounded knapsack problem, where each coin can be used any number of times. Richard Bellman, who introduced dynamic programming in the 1950s and published the book Dynamic Programming in 1957, gave the method that solves it with a table: the answer for an amount is built from the answers for smaller amounts.",
+        "intuition": "If the last coin used for amount a is c, the rest is an optimal way to make a − c. So dp[a] is 1 plus the smallest dp[a − c] over all coins that fit. Fill the table from 0 upward and every value you need is already there.",
+        "realWorldUses_0": "Cash registers and vending machines giving change with as few coins as possible",
+        "realWorldUses_1": "Checking whether a currency system is \"canonical\", meaning greedy change is always optimal",
+        "realWorldUses_2": "Allocating resources that come in fixed unit sizes, such as packaging or batch sizes",
+        "realWorldUses_3": "A classic interview problem for moving from greedy thinking to dynamic programming",
+        "facts_0": "Greedy fails for coins {1, 3, 4} and amount 6: it picks 4 + 1 + 1 (three coins), while 3 + 3 uses two.",
+        "facts_1": "For coin systems like 1, 5, 10 and 25 cents, the greedy rule happens to be optimal.",
+        "facts_2": "O(n · amount) is pseudo-polynomial: it grows with the value of the amount, not with the number of digits needed to write it.",
+        "facts_3": "Replacing min with a sum turns the same table into the count of ways to make the amount."
+      },
+      "lcs": {
+        "history": "The longest common subsequence problem was solved with a table independently by several researchers around 1970. Needleman and Wunsch used the idea to align protein sequences in 1970, and Robert Wagner and Michael Fischer published the general string-to-string correction method in 1974, with LCS as a special case. In 1975 Dan Hirschberg showed how to find the subsequence itself in only linear space.",
+        "intuition": "Compare the last letters of the two prefixes. If they match, that letter ends a longest common subsequence, so the answer is the diagonal cell + 1. If not, one of the two letters is left out, so take the better of dropping a's letter (the cell above) or b's letter (the cell to the left). Walking back from the bottom-right corner along those choices spells the subsequence.",
+        "realWorldUses_0": "Diff tools such as Unix diff and git compare files line by line with LCS-style algorithms",
+        "realWorldUses_1": "Bioinformatics compares DNA and protein sequences to measure how related they are",
+        "realWorldUses_2": "Plagiarism and near-duplicate detection score how much two texts share",
+        "realWorldUses_3": "Version control merges use common subsequences to line up changes from two branches",
+        "facts_0": "A subsequence keeps the order of letters but may skip some: \"ACE\" is a subsequence of \"ABCDE\", but not a substring.",
+        "facts_1": "The LCS is not always unique: \"ABCBDAB\" and \"BDCABA\" have several common subsequences of length 4, such as \"BCBA\" and \"BDAB\".",
+        "facts_2": "Hirschberg's 1975 method finds the subsequence in O(min(m, n)) space by splitting the problem in half.",
+        "facts_3": "Edit distance uses the same two-string table with different costs: insert, delete and replace."
+      },
+      "editDistance": {
+        "history": "Vladimir Levenshtein defined the distance in 1965 while studying codes that correct deleted, inserted and reversed symbols. The table method used today was published by Robert Wagner and Michael Fischer in 1974 as the string-to-string correction problem, and it was found independently by several others around the same time, including Needleman and Wunsch for protein alignment in 1970.",
+        "intuition": "Look at the last letters of the two prefixes. If they match, nothing needs to change, so copy the diagonal cell. If not, the last step was one of three edits: substitute a's letter with b's (diagonal), delete a's letter (the cell above) or insert b's letter (the cell to the left). Take the cheapest and add 1. Walking back from the bottom-right corner along those choices lists the edits.",
+        "realWorldUses_0": "Spell checkers and autocorrect suggest the dictionary words closest to a typo",
+        "realWorldUses_1": "Fuzzy search finds names and products even when the query has typos",
+        "realWorldUses_2": "Bioinformatics aligns DNA and protein sequences with weighted versions of the same table",
+        "realWorldUses_3": "Speech and handwriting recognition score results with the word error rate, an edit distance over words",
+        "facts_0": "\"kitten\" to \"sitting\" takes 3 edits: k→s, e→i and insert g.",
+        "facts_1": "The distance is a metric: it is symmetric and obeys the triangle inequality, so turning a into b costs the same as b into a.",
+        "facts_2": "Only two rows are needed for the distance alone, so the space drops to O(min(m, n)).",
+        "facts_3": "Allowing swaps of two neighbouring letters gives the Damerau-Levenshtein distance, which catches most typing mistakes."
+      },
+      "knapsack": {
+        "history": "Richard Bellman built dynamic programming in the early 1950s, and his 1957 book Dynamic Programming solves knapsack-type allocation problems with the same stage-by-stage recurrence used in this table. The name \"knapsack problem\" is often credited to the mathematician Tobias Dantzig, and in 1957 George Dantzig studied the version where items can be split, which a greedy rule solves.",
+        "intuition": "Go through the items one at a time. For item i and capacity w there are only two choices: skip it, so the best value is the one without it (the cell above), or, if it fits, take it: its value plus the best value for the capacity left over, using only earlier items (the cell above and its weight to the left). Keep the larger. Taking reads the row above, so each item is used at most once. To list the items, walk up from the bottom-right corner: wherever a cell differs from the one above, that item was taken.",
+        "realWorldUses_0": "Budget planning picks the projects or features worth the most for a fixed budget",
+        "realWorldUses_1": "Cargo and container loading choose what to ship within a weight limit",
+        "realWorldUses_2": "Portfolio and capital budgeting select investments under a spending cap",
+        "realWorldUses_3": "Resource schedulers fit jobs into limited memory, disk or time slots",
+        "facts_0": "With weights [1, 3, 4, 5], values [1, 4, 5, 7] and W = 7, the best value is 9: take the items of weight 3 and 4.",
+        "facts_1": "O(nW) is pseudo-polynomial: it grows with the value of W, so it is exponential in the number of digits of W. The decision version is NP-complete and was one of Karp's 21 problems in 1972.",
+        "facts_2": "One row is enough for the best value: loop w from W down to the item's weight so each item is still used once, and the space drops to O(W).",
+        "facts_3": "When items can be split (the fractional knapsack), sorting by value per unit of weight and taking greedily is optimal. For 0/1 items that greedy rule can fail."
+      },
+      "lis": {
+        "history": "Longest increasing subsequences were studied in combinatorics long before computers: the Erdős–Szekeres theorem (1935) guarantees long monotone subsequences in any long sequence, and in 1961 Craige Schensted linked the LIS length to Young tableaux. In 1975 Michael Fredman showed how to compute the length with O(n log n) comparisons, and that this is essentially the best a comparison method can do.",
+        "intuition": "dp[i] answers one small question: how long is the longest increasing subsequence that ends exactly at a[i]? Such a subsequence is either a[i] alone (length 1) or one that ends at an earlier, smaller a[j] with a[i] added on. So scan every j before i, keep those with a[j] < a[i], and take the best dp[j] + 1. The answer is the largest dp value, and stepping back to an earlier cell whose dp is one smaller and whose value is smaller rebuilds the subsequence.",
+        "realWorldUses_0": "Spotting the longest rising trend in prices, scores or sensor readings",
+        "realWorldUses_1": "Patience sorting deals cards into piles and finds the LIS in O(n log n)",
+        "realWorldUses_2": "Box, envelope and building stacking problems reduce to an LIS after sorting",
+        "realWorldUses_3": "Patience diff aligns the lines that appear once in both files using an LIS",
+        "facts_0": "[10, 9, 2, 5, 3, 7, 101, 18] has an LIS of length 4, for example 2, 3, 7, 18.",
+        "facts_1": "Keeping the smallest possible last value for each length and binary-searching it gives O(n log n), the method behind patience sorting.",
+        "facts_2": "The Erdős–Szekeres theorem says any n² + 1 distinct numbers contain an increasing or a decreasing subsequence of length n + 1.",
+        "facts_3": "For a random permutation of n numbers the LIS has length about 2√n, shown by Vershik and Kerov and by Logan and Shepp in 1977."
+      },
+      "kmp": {
+        "history": "Donald Knuth and Vaughan Pratt, and independently James H. Morris, found the algorithm around 1970; the three published it together in 1977 in the SIAM Journal on Computing. Morris came to it while writing a text editor, where re-reading the text after every mismatch was too slow.",
+        "intuition": "After a mismatch with j characters matched, the naive method moves the pattern one step and starts over. KMP already knows those j characters: they are the first j characters of the pattern itself. LPS[j-1] says how many of them are also a prefix, so the pattern slides straight to that alignment and the text pointer never goes back.",
+        "realWorldUses_0": "Find in text editors and command-line search tools",
+        "realWorldUses_1": "Locating DNA motifs in long genome sequences",
+        "realWorldUses_2": "Matching byte signatures in network traffic",
+        "realWorldUses_3": "Detecting repeats and periods in strings with the LPS table",
+        "facts_0": "KMP makes at most 2n character comparisons while scanning a text of length n.",
+        "facts_1": "The LPS table is also called the failure function or the prefix function.",
+        "facts_2": "Boyer-Moore was published the same year, 1977, and is often faster in practice on large alphabets.",
+        "facts_3": "For a string of length n, n − LPS[n−1] is the length of its shortest period."
+      },
+      "rabinKarp": {
+        "history": "Richard M. Karp and Michael O. Rabin published the algorithm in 1987 in the IBM Journal of Research and Development, as “Efficient randomized pattern-matching algorithms”. Their version picks the prime modulus at random, so no fixed text can be built to cause many false hash matches.",
+        "intuition": "Comparing a whole window with the pattern costs m steps, but comparing two numbers costs one. Give every window a hash, a number computed from its characters. Equal text always gives equal hashes, so a window whose hash differs can be skipped at once. Moving one place right only drops one character and adds another, so the next hash is rolled from the previous one in O(1) instead of being recomputed.",
+        "realWorldUses_0": "Plagiarism detection by hashing fixed-length chunks of documents",
+        "realWorldUses_1": "Searching for many patterns of the same length in one pass",
+        "realWorldUses_2": "Comparing substrings in O(1) with prefix hashes in competitive programming",
+        "realWorldUses_3": "Finding duplicate blocks in files and backups with rolling-hash chunking",
+        "facts_0": "Both authors won the Turing Award: Rabin in 1976 and Karp in 1985.",
+        "facts_1": "With a modulus q chosen well, a window that differs from the pattern shares its hash only about once in q tries.",
+        "facts_2": "rsync uses a rolling checksum built on the same idea to find matching blocks between two files.",
+        "facts_3": "Here letters are digits (A = 1, B = 2, C = 3) in base 10 and the modulus is 13, so the hash is the window read as a number, mod 13."
+      },
+      "boyerMoore": {
+        "history": "Robert S. Boyer and J Strother Moore published the algorithm in 1977 in Communications of the ACM, as “A fast string searching algorithm”. The full version has two rules, bad character and good suffix, and takes the larger shift; this visualization shows the bad-character rule on its own.",
+        "intuition": "Compare the window from its right end. If the text character there is not in the pattern at all, no alignment that covers it can match, so the pattern jumps completely past it. If it is in the pattern, slide the pattern just far enough to put its last copy under that character. The longer the pattern, the further each jump goes, which is why Boyer-Moore can read fewer characters than the text has.",
+        "realWorldUses_0": "Find-in-file search in text editors",
+        "realWorldUses_1": "grep and other command-line search tools",
+        "realWorldUses_2": "Searching long texts over large alphabets, where most characters are not in the pattern",
+        "realWorldUses_3": "The base of the Boyer-Moore-Horspool variant that many standard libraries ship",
+        "facts_0": "GNU grep skips through text Boyer-Moore style, one reason it searches large files so fast.",
+        "facts_1": "The good-suffix rule, left out here, shifts using the part of the pattern that already matched, much like KMP’s LPS table. With both rules, finding the first occurrence is linear in the worst case.",
+        "facts_2": "Boyer-Moore-Horspool (1980) keeps only a bad-character table, read for the window’s last character, and is the version many libraries use.",
+        "facts_3": "It gets faster as the pattern gets longer: a character missing from the pattern lets it move a whole pattern length at once."
+      },
+      "zAlgorithm": {
+        "history": "Michael G. Main and Richard J. Lorentz first used this linear-time computation in 1984, as a preprocessing step in their algorithm for finding all repetitions in a string. Dan Gusfield noticed that it gives a simple pattern matcher on its own and can explain other matchers such as Boyer-Moore and KMP. He named it the “fundamental preprocessing” in his 1997 textbook Algorithms on Strings, Trees, and Sequences, which made it widely known.",
+        "intuition": "Glue the pattern, a separator and the text into one string. Then ask, at every position, how far the string from there agrees with its own start. Wherever that length equals the pattern length, the pattern starts there. The trick is the Z-box: the rightmost stretch already known to copy the start. A position inside it sees the same characters as a position near the start, so its value can be copied instead of measured again; characters are only compared past the edge of the box.",
+        "realWorldUses_0": "Exact pattern matching in linear time",
+        "realWorldUses_1": "Finding the periods and repeated prefixes of a string",
+        "realWorldUses_2": "String compression and borders of a string",
+        "realWorldUses_3": "A standard tool in competitive programming",
+        "facts_0": "The separator must not occur in the pattern or the text. It stops every Z value at the pattern length, so Z[i] = m means exactly “match”.",
+        "facts_1": "R, the right end of the Z-box, only moves right. Each matching comparison pushes it forward, which is why the total work is linear.",
+        "facts_2": "The Z array and KMP’s LPS table (the prefix function) hold the same information, and each can be turned into the other in linear time.",
+        "facts_3": "Gusfield builds the good-suffix table of Boyer-Moore from the Z array of the reversed pattern."
+      },
+      "ahoCorasick": {
+        "history": "Alfred V. Aho and Margaret J. Corasick of Bell Labs published the algorithm in 1975, in the paper “Efficient string matching: an aid to bibliographic search”. It was built to speed up a library search program that looked for many keywords in long lists of citations, and it made that program several times faster. Aho later used the same idea in the Unix tool fgrep.",
+        "intuition": "Put every pattern into one trie, so patterns that start alike share a path. Reading the text moves you down the trie one character at a time. When the next character has no edge, you don't restart: you jump along a failure link to the node for the longest suffix of what you've read that is still the start of some pattern, and try again there. It is KMP's failure function, spread over a whole set of patterns, and the text is read exactly once.",
+        "realWorldUses_0": "Antivirus and intrusion-detection signature matching",
+        "realWorldUses_1": "Keyword filtering and content moderation",
+        "realWorldUses_2": "Searching for many fixed strings at once, as Unix fgrep does",
+        "realWorldUses_3": "Finding gene motifs in DNA sequences",
+        "facts_0": "With a single pattern, the trie is a path and the failure links are exactly KMP's LPS table.",
+        "facts_1": "Failure links are computed breadth first: a node's link depends only on links of shallower nodes, which are already known.",
+        "facts_2": "A node also reports every pattern found along its failure chain. That is how reading “she” also reports “he”.",
+        "facts_3": "Filling in a transition for every character turns the trie into a full automaton with no failure-link walks, at the cost of O(m · σ) memory."
       }
     }
+  },
+  "ideasBoard": {
+    "tabLabel": "Feature ideas",
+    "tabLabelPending": "Feature ideas, {{count}} awaiting review",
+    "closePanelFirst": "Close the open panel to see feature ideas",
+    "title": "Shape what’s next",
+    "subtitle": "Upvote what you want us to build. Top ideas get built first.",
+    "close": "Close",
+    "adminTitle": "Manage ideas",
+    "adminSubtitle": "Only you can see this view.",
+    "adminView": "Admin view",
+    "userView": "User view",
+    "signIn": {
+      "lead": "We’d love your take on this.",
+      "body": "Sign in to vote and share ideas. It’s free.",
+      "cta": "Sign in"
+    },
+    "suggest": {
+      "trigger": "Suggest an idea",
+      "credits": "{{left}}/{{total}} left this month",
+      "titleLabel": "Title",
+      "titlePlaceholder": "e.g. Step-by-step recursion view",
+      "bodyLabel": "Why would this help you?",
+      "bodyPlaceholder": "Tell us what you’re trying to learn or teach.",
+      "reviewNote": "We review ideas before they go public.",
+      "cancel": "Cancel",
+      "submit": "Submit idea",
+      "thanks": "Thanks! We review every idea before it appears here.",
+      "blocked": "Your idea couldn’t be published. See the note below.",
+      "tierLabel": "Should this be free or part of Pro?"
+    },
+    "upvote": "Upvote {{title}}",
+    "status": {
+      "considering": "Under consideration",
+      "planned": "Planned",
+      "in_progress": "In progress",
+      "shipped": "Shipped"
+    },
+    "proVotes_one": "{{count}} Pro vote",
+    "proVotes_other": "{{count}} Pro votes",
+    "community": "Community suggestion",
+    "proFooter": "Several of these are planned for the Pro plan.",
+    "proFooterLink": "See what’s coming",
+    "mine": {
+      "pending": "Awaiting review · only you can see this",
+      "notPlanned": "Not planned",
+      "merged": "Merged into “{{title}}” · your vote moved there"
+    },
+    "reasons": {
+      "language": "Doesn’t follow our community guidelines.",
+      "link": "Links aren’t allowed in suggestions."
+    },
+    "plan": {
+      "free": "Free",
+      "pro": "Pro"
+    },
+    "admin": {
+      "queue": "Queue ({{count}})",
+      "board": "Board",
+      "caughtUp": "All caught up",
+      "caughtUpHint": "New suggestions will show up here.",
+      "autoFiltered": "Auto-filtered ({{count}})",
+      "autoFilteredHint": "Blocked automatically for bad words or links. Restore one if the filter got it wrong.",
+      "restore": "Restore",
+      "restored": "Moved back to the queue.",
+      "editTitle": "Edit the title before approving",
+      "rejectReason": "Reason the author will see (optional)",
+      "duplicateOf": "Duplicate of…",
+      "duplicate": "Duplicate",
+      "reject": "Reject",
+      "confirmReject": "Confirm reject",
+      "approve": "Approve",
+      "merge": "Merge",
+      "cancel": "Cancel",
+      "approved": "Approved and published.",
+      "rejected": "Rejected. The author sees “Not planned”.",
+      "merged": "Merged. The author’s vote moved over.",
+      "rankHint": "Ranked by private score: each Pro vote counts {{weight}}×. Users only see raw vote counts.",
+      "addIdea": "Add an idea yourself",
+      "addTitle": "Title",
+      "addBody": "Short description",
+      "publish": "Publish",
+      "votes_one": "{{count}} vote",
+      "votes_other": "{{count}} votes",
+      "score": "score {{score}}",
+      "statusOf": "Status of {{title}}",
+      "published": "Published to the board.",
+      "statusChanged": "Status updated.",
+      "tierOf": "Plan for {{title}}",
+      "tierChanged": "Plan updated."
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "creditLimit": "You’ve used this month’s suggestion. You can suggest again next month."
+    },
+    "tier": {
+      "free": "Free",
+      "pro": "Pro"
+    },
+    "proChip": "Pro plan",
+    "proChipHint": "Planned for the Pro plan"
   },
   "graphScenarios": {
     "linearChain": "Linear Chain (A→B→C→D)",
@@ -1066,6 +1398,8 @@
     "contact": "Contact",
     "contactEmailAria": "Email the Bayan Flow founder at contact@bayanflow.com",
     "enjoying": "Enjoying this project? Support my work!",
+    "mortakazLabel": "Find us on",
+    "mortakazAria": "Support Bayan Flow on Mortakaz. Opens the project page in a new tab.",
     "allRightsReserved": "All rights reserved",
     "youtubeAria": "Bayan Flow on YouTube. Opens the channel in a new tab.",
     "instagramAria": "Bayan Flow on Instagram. Opens the profile in a new tab.",
@@ -1140,6 +1474,20 @@
       "outputOrder": "Topological order",
       "result": "Result / selected set",
       "cycle": "Cycle detected"
+    },
+    "dynamicProgramming": {
+      "current": "Cell being filled",
+      "dependency": "Cells it reads",
+      "updated": "Just written",
+      "path": "Answer"
+    },
+    "stringAlgorithms": {
+      "match": "Matching characters",
+      "mismatch": "Mismatch",
+      "found": "Occurrence found",
+      "dependency": "Table value used for the jump",
+      "collision": "False hash match",
+      "current": "Current trie node"
     }
   },
   "visualization": {
@@ -1172,11 +1520,14 @@
     "sccStackBadge": "SCC stack: {{order}}",
     "lowLinkBadge": "Index/low: {{pairs}}",
     "sccListBadge": "SCCs: {{components}}",
+    "finishOrderBadge": "Finish order: {{order}}",
     "finishStackBadge": "Finish stack: {{order}}",
     "passBadge": "Pass {{pass}}",
     "matrixIntermediateBadge": "Intermediate: {{node}}",
     "pathUpdateBadge": "Updated path: {{path}}",
-    "negativeCycleBadge": "Negative cycle detected"
+    "negativeCycleBadge": "Negative cycle detected",
+    "dpTable": "Dynamic programming table",
+    "charStrip": "Text and pattern strip"
   },
   "languages": {
     "en": "English",
@@ -1190,6 +1541,14 @@
     "swapping": "Swapped {{a}} and {{b}}",
     "bubblePassComplete": "Pass {{pass}} complete. Element at position {{position}} is in correct position.",
     "bubbleEarlyTermination": "Array is sorted! Early termination after {{pass}} passes (saved {{totalPasses}} total passes).",
+    "blocksRead": "Reading arr[{{index}}] = {{value}}",
+    "blocksWrite": "Writing {{value}} into arr[{{index}}]",
+    "blocksShuffle": "Shuffling the whole array",
+    "blocksCheck": "Checking whether the array is sorted",
+    "blocksNotSorted": "Your program finished, but the array is not sorted yet. Check your blocks and run again.",
+    "blocksValuesChanged": "Your array is in order, but its values changed. A sort may only move values around.",
+    "blocksNotFound": "Your program returned -1, but {{target}} is in the array. Check your blocks and run again.",
+    "blocksWrongIndex": "Your program returned index {{index}}, but that is not where {{target}} is. Check your blocks and run again.",
     "pivotSelected": "Selected pivot: {{pivot}} at index {{index}}",
     "pivotPlaced": "Pivot {{pivot}} placed at correct position {{position}}",
     "dividing": "Dividing array: [{{start}}...{{mid}}] and [{{midNext}}...{{end}}]",
@@ -1309,6 +1668,7 @@
     "timRunDetected": "Detected run from position {{start}} to {{end}} (size: {{size}})",
     "timRunSorted": "Run sorted from position {{start}} to {{end}} using insertion sort",
     "timMergingRuns": "Merging runs: [{{start}}...{{mid}}] and [{{mid}}...{{end}}]",
+    "radixBucketPush": "Adding {{val}} to bucket {{bucket}} (digit: {{digit}})",
     "radixCollect": "Collecting {{val}} from bucket {{bucket}} to position {{position}}",
     "radixPassComplete": "Pass {{pass}} complete (processed digit position)",
     "countingFindMax": "Found maximum value: {{max}}. Creating counting array of size {{max}} + 1.",
@@ -1367,29 +1727,185 @@
     "searchFibonacciStart": "Searching for {{target}} using Fibonacci search on the sorted array (probe positions follow Fibonacci-sized steps, with no division).",
     "searchFibonacciProbe": "Probe index {{probe}}: value {{value}}. Active window [{{offset}}, {{windowEnd}}]. Target {{target}}.",
     "searchFibonacciFound": "Found {{target}} at index {{probe}}.",
-    "searchFibonacciNotFound": "Target {{target}} is not in the array."
+    "searchFibonacciNotFound": "Target {{target}} is not in the array.",
+    "blocksOpen": "Adding cell ({{row}}, {{col}}) to the frontier",
+    "blocksNoPath": "Your program returned [], but a path from start to end exists. Check your blocks and run again.",
+    "blocksInvalidPath": "Your program returned a list that is not a path from start to end: each cell must be next to the previous one. Check your blocks and run again.",
+    "blocksPathLonger": "Path found: {{length}} cells, but the shortest path has {{shortest}}. Valid, just not the shortest.",
+    "blocksTreePush": "Adding node {{node}} to the queue",
+    "blocksTreePop": "Taking node {{node}} out of the queue",
+    "blocksTreeComplete": "Traversal complete. Final order: {{order}}",
+    "blocksTreeWrongOrder": "Your order: {{got}}. Expected: {{expected}}",
+    "blocksTreeThreadsLeft": "Right order, but {{count}} thread(s) are still in the tree: undo each thread to restore it.",
+    "blocksGraphEdge": "Checking edge {{from}} → {{to}}",
+    "blocksGraphPush": "Adding {{item}}",
+    "blocksGraphPop": "Taking {{item}} out",
+    "blocksGraphMark": "Entering node {{node}}",
+    "blocksGraphOutput": "Adding {{node}} to the answer",
+    "blocksGraphComponent": "Found a strongly connected component: {{component}}",
+    "blocksGraphComplete": "Done. Your answer is correct: {{answer}}",
+    "blocksGraphNoOrder": "Your program returned None: the graph has a cycle, so there is no topological order. Correct!",
+    "blocksGraphWrong": "Your answer: {{got}}. Expected: {{expected}}",
+    "blocksGraphNoReturn": "Your program finished without returning an answer. Expected: {{expected}}",
+    "blocksGraphPathLonger": "Path found: {{length}} nodes, but the shortest path has {{shortest}}. Valid, just not the shortest.",
+    "blocksMatrixWrite": "Setting the distance {{from}} → {{to}} to {{value}}",
+    "fibonacciStart": "Fibonacci tabulation: fill a table of {{count}} cells from left to right, starting from the base cases F(0) and F(1).",
+    "fibonacciBase": "Base case: F({{i}}) = {{value}}.",
+    "fibonacciRead": "To fill F({{i}}), read the two cells it depends on: F({{a}}) = {{va}} and F({{b}}) = {{vb}}.",
+    "fibonacciWrite": "F({{i}}) = F({{a}}) + F({{b}}) = {{va}} + {{vb}} = {{value}}.",
+    "fibonacciDone": "Done: F({{n}}) = {{value}}. Each cell was computed exactly once, so the work is O(n).",
+    "coinChangeStart": "Coin change: find the fewest coins from {{coins}} that sum to every amount from 0 to {{amount}}.",
+    "coinChangeBase": "Base case: dp[0] = 0, since no coins make the amount 0.",
+    "coinChangeRead": "To fill dp[{{a}}], read dp[{{a}} − c] for every coin c that fits: {{options}}.",
+    "coinChangeWrite": "dp[{{a}}] = dp[{{from}}] + 1 = {{value}} (last coin: {{coin}}).",
+    "coinChangeUnreachable": "No coin fits or every option is ∞, so dp[{{a}}] = ∞: amount {{a}} cannot be made.",
+    "coinChangeDone": "Done: amount {{amount}} needs at least {{value}} coins. Each cell tried every coin once, so the work is O(n · amount).",
+    "coinChangeImpossible": "Done: dp[{{amount}}] = ∞, so amount {{amount}} cannot be made from these coins.",
+    "lcsStart": "LCS: find the longest sequence of letters that appears, in order, in both a = \"{{a}}\" and b = \"{{b}}\".",
+    "lcsBase": "Base case: row 0 and column 0 are 0, since an empty prefix shares nothing with anything.",
+    "lcsReadMatch": "a[{{i}}] = b[{{j}}] = '{{letter}}': the letters match, so read the diagonal cell dp[{{i}} − 1][{{j}} − 1] = {{value}}.",
+    "lcsReadSkip": "'{{x}}' ≠ '{{y}}': drop one letter. Read the cell above, {{up}}, and the cell to the left, {{left}}.",
+    "lcsWrite": "dp[{{i}}][{{j}}] = {{formula}} = {{value}}.",
+    "lcsBacktrackMatch": "Backtrack at ({{i}}, {{j}}): the letters match, so '{{letter}}' is in the LCS. Move diagonally.",
+    "lcsBacktrackMove": "Backtrack at ({{i}}, {{j}}): no match, so follow the larger neighbor {{direction}}.",
+    "lcsDone": "Done: LCS = \"{{value}}\", length {{length}}. Every cell was filled once, so the work is O(mn).",
+    "editDistanceStart": "Edit distance: the fewest insertions, deletions and substitutions that turn a = \"{{a}}\" into b = \"{{b}}\".",
+    "editDistanceBase": "Base case: dp[i][0] = i (delete every letter) and dp[0][j] = j (insert every letter).",
+    "editDistanceReadMatch": "a[{{i}}] = b[{{j}}] = '{{letter}}': the letters match, so no edit is needed. Read the diagonal cell dp[{{i}} − 1][{{j}} − 1] = {{value}}.",
+    "editDistanceReadEdit": "'{{x}}' ≠ '{{y}}': one edit is needed. Read substitute ↖ {{diag}}, delete ↑ {{up}} and insert ← {{left}}.",
+    "editDistanceWrite": "dp[{{i}}][{{j}}] = {{formula}} = {{value}}.",
+    "editDistanceBacktrackKeep": "Backtrack at ({{i}}, {{j}}): '{{x}}' matches, so keep it. Move diagonally.",
+    "editDistanceBacktrackSub": "Backtrack at ({{i}}, {{j}}): substitute '{{x}}' with '{{y}}'. Move diagonally.",
+    "editDistanceBacktrackDelete": "Backtrack at ({{i}}, {{j}}): delete '{{x}}' from a. Move up.",
+    "editDistanceBacktrackInsert": "Backtrack at ({{i}}, {{j}}): insert '{{y}}' from b. Move left.",
+    "editDistanceDone": "Done: the edit distance is {{value}}. Every cell was filled once, so the work is O(mn).",
+    "knapsackStart": "0/1 knapsack: choose from {{n}} items, each taken at most once, for the most value with a total weight ≤ W = {{capacity}}.",
+    "knapsackBase": "Base case: dp[0][w] = 0 (no items) and dp[i][0] = 0 (no capacity).",
+    "knapsackReadSkipOnly": "Item {{i}} weighs {{weight}} > w = {{w}}, so it can't be taken. Read the cell above: skip ↑ {{skip}}.",
+    "knapsackReadChoice": "Item {{i}} (weight {{weight}}, value {{value}}) fits in w = {{w}}. Read skip ↑ {{skip}} and take = {{value}} + dp[{{i}} − 1][{{w}} − {{weight}}] = {{value}} + {{prev}}.",
+    "knapsackWrite": "dp[{{i}}][{{w}}] = {{formula}} = {{value}}.",
+    "knapsackBacktrackTake": "Backtrack at ({{i}}, {{w}}): {{value}} ≠ {{above}} above, so item {{i}} was taken. Move up and {{weight}} to the left.",
+    "knapsackBacktrackSkip": "Backtrack at ({{i}}, {{w}}): {{value}} = {{above}} above, so item {{i}} was skipped. Move up.",
+    "knapsackDone": "Done: the best value is {{value}} (items: {{items}}). Every cell was filled once, so the work is O(nW).",
+    "lisStart": "Longest increasing subsequence: the longest run of strictly increasing values, not necessarily next to each other, in {{n}} numbers. dp[i] is the length of the longest one that ends at a[i].",
+    "lisBase": "Base case: every element alone is an increasing subsequence, so dp[i] = 1 for all i.",
+    "lisCompareSkip": "a[{{j}}] = {{x}} ≥ a[{{i}}] = {{y}}: {{y}} can't come after {{x}} in an increasing subsequence.",
+    "lisCompareNoGain": "a[{{j}}] = {{x}} < a[{{i}}] = {{y}}, but dp[{{j}}] + 1 = {{dpj}} + 1 is not longer than dp[{{i}}] = {{dpi}}.",
+    "lisCompareExtend": "a[{{j}}] = {{x}} < a[{{i}}] = {{y}}: extend the subsequence ending at {{j}}. dp[{{j}}] + 1 = {{dpj}} + 1 > dp[{{i}}] = {{dpi}}.",
+    "lisWrite": "dp[{{i}}] = {{value}}.",
+    "lisBacktrackEnd": "Backtrack: dp is largest at i = {{i}} ({{value}}), so a longest subsequence ends there.",
+    "lisBacktrackStep": "Backtrack: the nearest earlier cell with dp = {{value}} and a smaller value than a[{{from}}] is i = {{i}} (a[{{i}}] = {{x}}).",
+    "lisDone": "Done: the longest increasing subsequence has length {{length}}. Every pair (j, i) was compared once, so the work is O(n²).",
+    "blocksDpRead": "Reading dp[{{index}}] = {{value}}",
+    "blocksDpWrite": "Writing {{value}} into dp[{{index}}]",
+    "kmpPhaseLps": "Phase 1: build LPS",
+    "kmpPhaseSearch": "Phase 2: search",
+    "kmpLpsStart": "Phase 1: build the LPS table of \"{{pattern}}\". LPS[i] is the length of the longest proper prefix of P[0..i] that is also a suffix of it. LPS[0] is always 0.",
+    "kmpLpsMatch": "P[{{i}}] = P[{{len}}] = '{{a}}': the border grows, so LPS[{{i}}] = {{value}}.",
+    "kmpLpsMismatch": "P[{{i}}] = '{{a}}' ≠ P[{{len}}] = '{{b}}': this border can't be extended.",
+    "kmpLpsFallback": "Fall back to the next shorter border: LPS[{{prev}}] = {{value}}. The prefix slides right and nothing is compared again.",
+    "kmpLpsZero": "P[{{i}}] = '{{a}}' ≠ P[0] = '{{b}}' and there is no shorter border, so LPS[{{i}}] = 0.",
+    "kmpSearchStart": "Phase 2: slide the pattern (length {{m}}) along the text (length {{n}}). LPS = {{lps}} says how far to jump after a mismatch.",
+    "kmpMatch": "T[{{i}}] = P[{{j}}] = '{{a}}': match, both pointers move right.",
+    "kmpMismatch": "T[{{i}}] = '{{a}}' ≠ P[{{j}}] = '{{b}}': mismatch.",
+    "kmpShift": "Jump with LPS[{{prev}}] = {{value}}: the prefix of length {{value}} already matches, so the pattern slides ahead by {{skipped}} and the text pointer stays put.",
+    "kmpShiftRestart": "LPS[{{prev}}] = 0: no matched prefix can be reused, so the pattern slides ahead by {{skipped}} and compares P[0] with the same text character.",
+    "kmpFound": "Match at index {{index}}: T[{{index}}..{{end}}] equals the pattern.",
+    "kmpShiftAfterFound": "Keep going with LPS[{{prev}}] = {{value}}: the matched suffix of length {{value}} can start the next match, so overlapping matches are not missed.",
+    "kmpDone": "Done: matches at {{matches}} ({{count}} in total). The text pointer never moved back, so the work is O(n + m).",
+    "kmpNotFound": "Done: \"{{pattern}}\" does not occur in the text. The text pointer never moved back, so the work is O(n + m).",
+    "rabinKarpStart": "Read each letter as a digit (A = 1, B = 2, C = 3): \"{{pattern}}\" becomes {{digits}}, and {{digits}} mod {{mod}} = {{hash}}. That is the pattern’s hash; every text window gets one the same way.",
+    "rabinKarpFirstSkip": "Window 0 \"{{window}}\": {{digits}} mod {{mod}} = {{hash}} ≠ {{patternHash}}. The hashes differ, so it can’t match and no characters are compared.",
+    "rabinKarpFirstHit": "Window 0 \"{{window}}\": {{digits}} mod {{mod}} = {{hash}}, the same as the pattern’s hash. Check its characters.",
+    "rabinKarpRollSkip": "Roll the hash: drop '{{out}}', add '{{in}}'. Window {{s}} \"{{window}}\" has hash {{hash}} ≠ {{patternHash}}, so it is skipped without reading its characters.",
+    "rabinKarpRollHit": "Roll the hash: drop '{{out}}', add '{{in}}'. Window {{s}} \"{{window}}\" has hash {{hash}}, the same as the pattern’s. Check its characters.",
+    "rabinKarpVerifyMatch": "T[{{i}}] = P[{{j}}] = '{{a}}': still equal.",
+    "rabinKarpFalseMatch": "T[{{i}}] = '{{a}}' ≠ P[{{j}}] = '{{b}}': a false hash match. Window {{s}} shares hash {{hash}} with the pattern but holds different text, which is why every hash match is checked.",
+    "rabinKarpFound": "Match at index {{index}}: T[{{index}}..{{end}}] equals the pattern.",
+    "rabinKarpDone": "Done: matches at {{matches}} ({{count}} in total). False hash matches: {{falseHits}}. Characters were only read where the hashes agreed, O(n + m) on average.",
+    "rabinKarpNotFound": "Done: \"{{pattern}}\" does not occur in the text. False hash matches: {{falseHits}}. Characters were only read where the hashes agreed, O(n + m) on average.",
+    "boyerMooreStart": "Build the last-occurrence table for \"{{pattern}}\": {{table}} (−1 = not in the pattern). Each window is compared from right to left; on a mismatch, the table decides how far the pattern jumps.",
+    "boyerMooreMatch": "T[{{i}}] = P[{{j}}] = '{{a}}': match, move one place left.",
+    "boyerMooreMismatch": "T[{{i}}] = '{{a}}' ≠ P[{{j}}] = '{{b}}': mismatch. Look up '{{a}}' in the table.",
+    "boyerMooreShift": "last['{{c}}'] = {{k}}: shift by {{j}} − {{k}} = {{shift}}, so the last '{{c}}' in the pattern lines up with the text’s '{{c}}'.",
+    "boyerMooreShiftAbsent": "'{{c}}' is not in the pattern (last = −1), so no alignment over it can match: the pattern jumps past it, by {{j}} + 1 = {{shift}}.",
+    "boyerMooreShiftOne": "last['{{c}}'] = {{k}} is right of the mismatch, so lining it up would move the pattern backwards. Shift by 1 instead.",
+    "boyerMooreShiftPastEnd": "last['{{c}}'] = {{k}}: a shift of {{shift}} would move the pattern past the end of the text, so the search stops.",
+    "boyerMooreFound": "Match at index {{index}}: T[{{index}}..{{end}}] equals the pattern.",
+    "boyerMooreShiftAfterFound": "To keep going, read the character just after the match: last['{{c}}'] = {{k}}, so shift by {{m}} − last['{{c}}'] = {{shift}}. No smaller shift can match that character.",
+    "boyerMooreDone": "Done: matches at {{matches}} ({{count}} in total), with {{comparisons}} character comparisons for a text of {{n}}. Right-to-left checks and table jumps let it skip text.",
+    "boyerMooreNotFound": "Done: \"{{pattern}}\" does not occur in the text. {{comparisons}} character comparisons for a text of {{n}}: the table jumps skipped the rest.",
+    "zStart": "Join the pattern, a separator and the text: S = \"{{s}}\". Z[i] counts how many characters from position i match the start of S, and a Z value of {{m}} (the pattern length) is a match. L and R mark the Z-box, the rightmost part already known to match the start.",
+    "zCopy": "i = {{i}} is inside the Z-box [{{L}}, {{R}}], so S[{{i}}..] starts like S[{{k}}..]. Z[{{k}}] = {{z}} is shorter than the {{room}} characters left in the box, so Z[{{i}}] = {{z}}, copied with no comparison.",
+    "zExtend": "i = {{i}} is inside the Z-box [{{L}}, {{R}}], and Z[{{k}}] = {{v}} reaches the box edge, so the first {{room}} characters already match. Compare from S[{{next}}], just past the box.",
+    "zMatch": "S[{{p}}] = S[{{k}}] = '{{a}}': match, the run from {{i}} is now {{z}} long.",
+    "zMismatch": "S[{{p}}] = '{{a}}' ≠ S[{{k}}] = '{{b}}': the run from {{i}} stops here.",
+    "zSet": "Z[{{i}}] = {{z}}. The Z-box does not change.",
+    "zSetBox": "Z[{{i}}] = {{z}}. This run reaches further right than the old box, so the Z-box becomes [{{L}}, {{R}}].",
+    "zFound": "Z[{{i}}] = {{m}}, the pattern length: the pattern occurs in the text at index {{index}} (T[{{index}}..{{end}}]).",
+    "zDone": "Done: matches at {{matches}} ({{count}} in total), with {{comparisons}} character comparisons for a combined string of {{total}}. Values copied from the Z-box needed none.",
+    "zNotFound": "Done: \"{{pattern}}\" does not occur in the text, no Z value reached the pattern length. {{comparisons}} character comparisons for a combined string of {{total}}.",
+    "acPhaseBuild": "Phase 1: build the trie",
+    "acPhaseFail": "Phase 2: failure links",
+    "acPhaseSearch": "Phase 3: search",
+    "acStart": "Search for {{count}} patterns at once ({{patterns}}). First put them all into one trie, starting from the empty root ε.",
+    "acInsertFollow": "Pattern P{{p}}: \"{{prefix}}\" already has a '{{c}}' child, so follow it to \"{{word}}\". Patterns that start alike share this path.",
+    "acInsertNew": "Pattern P{{p}}: \"{{prefix}}\" has no '{{c}}' child yet, so add the node \"{{word}}\".",
+    "acInsertEnd": "\"{{pattern}}\" ends here: mark this node as the end of P{{p}}.",
+    "acFailRoot": "\"{{node}}\" is one character long, so its only proper suffix is empty: its failure link goes to the root ε.",
+    "acFailHop": "Looking for a failure link for \"{{node}}\": \"{{from}}\" has no '{{c}}' child, so follow its own failure link to \"{{to}}\".",
+    "acFailSet": "Failure link of \"{{node}}\" → \"{{fail}}\": the longest suffix of \"{{node}}\" that is also in the trie.",
+    "acFailSetOutput": "Failure link of \"{{node}}\" → \"{{fail}}\". \"{{fail}}\" ends {{outputs}}, so reaching \"{{node}}\" will report it too.",
+    "acSearchStart": "Now read the text \"{{text}}\" once, from the root. The bottom row shows the trie node you are in, lined up with the characters it has matched.",
+    "acGoto": "T[{{i}}] = '{{c}}': \"{{from}}\" has a '{{c}}' child, so move to \"{{state}}\".",
+    "acNoEdge": "T[{{i}}] = '{{c}}': \"{{state}}\" has no '{{c}}' child.",
+    "acFollowFail": "Follow the failure link from \"{{from}}\" to \"{{to}}\", the longest suffix still in the trie. The matched characters slide right, nothing is read again.",
+    "acRootSkip": "T[{{i}}] = '{{c}}': no pattern starts with '{{c}}', so stay at the root and read on.",
+    "acFound": "\"{{state}}\" is the end of P{{p}}: \"{{pattern}}\" occurs at index {{index}} (T[{{index}}..{{end}}]).",
+    "acOutputLink": "\"{{state}}\" ends with P{{p}} through its failure chain: \"{{pattern}}\" occurs at index {{index}} (T[{{index}}..{{end}}]).",
+    "acDone": "Done: {{count}} matches {{matches}}, as (index, pattern), in one pass over the text.",
+    "acNotFound": "Done: none of the patterns ({{patterns}}) occurs in the text.",
+    "blocksStringMatch": "{{left}} = '{{a}}' and {{right}} = '{{b}}' match.",
+    "blocksStringMismatch": "{{left}} = '{{a}}' and {{right}} = '{{b}}' differ.",
+    "blocksStringLpsRead": "Reading lps[{{index}}] = {{value}}: the pattern can jump.",
+    "blocksStringLpsWrite": "Writing {{value}} into lps[{{index}}]",
+    "blocksStringHashWrite": "Writing {{value}} into hashes[{{index}}]",
+    "blocksStringLastRead": "Looking up text[{{index}}] = '{{char}}' in last: {{value}}. The pattern can jump.",
+    "blocksStringZRead": "Reading z[{{index}}] = {{value}}: inside the Z-box, this value is copied instead of compared again.",
+    "blocksStringZWrite": "Writing {{value}} into z[{{index}}]",
+    "blocksStringAcNode": "Reading goto[{{index}}]: the children of node \"{{node}}\".",
+    "blocksStringAcFailRead": "Reading fail[{{index}}]: the failure link of \"{{node}}\" goes to \"{{target}}\".",
+    "blocksStringAcTextRead": "Reading text[{{index}}] = '{{value}}'.",
+    "blocksStringAcState": "Reading out[{{index}}]: now at node \"{{node}}\", where no pattern ends."
   },
   "landing": {
     "hero": {
       "title": "Finally, Algorithms Make Sense",
-      "subtitle": "Watch algorithms run step by step. Pause, rewind, and learn at your own pace.",
+      "subtitle": "Watch algorithms run step by step, pause and rewind at your own pace, and leave able to explain them, not just recognize them.",
       "cta": "Explore an Algorithm",
-      "outcome": "Leave able to explain the algorithm, not just recognize it."
+      "freeNote": "No sign-up needed to try. A free Google account unlocks all {{count}} algorithms.",
+      "learnPathPrompt": "Not sure where to start?",
+      "learnPathCta": "Follow the learning path",
+      "demo": {
+        "step": "Step {{current}} / {{total}}",
+        "shuffle": "Shuffle",
+        "openInApp": "Open in app"
+      }
     },
     "socialProof": {
       "ariaLabel": "Product highlights",
       "items": {
         "algorithms": {
-          "value": "45 algorithms",
-          "label": "Across five categories"
+          "label": "Algorithms",
+          "caption": "Each one runs step by step"
         },
-        "locales": {
-          "value": "EN · FR · AR",
-          "label": "Including full Arabic RTL"
+        "categories": {
+          "label": "Categories",
+          "caption": "From sorting to dynamic programming"
         },
-        "depth": {
-          "value": "Step · insight · export",
-          "label": "Learn by watching it think"
+        "languages": {
+          "label": "Languages",
+          "caption": "Including full Arabic RTL"
         }
       }
     },
@@ -1400,50 +1916,63 @@
     },
     "algorithmTypes": {
       "heading": "Explore Algorithm Types",
-      "subheading": "Explore different algorithm categories and see how they work step by step",
-      "available": "Available Algorithms:",
+      "subheading": "Pick any algorithm to open it in the visualizer.",
+      "lockLegend": "Locked algorithms open with a free Google account.",
+      "locked": "Free account required:",
+      "count": "{{count}} algorithms",
       "sorting": {
         "title": "Sorting Algorithms",
-        "description": "Watch how different sorting algorithms organize data step by step. Perfect for understanding comparison-based sorting.",
-        "algorithms": "Bubble Sort, Quick Sort, Merge Sort"
+        "description": "Watch how different sorting algorithms organize data step by step. Perfect for understanding comparison-based sorting."
       },
       "pathfinding": {
         "title": "Pathfinding Algorithms",
-        "description": "See how pathfinding algorithms navigate through grids to find the shortest path between two points.",
-        "algorithms": "BFS, Dijkstra, A* Search, Bidirectional Search, Greedy Best-First Search, Jump Point Search, Bellman-Ford, IDA*, D* Lite"
+        "description": "See how pathfinding algorithms navigate through grids to find the shortest path between two points."
       },
       "searching": {
         "title": "Searching Algorithms",
-        "description": "Follow lookups on sorted data step by step. See how each probe narrows the range until the target is found or ruled out.",
-        "algorithms": "Binary Search, Jump Search, Interpolation Search, Exponential Search"
+        "description": "Follow lookups on sorted data step by step. See how each probe narrows the range until the target is found or ruled out."
       },
       "treeTraversal": {
         "title": "Tree Traversals",
-        "description": "Explore classic tree traversal orders and learn how each visit order explores a tree structure.",
-        "algorithms": "Inorder Traversal, Level-order Traversal, Zigzag Level-order Traversal, Preorder Traversal, Postorder Traversal, Morris Traversal"
+        "description": "Explore classic tree traversal orders and learn how each visit order explores a tree structure."
       },
       "graphAlgorithm": {
         "title": "Graph Algorithms",
-        "description": "Study dependency ordering, strongly connected components, minimum spanning trees, and all-pairs shortest paths through interactive graph and matrix visualizations.",
-        "algorithms": "Topological Sort, Tarjan, Kosaraju, Floyd-Warshall"
+        "description": "Study dependency ordering, strongly connected components, minimum spanning trees, and all-pairs shortest paths through interactive graph and matrix visualizations."
+      },
+      "dynamicProgramming": {
+        "title": "Dynamic Programming",
+        "description": "Watch a DP table fill cell by cell and see which earlier cells each new value is built from."
+      },
+      "stringAlgorithms": {
+        "title": "String Algorithms",
+        "description": "Slide a pattern along a text and see the table that decides how far it can jump after each mismatch."
       }
     },
     "features": {
-      "heading": "Powerful Features",
-      "subheading": "Everything you need to master algorithms",
-      "customization": {
-        "title": "Customizable",
-        "description": "Adjust array size (5-100) for sorting and searching, or grid size (15×15 to 35×35) for pathfinding, to see how algorithms perform with different data sizes."
-      },
-      "pythonCode": {
-        "title": "Interactive Python",
-        "description": "Edit, run, and see real output for each algorithm. All in your browser. Learn by experimenting with live code.",
-        "badge": "Experimental"
+      "heading": "See It, Code It, Build It",
+      "subheading": "Watch the logic unfold, read the real code, then build the algorithm yourself.",
+      "spotlights": {
+        "control": {
+          "title": "Go at Your Own Pace",
+          "description": "Step forward and back one operation at a time, scrub the timeline, or let it play from 0.5× to 8×. Change the input size and watch how the work grows.",
+          "alt": "Bubble Sort paused at step 10, with the two swapped bars highlighted and the playback controls below"
+        },
+        "python": {
+          "title": "Run the Real Python",
+          "description": "Every algorithm comes with runnable Python. Edit it, run it in your browser, and check it against test cases. Your code never leaves your device.",
+          "alt": "Bubble Sort in the Python editor, with its run output below"
+        },
+        "blocks": {
+          "title": "Build It With Blocks",
+          "badge": "New",
+          "description": "Snap blocks together to write any of the {{count}} algorithms, see the Python they produce, then watch your own program run in the visualizer.",
+          "alt": "Bubble Sort built from blocks, with the generated Python below"
+        }
       },
       "sound": {
         "title": "Interactive Sound",
-        "description": "Enable audio feedback to hear algorithms in action.",
-        "badge": "Experimental"
+        "description": "Enable audio feedback to hear algorithms in action."
       },
       "fullscreen": {
         "title": "Full Screen",
@@ -1471,20 +2000,19 @@
       "badgeJoined": "You're on the list",
       "heading": "Go Further with Pro",
       "subheading": "Built for interview prep and classroom teaching: custom inputs, side-by-side comparisons, watermark-free exports, custom quizzes, embeddable visualizers, and more...",
+      "tierNote": "Without an account you can try {{anon}} algorithms for {{runs}} runs. A free account unlocks everything in the Free column.",
       "cta": "Join The Waitlist",
       "ctaJoined": "View Your Spot",
       "table": {
         "feature": "Feature",
-        "freeLabel": "Free",
+        "freeLabel": "Free account",
         "proLabel": "Pro",
         "included": "Included",
         "notIncluded": "Not included",
         "allAlgorithms": "Visualize All Algorithms",
-        "customization": "Customizable: Adjust Array Size (5-100) or Grid Size (15×15 to 35×35)",
-        "pythonCode": "Interactive Python Online Editor",
-        "sound": "Interactive Sound",
-        "fullscreen": "Full Screen Mode",
-        "insight": "Algorithm Insight",
+        "blocks": "Block-Based Coding",
+        "blocksFree": "Playground for All 56 Algorithms",
+        "blocksPro": "Saved & Shareable Programs, Custom Challenges",
         "videoExport": "Video Export",
         "videoExportFree": "HD MP4 Exports (With Watermark)",
         "videoExportPro": "Watermark-Free Exports",
@@ -1493,7 +2021,6 @@
         "presentation": "Presentation Mode (Dedicated For Teachers)",
         "quizExam": "Custom Quiz & Exam Generator",
         "embedWidget": "Embeddable Visualizer Widget",
-        "pseudocode": "Step-by-step Pseudocode",
         "notes": "Study Notes",
         "notesFree": "Basic Text Notes per Algorithm",
         "notesPro": "Study Guide Export, Code Snippets & Search"
@@ -1521,16 +2048,17 @@
         }
       }
     },
-    "roadmapCTA": {
-      "badge": "Updates",
-      "heading": "See What's Next",
-      "description": "We're constantly improving Bayan Flow with new algorithms, features, and learning tools. Check out our roadmap to see what's coming and what we're working on right now.",
-      "button": "View Roadmap"
+    "finalCTA": {
+      "heading": "Your First Algorithm Is 30 Seconds Away",
+      "description": "Nothing to install and no credit card. Pick an algorithm and watch it think, one step at a time.",
+      "button": "Explore an Algorithm",
+      "learnPath": "Follow the learning path",
+      "journey": "See what's next"
     },
     "footer": {
       "quickActions": "Quick Actions",
       "startVisualizing": "Start Visualizing",
-      "seeRoadmap": "See the Roadmap"
+      "seeRoadmap": "See the Product Journey"
     }
   },
   "algorithmGroups": {
@@ -1553,11 +2081,15 @@
     "topologicalOrdering": "Topological ordering",
     "minimumSpanningTree": "Minimum spanning tree",
     "stronglyConnectedComponents": "Strongly connected components",
-    "allPairsShortestPath": "All-pairs shortest path"
+    "allPairsShortestPath": "All-pairs shortest path",
+    "oneDimensionalDp": "1D tables",
+    "twoDimensionalDp": "2D tables",
+    "singlePatternMatching": "Single pattern",
+    "multiPatternMatching": "Multiple patterns"
   },
   "roadmap": {
     "hero": {
-      "title": "Where We're Going",
+      "title": "The Product Journey",
       "subtitle": "Every update, every DevLog. See what's live and what's next.",
       "devNote": "Want to see the latest changes and experiments? Check out our <0>dev version</0> and share your feedback by <1>creating an issue</1> on our GitHub repo."
     },
@@ -1567,27 +2099,173 @@
       "planned": "Planned"
     },
     "timeline": {
-      "sampleNote": "Timeline items are samples. Replace with actual roadmap content.",
       "readArticle": "Read Article"
     },
-    "journeyContinues": "The journey continues..."
+    "stats": {
+      "algorithms": "algorithms",
+      "categories": "categories",
+      "releases": "releases shipped",
+      "languages": "languages"
+    },
+    "chart": {
+      "heading": "Algorithms per release",
+      "hint": "Pick a release to jump to it",
+      "bar": "Version {{version}}: {{count}} algorithms",
+      "barPlanned": "Version {{version}}: coming next"
+    },
+    "nowBuilding": "Now building",
+    "categoryAdded": "New: {{category}}",
+    "joinWaitlist": "Join the waitlist",
+    "nextSteps": {
+      "heading": "Be part of what comes next",
+      "description": "Every release starts from what people do with the last one. Try it, follow the DevLogs, or get early access to Pro.",
+      "openApp": "Open the visualizer",
+      "joinWaitlist": "Join the Pro waitlist",
+      "watchDevlogs": "Watch the DevLogs"
+    }
+  },
+  "learn": {
+    "pageTitle": "Learning Path",
+    "metaDescription": "Learn algorithms in the right order: a step-by-step path from searching and sorting to graphs, dynamic programming and strings.",
+    "navLabel": "Learning path",
+    "hero": {
+      "eyebrow": "Learning path",
+      "title": "Learn algorithms step by step",
+      "subtitle": "A clear order to follow, from your first search to string matching. Tap a step to watch it come alive."
+    },
+    "progress": "{{done}} of {{total}} steps done",
+    "unitLabel": "Unit {{number}}",
+    "unitProgress": "{{done}}/{{total}}",
+    "moreInApp": "+{{count}} more in the app",
+    "start": "Start",
+    "states": {
+      "done": "Completed",
+      "current": "Up next",
+      "locked": "Sign in to unlock",
+      "soon": "Soon",
+      "pro": "Pro"
+    },
+    "signedOut": {
+      "title": "Save your progress",
+      "body": "Sign in with Google to open every step and keep track of the ones you finish. It’s free.",
+      "cta": "Sign in to start"
+    },
+    "units": {
+      "searchingBasics": {
+        "title": "Searching basics",
+        "description": "Find a value in a list, then see why some ways are much faster.",
+        "dataStructure": "Built on arrays, the simplest data structure."
+      },
+      "simpleSorting": {
+        "title": "Simple sorting",
+        "description": "Put a list in order by comparing and swapping neighbours."
+      },
+      "fastSorting": {
+        "title": "Fast sorting",
+        "description": "Divide and conquer, heaps and counting: sorting big lists quickly.",
+        "dataStructure": "Heap sort runs on a heap: a tree stored inside an array."
+      },
+      "trees": {
+        "title": "Trees",
+        "description": "Visit every node of a tree, in four different orders.",
+        "dataStructure": "A tree is a data structure: each node points to its children."
+      },
+      "exploringGraphs": {
+        "title": "Exploring graphs",
+        "description": "Walk through a network deep first or wide first.",
+        "dataStructure": "DFS keeps a stack and BFS keeps a queue."
+      },
+      "shortestPaths": {
+        "title": "Shortest paths",
+        "description": "Find the cheapest route from the start to the goal."
+      },
+      "graphStructure": {
+        "title": "Graph structure",
+        "description": "Order tasks, connect everything cheaply and find tightly linked groups."
+      },
+      "dynamicProgramming": {
+        "title": "Dynamic programming",
+        "description": "Solve big problems by reusing the answers to smaller ones."
+      },
+      "strings": {
+        "title": "Strings",
+        "description": "Find patterns in text without checking every position.",
+        "dataStructure": "Aho-Corasick builds a trie: a tree of letters."
+      },
+      "comingNext": {
+        "title": "Coming next",
+        "description": "What we’re building after this path."
+      }
+    },
+    "nodes": {
+      "bigO": "Big O notation",
+      "dataStructures": "Data structures",
+      "dataStructuresHint": "Stacks, queues, linked lists, hash tables, heaps and tries are getting their own unit.",
+      "quizExam": "Quiz yourself",
+      "quizExamHint": "Test what you learned with quizzes and timed exams.",
+      "comparison": "Compare side by side",
+      "comparisonHint": "Race two algorithms on the same input."
+    },
+    "bigO": {
+      "title": "Big O notation",
+      "cardProgress": "Card {{current}} of {{total}}",
+      "back": "Back",
+      "next": "Continue",
+      "close": "Close",
+      "finish": "Back to the path",
+      "card1": {
+        "title": "Same problem, very different speed",
+        "body": "Linear search and binary search both find a value in a sorted list. Here is how many checks each one needs in the worst case:",
+        "size": "List size",
+        "linear": "Linear search",
+        "binary": "Binary search"
+      },
+      "card2": {
+        "title": "Big O counts growth, not seconds",
+        "body": "Big O describes how the work grows when the input grows. Linear search is O(n): double the list, double the checks. Binary search is O(log n): double the list, one more check.",
+        "tip": "Constants and small terms are dropped: 3n + 5 is still O(n). What matters is the shape of the curve."
+      },
+      "card3": {
+        "title": "Move the slider",
+        "body": "Steps needed for an input of size n:",
+        "slider": "Input size n = {{n}}",
+        "note": "O(n²) runs off the chart quickly. That is why the simple sorts struggle with big lists."
+      },
+      "card4": {
+        "title": "You’ll see it after every run",
+        "body": "When a visualization finishes, the complexity panel shows the best, average and worst case of the algorithm, and how much memory it uses. Compare them as you move along the path."
+      },
+      "card5": {
+        "title": "Lesson complete!",
+        "body": "You now speak the language every algorithm is measured in.",
+        "signedOut": "Sign in to save this lesson to your path."
+      }
+    },
+    "cardSubtitle": "Know what to learn next, step by step"
   },
   "featureGate": {
     "title": "Unlock {{feature}}",
     "description": "Sign in with Google to access the {{feature}} and get the full Bayan Flow experience.",
     "signIn": "Sign in with Google",
     "dismiss": "Maybe later",
-    "code": "Code Panel",
+    "code": "Code Panel & Blocks",
     "insight": "Algorithm Insight",
     "export": "Video Export",
     "sound": "Sound",
     "fullscreen": "Fullscreen Mode",
     "algorithm_lock": "Unlock {{algorithmName}}",
-    "algorithm_lock_description": "Sign in to access all 45 algorithms across 5 categories.",
+    "algorithm_lock_description": "Sign in to access all 56 algorithms across 7 categories.",
     "session_limit": "Continue Learning",
     "session_limit_description": "You've explored {{limit}} visualizations. Sign in to continue with unlimited access.",
     "favorite": "Favorite Algorithms",
-    "favorite_description": "Sign in to star algorithms and jump back to them quickly from your favorites list."
+    "favorite_description": "Sign in to star algorithms and jump back to them quickly from your favorites list.",
+    "custom_input": "Use your own text and patterns",
+    "custom_input_description": "Searching your own text, or your own input for any algorithm, is part of Bayan Flow Pro, which is coming soon. Join the waitlist to hear when it launches.",
+    "joinWaitlist": "Join the Pro waitlist",
+    "ideas": "Ideas board",
+    "ideas_description": "Sign in to upvote ideas and suggest your own. It’s free, and you help decide what gets built next.",
+    "learning_path": "Start your learning path",
+    "learning_path_description": "Sign in with Google to open every step and save your progress as you go. It’s free."
   },
   "algorithmUses": {
     "aStar": "Used in nearly every video game for pathfinding, plus robot and autonomous vehicle navigation.",
@@ -1634,7 +2312,18 @@
     "ternarySearch": "A common follow-up question that compares extra probes against comparison count.",
     "timSort": "Python and Java's built-in sort, the standard for real-world data with ordered runs.",
     "topologicalSort": "Orders build steps and course prerequisites, making dependency resolution clear.",
-    "zigzagLevelOrderTraversal": "The spiral variant that keeps BFS guarantees, often seen in LeetCode problems."
+    "zigzagLevelOrderTraversal": "The spiral variant that keeps BFS guarantees, often seen in LeetCode problems.",
+    "fibonacci": "The first dynamic programming problem: turn a recurrence into a table that is filled once, left to right.",
+    "coinChange": "Fewest coins for an amount: each cell picks the best of several earlier cells, one per coin.",
+    "lcs": "Two strings on the axes of a 2D table, filled cell by cell, then walked back from the corner to spell the shared letters.",
+    "editDistance": "The same two-string table as LCS, but each cell counts edits: keep, substitute, delete or insert.",
+    "knapsack": "Items on the rows and capacities on the columns: each cell skips or takes one item, then a walk back from the corner lists what was packed.",
+    "lis": "The array sits above a single dp row: each cell scans the earlier values, then a walk back picks out the longest rising run.",
+    "kmp": "Linear-time pattern search: after a mismatch, the pattern jumps using what it has already matched instead of starting over.",
+    "rabinKarp": "Pattern search by hashing: compare a number per text window, and read characters only when it equals the pattern’s.",
+    "boyerMoore": "Pattern search from the right: on a mismatch, a table of last positions lets the pattern jump past text it never needs to read.",
+    "zAlgorithm": "Pattern search with one array: join the pattern and the text, measure how far each position matches the start, and copy values inside a known match instead of comparing again.",
+    "ahoCorasick": "Search for many patterns at once: build a trie of them, link each node to its longest suffix in the trie, and read the text in one pass."
   },
   "algorithmTips": {
     "aStar": "A go-to answer for pathfinding interview questions. Mention it to show you know more than BFS.",
@@ -1681,7 +2370,18 @@
     "ternarySearch": "A classic follow-up that tests whether you really understand binary search.",
     "timSort": "The sort behind Python and Java. Mention it to show you know what powers real codebases.",
     "topologicalSort": "Course scheduling and dependency problems are common interview questions.",
-    "zigzagLevelOrderTraversal": "The spiral variant is a LeetCode favorite that tests BFS with direction control."
+    "zigzagLevelOrderTraversal": "The spiral variant is a LeetCode favorite that tests BFS with direction control.",
+    "fibonacci": "Fibonacci. Interviewers expect you to go from O(2^n) recursion to an O(n) table, then to two variables.",
+    "coinChange": "Coin Change. Show why greedy fails (coins 1, 3, 4 and amount 6), then write the O(n · amount) table.",
+    "lcs": "LCS. Draw the 2D table, explain the match and mismatch cases, then backtrack from the corner to recover the string.",
+    "editDistance": "Edit Distance. Name the three operations behind the three neighbour cells, then mention the two-row O(min(m, n)) space trick.",
+    "knapsack": "0/1 Knapsack. Point at the skip and take cells, explain why take reads the row above (each item once), then mention the one-row O(W) version that loops w downwards.",
+    "lis": "LIS. Build the O(n²) table first and explain why dp[i] means \"ending at i\", then mention the O(n log n) version that binary-searches the smallest tails.",
+    "kmp": "KMP. Be ready to build the LPS table (prefix function) by hand and to explain why the text pointer never moves back.",
+    "rabinKarp": "Rabin-Karp. Be ready to roll a hash by hand (drop the left character, add the right one) and to explain why a hash match still has to be checked.",
+    "boyerMoore": "Boyer-Moore. Be ready to build the last-occurrence table by hand, compute a shift as max(1, j − last[c]), and name the good-suffix rule the full algorithm adds.",
+    "zAlgorithm": "Z algorithm. Be ready to fill a Z array by hand, explain the copy-or-extend rule inside the Z-box [L, R], and say why R only moving right makes it linear.",
+    "ahoCorasick": "Aho-Corasick. Be ready to build the trie and the failure links of a few patterns by hand, explain why failure links are computed breadth first, and say why outputs are merged along the failure chain."
   },
   "a11y": {
     "loadingPage": "Loading page",
@@ -1692,5 +2392,172 @@
     "algorithmVisualization": "Algorithm visualization",
     "namedVisualization": "{{name}} algorithm visualization",
     "algorithmSettings": "Algorithm settings"
+  },
+  "blocks": {
+    "BF_DEFINE": "define %1",
+    "BF_RETURN": "return arr",
+    "BF_DEFINE_TOOLTIP": "Your sorting function. Put the steps inside; it returns the sorted arr.",
+    "BF_DEFINE_SEARCH": "define %1",
+    "BF_RETURN_NOT_FOUND": "return -1",
+    "BF_DEFINE_SEARCH_TOOLTIP": "Your search function. Return the index of target; reaching the end returns -1 (not found).",
+    "BF_FOR_RANGE": "for %1 in range( %2 , %3 )",
+    "BF_FOR_RANGE_TOOLTIP": "Repeat the inner steps with the variable counting from the first number up to (not including) the second.",
+    "BF_DO": "do %1",
+    "BF_COMPARE": "arr[ %1 ] %2 arr[ %3 ]",
+    "BF_COMPARE_TOOLTIP": "Compare two elements of the array.",
+    "BF_SWAP": "swap arr[ %1 ] and arr[ %2 ]",
+    "BF_SWAP_TOOLTIP": "Exchange two elements of the array.",
+    "BF_COMPARE_TARGET": "arr[ %1 ] %2 target",
+    "BF_COMPARE_TARGET_TOOLTIP": "Compare an element of the array with the target.",
+    "BF_RETURN_VALUE": "return %1",
+    "BF_RETURN_VALUE_TOOLTIP": "Stop the function and give back this value (an index, or a path).",
+    "BF_FLOORDIV": "%1 // %2",
+    "BF_FLOORDIV_TOOLTIP": "Divide and round down to a whole number.",
+    "BF_LEN": "len(arr)",
+    "BF_LEN_TOOLTIP": "The number of elements in the array.",
+    "BF_GET": "arr[ %1 ]",
+    "BF_SET": "arr[ %1 ] = %2",
+    "BF_TARGET": "target",
+    "BF_ARR_MAX": "max(arr)",
+    "BF_ARR_MIN": "min(arr)",
+    "BF_MIN": "min( %1 , %2 )",
+    "BF_MAX": "max( %1 , %2 )",
+    "BF_SQRT": "int( %1 ** 0.5 )",
+    "BF_ZEROS": "[0] * %1",
+    "BF_FILL": "[ %1 ] * %2",
+    "BF_BUCKETS": "[[] for _ in range( %1 )]",
+    "BF_SLICE": "arr[ %1 : %2 ]",
+    "BF_LIST_GET": "%1 [ %2 ]",
+    "BF_LIST_SET": "%1 [ %2 ] = %3",
+    "BF_APPEND": "%1 .append( %2 )",
+    "BF_LIST_LEN": "len( %1 )",
+    "BF_SORT_LIST": "%1 .sort()",
+    "BF_DEFINE_HELPER": "define %1",
+    "BF_DEFINE_HELPER_TOOLTIP": "A helper function the main function calls. It can call itself too.",
+    "BF_CALL_TOOLTIP": "Run a helper function.",
+    "BF_GET_TOOLTIP": "Read one element of the array.",
+    "BF_SET_TOOLTIP": "Write a value into one position of the array.",
+    "BF_SHUFFLE": "shuffle arr",
+    "BF_SHUFFLE_TOOLTIP": "Put the elements of the array in a random order.",
+    "BF_IS_SORTED": "arr is sorted",
+    "BF_IS_SORTED_TOOLTIP": "True when every element is ≤ the next one.",
+    "BF_TARGET_TOOLTIP": "The value the search is looking for.",
+    "BF_ARR_MAX_TOOLTIP": "The largest value in the array.",
+    "BF_ARR_MIN_TOOLTIP": "The smallest value in the array.",
+    "BF_MIN_TOOLTIP": "The smaller of two numbers.",
+    "BF_MAX_TOOLTIP": "The larger of two numbers.",
+    "BF_SQRT_TOOLTIP": "The square root, rounded down to a whole number.",
+    "BF_ZEROS_TOOLTIP": "A new list holding this many zeros.",
+    "BF_FILL_TOOLTIP": "A new list holding this many copies of one value.",
+    "BF_BUCKETS_TOOLTIP": "A list of this many empty lists (buckets).",
+    "BF_SLICE_TOOLTIP": "A copy of the array from the first index up to (not including) the second.",
+    "BF_LIST_GET_TOOLTIP": "Read one element of a helper list.",
+    "BF_LIST_SET_TOOLTIP": "Write a value into a helper list.",
+    "BF_APPEND_TOOLTIP": "Add a value to the end of a helper list.",
+    "BF_LIST_LEN_TOOLTIP": "The number of elements in a helper list.",
+    "BF_SORT_LIST_TOOLTIP": "Sort a small helper list (here: one bucket) with Python’s built-in sort.",
+    "BF_DEFINE_PATH": "define %1",
+    "BF_RETURN_NO_PATH": "return []",
+    "BF_DEFINE_PATH_TOOLTIP": "Your pathfinding function. Return the path from start to end as a list of cells; reaching the end returns [] (no path).",
+    "BF_START": "start",
+    "BF_START_TOOLTIP": "The start cell (row, col).",
+    "BF_END": "end",
+    "BF_END_TOOLTIP": "The goal cell (row, col).",
+    "BF_NEIGHBORS": "neighbors of %1",
+    "BF_NEIGHBORS_TOOLTIP": "The cells next to this one (up, down, left, right) that are inside the grid and not walls.",
+    "BF_WALKABLE": "%1 is walkable",
+    "BF_WALKABLE_TOOLTIP": "True when the cell is inside the grid and not a wall.",
+    "BF_MANHATTAN": "manhattan( %1 , %2 )",
+    "BF_MANHATTAN_TOOLTIP": "Grid distance between two cells: rows apart plus columns apart.",
+    "BF_CELL": "( %1 , %2 )",
+    "BF_CELL_TOOLTIP": "A cell from its row and column.",
+    "BF_ROW": "row of %1",
+    "BF_ROW_TOOLTIP": "The row of a cell (or of a direction).",
+    "BF_COL": "col of %1",
+    "BF_COL_TOOLTIP": "The column of a cell (or of a direction).",
+    "BF_DIRECTIONS": "up, down, left, right",
+    "BF_DIRECTIONS_TOOLTIP": "The four moves as (row step, column step).",
+    "BF_PUSH": "%1 .append( %2 )",
+    "BF_PUSH_TOOLTIP": "Add a cell to the frontier. It turns open on the grid.",
+    "BF_PUSH_PRIORITY": "push %3 into %1 with priority %2",
+    "BF_PUSH_PRIORITY_TOOLTIP": "Add a cell to a priority queue. The lowest priority comes out first. It turns open on the grid.",
+    "BF_POP": "%1 .pop(0)",
+    "BF_POP_TOOLTIP": "Take the oldest cell out of the queue. It is explored on the grid.",
+    "BF_POP_MIN": "pop lowest from %1",
+    "BF_POP_MIN_TOOLTIP": "Take the cell with the lowest priority out of the queue. It is explored on the grid.",
+    "BF_POP_LAST": "%1 .pop()",
+    "BF_POP_LAST_TOOLTIP": "Take the last cell off the path (backtrack). It leaves the path on the grid.",
+    "BF_RELAX": "%1 [ %2 ] = %3",
+    "BF_RELAX_TOOLTIP": "Record a better cost for a cell. It turns open on the grid.",
+    "BF_NEW_DICT": "{}",
+    "BF_NEW_DICT_TOOLTIP": "A new, empty dictionary (cell → value).",
+    "BF_DICT_GET_OR": "%1 .get( %2 , %3 )",
+    "BF_DICT_GET_OR_TOOLTIP": "The value stored for a key, or the default when there is none.",
+    "BF_IN": "%1 %2 %3",
+    "BF_IN_TOOLTIP": "Whether a value is (or is not) in a list or dictionary.",
+    "BF_INFINITY": "infinity",
+    "BF_INFINITY_TOOLTIP": "A number bigger than every other number.",
+    "BF_PAIR": "( %1 , %2 )",
+    "BF_PAIR_TOOLTIP": "Two values together. Pairs compare by the first value, then the second.",
+    "BF_REVERSE": "%1 .reverse()",
+    "BF_REVERSE_TOOLTIP": "Reverse a list in place.",
+    "BF_GRID": "grid",
+    "BF_GRID_TOOLTIP": "The grid: 0 is a free cell, 1 is a wall.",
+    "BF_ROWS": "len(grid)",
+    "BF_ROWS_TOOLTIP": "The number of rows in the grid.",
+    "BF_COLS": "len(grid[0])",
+    "BF_COLS_TOOLTIP": "The number of columns in the grid.",
+    "BF_DEFINE_TREE": "define %1",
+    "BF_DEFINE_TREE_TOOLTIP": "Your traversal function. Return the node values in the order you visit them.",
+    "BF_ROOT": "root",
+    "BF_ROOT_TOOLTIP": "The root node of the tree. Each node has a value, a left child and a right child.",
+    "BF_CHILD": "%1 [ %2 ]",
+    "BF_CHILD_TOOLTIP": "The left or right child of a node (None when it has none).",
+    "BF_NODE_VALUE": "%1 [ \"value\" ]",
+    "BF_NODE_VALUE_TOOLTIP": "The value stored in a node.",
+    "BF_VISIT": "%1 .append( %2 [ \"value\" ] )",
+    "BF_VISIT_TOOLTIP": "Visit a node: add its value to the result. It turns green in the tree.",
+    "BF_SET_CHILD": "%1 [ %2 ] = %3",
+    "BF_SET_CHILD_TOOLTIP": "Point a node’s left or right link somewhere else (Morris uses it for temporary threads).",
+    "BF_IS": "%1 %2 %3",
+    "BF_IS_TOOLTIP": "Whether two things are the very same node (or both None). Use it to compare nodes.",
+    "BF_DEFINE_GRAPH": "define %1",
+    "BF_DEFINE_GRAPH_TOOLTIP": "Your graph function. Nodes are named by their labels (A, B, …); return the answer the algorithm asks for.",
+    "BF_GRAPH": "graph",
+    "BF_GRAPH_TOOLTIP": "The graph as a dictionary: each node maps to the list of its neighbours.",
+    "BF_NODES": "nodes",
+    "BF_NODES_TOOLTIP": "The list of node labels, in order.",
+    "BF_EDGES": "edges",
+    "BF_EDGES_TOOLTIP": "The list of edges as [from, to, weight].",
+    "BF_GOAL": "goal",
+    "BF_GOAL_TOOLTIP": "The node the search is looking for.",
+    "BF_FOR_NEIGHBOR": "for %1 %2 %3 [ %4 ]",
+    "BF_FOR_NEIGHBOR_TOOLTIP": "Repeat the inner steps for each neighbour of a node. Each edge lights up in the graph.",
+    "BF_IN_ORDER": "in",
+    "BF_IN_REVERSED": "in reversed",
+    "BF_FOR_EDGE": "for %1 in %2",
+    "BF_FOR_EDGE_TOOLTIP": "Repeat the inner steps for each edge of a list. Each edge lights up in the graph.",
+    "BF_SORT_BY_WEIGHT": "sorted( %1 , by weight )",
+    "BF_SORT_BY_WEIGHT_TOOLTIP": "A copy of the edges, lightest first.",
+    "BF_MARK": "%1 .add( %2 )",
+    "BF_MARK_TOOLTIP": "Add a node to a set. The node lights up in the graph.",
+    "BF_EMIT": "%1 .append( %2 )",
+    "BF_EMIT_TOOLTIP": "Add a node, an edge or a component to the answer. It is highlighted in the graph.",
+    "BF_NEW_SET": "set()",
+    "BF_NEW_SET_TOOLTIP": "A new, empty set.",
+    "BF_SET_REMOVE": "%1 .remove( %2 )",
+    "BF_SET_REMOVE_TOOLTIP": "Take a value out of a set.",
+    "BF_POP_TOP": "%1 .pop()",
+    "BF_POP_TOP_TOOLTIP": "Take the last node off the stack. It is explored in the graph.",
+    "BF_MATRIX": "n × n matrix of infinity, n = %1",
+    "BF_MATRIX_TOOLTIP": "A square table of distances, every one infinity (no path known yet).",
+    "BF_CELL_GET": "%1 [ %2 ][ %3 ]",
+    "BF_CELL_GET_TOOLTIP": "Read one cell of a table (a distance, or a dp value). The cell lights up in the table.",
+    "BF_CELL_SET": "%1 [ %2 ][ %3 ] = %4",
+    "BF_CELL_SET_TOOLTIP": "Write one cell of a table (a distance, or a dp value). The cell is updated in the table.",
+    "BF_DEFINE_STRING": "define %1",
+    "BF_DEFINE_STRING_TOOLTIP": "Your string search function. Reads of text[i], pattern[j] and s[i], reads and writes of lps[k], hashes[s], z[i] or fail[node], and reads of goto[node] or out[node], show on the strip and the trie; return the list of matches.",
+    "BF_DEFINE_DP": "define %1",
+    "BF_DEFINE_DP_TOOLTIP": "Your dynamic programming function. Fill the table dp cell by cell and return the answer; reads and writes of dp[i] or dp[i][j] show in the table."
   }
 }

@@ -198,6 +198,28 @@ describe('useVideoExporter hook', () => {
     expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:audio');
   });
 
+  it('frames the steps with the hook and closing cards and passes counters', async () => {
+    const { result } = renderHook(() => useVideoExporter());
+    const steps = [
+      { array: [2, 1], states: ['comparing', 'comparing'] },
+      { array: [1, 2], states: ['sorted', 'sorted'] },
+    ];
+
+    await act(async () => {
+      await result.current.exportVideo({ steps, algorithmName: 'Bubble Sort' });
+    });
+
+    const { composition, inputProps } = renderMediaOnWeb.mock.calls[0][0];
+    // 45 intro + 2 × 45 steps + 150 complexity + 60 closing card
+    expect(composition.durationInFrames).toBe(345);
+    expect(inputProps.introFrames).toBe(45);
+    expect(inputProps.endCardFrames).toBe(60);
+    expect(inputProps.counters).toEqual([
+      { comparisons: 1 },
+      { comparisons: 1 },
+    ]);
+  });
+
   it.each([
     [undefined, 'bars'],
     ['boxes', 'boxes'],

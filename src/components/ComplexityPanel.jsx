@@ -132,6 +132,11 @@ function ComplexityPanel({
     }
     return chartHeight - (value / maxValue) * chartHeight;
   };
+  // Factorial curves reach ~1e300; past 1e15 a grouped integer no longer fits the axis.
+  const formatValue = value =>
+    value >= 1e15
+      ? `10^${Math.round(Math.log10(value))}`
+      : Math.round(value).toLocaleString();
 
   // Generate animated path for the complexity curve
   const generatePath = () => {
@@ -402,7 +407,7 @@ function ComplexityPanel({
                   >
                     {isLogScale
                       ? `10^${Math.round(Math.log10(maxValue))}`
-                      : Math.round(maxValue).toLocaleString()}
+                      : formatValue(maxValue)}
                   </text>
                 </g>
               </svg>
@@ -417,7 +422,7 @@ function ComplexityPanel({
                   </div>
                   <div>
                     {t('complexity_panel.hoverOps')} ≈{' '}
-                    {Math.round(hoveredPoint.value).toLocaleString()}
+                    {formatValue(hoveredPoint.value)}
                   </div>
                 </div>
               )}

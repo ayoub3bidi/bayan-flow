@@ -503,6 +503,17 @@ describe('Python Algorithms Index', () => {
         'postorderTraversal',
         'morrisTraversal',
         ...GRAPH_ALGORITHM_KEYS,
+        'fibonacci',
+        'coinChange',
+        'lcs',
+        'editDistance',
+        'knapsack',
+        'lis',
+        'kmp',
+        'rabinKarp',
+        'boyerMoore',
+        'zAlgorithm',
+        'ahoCorasick',
       ];
 
       supportedAlgorithms.forEach(algorithm => {

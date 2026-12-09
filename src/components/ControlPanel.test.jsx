@@ -62,6 +62,54 @@ describe('ControlPanel', () => {
     vi.unstubAllGlobals();
   });
 
+  it('shows the settings gear on desktop only when onOpenSettings is set', () => {
+    const onOpenSettings = vi.fn();
+    const { rerender } = renderWithI18n(<ControlPanel {...getBaseProps()} />);
+    expect(
+      screen.queryByRole('button', { name: 'Settings' })
+    ).not.toBeInTheDocument();
+
+    rerender(<ControlPanel {...getBaseProps({ onOpenSettings })} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    expect(onOpenSettings).toHaveBeenCalledTimes(1);
+  });
+
+  it('disables full screen while the Blocks tab is docked', () => {
+    const onToggleFullScreen = vi.fn();
+    renderWithI18n(
+      <ControlPanel
+        {...getBaseProps({ isFullScreenDisabled: true, onToggleFullScreen })}
+      />
+    );
+
+    const button = screen.getByRole('button', { name: /full screen/i });
+    expect(button).toBeDisabled();
+    expect(button).toHaveAttribute(
+      'title',
+      'Full screen is unavailable while the Blocks tab is open'
+    );
+    fireEvent.click(button);
+    expect(onToggleFullScreen).not.toHaveBeenCalled();
+  });
+
+  it('disables export while a block program is loaded', () => {
+    const onExportVideo = vi.fn();
+    renderWithI18n(
+      <ControlPanel
+        {...getBaseProps({ isExportDisabled: true, onExportVideo })}
+      />
+    );
+
+    const button = screen.getByRole('button', { name: /export video/i });
+    expect(button).toBeDisabled();
+    expect(button).toHaveAttribute(
+      'title',
+      "Close the Blocks tab to export the algorithm's video"
+    );
+    fireEvent.click(button);
+    expect(onExportVideo).not.toHaveBeenCalled();
+  });
+
   it('shows data refresh shuffle when category has hasDataRefresh true (sorting)', () => {
     renderWithI18n(<ControlPanel {...getBaseProps()} />);
 
@@ -80,6 +128,44 @@ describe('ControlPanel', () => {
     expect(
       screen.getByRole('button', { name: refreshLabel() })
     ).toBeInTheDocument();
+  });
+
+  it('shows data refresh only for DP algorithms with a random input', () => {
+    const { rerender } = renderWithI18n(
+      <ControlPanel
+        {...getBaseProps({
+          algorithmType: ALGORITHM_TYPES.DYNAMIC_PROGRAMMING,
+          algorithmKey: 'coinChange',
+        })}
+      />
+    );
+    expect(
+      screen.getByRole('button', { name: refreshLabel() })
+    ).toBeInTheDocument();
+
+    rerender(
+      <ControlPanel
+        {...getBaseProps({
+          algorithmType: ALGORITHM_TYPES.DYNAMIC_PROGRAMMING,
+          algorithmKey: 'lcs',
+        })}
+      />
+    );
+    expect(
+      screen.getByRole('button', { name: refreshLabel() })
+    ).toBeInTheDocument();
+
+    rerender(
+      <ControlPanel
+        {...getBaseProps({
+          algorithmType: ALGORITHM_TYPES.DYNAMIC_PROGRAMMING,
+          algorithmKey: 'fibonacci',
+        })}
+      />
+    );
+    expect(
+      screen.queryByRole('button', { name: refreshLabel() })
+    ).not.toBeInTheDocument();
   });
 
   it('disables shuffle when isPlaying', () => {
@@ -210,6 +296,41 @@ describe('ControlPanel', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
     expect(onOpenSettings).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows Code and Insight buttons in the step row on narrow viewports', () => {
+    stubMatchMedia(true);
+    const onOpenCode = vi.fn();
+    const onOpenInsight = vi.fn();
+    renderWithI18n(
+      <ControlPanel {...getBaseProps({ onOpenCode, onOpenInsight })} />
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'View Python code' }));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'View Algorithm Insight' })
+    );
+    expect(onOpenCode).toHaveBeenCalledTimes(1);
+    expect(onOpenInsight).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps Code and Insight out of the control bar on desktop and when unset', () => {
+    stubMatchMedia(false);
+    const { unmount } = renderWithI18n(
+      <ControlPanel
+        {...getBaseProps({ onOpenCode: vi.fn(), onOpenInsight: vi.fn() })}
+      />
+    );
+    expect(
+      screen.queryByRole('button', { name: 'View Python code' })
+    ).not.toBeInTheDocument();
+    unmount();
+
+    stubMatchMedia(true);
+    renderWithI18n(<ControlPanel {...getBaseProps()} />);
+    expect(
+      screen.queryByRole('button', { name: 'View Algorithm Insight' })
+    ).not.toBeInTheDocument();
   });
 
   it('shows all feature buttons directly on narrow viewports', () => {

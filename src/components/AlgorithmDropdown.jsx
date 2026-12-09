@@ -4,6 +4,7 @@
  * See LICENSE for details.
  */
 
+import { useRef } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Check, CaretDown, Lock, Star } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
@@ -36,6 +37,7 @@ function AlgorithmDropdown({
 }) {
   const { t } = useTranslation();
   const reduceMotion = useReducedMotion();
+  const toggleRef = useRef(null);
 
   const handleStarClick = (event, algo) => {
     event.stopPropagation();
@@ -47,8 +49,19 @@ function AlgorithmDropdown({
   };
 
   return (
-    <div className="relative" ref={dropdownRef}>
+    <div
+      className="relative"
+      ref={dropdownRef}
+      onKeyDown={event => {
+        if (event.key !== 'Escape' || !isDropdownOpen) return;
+        // Close only the list, not an enclosing settings sheet.
+        event.stopPropagation();
+        setIsDropdownOpen(false);
+        toggleRef.current?.focus();
+      }}
+    >
       <button
+        ref={toggleRef}
         type="button"
         onClick={() => !isPlaying && setIsDropdownOpen(!isDropdownOpen)}
         disabled={isPlaying}
@@ -117,10 +130,12 @@ function AlgorithmDropdown({
                       <button
                         type="button"
                         onClick={() => {
+                          setIsDropdownOpen(false);
                           if (isLocked) {
                             onLockedAlgorithmClick?.(algo);
                           } else {
                             onAlgorithmSelect(algo.value);
+                            toggleRef.current?.focus();
                           }
                         }}
                         className="flex-1 min-w-0 px-4 py-3 text-start flex items-center justify-between"

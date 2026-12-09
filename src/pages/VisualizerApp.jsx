@@ -4,15 +4,24 @@
  * See LICENSE for details.
  */
 
-import { useState, useRef, useEffect, lazy, Suspense } from 'react';
+import {
+  useState,
+  useRef,
+  useEffect,
+  useCallback,
+  lazy,
+  Suspense,
+} from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { useSearchParams } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import ControlPanel from '../components/ControlPanel';
 import SettingsPanel from '../components/SettingsPanel';
 import FloatingActionButton from '../components/FloatingActionButton';
 import InsightFloatingActionButton from '../components/InsightFloatingActionButton';
+import IdeasPanel from '../components/IdeasPanel';
 import ExportProgressModal from '../components/ExportProgressModal';
 import ShareExportModal from '../components/ShareExportModal';
 import SignInPromptModal from '../components/SignInPromptModal';
@@ -28,6 +37,8 @@ import { usePathfindingVisualization } from '../hooks/usePathfindingVisualizatio
 import { useSearchingVisualization } from '../hooks/useSearchingVisualization';
 import { useTreeTraversalVisualization } from '../hooks/useTreeTraversalVisualization';
 import { useGraphAlgorithmVisualization } from '../hooks/useGraphAlgorithmVisualization';
+import { useDynamicProgrammingVisualization } from '../hooks/useDynamicProgrammingVisualization';
+import { useStringAlgorithmVisualization } from '../hooks/useStringAlgorithmVisualization';
 import { useFullScreen } from '../hooks/useFullScreen';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useIsBelowLg } from '../hooks/useIsBelowLg';
@@ -36,6 +47,8 @@ import SettingsSheet from '../components/SettingsSheet';
 import { soundManager } from '../utils/soundManager';
 import {
   DEFAULT_ARRAY_SIZE,
+  DEFAULT_DP_SIZE,
+  DEFAULT_STRING_SIZE,
   DEFAULT_GRAPH_NODE_COUNT,
   DEFAULT_GRID_SIZE,
   DEFAULT_SEARCH_GRAPH_NODE_COUNT,
@@ -56,7 +69,14 @@ import { useTheme } from '../hooks/useTheme';
 import { useAuth } from '../hooks/useAuth';
 import { touchLastActive } from '../services/profileService';
 import { useFavorites } from '../hooks/useFavorites';
+import { useLearningProgress } from '../hooks/useLearningProgress';
 import {
+  COMPLETABLE_NODES,
+  getAlgorithmNodeId,
+} from '../constants/learningPath';
+import { isAlgorithmInRegistry } from '../services/favoritesService';
+import {
+  canAccessAlgorithm,
   canRunVisualization,
   incrementVisualizationCount,
   getRemainingVisualizations,
@@ -86,6 +106,7 @@ import {
   trackVideoExportStarted,
   trackVideoExportCompleted,
   trackVideoShared,
+  trackExportProOptionClicked,
   trackVisualizationStarted,
   trackCategoryChanged,
   trackUpgradeLimitHit,
@@ -181,6 +202,8 @@ function App() {
   const [graphNodeCount, setGraphNodeCount] = useState(
     DEFAULT_GRAPH_NODE_COUNT
   );
+  const [dpSize, setDpSize] = useState(DEFAULT_DP_SIZE);
+  const [stringSize, setStringSize] = useState(DEFAULT_STRING_SIZE);
   const [sortOrder, setSortOrder] = useState(SORT_ORDERS.ASCENDING);
   const prevSortOrderRef = useRef(sortOrder);
   const [array, setArray] = useState(() =>
@@ -197,7 +220,21 @@ function App() {
   const [isSoundTogglePending, setIsSoundTogglePending] = useState(false);
   const [arrayView, setArrayView] = useState(readStoredArrayView);
   const [isPythonPanelOpen, setIsPythonPanelOpen] = useState(false);
+  /** Code panel width while docked beside the visualizer (Blocks/Split), else null. */
+  const [codePanelDockWidth, setCodePanelDockWidth] = useState(null);
   const [isInsightPanelOpen, setIsInsightPanelOpen] = useState(false);
+  const [isIdeasPanelOpen, setIsIdeasPanelOpen] = useState(false);
+  const closeIdeasPanel = useCallback(() => setIsIdeasPanelOpen(false), []);
+  const [ideasBadge, setIdeasBadge] = useState(0);
+  const insightTriggerRef = useRef(null);
+  const wasInsightPanelOpenRef = useRef(false);
+  useEffect(() => {
+    // The trigger unmounts while the panel is open; refocus it once it's back.
+    if (wasInsightPanelOpenRef.current && !isInsightPanelOpen) {
+      insightTriggerRef.current?.focus();
+    }
+    wasInsightPanelOpenRef.current = isInsightPanelOpen;
+  }, [isInsightPanelOpen]);
   const [isSettingsSheetOpen, setIsSettingsSheetOpen] = useState(false);
   const isBelowLg = useIsBelowLg();
 
@@ -206,7 +243,9 @@ function App() {
     setSpeed(newSpeed);
   };
 
-  useBodyScrollLock(isPythonPanelOpen || isInsightPanelOpen);
+  useBodyScrollLock(
+    (isPythonPanelOpen && !codePanelDockWidth) || isInsightPanelOpen
+  );
 
   // null = random graph (the default scenario)
   const [selectedGraphScenario, setSelectedGraphScenario] = useState(null);
@@ -232,6 +271,12 @@ function App() {
     speed,
     mode
   );
+  // The grid, start and end a pathfinding block program runs on.
+  const pathfindingGrid = {
+    grid: pathfindingVisualization.grid,
+    start: pathfindingVisualization.start,
+    end: pathfindingVisualization.end,
+  };
   const searchingVisualization = useSearchingVisualization(
     selectedAlgorithms[ALGORITHM_TYPES.SEARCHING],
     array,
@@ -252,9 +297,29 @@ function App() {
     graphNodeCount,
     selectedGraphScenario
   );
+  const dynamicProgrammingVisualization = useDynamicProgrammingVisualization(
+    selectedAlgorithms[ALGORITHM_TYPES.DYNAMIC_PROGRAMMING],
+    speed,
+    mode,
+    dpSize
+  );
+  const stringAlgorithmVisualization = useStringAlgorithmVisualization(
+    selectedAlgorithms[ALGORITHM_TYPES.STRING_ALGORITHMS],
+    speed,
+    mode,
+    stringSize
+  );
 
-  const { isFullScreen, toggleFullScreen } = useFullScreen();
-  const { isAuthenticated, user } = useAuth();
+  // The docked Blocks tab sits beside the visualizer; full screen would hide it.
+  const { isFullScreen, toggleFullScreen } = useFullScreen({
+    canEnter: !codePanelDockWidth,
+  });
+  const { isAuthenticated, user, isLoading: isAuthLoading } = useAuth();
+  const {
+    completed: completedLearningNodes,
+    markComplete: markLearningNodeComplete,
+  } = useLearningProgress(user);
+  const [searchParams, setSearchParams] = useSearchParams();
   const {
     favorites,
     slotLimit: favoriteSlotLimit,
@@ -325,9 +390,31 @@ function App() {
     searchingVisualization,
     treeTraversalVisualization,
     graphAlgorithmVisualization,
+    dynamicProgrammingVisualization,
+    stringAlgorithmVisualization,
   });
 
   const visualization = visualizationMap[algorithmType];
+  // A learner's block program is loaded (its steps carry a blockId key, see
+  // buildProgramSteps) rather than the algorithm's own steps.
+  const isProgramRun = Boolean(
+    visualization.steps[0] && 'blockId' in visualization.steps[0]
+  );
+
+  // Switching category leaves the source category's hook holding a learner's
+  // program: put its algorithm's own steps back now, not on the way back.
+  const visualizationMapRef = useRef(visualizationMap);
+  visualizationMapRef.current = visualizationMap;
+  const previousAlgorithmTypeRef = useRef(algorithmType);
+  useEffect(() => {
+    const previous = previousAlgorithmTypeRef.current;
+    previousAlgorithmTypeRef.current = algorithmType;
+    if (previous === algorithmType) return;
+    const source = visualizationMapRef.current[previous];
+    if (source?.steps[0] && 'blockId' in source.steps[0]) {
+      source.reloadSteps?.();
+    }
+  }, [algorithmType]);
 
   useEffect(() => {
     const graphAlgorithmKey =
@@ -374,6 +461,22 @@ function App() {
       trackAlgorithmCompleted(activeAlgorithmKey, algorithmType);
     }
   }, [visualization.isComplete, activeAlgorithmKey, algorithmType]);
+
+  // A finished run of the algorithm (not a learner's block program) completes its
+  // learning-path node; markComplete ignores signed-out users and off-path keys.
+  useEffect(() => {
+    if (visualization.isComplete && !isProgramRun) {
+      markLearningNodeComplete(
+        getAlgorithmNodeId(algorithmType, activeAlgorithmKey)
+      );
+    }
+  }, [
+    visualization.isComplete,
+    isProgramRun,
+    algorithmType,
+    activeAlgorithmKey,
+    markLearningNodeComplete,
+  ]);
 
   useEffect(() => {
     if (!isSoundEnabled || soundManager.getIsEnabled()) {
@@ -461,9 +564,15 @@ function App() {
    */
   const consumeRunIfNeeded = () => {
     if (countedStepsRef.current === visualization.steps) return true;
+    const runSource = isProgramRun ? 'blocks' : 'algorithm';
     if (user) {
       countedStepsRef.current = visualization.steps;
-      trackVisualizationStarted(activeAlgorithmKey, algorithmType, true);
+      trackVisualizationStarted(
+        activeAlgorithmKey,
+        algorithmType,
+        true,
+        runSource
+      );
       return true;
     }
     if (!canRunVisualization(user)) {
@@ -475,7 +584,12 @@ function App() {
     }
     incrementVisualizationCount();
     countedStepsRef.current = visualization.steps;
-    trackVisualizationStarted(activeAlgorithmKey, algorithmType, false);
+    trackVisualizationStarted(
+      activeAlgorithmKey,
+      algorithmType,
+      false,
+      runSource
+    );
     return true;
   };
 
@@ -488,6 +602,44 @@ function App() {
     }
     visualization.play();
   };
+
+  /** Load a learner's block program into the active category's visualizer. */
+  const pendingProgramAutoplayRef = useRef(false);
+  const handleProgramSteps = steps => {
+    pendingProgramAutoplayRef.current = mode === VISUALIZATION_MODES.AUTOPLAY;
+    visualization.loadSteps(steps);
+  };
+
+  // Autoplay starts once the program's steps are in state, through handlePlay
+  // so the run is counted like any other. Manual mode waits for the learner.
+  useEffect(() => {
+    if (!pendingProgramAutoplayRef.current) return;
+    pendingProgramAutoplayRef.current = false;
+    handlePlay();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visualization.steps]);
+
+  // Only block-program steps carry a blockId.
+  const activeBlockId =
+    visualization.steps[visualization.currentStep]?.blockId ?? null;
+
+  // Leaving the Blocks tab (close, other tab, narrow viewport) puts the
+  // algorithm's own steps back: the learner's program must not stay labelled
+  // as the algorithm, nor be exported as it.
+  const isProgramRunRef = useRef(isProgramRun);
+  isProgramRunRef.current = isProgramRun;
+  const reloadStepsRef = useRef(visualization.reloadSteps);
+  reloadStepsRef.current = visualization.reloadSteps;
+  useEffect(() => {
+    if (codePanelDockWidth) return;
+    // The docked-only settings drawer must not reappear on the next dock.
+    if (!isBelowLg) setIsSettingsSheetOpen(false);
+    if (isProgramRunRef.current) reloadStepsRef.current?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [codePanelDockWidth]);
+
+  const isSettingsSheetVisible =
+    (isBelowLg || Boolean(codePanelDockWidth)) && isSettingsSheetOpen;
 
   const handleSeek = step => {
     if (!consumeRunIfNeeded()) return;
@@ -514,6 +666,10 @@ function App() {
       )
     ) {
       searchingVisualization.regenerateGraphStructure();
+    } else if (algorithmType === ALGORITHM_TYPES.DYNAMIC_PROGRAMMING) {
+      dynamicProgrammingVisualization.regenerateInput();
+    } else if (algorithmType === ALGORITHM_TYPES.STRING_ALGORITHMS) {
+      stringAlgorithmVisualization.regenerateInput();
     } else if (cfg.sizeBinding === 'array') {
       const raw = cfg.generateData(arraySize);
       setArray(
@@ -567,6 +723,7 @@ function App() {
   };
 
   const handleGatedFullscreenToggle = () => {
+    if (codePanelDockWidth && !isFullScreen) return;
     if (isAuthenticated) {
       trackFullscreenToggled(!isFullScreen);
       toggleFullScreen();
@@ -616,7 +773,7 @@ function App() {
   };
 
   const handleExportVideo = () => {
-    if (visualization.totalSteps === 0) return;
+    if (visualization.totalSteps === 0 || isProgramRun) return;
     if (!isAuthenticated) {
       pendingFeatureRef.current = 'export';
       openGatedFeature('export');
@@ -632,6 +789,7 @@ function App() {
   };
 
   const handleOrientationSelected = orientation => {
+    if (isProgramRun) return;
     if (!canRunVideoExport(user)) {
       reportExportError(t('controls.exportTemporarilyUnavailable'));
       return;
@@ -704,6 +862,29 @@ function App() {
     visualizationMap[category]?.reset();
   };
 
+  // Deep link from /learn: /app?category=<cat>&algo=<key>. Applied once auth has
+  // settled so a signed-in user is not gated as anonymous, then stripped.
+  useEffect(() => {
+    if (isAuthLoading) return;
+    const category = searchParams.get('category');
+    const algorithmKey = searchParams.get('algo');
+    if (!category && !algorithmKey) return;
+    setSearchParams({}, { replace: true });
+    if (!isAlgorithmInRegistry(category, algorithmKey)) return;
+    if (canAccessAlgorithm(algorithmKey, category, user)) {
+      handleFavoriteNavigate(category, algorithmKey);
+      return;
+    }
+    handleFavoriteNavigate(
+      category,
+      CATEGORY_CONFIG[category].defaultAlgorithm
+    );
+    handleLockedAlgorithmClick({
+      label: t(`${CATEGORY_CONFIG[category].i18nPrefix}.${algorithmKey}`),
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAuthLoading, searchParams]);
+
   const handleToggleFavorite = async (category, algorithmKey) => {
     const result = await toggleFavorite(category, algorithmKey);
     if (result.reason === 'slot_limit') {
@@ -744,6 +925,8 @@ function App() {
     searchingVisualization,
     treeTraversalVisualization,
     graphAlgorithmVisualization,
+    dynamicProgrammingVisualization,
+    stringAlgorithmVisualization,
     gridSize,
     activeAlgorithmKey,
     arrayView,
@@ -768,6 +951,11 @@ function App() {
     onTreeNodeCountChange: handleTreeNodeCountChange,
     graphNodeCount,
     onGraphNodeCountChange: handleGraphNodeCountChange,
+    dpSize,
+    onDpSizeChange: setDpSize,
+    stringSize,
+    onStringSizeChange: setStringSize,
+    onCustomInputRequest: () => openGatedFeature('custom_input'),
     selectedGraphScenario,
     onGraphScenarioChange: setSelectedGraphScenario,
     graphScenarioOptions: graphAlgorithmVisualization.scenarioOptions,
@@ -778,6 +966,11 @@ function App() {
     onLockedAlgorithmClick: handleLockedAlgorithmClick,
     favorites,
     favoriteSlotLimit: isAuthenticated ? favoriteSlotLimit : null,
+    learningPath: {
+      done: COMPLETABLE_NODES.filter(n => completedLearningNodes.has(n.id))
+        .length,
+      total: COMPLETABLE_NODES.length,
+    },
     onFavoriteSelect: handleFavoriteNavigate,
     isFavorite,
     onToggleFavorite: handleToggleFavorite,
@@ -789,6 +982,26 @@ function App() {
     !user && getRemainingVisualizations(user) < Infinity
       ? getRemainingVisualizations(user)
       : null;
+
+  const openCodePanel = () => {
+    if (isAuthenticated) {
+      trackCodePanelOpened(activeAlgorithmKey);
+      setIsPythonPanelOpen(true);
+    } else {
+      pendingFeatureRef.current = 'code';
+      openGatedFeature('code');
+    }
+  };
+
+  const openInsightPanel = () => {
+    if (isAuthenticated) {
+      trackInsightPanelOpened(activeAlgorithmKey);
+      setIsInsightPanelOpen(true);
+    } else {
+      pendingFeatureRef.current = 'insight';
+      openGatedFeature('insight');
+    }
+  };
 
   const controlPanelProps = {
     isPlaying: visualization.isPlaying,
@@ -807,6 +1020,7 @@ function App() {
     totalSteps: visualization.totalSteps,
     onGenerateInput: handleGenerateInput,
     algorithmType,
+    algorithmKey: activeAlgorithmKey,
     sortOrder,
     onSortOrderChange: setSortOrder,
     arrayView,
@@ -816,6 +1030,8 @@ function App() {
       (algorithmType === ALGORITHM_TYPES.SEARCHING &&
         !isNodeLinkSearchingAlgorithm(activeAlgorithmKey)),
     isFullScreen,
+    isFullScreenDisabled: Boolean(codePanelDockWidth) && !isFullScreen,
+    isExportDisabled: isProgramRun,
     onToggleFullScreen: handleGatedFullscreenToggle,
     onExportVideo: handleExportVideo,
     onCancelExport: cancelExport,
@@ -827,7 +1043,17 @@ function App() {
     onToggleSound: handleGatedSoundToggle,
     isGated: !isAuthenticated,
     visualizationsRemaining: remainingVisualizations,
-    onOpenSettings: isBelowLg ? () => setIsSettingsSheetOpen(true) : undefined,
+    // The docked Blocks panel hides the sidebar, so settings open as a drawer.
+    onOpenSettings:
+      isBelowLg || codePanelDockWidth
+        ? () => setIsSettingsSheetOpen(true)
+        : undefined,
+    onOpenCode: openCodePanel,
+    onOpenInsight: openInsightPanel,
+    onOpenIdeas: () => setIsIdeasPanelOpen(true),
+    isPanelGated: !isAuthenticated,
+    isPanelDisabled: !activeAlgorithmKey,
+    insightTriggerRef,
   };
 
   // ── Render ─────────────────────────────────────────────────────────────────
@@ -868,7 +1094,13 @@ function App() {
                 />
               </div>
 
-              <ControlPanel {...controlPanelProps} onOpenSettings={undefined} />
+              <ControlPanel
+                {...controlPanelProps}
+                onOpenSettings={undefined}
+                onOpenCode={undefined}
+                onOpenInsight={undefined}
+                onOpenIdeas={undefined}
+              />
             </motion.div>
           ) : (
             <motion.div
@@ -881,11 +1113,24 @@ function App() {
                 isBelowLg ? 'overflow-hidden' : ''
               }`}
             >
-              <Header />
+              <Header
+                onOpenIdeas={() => setIsIdeasPanelOpen(true)}
+                ideasBadge={ideasBadge}
+                ideasDisabled={isPythonPanelOpen || isInsightPanelOpen}
+              />
               <main
                 className={`flex-1 min-h-0 ${
-                  isBelowLg ? 'flex flex-col p-3 gap-3 overflow-hidden' : 'p-6'
+                  isBelowLg
+                    ? 'flex flex-col p-3 gap-3 overflow-hidden'
+                    : 'p-6 transition-[padding-inline-end] duration-300 ease-out motion-reduce:transition-none'
                 }`}
+                style={
+                  codePanelDockWidth && !isBelowLg
+                    ? {
+                        paddingInlineEnd: `calc(${codePanelDockWidth} + 1.5rem)`,
+                      }
+                    : undefined
+                }
                 role="main"
                 id="main-content"
               >
@@ -912,16 +1157,19 @@ function App() {
                 ) : (
                   <div className="max-w-7xl mx-auto">
                     <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-                      <aside
-                        className="lg:col-span-1"
-                        role="complementary"
-                        aria-label={t('a11y.algorithmSettings')}
-                      >
-                        <SettingsPanel {...settingsPanelProps} />
-                      </aside>
+                      {/* Docked blocks panel: give its room to the visualizer. */}
+                      {!codePanelDockWidth && (
+                        <aside
+                          className="lg:col-span-1"
+                          role="complementary"
+                          aria-label={t('a11y.algorithmSettings')}
+                        >
+                          <SettingsPanel {...settingsPanelProps} />
+                        </aside>
+                      )}
 
                       <section
-                        className="lg:col-span-3 flex flex-col gap-4 h-[calc(100vh-85px)]"
+                        className={`${codePanelDockWidth ? 'lg:col-span-4' : 'lg:col-span-3'} flex flex-col gap-4 h-[calc(100vh-85px)]`}
                         role="region"
                         aria-label={t('a11y.algorithmVisualization')}
                       >
@@ -963,46 +1211,40 @@ function App() {
                 )}
               </AnimatePresence>
 
-              {!isPythonPanelOpen && !isInsightPanelOpen && (
-                <>
-                  <FloatingActionButton
-                    onClick={() => {
-                      if (isAuthenticated) {
-                        trackCodePanelOpened(activeAlgorithmKey);
-                        setIsPythonPanelOpen(true);
-                      } else {
-                        pendingFeatureRef.current = 'code';
-                        openGatedFeature('code');
-                      }
-                    }}
-                    disabled={!activeAlgorithmKey}
-                    isGated={!isAuthenticated}
-                  />
-                  <InsightFloatingActionButton
-                    onClick={() => {
-                      if (isAuthenticated) {
-                        trackInsightPanelOpened(activeAlgorithmKey);
-                        setIsInsightPanelOpen(true);
-                      } else {
-                        pendingFeatureRef.current = 'insight';
-                        openGatedFeature('insight');
-                      }
-                    }}
-                    disabled={!activeAlgorithmKey}
-                    label={t('insight_panel.viewInsight')}
-                    isGated={!isAuthenticated}
-                  />
-                </>
-              )}
+              {!isPythonPanelOpen &&
+                !isInsightPanelOpen &&
+                !isIdeasPanelOpen && (
+                  <>
+                    <FloatingActionButton
+                      onClick={openCodePanel}
+                      disabled={!activeAlgorithmKey}
+                      isGated={!isAuthenticated}
+                    />
+                    <InsightFloatingActionButton
+                      ref={insightTriggerRef}
+                      onClick={openInsightPanel}
+                      disabled={!activeAlgorithmKey}
+                      label={t('insight_panel.viewInsight')}
+                      isGated={!isAuthenticated}
+                    />
+                  </>
+                )}
+              <IdeasPanel
+                isOpen={isIdeasPanelOpen}
+                onClose={closeIdeasPanel}
+                onRequestSignIn={() => openGatedFeature('ideas')}
+                onPendingCountChange={setIdeasBadge}
+              />
             </motion.div>
           )}
         </AnimatePresence>
       </div>
 
       <SettingsSheet
-        isOpen={isBelowLg && isSettingsSheetOpen}
+        isOpen={isSettingsSheetVisible}
         onClose={() => setIsSettingsSheetOpen(false)}
         settingsPanelProps={settingsPanelProps}
+        placement={isBelowLg ? 'full' : 'side'}
       />
 
       <ExportProgressModal
@@ -1032,6 +1274,9 @@ function App() {
         onClose={closePreview}
         onDownload={handleDownloadComplete}
         onOrientationSelect={handleOrientationSelected}
+        onProOptionClick={option =>
+          trackExportProOptionClicked(option, activeAlgorithmKey)
+        }
       />
 
       <ShareExportModal
@@ -1051,6 +1296,23 @@ function App() {
             isOpen={isPythonPanelOpen}
             onClose={() => setIsPythonPanelOpen(false)}
             algorithm={activeAlgorithmKey}
+            currentArray={array}
+            currentTarget={searchingVisualization.targetValue}
+            currentGrid={pathfindingGrid}
+            currentTree={treeTraversalVisualization.treeContext}
+            currentGraph={
+              algorithmType === ALGORITHM_TYPES.GRAPH_ALGORITHM
+                ? graphAlgorithmVisualization.graphContext
+                : searchingVisualization.graphContext
+            }
+            currentDp={dynamicProgrammingVisualization.dpContext}
+            currentString={stringAlgorithmVisualization.stringContext}
+            activeBlockId={activeBlockId}
+            onProgramSteps={handleProgramSteps}
+            onDockChange={setCodePanelDockWidth}
+            // The side settings drawer is modal: the docked panel stays in
+            // view but can't be clicked or focused meanwhile.
+            isInert={isSettingsSheetVisible && Boolean(codePanelDockWidth)}
           />
         </Suspense>
       </ErrorBoundary>

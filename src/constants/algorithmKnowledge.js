@@ -298,6 +298,85 @@ export const ALGORITHM_KNOWLEDGE = {
     factsCount: 4,
     youtubeVideoId: null,
   },
+  fibonacci: {
+    inventor: 'Leonardo of Pisa (Fibonacci)',
+    year: 1202,
+    realWorldUsesCount: 4,
+    factsCount: 4,
+    youtubeVideoId: null,
+  },
+  coinChange: {
+    inventor: 'Richard Bellman (dynamic programming)',
+    year: 1957,
+    realWorldUsesCount: 4,
+    factsCount: 4,
+    youtubeVideoId: null,
+  },
+  lcs: {
+    inventor: 'Robert Wagner & Michael Fischer',
+    year: 1974,
+    realWorldUsesCount: 4,
+    factsCount: 4,
+    youtubeVideoId: null,
+  },
+  editDistance: {
+    inventor: 'Vladimir Levenshtein',
+    year: 1965,
+    realWorldUsesCount: 4,
+    factsCount: 4,
+    youtubeVideoId: null,
+  },
+  knapsack: {
+    inventor: 'Richard Bellman',
+    year: 1957,
+    realWorldUsesCount: 4,
+    factsCount: 4,
+    youtubeVideoId: null,
+  },
+  lis: {
+    inventor: 'Michael Fredman',
+    year: 1975,
+    realWorldUsesCount: 4,
+    factsCount: 4,
+    youtubeVideoId: null,
+  },
+
+  // ── String algorithms ─────────────────────────────────────────────────────
+  kmp: {
+    inventor: 'Donald Knuth, Vaughan Pratt and James H. Morris',
+    year: 1977,
+    realWorldUsesCount: 4,
+    factsCount: 4,
+    youtubeVideoId: null,
+  },
+  rabinKarp: {
+    inventor: 'Richard M. Karp and Michael O. Rabin',
+    year: 1987,
+    realWorldUsesCount: 4,
+    factsCount: 4,
+    youtubeVideoId: null,
+  },
+  boyerMoore: {
+    inventor: 'Robert S. Boyer and J Strother Moore',
+    year: 1977,
+    realWorldUsesCount: 4,
+    factsCount: 4,
+    youtubeVideoId: null,
+  },
+  zAlgorithm: {
+    inventor: 'Michael G. Main and Richard J. Lorentz',
+    year: 1984,
+    realWorldUsesCount: 4,
+    factsCount: 4,
+    youtubeVideoId: null,
+  },
+  ahoCorasick: {
+    inventor: 'Alfred V. Aho and Margaret J. Corasick',
+    year: 1975,
+    realWorldUsesCount: 4,
+    factsCount: 4,
+    youtubeVideoId: null,
+  },
 
   // ── Tree traversals ───────────────────────────────────────────────────────
   inorderTraversal: {

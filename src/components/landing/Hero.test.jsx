@@ -9,6 +9,7 @@ import { renderWithProviders, screen } from '../../test/testUtils';
 import { BrowserRouter } from 'react-router-dom';
 import i18n from '../../i18n';
 import Hero from './Hero';
+import { TOTAL_ALGORITHM_COUNT } from './landingCounts';
 
 const reduceMotionRef = { current: false };
 
@@ -74,7 +75,7 @@ describe('Hero', () => {
       const { container } = renderComponent();
       const section = container.querySelector('section');
       expect(section).toBeInTheDocument();
-      expect(section).toHaveClass('min-h-screen');
+      expect(section).toHaveClass('lg:min-h-[85svh]');
     });
 
     it('should render Container component', () => {
@@ -98,17 +99,28 @@ describe('Hero', () => {
 
     it('should render CTA button', () => {
       renderComponent();
-      const link = screen.getByRole('link');
+      const link = screen.getAllByRole('link')[0];
       expect(link).toBeInTheDocument();
       expect(link).toHaveAttribute('href', '/app');
       expect(link).toHaveAttribute('data-variant', 'cta');
       expect(link).toHaveTextContent(i18n.t('landing.hero.cta'));
     });
 
-    it('should render student outcome under the CTA', () => {
+    it('should link to the learning path', () => {
       renderComponent();
       expect(
-        screen.getByText(i18n.t('landing.hero.outcome'))
+        screen.getByRole('link', {
+          name: `${i18n.t('landing.hero.learnPathPrompt')} ${i18n.t('landing.hero.learnPathCta')}`,
+        })
+      ).toHaveAttribute('href', '/learn');
+    });
+
+    it('should say the free account unlocks every algorithm', () => {
+      renderComponent();
+      expect(
+        screen.getByText(
+          i18n.t('landing.hero.freeNote', { count: TOTAL_ALGORITHM_COUNT })
+        )
       ).toBeInTheDocument();
     });
 
@@ -125,11 +137,13 @@ describe('Hero', () => {
       expect(
         screen.getByText(i18n.t('landing.hero.subtitle'))
       ).toBeInTheDocument();
-      expect(screen.getByRole('link')).toHaveTextContent(
+      expect(screen.getAllByRole('link')[0]).toHaveTextContent(
         i18n.t('landing.hero.cta')
       );
       expect(
-        screen.getByText(i18n.t('landing.hero.outcome'))
+        screen.getByText(
+          i18n.t('landing.hero.freeNote', { count: TOTAL_ALGORITHM_COUNT })
+        )
       ).toBeInTheDocument();
     });
 
@@ -139,11 +153,13 @@ describe('Hero', () => {
       expect(
         screen.getByText(i18n.t('landing.hero.subtitle'))
       ).toBeInTheDocument();
-      expect(screen.getByRole('link')).toHaveTextContent(
+      expect(screen.getAllByRole('link')[0]).toHaveTextContent(
         i18n.t('landing.hero.cta')
       );
       expect(
-        screen.getByText(i18n.t('landing.hero.outcome'))
+        screen.getByText(
+          i18n.t('landing.hero.freeNote', { count: TOTAL_ALGORITHM_COUNT })
+        )
       ).toBeInTheDocument();
     });
   });
@@ -153,23 +169,34 @@ describe('Hero', () => {
       const { container } = renderComponent();
       const section = container.querySelector('section');
       expect(section).toHaveClass('relative');
-      expect(section).toHaveClass('min-h-screen');
+      expect(section).toHaveClass('lg:min-h-[85svh]');
       expect(section).toHaveClass('flex');
       expect(section).toHaveClass('items-center');
       expect(section).toHaveClass('justify-center');
       expect(section).toHaveClass('overflow-hidden');
     });
 
-    it('uses a two-column layout with a dominant visualizer column', () => {
+    it('uses a two-column grid with a dominant visualizer column on lg', () => {
       const { container } = renderComponent();
-      const layout = container.querySelector('div[class*="lg:flex-row"]');
-      expect(layout).toBeInTheDocument();
       expect(
-        container.querySelector('div[class*="lg:w-[40%]"]')
+        container.querySelector('div[class*="lg:grid-cols-[4fr_5fr]"]')
       ).toBeInTheDocument();
+      expect(screen.getByTestId('hero-demo-column')).toHaveClass(
+        'lg:col-start-2'
+      );
+    });
+
+    it('places the demo between the copy and the CTA in document order (mobile stack)', () => {
+      renderComponent();
+      const heading = screen.getByRole('heading', { level: 1 });
+      const demo = screen.getByTestId('hero-demo-column');
+      const cta = screen.getAllByRole('link')[0];
       expect(
-        container.querySelector('div[class*="lg:w-[60%]"]')
-      ).toBeInTheDocument();
+        heading.compareDocumentPosition(demo) & Node.DOCUMENT_POSITION_FOLLOWING
+      ).toBeTruthy();
+      expect(
+        demo.compareDocumentPosition(cta) & Node.DOCUMENT_POSITION_FOLLOWING
+      ).toBeTruthy();
     });
   });
 
@@ -182,7 +209,7 @@ describe('Hero', () => {
 
     it('should have accessible link', () => {
       renderComponent();
-      const link = screen.getByRole('link');
+      const link = screen.getAllByRole('link')[0];
       expect(link).toBeInTheDocument();
     });
   });

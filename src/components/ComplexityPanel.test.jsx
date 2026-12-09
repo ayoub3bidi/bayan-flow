@@ -27,6 +27,15 @@ vi.mock('../constants', () => ({
       },
       spaceComplexity: 'O(1)',
     },
+    hugeSort: {
+      name: 'Huge Sort',
+      timeComplexity: {
+        best: 'O(n)',
+        average: 'O(huge)',
+        worst: 'O(huge)',
+      },
+      spaceComplexity: 'O(1)',
+    },
   },
   PATHFINDING_COMPLEXITY: {
     bfs: {
@@ -70,6 +79,8 @@ vi.mock('../constants', () => ({
       spaceComplexity: 'O(h)',
     },
   },
+  DYNAMIC_PROGRAMMING_COMPLEXITY: {},
+  STRING_ALGORITHM_COMPLEXITY: {},
   GRAPH_ALGORITHM_COMPLEXITY: {
     topologicalSort: {
       name: 'Topological Sort (DFS)',
@@ -86,6 +97,7 @@ vi.mock('../constants', () => ({
     'O(V + E)': n => n + n * 4,
     'O(n)': n => n,
     'O(log n)': n => Math.log2(n),
+    'O(huge)': () => 1e300,
   },
 }));
 
@@ -175,6 +187,20 @@ describe('ComplexityPanel', () => {
       fireEvent.click(toggleButton);
 
       expect(toggleButton).toHaveAttribute('aria-checked', 'true');
+    });
+  });
+
+  describe('Large values', () => {
+    it('shows values past 1e15 as powers of ten on the axis and tooltip', () => {
+      const { container } = render(<ComplexityPanel algorithm="hugeSort" />);
+      const axis = [...container.querySelectorAll('svg text')].map(
+        node => node.textContent
+      );
+      expect(axis).toContain('10^300');
+      expect(axis.some(label => label.length > 20)).toBe(false);
+
+      fireEvent.click(container.querySelectorAll('circle')[0]);
+      expect(screen.getByRole('status')).toHaveTextContent('10^300');
     });
   });
 

@@ -6,6 +6,7 @@
 
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, renderWithI18n, screen } from '../test/testUtils';
+import { MemoryRouter } from 'react-router-dom';
 import SettingsPanel from './SettingsPanel';
 import { ALGORITHM_TYPES, VISUALIZATION_MODES } from '../constants';
 
@@ -27,6 +28,8 @@ vi.mock('../config/algorithmConfig', () => ({
           },
         ],
       },
+      dynamicProgramming: { algorithms: [], groups: [] },
+      stringAlgorithms: { algorithms: [], groups: [] },
     },
   }),
 }));
@@ -82,6 +85,38 @@ function getBaseProps(overrides = {}) {
 }
 
 describe('SettingsPanel', () => {
+  it('shows the learning path card with progress when signed in', () => {
+    renderWithI18n(
+      <MemoryRouter>
+        <SettingsPanel
+          {...getBaseProps({
+            isAuthenticated: true,
+            learningPath: { done: 12, total: 40 },
+          })}
+        />
+      </MemoryRouter>
+    );
+    const card = screen.getByRole('link', { name: /Learning path/ });
+    expect(card).toHaveAttribute('href', '/learn');
+    expect(card).toHaveTextContent('12 of 40 steps done');
+  });
+
+  it('invites signed-out visitors to the learning path without progress', () => {
+    renderWithI18n(
+      <MemoryRouter>
+        <SettingsPanel
+          {...getBaseProps({
+            isAuthenticated: false,
+            learningPath: { done: 0, total: 40 },
+          })}
+        />
+      </MemoryRouter>
+    );
+    const card = screen.getByRole('link', { name: /Learning path/ });
+    expect(card).toHaveTextContent('Know what to learn next, step by step');
+    expect(card).not.toHaveTextContent('steps done');
+  });
+
   it('does not render the sound section anymore', () => {
     renderWithI18n(<SettingsPanel {...getBaseProps()} />);
 
@@ -119,28 +154,91 @@ describe('SettingsPanel', () => {
     ]);
   });
 
-  it('renders upcoming categories as disabled teasers, last one full width', () => {
+  it('renders String Algorithms as a real category, last one full width', () => {
     const onAlgorithmTypeChange = vi.fn();
     renderWithI18n(
       <SettingsPanel {...getBaseProps({ onAlgorithmTypeChange })} />
     );
 
-    const dp = screen.getByRole('button', {
-      name: 'Dynamic Programming — coming soon',
-    });
-    const strings = screen.getByRole('button', {
-      name: 'String Algorithms — coming soon',
-    });
-    expect(dp).toBeDisabled();
-    expect(strings).toBeDisabled();
-    expect(screen.getAllByText('Soon')).toHaveLength(2);
+    const dp = screen.getByRole('button', { name: /Dynamic Programming/ });
+    const strings = screen.getByRole('button', { name: /String Algorithms/ });
+    expect(strings).toBeEnabled();
+    expect(screen.queryByText('Soon')).toBeNull();
 
-    fireEvent.click(dp);
-    expect(onAlgorithmTypeChange).not.toHaveBeenCalled();
+    fireEvent.click(strings);
+    expect(onAlgorithmTypeChange).toHaveBeenCalledWith('stringAlgorithms');
 
     // 7 tiles on a 3-per-row grid: the 7th stretches across the last row.
     expect(strings).toHaveClass('col-span-6');
     expect(dp).toHaveClass('col-span-2');
+  });
+
+  it('offers custom text as a locked Pro entry point for string algorithms only', () => {
+    const onCustomInputRequest = vi.fn();
+    const { rerender } = renderWithI18n(
+      <SettingsPanel
+        {...getBaseProps({
+          algorithmType: 'stringAlgorithms',
+          selectedAlgorithm: 'kmp',
+          onCustomInputRequest,
+        })}
+      />
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Use your own text/ }));
+    expect(onCustomInputRequest).toHaveBeenCalledTimes(1);
+
+    rerender(
+      <SettingsPanel
+        {...getBaseProps({ algorithmType: 'sorting', onCustomInputRequest })}
+      />
+    );
+    expect(
+      screen.queryByRole('button', { name: /Use your own text/ })
+    ).toBeNull();
+  });
+
+  it('shows named text-length presets for string algorithms', () => {
+    const onStringSizeChange = vi.fn();
+    renderWithI18n(
+      <SettingsPanel
+        {...getBaseProps({
+          algorithmType: 'stringAlgorithms',
+          selectedAlgorithm: 'kmp',
+          stringSize: 'medium',
+          onStringSizeChange,
+        })}
+      />
+    );
+
+    expect(screen.getByText('Text length')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Large' }));
+    expect(onStringSizeChange).toHaveBeenCalledWith('large');
+  });
+
+  it('shows named size presets for dynamic programming', () => {
+    const onDpSizeChange = vi.fn();
+    renderWithI18n(
+      <SettingsPanel
+        {...getBaseProps({
+          algorithmType: 'dynamicProgramming',
+          selectedAlgorithm: 'fibonacci',
+          dpSize: 'medium',
+          onDpSizeChange,
+        })}
+      />
+    );
+
+    expect(screen.getByText('Problem size')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Medium' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+    expect(screen.getByRole('button', { name: 'Large' })).toHaveAttribute(
+      'aria-pressed',
+      'false'
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Large' }));
+    expect(onDpSizeChange).toHaveBeenCalledWith('large');
   });
 
   it('labels mode buttons and sliders for assistive tech', () => {

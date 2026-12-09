@@ -7,6 +7,7 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import GraphAlgorithmMatrixScene from './GraphAlgorithmMatrixScene.jsx';
+import { fibonacci } from '../algorithms/dynamicProgramming/fibonacci.js';
 
 let currentFrame = 0;
 
@@ -141,5 +142,31 @@ describe('GraphAlgorithmMatrixScene', () => {
     );
 
     expect(container).toBeEmptyDOMElement();
+  });
+
+  it('exports a Fibonacci table with its own corner label and DP cell colours', () => {
+    const steps = fibonacci({ n: 12 });
+    currentFrame = 3; // a read step: two dependency cells and the current cell
+    const { container } = render(
+      <GraphAlgorithmMatrixScene
+        framesPerStep={1}
+        exportTheme="dark"
+        steps={steps}
+        cornerLabel="i"
+      />
+    );
+
+    const texts = [...container.querySelectorAll('text')].map(
+      t => t.textContent
+    );
+    expect(texts[0]).toBe('i');
+    expect(texts).toContain('12');
+    const fills = [...container.querySelectorAll('rect')].map(r =>
+      r.getAttribute('fill')
+    );
+    expect(fills).toHaveLength(13);
+    expect(fills.filter(fill => fill === '#d8b4fe')).toHaveLength(2);
+    expect(fills[2]).toBe('#fdba74');
+    currentFrame = 0;
   });
 });

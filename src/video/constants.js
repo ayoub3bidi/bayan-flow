@@ -26,6 +26,16 @@ export const VIDEO_EXPORT_FRAMES_PER_STEP = 45;
  */
 export const COMPLEXITY_DURATION_FRAMES = 5 * VIDEO_FPS;
 
+/** Opening hook card before the first step (1.5 seconds). */
+export const INTRO_DURATION_FRAMES = Math.round(1.5 * VIDEO_FPS);
+
+/** Closing card after the complexity segment (2 seconds). */
+export const END_CARD_DURATION_FRAMES = 2 * VIDEO_FPS;
+
+/** Frames every export adds around its steps. */
+const FIXED_SEGMENT_FRAMES =
+  INTRO_DURATION_FRAMES + COMPLEXITY_DURATION_FRAMES + END_CARD_DURATION_FRAMES;
+
 /** Longest video an export may produce (shorts up to long-form lessons). */
 export const MAX_EXPORT_SECONDS = 10 * 60;
 
@@ -41,8 +51,7 @@ export const MIN_EXPORT_FRAMES_PER_STEP = DEFAULT_FRAMES_PER_STEP;
  */
 export function getExportTiming(stepCount) {
   const steps = Math.max(0, stepCount || 0);
-  const maxMainFrames =
-    MAX_EXPORT_SECONDS * VIDEO_FPS - COMPLEXITY_DURATION_FRAMES;
+  const maxMainFrames = MAX_EXPORT_SECONDS * VIDEO_FPS - FIXED_SEGMENT_FRAMES;
   const fitting = steps > 0 ? Math.floor(maxMainFrames / steps) : Infinity;
   const framesPerStep = Math.max(
     MIN_EXPORT_FRAMES_PER_STEP,
@@ -50,8 +59,7 @@ export function getExportTiming(stepCount) {
   );
   return {
     framesPerStep,
-    durationSec:
-      (steps * framesPerStep + COMPLEXITY_DURATION_FRAMES) / VIDEO_FPS,
+    durationSec: (steps * framesPerStep + FIXED_SEGMENT_FRAMES) / VIDEO_FPS,
     exceedsLimit: fitting < MIN_EXPORT_FRAMES_PER_STEP,
   };
 }
@@ -77,10 +85,11 @@ export const DEFAULT_VIDEO_WATERMARK = {
   cornerOpacity: 0.9,
   /** Large centered watermark (still translucent) */
   diagonalOpacity: 0.24,
-  showDiagonal: true,
-  /** Duplicate label in corner — off by default when large watermark is shown */
-  showCornerBadge: false,
-  position: 'br',
+  /** Large centred label: off — branding moved to the corner badge and the closing card */
+  showDiagonal: false,
+  showCornerBadge: true,
+  // Top-right sits in the header bar, clear of bars and grids that reach the bottom edge.
+  position: 'tr',
 };
 
 /**

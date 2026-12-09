@@ -1,6 +1,6 @@
 # Algorithm Visualizer
 
-> Interactive step-by-step visualization of 45 algorithms across five categories.
+> Interactive step-by-step visualization of 56 algorithms across seven categories.
 
 ## How It Works
 
@@ -20,11 +20,13 @@
 
 ## Algorithm Categories
 
-- **Sorting**: Bubble, Selection, Insertion, Merge, Quick, Heap, Counting, Radix, Shell, Cocktail Shaker, Gnome, Comb, Tim, Bitonic
-- **Pathfinding**: Dijkstra, A*, BFS, DFS, Greedy Best-First, Bidirectional BFS, Jump Point Search, Bellman-Ford
-- **Searching**: Linear, Binary, Jump, Exponential, Ternary, Fibonacci
-- **Tree Traversal**: Pre-order, In-order, Post-order, Level-order, BFS, DFS, Morris In-order
-- **Graph**: BFS, DFS, Topological Sort, Bellman-Ford, Floyd-Warshall, Kruskal, Prim, Tarjan, Kosaraju, Ford-Fulkerson
+- **Sorting**: Bubble, Quick, Merge, Selection, Insertion, Heap, Shell, Radix, Counting, Bucket, Cycle, Comb, Tim, Bogo
+- **Pathfinding**: BFS, Dijkstra, A*, Bidirectional, Greedy Best-First, Jump Point Search, Bellman-Ford, IDA*, D\* Lite
+- **Searching**: Linear, Binary, Ternary, Jump, Interpolation, Exponential, Fibonacci, DFS (graph), BFS (graph)
+- **Tree Traversal**: Inorder, Preorder, Postorder, Level-order, Zigzag Level-order, Morris
+- **Graph**: Topological Sort (DFS), Kahn, Kruskal, Prim, Tarjan, Kosaraju, Floyd-Warshall
+- **Dynamic Programming**: Fibonacci, Coin Change, Longest Common Subsequence, Edit Distance, 0/1 Knapsack, Longest Increasing Subsequence
+- **String Algorithms**: Knuth-Morris-Pratt (KMP), Rabin-Karp, Boyer-Moore (bad character rule), Z Algorithm, Aho-Corasick
 
 ## Agent Integration
 

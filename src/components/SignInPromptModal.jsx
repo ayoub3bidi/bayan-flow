@@ -6,7 +6,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { GoogleLogo, SpinnerGap } from '@phosphor-icons/react';
+import { Link, useInRouterContext } from 'react-router-dom';
+import { GoogleLogo, SpinnerGap, Sparkle } from '@phosphor-icons/react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useAuth } from '../hooks/useAuth';
 import { trackSignInClicked } from '../services/analyticsEvents';
@@ -25,6 +26,10 @@ const LEGACY_FEATURES = new Set([
   'sound',
   'fullscreen',
 ]);
+
+// Pro features that aren't built yet: the gate points to the waitlist, for every tier.
+const WAITLIST_FEATURES = new Set(['custom_input']);
+const WAITLIST_PATH = '/pro?source=app';
 
 function SignInPromptModal({ feature, isOpen, onClose, metadata = {} }) {
   const { t } = useTranslation();
@@ -47,6 +52,16 @@ function SignInPromptModal({ feature, isOpen, onClose, metadata = {} }) {
       });
   const dialogRef = useRef(null);
   const reduceMotion = useReducedMotion();
+  const inRouter = useInRouterContext();
+  const isWaitlistFeature = WAITLIST_FEATURES.has(feature);
+  const waitlistLinkClass =
+    'w-full flex items-center justify-center gap-3 px-6 py-3 bg-theme-primary-consistent text-white rounded-xl font-medium transition-all duration-200 hover:shadow-md active:scale-[0.98]';
+  const waitlistLinkContent = (
+    <>
+      <Sparkle size={22} weight="bold" aria-hidden="true" />
+      {t('featureGate.joinWaitlist')}
+    </>
+  );
 
   useEffect(() => {
     if (!isOpen) {
@@ -112,25 +127,41 @@ function SignInPromptModal({ feature, isOpen, onClose, metadata = {} }) {
             </p>
 
             <div className="flex flex-col gap-3">
-              <button
-                type="button"
-                onClick={handleSignIn}
-                disabled={isSigningIn}
-                className="w-full flex items-center justify-center gap-3 px-6 py-3 bg-white hover:bg-gray-50 text-gray-800 rounded-xl border border-gray-300 font-medium transition-all duration-200 hover:shadow-md active:scale-[0.98] disabled:cursor-wait"
-                aria-busy={isSigningIn}
-              >
-                {isSigningIn ? (
-                  <SpinnerGap
-                    size={22}
-                    weight="bold"
-                    className="animate-spin text-gray-500"
-                    aria-hidden="true"
-                  />
+              {isWaitlistFeature ? (
+                inRouter ? (
+                  <Link
+                    to={WAITLIST_PATH}
+                    onClick={onClose}
+                    className={waitlistLinkClass}
+                  >
+                    {waitlistLinkContent}
+                  </Link>
                 ) : (
-                  <GoogleLogo size={22} weight="bold" />
-                )}
-                {t(isSigningIn ? 'auth.signing_in' : 'featureGate.signIn')}
-              </button>
+                  <a href={WAITLIST_PATH} className={waitlistLinkClass}>
+                    {waitlistLinkContent}
+                  </a>
+                )
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleSignIn}
+                  disabled={isSigningIn}
+                  className="w-full flex items-center justify-center gap-3 px-6 py-3 bg-white hover:bg-gray-50 text-gray-800 rounded-xl border border-gray-300 font-medium transition-all duration-200 hover:shadow-md active:scale-[0.98] disabled:cursor-wait"
+                  aria-busy={isSigningIn}
+                >
+                  {isSigningIn ? (
+                    <SpinnerGap
+                      size={22}
+                      weight="bold"
+                      className="animate-spin text-gray-500"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <GoogleLogo size={22} weight="bold" />
+                  )}
+                  {t(isSigningIn ? 'auth.signing_in' : 'featureGate.signIn')}
+                </button>
+              )}
 
               {signInError ? (
                 <p

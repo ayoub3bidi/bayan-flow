@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { render, fireEvent } from '@testing-library/react';
+import { render, fireEvent, waitFor } from '@testing-library/react';
 import UserAvatar from './UserAvatar';
 
 describe('UserAvatar', () => {
@@ -22,7 +22,7 @@ describe('UserAvatar', () => {
     expect(img).toHaveAttribute('src', profile.avatarSrc);
   });
 
-  it('falls back to generated avatar when remote image fails', () => {
+  it('falls back to generated avatar when remote image fails', async () => {
     const { container } = render(
       <UserAvatar
         profile={{
@@ -33,6 +33,19 @@ describe('UserAvatar', () => {
     );
     const img = container.querySelector('img');
     fireEvent.error(img);
-    expect(img.getAttribute('src')).toMatch(/^data:image\/svg\+xml/);
+    await waitFor(() =>
+      expect(img.getAttribute('src')).toMatch(/^data:image\/svg\+xml/)
+    );
+  });
+
+  it('generates an avatar when no photo is set', async () => {
+    const { container } = render(
+      <UserAvatar profile={{ ...profile, avatarSrc: '' }} />
+    );
+    const img = container.querySelector('img');
+    expect(img).not.toHaveAttribute('src');
+    await waitFor(() =>
+      expect(img.getAttribute('src')).toMatch(/^data:image\/svg\+xml/)
+    );
   });
 });

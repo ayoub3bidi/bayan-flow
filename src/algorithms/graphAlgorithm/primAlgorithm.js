@@ -5,11 +5,11 @@
  */
 
 import { GRAPH_EDGE_STATES, GRAPH_NODE_STATES } from '../../constants/index.js';
-import i18n from '../../i18n/index.js';
 import { PriorityQueue } from '../../utils/PriorityQueue.js';
 import {
   ALGORITHM_STEPS,
   getAlgorithmDescription,
+  describeText,
 } from '../../utils/algorithmTranslations.js';
 import {
   buildEdgeIdByEndpoints,
@@ -84,7 +84,7 @@ function buildGraphArtifacts(labels, bestEdge, totalWeight) {
     badges: [
       {
         id: 'frontier',
-        text: i18n.t('visualization.frontierEdgeBadge', {
+        text: describeText('visualization.frontierEdgeBadge', {
           edge: bestEdge ? formatEdgeLabel(bestEdge, labels) : '∅',
           defaultValue: bestEdge
             ? formatEdgeLabel(bestEdge, labels)
@@ -93,7 +93,7 @@ function buildGraphArtifacts(labels, bestEdge, totalWeight) {
       },
       {
         id: 'weight',
-        text: i18n.t('visualization.totalWeightBadge', {
+        text: describeText('visualization.totalWeightBadge', {
           weight: totalWeight,
           defaultValue: `Total weight: ${totalWeight}`,
         }),

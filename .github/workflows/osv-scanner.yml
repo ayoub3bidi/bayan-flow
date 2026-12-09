@@ -23,10 +23,8 @@ jobs:
       actions: read
       contents: read
       security-events: write
-    # Track main — v2.3.8 (SHA 9a49870) lacks the export-results input,
-    # causing job outputs to exceed GitHub's 1MB limit for large repos.
-    # Pin to a specific SHA once a release ships with export-results support.
-    uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable-pr.yml@main"
+    # v2.7.1+ ships the export-results input (keeps job outputs under GitHub's 1MB limit).
+    uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable-pr.yml@32d3cd482bdadfb38b186c0ad1b031902d55d932" # v2.7.1
     with:
       export-results: false
 
@@ -37,7 +35,7 @@ jobs:
       actions: read
       contents: read
       security-events: write
-    uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@main"
+    uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@32d3cd482bdadfb38b186c0ad1b031902d55d932" # v2.7.1
     with:
       # Advisory on pushes — don't block on pre-existing vulns.
       # Tighten to true once the backlog is triaged.

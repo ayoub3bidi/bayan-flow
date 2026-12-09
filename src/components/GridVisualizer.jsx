@@ -7,6 +7,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { resolveStepDescription } from '../utils/resolveStepDescription.js';
 import GridCell from './GridCell';
 import ComplexityPanel from './ComplexityPanel';
 import SwipeTutorial from './SwipeTutorial';
@@ -39,6 +40,8 @@ function GridVisualizer({
   legendScope = 'pathfinding',
 }) {
   const { t } = useTranslation();
+  // Resolved on each render, so a language switch re-translates the current step.
+  const descriptionText = resolveStepDescription(description);
   const [showComplexityPanel, setShowComplexityPanel] = useState(false);
   const [showSwipeTutorial, setShowSwipeTutorial] = useState(false);
 
@@ -254,7 +257,7 @@ function GridVisualizer({
             <AnimatePresence mode="wait">
               {description && (
                 <motion.div
-                  key={description}
+                  key={descriptionText}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
@@ -267,7 +270,7 @@ function GridVisualizer({
                       role="status"
                       aria-live="polite"
                     >
-                      {t(description)}
+                      {descriptionText}
                     </p>
                   </div>
                 </motion.div>

@@ -97,6 +97,17 @@ export function assertAnalyticsCspDirectives(csp, source) {
       `${source}: script-src must include https://*.posthog.com (PostHog SDK)`
     );
   }
+  // The SDK loads its lazy scripts (replay recorder, remote config) from the proxy host.
+  for (const proxy of [
+    'https://e.bayanflow.com',
+    'https://e.dev.bayanflow.com',
+  ]) {
+    if (!scriptSrcTokens.includes(proxy)) {
+      throw new Error(
+        `${source}: script-src must include ${proxy} (PostHog proxy scripts)`
+      );
+    }
+  }
 
   const connectSrcTokens = (directives.get('connect-src') ?? '')
     .split(/\s+/)

@@ -7,12 +7,15 @@
 import { memo } from 'react';
 import { interpolateColors, useCurrentFrame } from 'remotion';
 import { getVideoExportTheme } from './videoExportTheme.js';
+import { resolveStepDescription } from '../utils/resolveStepDescription.js';
 import { getGraphMatrixLayout } from '../utils/graphMatrixLayout.js';
 
 function GraphAlgorithmMatrixSceneInner({
   steps,
   framesPerStep,
   exportTheme = 'dark',
+  lng,
+  cornerLabel = 'i \\ j',
 }) {
   const frame = useCurrentFrame();
   const vTheme = getVideoExportTheme(exportTheme);
@@ -32,7 +35,7 @@ function GraphAlgorithmMatrixSceneInner({
   const cells = matrix.cells ?? [];
   const cellStates = matrix.cellStates ?? [];
   const prevCellStates = prevStep?.matrix?.cellStates ?? cellStates;
-  const columnCount = Math.max(1, columnLabels.length);
+  const columnCount = Math.max(1, columnLabels.length, cells[0]?.length ?? 0);
   const rowCount = Math.max(1, cells.length);
   const layout = getGraphMatrixLayout({
     rowCount,
@@ -56,6 +59,8 @@ function GraphAlgorithmMatrixSceneInner({
     if (state === 'current') return '#fdba74';
     if (state === 'updated') return '#86efac';
     if (state === 'considering') return '#93c5fd';
+    if (state === 'dependency') return '#d8b4fe';
+    if (state === 'path') return '#fcd34d';
     return vTheme.complexity.chartBg;
   };
 
@@ -100,7 +105,7 @@ function GraphAlgorithmMatrixSceneInner({
                 whiteSpace: 'nowrap',
               }}
             >
-              {badge.text}
+              {resolveStepDescription(badge.text, lng)}
             </div>
           ))}
         </div>
@@ -123,11 +128,11 @@ function GraphAlgorithmMatrixSceneInner({
           fontWeight="700"
           textAnchor="middle"
         >
-          i \ j
+          {matrix.cornerLabel ?? cornerLabel}
         </text>
         {columnLabels.map((label, columnIndex) => (
           <text
-            key={`col-${label}`}
+            key={`col-${columnIndex}`}
             x={
               layout.gridStartX +
               columnIndex * layout.cellSize +
@@ -143,7 +148,7 @@ function GraphAlgorithmMatrixSceneInner({
           </text>
         ))}
         {cells.map((row, rowIndex) => (
-          <g key={`row-${rowLabels[rowIndex] ?? rowIndex}`}>
+          <g key={`row-${rowIndex}`}>
             <text
               x={layout.startX + layout.labelColumnWidth / 2}
               y={

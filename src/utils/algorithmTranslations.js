@@ -4,16 +4,29 @@
  * See LICENSE for details.
  */
 
-import i18n from '../i18n';
+/**
+ * A step message: an i18n key plus its params, translated only when shown
+ * (resolveStepDescription), so the text follows the current language.
+ * @typedef {{ key: string, params: Object }} StepText
+ */
 
 /**
- * Get translated algorithm description
- * @param {string} key - Translation key
- * @param {Object} options - Interpolation options
- * @returns {string} Translated description
+ * @param {string} key - Full i18n key
+ * @param {Object} [params] - Interpolation params (may hold other StepTexts)
+ * @returns {StepText}
+ */
+export function describeText(key, params = {}) {
+  return { key, params };
+}
+
+/**
+ * Step description for an `algorithmSteps.*` key.
+ * @param {string} key - Key under algorithmSteps
+ * @param {Object} [options] - Interpolation params
+ * @returns {StepText}
  */
 export function getAlgorithmDescription(key, options = {}) {
-  return i18n.t(`algorithmSteps.${key}`, options);
+  return describeText(`algorithmSteps.${key}`, options);
 }
 
 /**
@@ -29,6 +42,51 @@ export const ALGORITHM_STEPS = {
   // Bubble Sort
   BUBBLE_PASS_COMPLETE: 'bubblePassComplete',
   BUBBLE_EARLY_TERMINATION: 'bubbleEarlyTermination',
+
+  // Block programs (Blocks tab)
+  BLOCKS_READ: 'blocksRead',
+  BLOCKS_WRITE: 'blocksWrite',
+  BLOCKS_SHUFFLE: 'blocksShuffle',
+  BLOCKS_CHECK: 'blocksCheck',
+  BLOCKS_NOT_SORTED: 'blocksNotSorted',
+  BLOCKS_VALUES_CHANGED: 'blocksValuesChanged',
+  BLOCKS_NOT_FOUND: 'blocksNotFound',
+  BLOCKS_WRONG_INDEX: 'blocksWrongIndex',
+  BLOCKS_OPEN: 'blocksOpen',
+  BLOCKS_NO_PATH: 'blocksNoPath',
+  BLOCKS_INVALID_PATH: 'blocksInvalidPath',
+  BLOCKS_PATH_LONGER: 'blocksPathLonger',
+  BLOCKS_TREE_PUSH: 'blocksTreePush',
+  BLOCKS_TREE_POP: 'blocksTreePop',
+  BLOCKS_TREE_COMPLETE: 'blocksTreeComplete',
+  BLOCKS_TREE_WRONG_ORDER: 'blocksTreeWrongOrder',
+  BLOCKS_TREE_THREADS_LEFT: 'blocksTreeThreadsLeft',
+  BLOCKS_GRAPH_EDGE: 'blocksGraphEdge',
+  BLOCKS_GRAPH_PUSH: 'blocksGraphPush',
+  BLOCKS_GRAPH_POP: 'blocksGraphPop',
+  BLOCKS_GRAPH_MARK: 'blocksGraphMark',
+  BLOCKS_GRAPH_OUTPUT: 'blocksGraphOutput',
+  BLOCKS_GRAPH_COMPONENT: 'blocksGraphComponent',
+  BLOCKS_GRAPH_COMPLETE: 'blocksGraphComplete',
+  BLOCKS_GRAPH_NO_ORDER: 'blocksGraphNoOrder',
+  BLOCKS_GRAPH_WRONG: 'blocksGraphWrong',
+  BLOCKS_DP_READ: 'blocksDpRead',
+  BLOCKS_DP_WRITE: 'blocksDpWrite',
+  BLOCKS_STRING_MATCH: 'blocksStringMatch',
+  BLOCKS_STRING_MISMATCH: 'blocksStringMismatch',
+  BLOCKS_STRING_LPS_READ: 'blocksStringLpsRead',
+  BLOCKS_STRING_LPS_WRITE: 'blocksStringLpsWrite',
+  BLOCKS_STRING_HASH_WRITE: 'blocksStringHashWrite',
+  BLOCKS_STRING_LAST_READ: 'blocksStringLastRead',
+  BLOCKS_STRING_Z_READ: 'blocksStringZRead',
+  BLOCKS_STRING_Z_WRITE: 'blocksStringZWrite',
+  BLOCKS_STRING_AC_NODE: 'blocksStringAcNode',
+  BLOCKS_STRING_AC_FAIL_READ: 'blocksStringAcFailRead',
+  BLOCKS_STRING_AC_TEXT_READ: 'blocksStringAcTextRead',
+  BLOCKS_STRING_AC_STATE: 'blocksStringAcState',
+  BLOCKS_GRAPH_NO_RETURN: 'blocksGraphNoReturn',
+  BLOCKS_GRAPH_PATH_LONGER: 'blocksGraphPathLonger',
+  BLOCKS_MATRIX_WRITE: 'blocksMatrixWrite',
 
   // Quick Sort
   PIVOT_SELECTED: 'pivotSelected',
@@ -198,6 +256,124 @@ export const ALGORITHM_STEPS = {
   FLOYD_WARSHALL_UPDATE: 'floydWarshallUpdate',
   FLOYD_WARSHALL_NEGATIVE_CYCLE: 'floydWarshallNegativeCycle',
   FLOYD_WARSHALL_FINISH: 'floydWarshallFinish',
+
+  // Dynamic programming
+  FIBONACCI_START: 'fibonacciStart',
+  FIBONACCI_BASE: 'fibonacciBase',
+  FIBONACCI_READ: 'fibonacciRead',
+  FIBONACCI_WRITE: 'fibonacciWrite',
+  FIBONACCI_DONE: 'fibonacciDone',
+  COIN_CHANGE_START: 'coinChangeStart',
+  COIN_CHANGE_BASE: 'coinChangeBase',
+  COIN_CHANGE_READ: 'coinChangeRead',
+  COIN_CHANGE_WRITE: 'coinChangeWrite',
+  COIN_CHANGE_UNREACHABLE: 'coinChangeUnreachable',
+  COIN_CHANGE_DONE: 'coinChangeDone',
+  COIN_CHANGE_IMPOSSIBLE: 'coinChangeImpossible',
+  LCS_START: 'lcsStart',
+  LCS_BASE: 'lcsBase',
+  LCS_READ_MATCH: 'lcsReadMatch',
+  LCS_READ_SKIP: 'lcsReadSkip',
+  LCS_WRITE: 'lcsWrite',
+  LCS_BACKTRACK_MATCH: 'lcsBacktrackMatch',
+  LCS_BACKTRACK_MOVE: 'lcsBacktrackMove',
+  LCS_DONE: 'lcsDone',
+  EDIT_DISTANCE_START: 'editDistanceStart',
+  EDIT_DISTANCE_BASE: 'editDistanceBase',
+  EDIT_DISTANCE_READ_MATCH: 'editDistanceReadMatch',
+  EDIT_DISTANCE_READ_EDIT: 'editDistanceReadEdit',
+  EDIT_DISTANCE_WRITE: 'editDistanceWrite',
+  EDIT_DISTANCE_BACKTRACK_KEEP: 'editDistanceBacktrackKeep',
+  EDIT_DISTANCE_BACKTRACK_SUB: 'editDistanceBacktrackSub',
+  EDIT_DISTANCE_BACKTRACK_DELETE: 'editDistanceBacktrackDelete',
+  EDIT_DISTANCE_BACKTRACK_INSERT: 'editDistanceBacktrackInsert',
+  EDIT_DISTANCE_DONE: 'editDistanceDone',
+  KNAPSACK_START: 'knapsackStart',
+  KNAPSACK_BASE: 'knapsackBase',
+  KNAPSACK_READ_SKIP_ONLY: 'knapsackReadSkipOnly',
+  KNAPSACK_READ_CHOICE: 'knapsackReadChoice',
+  KNAPSACK_WRITE: 'knapsackWrite',
+  KNAPSACK_BACKTRACK_TAKE: 'knapsackBacktrackTake',
+  KNAPSACK_BACKTRACK_SKIP: 'knapsackBacktrackSkip',
+  KNAPSACK_DONE: 'knapsackDone',
+  LIS_START: 'lisStart',
+  LIS_BASE: 'lisBase',
+  LIS_COMPARE_SKIP: 'lisCompareSkip',
+  LIS_COMPARE_NO_GAIN: 'lisCompareNoGain',
+  LIS_COMPARE_EXTEND: 'lisCompareExtend',
+  LIS_WRITE: 'lisWrite',
+  LIS_BACKTRACK_END: 'lisBacktrackEnd',
+  LIS_BACKTRACK_STEP: 'lisBacktrackStep',
+  LIS_DONE: 'lisDone',
+
+  // String algorithms
+  KMP_PHASE_LPS: 'kmpPhaseLps',
+  KMP_PHASE_SEARCH: 'kmpPhaseSearch',
+  KMP_LPS_START: 'kmpLpsStart',
+  KMP_LPS_MATCH: 'kmpLpsMatch',
+  KMP_LPS_MISMATCH: 'kmpLpsMismatch',
+  KMP_LPS_FALLBACK: 'kmpLpsFallback',
+  KMP_LPS_ZERO: 'kmpLpsZero',
+  KMP_SEARCH_START: 'kmpSearchStart',
+  KMP_MATCH: 'kmpMatch',
+  KMP_MISMATCH: 'kmpMismatch',
+  KMP_SHIFT: 'kmpShift',
+  KMP_SHIFT_RESTART: 'kmpShiftRestart',
+  KMP_FOUND: 'kmpFound',
+  KMP_SHIFT_AFTER_FOUND: 'kmpShiftAfterFound',
+  KMP_DONE: 'kmpDone',
+  KMP_NOT_FOUND: 'kmpNotFound',
+  RABIN_KARP_START: 'rabinKarpStart',
+  RABIN_KARP_FIRST_SKIP: 'rabinKarpFirstSkip',
+  RABIN_KARP_FIRST_HIT: 'rabinKarpFirstHit',
+  RABIN_KARP_ROLL_SKIP: 'rabinKarpRollSkip',
+  RABIN_KARP_ROLL_HIT: 'rabinKarpRollHit',
+  RABIN_KARP_VERIFY_MATCH: 'rabinKarpVerifyMatch',
+  RABIN_KARP_FALSE_MATCH: 'rabinKarpFalseMatch',
+  RABIN_KARP_FOUND: 'rabinKarpFound',
+  RABIN_KARP_DONE: 'rabinKarpDone',
+  RABIN_KARP_NOT_FOUND: 'rabinKarpNotFound',
+  BOYER_MOORE_START: 'boyerMooreStart',
+  BOYER_MOORE_MATCH: 'boyerMooreMatch',
+  BOYER_MOORE_MISMATCH: 'boyerMooreMismatch',
+  BOYER_MOORE_SHIFT: 'boyerMooreShift',
+  BOYER_MOORE_SHIFT_ABSENT: 'boyerMooreShiftAbsent',
+  BOYER_MOORE_SHIFT_ONE: 'boyerMooreShiftOne',
+  BOYER_MOORE_SHIFT_PAST_END: 'boyerMooreShiftPastEnd',
+  BOYER_MOORE_FOUND: 'boyerMooreFound',
+  BOYER_MOORE_SHIFT_AFTER_FOUND: 'boyerMooreShiftAfterFound',
+  BOYER_MOORE_DONE: 'boyerMooreDone',
+  BOYER_MOORE_NOT_FOUND: 'boyerMooreNotFound',
+  Z_START: 'zStart',
+  Z_COPY: 'zCopy',
+  Z_EXTEND: 'zExtend',
+  Z_MATCH: 'zMatch',
+  Z_MISMATCH: 'zMismatch',
+  Z_SET: 'zSet',
+  Z_SET_BOX: 'zSetBox',
+  Z_FOUND: 'zFound',
+  Z_DONE: 'zDone',
+  Z_NOT_FOUND: 'zNotFound',
+  AC_PHASE_BUILD: 'acPhaseBuild',
+  AC_PHASE_FAIL: 'acPhaseFail',
+  AC_PHASE_SEARCH: 'acPhaseSearch',
+  AC_START: 'acStart',
+  AC_INSERT_FOLLOW: 'acInsertFollow',
+  AC_INSERT_NEW: 'acInsertNew',
+  AC_INSERT_END: 'acInsertEnd',
+  AC_FAIL_ROOT: 'acFailRoot',
+  AC_FAIL_HOP: 'acFailHop',
+  AC_FAIL_SET: 'acFailSet',
+  AC_FAIL_SET_OUTPUT: 'acFailSetOutput',
+  AC_SEARCH_START: 'acSearchStart',
+  AC_GOTO: 'acGoto',
+  AC_NO_EDGE: 'acNoEdge',
+  AC_FOLLOW_FAIL: 'acFollowFail',
+  AC_ROOT_SKIP: 'acRootSkip',
+  AC_FOUND: 'acFound',
+  AC_OUTPUT_LINK: 'acOutputLink',
+  AC_DONE: 'acDone',
+  AC_NOT_FOUND: 'acNotFound',
 
   // Pathfinding
   EXPLORING: 'exploring',

@@ -12,6 +12,8 @@ import { ALGORITHM_KNOWLEDGE } from '../constants/algorithmKnowledge';
 import YouTubeFacade from './YouTubeFacade';
 import AlgorithmNotesTab from './AlgorithmNotesTab';
 import { useIsBelowLg } from '../hooks/useIsBelowLg';
+import { useHeaderBottom } from '../hooks/useHeaderBottom';
+import { isInOtherDialog } from '../utils/focusableElements';
 import {
   drawerPanelVariants,
   sheetPanelVariants,
@@ -41,12 +43,14 @@ function AlgorithmInsightPanel({
   const { t, i18n } = useTranslation();
   const isRTL = i18n.dir() === 'rtl';
   const isMobile = useIsBelowLg();
+  const headerBottom = useHeaderBottom(isOpen && !isMobile);
   const [activeTab, setActiveTab] = useState('insight');
   const [mountHeavyContent, setMountHeavyContent] = useState(false);
   const notesFlushRef = useRef(
     /** @type {null | (() => void | Promise<void>)} */ (null)
   );
   const reduceMotion = useReducedMotion();
+  const panelRef = useRef(null);
 
   useEffect(() => {
     if (!isOpen) {
@@ -84,6 +88,17 @@ function AlgorithmInsightPanel({
     setActiveTab('insight');
     onClose();
   }, [onClose]);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleEscape = event => {
+      if (event.key !== 'Escape') return;
+      if (isInOtherDialog(event, panelRef.current)) return;
+      void handleClose();
+    };
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, [isOpen, handleClose]);
 
   const handleTabChange = async nextTab => {
     if (activeTab === 'notes' && nextTab !== 'notes') {
@@ -137,7 +152,7 @@ function AlgorithmInsightPanel({
           <motion.div
             key="insight-backdrop"
             className={`fixed inset-0 ${OVERLAY_CLASS_LIGHT} z-40`}
-            style={!isMobile ? { top: '56px' } : {}}
+            style={!isMobile ? { top: headerBottom } : {}}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -148,13 +163,14 @@ function AlgorithmInsightPanel({
 
           <motion.div
             key="insight-panel"
+            ref={panelRef}
             className={`
               flex flex-col
               fixed z-50 overflow-hidden overscroll-contain bg-surface shadow-2xl
               ${
                 isMobile
                   ? 'inset-0'
-                  : `top-14 bottom-0 ${isRTL ? 'left-0' : 'right-0'} w-full max-w-2xl border-${isRTL ? 'r' : 'l'} border-panel-border`
+                  : `bottom-0 ${isRTL ? 'left-0' : 'right-0'} w-full max-w-2xl`
               }
             `}
             variants={panelVariants}
@@ -167,6 +183,7 @@ function AlgorithmInsightPanel({
                 setMountHeavyContent(true);
               }
             }}
+            style={!isMobile ? { top: headerBottom } : undefined}
             role="dialog"
             aria-modal="true"
             aria-label={dialogLabel}

@@ -166,6 +166,25 @@ export const CATEGORY_SOUND_PALETTES = {
       cycle: ['D4', 'B3', 'G3'],
     },
   },
+  // DP tables use the same matrix read/write cues as Floyd-Warshall.
+  [ALGORITHM_TYPES.DYNAMIC_PROGRAMMING]: {
+    ...DEFAULT_PALETTE,
+    matrixConsiderInstrument: 'softSynth',
+    matrixUpdateInstrument: 'kalimbaSynth',
+    microVolumeDb: 0,
+    accentVolumeDb: 3,
+    milestoneVolumeDb: 2,
+    melodicBaseMidi: 57,
+  },
+  // String matching: character comparisons pluck, LPS writes and jumps use the matrix cues.
+  [ALGORITHM_TYPES.STRING_ALGORITHMS]: {
+    ...DEFAULT_PALETTE,
+    matrixConsiderInstrument: 'softSynth',
+    matrixUpdateInstrument: 'kalimbaSynth',
+    accentVolumeDb: 3,
+    milestoneVolumeDb: 2,
+    melodicBaseMidi: 62,
+  },
 };
 
 /**

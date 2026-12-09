@@ -7,6 +7,7 @@
 import { useEffect } from 'react';
 import RoadmapHero from '../components/roadmap/RoadmapHero';
 import Timeline from '../components/roadmap/Timeline';
+import JourneyNextSteps from '../components/roadmap/JourneyNextSteps';
 import Footer from '../components/Footer';
 import Header from '../components/Header';
 
@@ -23,6 +24,7 @@ function Roadmap() {
       <main className="flex-1">
         <RoadmapHero />
         <Timeline />
+        <JourneyNextSteps />
       </main>
 
       {/* Footer */}

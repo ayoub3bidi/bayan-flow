@@ -34,6 +34,28 @@ describe('ExportProgressModal', () => {
     expect(onOrientationSelect).toHaveBeenCalledWith('vertical');
   });
 
+  it('links each locked Pro option to the waitlist and reports the click', () => {
+    const onProOptionClick = vi.fn();
+    renderWithI18n(
+      <ExportProgressModal
+        open
+        progress={0}
+        phase="orientation"
+        onProOptionClick={onProOptionClick}
+      />
+    );
+
+    const race = screen.getByRole('link', { name: 'Race mode' });
+    expect(race).toHaveAttribute('href', '/pro?source=app');
+    expect(race).toHaveAttribute('target', '_blank');
+    expect(
+      screen.getAllByRole('link', { name: /race|code track|branding|studio/i })
+    ).toHaveLength(4);
+
+    fireEvent.click(race);
+    expect(onProOptionClick).toHaveBeenCalledWith('race');
+  });
+
   it('shows the estimated video length', () => {
     renderWithI18n(
       <ExportProgressModal
@@ -43,7 +65,7 @@ describe('ExportProgressModal', () => {
         stepCount={20}
       />
     );
-    expect(screen.getByText(/about 0:35/i)).toBeInTheDocument();
+    expect(screen.getByText(/about 0:39/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /horizontal/i })).toBeEnabled();
   });
 

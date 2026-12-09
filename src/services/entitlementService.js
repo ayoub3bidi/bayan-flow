@@ -10,7 +10,9 @@ import {
 } from '@/constants/algorithmEntitlements';
 import {
   FREE_TIER_FAVORITE_SLOT_LIMIT,
+  FREE_TIER_IDEA_CREDITS,
   PRO_TIER_FAVORITE_SLOT_LIMIT,
+  PRO_TIER_IDEA_CREDITS,
 } from '@/constants/personalLearning';
 import { DEFAULT_VIDEO_WATERMARK } from '@/video/constants';
 
@@ -68,6 +70,23 @@ export function getFavoriteSlotLimit(user) {
   }
   if (plan === PLAN_TIERS.FREE) {
     return FREE_TIER_FAVORITE_SLOT_LIMIT;
+  }
+  return 0;
+}
+
+/**
+ * Ideas board suggestions per calendar month (UTC). Display only: the
+ * ideas_after_insert trigger is the authority.
+ * @param {object | null} user
+ * @returns {number}
+ */
+export function getIdeaCreditLimit(user) {
+  const plan = getUserPlan(user);
+  if (plan === PLAN_TIERS.PRO) {
+    return PRO_TIER_IDEA_CREDITS;
+  }
+  if (plan === PLAN_TIERS.FREE) {
+    return FREE_TIER_IDEA_CREDITS;
   }
   return 0;
 }

@@ -49,6 +49,17 @@ import primAlgorithmPython from './prim_algorithm.py?raw';
 import tarjanAlgorithmPython from './tarjan_algorithm.py?raw';
 import kosarajuAlgorithmPython from './kosaraju_algorithm.py?raw';
 import floydWarshallAlgorithmPython from './floyd_warshall_algorithm.py?raw';
+import fibonacciPython from './fibonacci.py?raw';
+import coinChangePython from './coin_change.py?raw';
+import lcsPython from './lcs.py?raw';
+import editDistancePython from './edit_distance.py?raw';
+import knapsackPython from './knapsack.py?raw';
+import lisPython from './longest_increasing_subsequence.py?raw';
+import kmpPython from './kmp_search.py?raw';
+import rabinKarpPython from './rabin_karp_search.py?raw';
+import boyerMoorePython from './boyer_moore_search.py?raw';
+import zAlgorithmPython from './z_algorithm_search.py?raw';
+import ahoCorasickPython from './aho_corasick_search.py?raw';
 
 export const pythonAlgorithms = {
   bubbleSort: bubbleSortPython,
@@ -96,6 +107,17 @@ export const pythonAlgorithms = {
   tarjanAlgorithm: tarjanAlgorithmPython,
   kosarajuAlgorithm: kosarajuAlgorithmPython,
   floydWarshallAlgorithm: floydWarshallAlgorithmPython,
+  fibonacci: fibonacciPython,
+  coinChange: coinChangePython,
+  lcs: lcsPython,
+  editDistance: editDistancePython,
+  knapsack: knapsackPython,
+  lis: lisPython,
+  kmp: kmpPython,
+  rabinKarp: rabinKarpPython,
+  boyerMoore: boyerMoorePython,
+  zAlgorithm: zAlgorithmPython,
+  ahoCorasick: ahoCorasickPython,
 };
 
 export const algorithmDisplayNames = {
@@ -144,6 +166,17 @@ export const algorithmDisplayNames = {
   tarjanAlgorithm: "Tarjan's Algorithm",
   kosarajuAlgorithm: "Kosaraju's Algorithm",
   floydWarshallAlgorithm: 'Floyd-Warshall Algorithm',
+  fibonacci: 'Fibonacci (Tabulation)',
+  coinChange: 'Coin Change (Minimum Coins)',
+  lcs: 'Longest Common Subsequence',
+  editDistance: 'Edit Distance (Levenshtein)',
+  knapsack: '0/1 Knapsack',
+  lis: 'Longest Increasing Subsequence',
+  kmp: 'Knuth-Morris-Pratt (KMP)',
+  rabinKarp: 'Rabin-Karp',
+  boyerMoore: 'Boyer-Moore (bad character rule)',
+  zAlgorithm: 'Z Algorithm',
+  ahoCorasick: 'Aho-Corasick',
 };
 
 export function getPythonCode(algorithmName) {

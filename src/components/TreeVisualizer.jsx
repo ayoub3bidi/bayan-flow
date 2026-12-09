@@ -7,6 +7,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { resolveStepDescription } from '../utils/resolveStepDescription.js';
 import ComplexityPanel from './ComplexityPanel';
 import SwipeTutorial from './SwipeTutorial';
 import AutoHidingLegend from './AutoHidingLegend';
@@ -52,6 +53,8 @@ function TreeVisualizer({
 }) {
   void _states;
   const { t } = useTranslation();
+  // Resolved on each render, so a language switch re-translates the current step.
+  const descriptionText = resolveStepDescription(description);
   const [showComplexityPanel, setShowComplexityPanel] = useState(false);
   const [showSwipeTutorial, setShowSwipeTutorial] = useState(false);
 
@@ -312,7 +315,7 @@ function TreeVisualizer({
             <AnimatePresence mode="wait">
               {description && (
                 <motion.div
-                  key={description}
+                  key={descriptionText}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
@@ -325,7 +328,7 @@ function TreeVisualizer({
                       role="status"
                       aria-live="polite"
                     >
-                      {description}
+                      {descriptionText}
                     </p>
                   </div>
                 </motion.div>

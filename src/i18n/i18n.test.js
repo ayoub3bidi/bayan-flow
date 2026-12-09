@@ -7,6 +7,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import i18n from './index';
 import { ALGORITHM_KNOWLEDGE } from '../constants/algorithmKnowledge';
+import { ALGORITHM_STEPS } from '../utils/algorithmTranslations';
 import en from './locales/en/translation.json';
 import fr from './locales/fr/translation.json';
 import ar from './locales/ar/translation.json';
@@ -97,6 +98,30 @@ describe('i18n Configuration', () => {
         expect(result, `missing algorithmTips.${key} in ${lang}`).toBeTruthy();
         expect(String(result).trim().length).toBeGreaterThan(0);
       }
+    }
+  });
+
+  it('should provide every algorithm step description in all locales', () => {
+    for (const lang of ['en', 'fr', 'ar']) {
+      const steps = LOCALE_RESOURCES[lang].algorithmSteps;
+      for (const key of Object.values(ALGORITHM_STEPS)) {
+        expect(
+          steps[key],
+          `missing algorithmSteps.${key} in ${lang}`
+        ).toBeTruthy();
+      }
+    }
+  });
+
+  it('should isolate formulas in Arabic DP and string steps so they keep their order', () => {
+    const keyPattern =
+      /^(fibonacci|coinChange|lcs|editDistance|knapsack|lis|kmp|rabinKarp|boyerMoore|z[A-Z]|ahoCorasick)/;
+    // Outside ⁦…⁩ (LRI…PDI), brackets, quotes and "x =" style operators get reordered in RTL text.
+    const unisolated = /[[\]"']|[A-Za-z]\s*[=<>≤≥≠+−]/;
+    for (const [key, text] of Object.entries(ar.algorithmSteps)) {
+      if (!keyPattern.test(key)) continue;
+      const outside = text.replace(/⁦[^⁩]*⁩/g, '').replace(/\{\{\w+\}\}/g, 'x');
+      expect(outside, `algorithmSteps.${key} in ar`).not.toMatch(unisolated);
     }
   });
 

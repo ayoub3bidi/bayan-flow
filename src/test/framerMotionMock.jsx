@@ -79,6 +79,7 @@ const MOTION_TAGS = [
   'ul',
   'li',
   'ol',
+  'dl',
   'p',
   'h1',
   'h2',
@@ -123,6 +124,9 @@ export function createFramerMotionMock(overrides = {}) {
     useMotionValue: initial => ({ get: () => initial, set: vi.fn() }),
     useTransform: () => ({ get: () => 0 }),
     useReducedMotion: () => false,
+    useScroll: () => ({ scrollYProgress: { get: () => 0 } }),
+    // Imperative tweens finish instantly in tests: count-ups render their final value.
+    animate: () => ({ stop: vi.fn() }),
     ...overrides,
   };
 }

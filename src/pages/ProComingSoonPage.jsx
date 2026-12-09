@@ -14,6 +14,7 @@ import {
   Notebook,
   PlusCircle,
   Presentation,
+  PuzzlePiece,
   Sliders,
 } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
@@ -35,6 +36,7 @@ import { trackWaitlistJoined } from '@/services/analyticsEvents';
 const FEATURE_ITEMS = [
   { key: 'customInput', Icon: Sliders },
   { key: 'comparison', Icon: Columns },
+  { key: 'blocks', Icon: PuzzlePiece },
   { key: 'export', Icon: Export },
   { key: 'presentation', Icon: Presentation },
   { key: 'quizExam', Icon: Exam },
@@ -83,7 +85,6 @@ function ProComingSoonPage() {
       ? 'already_joined'
       : 'idle';
   });
-  const [position, setPosition] = useState(null);
   const [errorKey, setErrorKey] = useState(null);
   const [waitlistCount, setWaitlistCount] = useState(0);
 
@@ -127,7 +128,6 @@ function ProComingSoonPage() {
     });
 
     if (result.status === 'joined') {
-      setPosition(result.position ?? null);
       setSubmitState('success');
       trackWaitlistJoined(source, result.position);
       return;
@@ -231,7 +231,7 @@ function ProComingSoonPage() {
                     <h2 className="text-xl font-semibold text-text-primary">
                       {t('pro.success.title')}
                     </h2>
-                    {/* TODO: Bring back this position statement when we have many people on the waitlist */}
+                    {/* TODO: Bring back this position statement when we have many people on the waitlist (re-add `position` state from result.position) */}
                     {/* {position != null && position > 0 ? (
                     <p className="mt-2 text-text-secondary">
                       {t('pro.success.position', { position })}

@@ -22,6 +22,10 @@ vi.mock('../components/roadmap/Timeline', () => ({
   default: () => <section data-testid="timeline">Timeline</section>,
 }));
 
+vi.mock('../components/roadmap/JourneyNextSteps', () => ({
+  default: () => <section data-testid="journey-next-steps">Next</section>,
+}));
+
 vi.mock('../components/Footer', () => ({
   default: () => <footer data-testid="footer">Footer</footer>,
 }));
@@ -51,6 +55,7 @@ describe('Roadmap', () => {
       expect(screen.getByTestId('header')).toBeInTheDocument();
       expect(screen.getByTestId('roadmap-hero')).toBeInTheDocument();
       expect(screen.getByTestId('timeline')).toBeInTheDocument();
+      expect(screen.getByTestId('journey-next-steps')).toBeInTheDocument();
       expect(screen.getByTestId('footer')).toBeInTheDocument();
     });
   });
@@ -85,10 +90,19 @@ describe('Roadmap', () => {
   describe('Component Order', () => {
     it('should render components in correct order', () => {
       renderComponent();
-      const testIds = ['header', 'roadmap-hero', 'timeline', 'footer'];
-
-      testIds.forEach(testId => {
-        expect(screen.getByTestId(testId)).toBeInTheDocument();
+      const testIds = [
+        'header',
+        'roadmap-hero',
+        'timeline',
+        'journey-next-steps',
+        'footer',
+      ];
+      const nodes = testIds.map(testId => screen.getByTestId(testId));
+      nodes.slice(1).forEach((node, i) => {
+        expect(
+          nodes[i].compareDocumentPosition(node) &
+            Node.DOCUMENT_POSITION_FOLLOWING
+        ).toBeTruthy();
       });
     });
   });

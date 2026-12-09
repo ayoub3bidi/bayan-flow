@@ -10,6 +10,7 @@ import {
   kosarajuAlgorithm,
   kosarajuAlgorithmPure,
 } from './kosarajuAlgorithm.js';
+import { stepText } from '../../test/stepText.js';
 
 const nodes = [
   { id: '0', label: 'A', x: 0.12, y: 0.25 },
@@ -80,7 +81,7 @@ describe('kosarajuAlgorithm visualization', () => {
 
     expect(steps.length).toBeGreaterThan(5);
     expect(last.graphArtifacts.badges).toHaveLength(4);
-    expect(last.description.length).toBeGreaterThan(0);
+    expect(stepText(last.description).length).toBeGreaterThan(0);
     expect(Object.values(last.nodeStates)).toContain(GRAPH_NODE_STATES.PATH);
   });
 });

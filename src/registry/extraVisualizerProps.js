@@ -17,6 +17,8 @@ import { isNodeLinkSearchingAlgorithm } from './searchingSubstrate';
  *   searchingVisualization: Record<string, unknown>,
  *   treeTraversalVisualization: Record<string, unknown>,
  *   graphAlgorithmVisualization: Record<string, unknown>,
+ *   dynamicProgrammingVisualization?: Record<string, unknown>,
+ *   stringAlgorithmVisualization?: Record<string, unknown>,
  *   gridSize: number,
  *   activeAlgorithmKey: string,
  *   arrayView?: string,
@@ -29,6 +31,8 @@ export function getExtraVisualizerProps(
     searchingVisualization,
     treeTraversalVisualization,
     graphAlgorithmVisualization,
+    dynamicProgrammingVisualization,
+    stringAlgorithmVisualization,
     gridSize,
     activeAlgorithmKey,
     arrayView,
@@ -89,6 +93,19 @@ export function getExtraVisualizerProps(
       directed: graphAlgorithmVisualization.directed,
       weighted: graphAlgorithmVisualization.weighted,
       complexityDataset: 'graphAlgorithm',
+    };
+  }
+  if (algorithmType === ALGORITHM_TYPES.DYNAMIC_PROGRAMMING) {
+    return {
+      matrix: dynamicProgrammingVisualization.matrix,
+      graphArtifacts: dynamicProgrammingVisualization.graphArtifacts,
+    };
+  }
+  if (algorithmType === ALGORITHM_TYPES.STRING_ALGORITHMS) {
+    return {
+      strip: stringAlgorithmVisualization.strip,
+      trie: stringAlgorithmVisualization.trie,
+      graphArtifacts: stringAlgorithmVisualization.graphArtifacts,
     };
   }
   return {};
