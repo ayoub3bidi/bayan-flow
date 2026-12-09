@@ -121,6 +121,16 @@ function AppRoutes() {
           <Route path="/learn" element={<LearnPage />} />
           <Route path="/journey" element={<Roadmap />} />
           <Route path="/roadmap" element={<Navigate to="/journey" replace />} />
+          {/* Short link on exported videos: tags the visit so analytics can count it. */}
+          <Route
+            path="/v"
+            element={
+              <Navigate
+                to="/?utm_source=video_export&utm_medium=video"
+                replace
+              />
+            }
+          />
           <Route path="/pro" element={<ProComingSoonPage />} />
           <Route path={AUTH_CALLBACK_PATH} element={<GoogleAuthCallback />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
