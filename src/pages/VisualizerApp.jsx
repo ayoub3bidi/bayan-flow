@@ -106,6 +106,7 @@ import {
   trackVideoExportStarted,
   trackVideoExportCompleted,
   trackVideoShared,
+  trackExportProOptionClicked,
   trackVisualizationStarted,
   trackCategoryChanged,
   trackUpgradeLimitHit,
@@ -1273,6 +1274,9 @@ function App() {
         onClose={closePreview}
         onDownload={handleDownloadComplete}
         onOrientationSelect={handleOrientationSelected}
+        onProOptionClick={option =>
+          trackExportProOptionClicked(option, activeAlgorithmKey)
+        }
       />
 
       <ShareExportModal

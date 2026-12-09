@@ -54,6 +54,7 @@ export const VIDEO_EXPORT_COMPLETED = 'video_export_completed';
 
 /** Video shared from export preview */
 export const VIDEO_SHARED = 'video_shared';
+export const EXPORT_PRO_OPTION_CLICKED = 'export_pro_option_clicked';
 
 // ─── Auth ─────────────────────────────────────────────────────────────────────
 
@@ -266,6 +267,18 @@ export function trackVideoExportCompleted(algorithmKey) {
  */
 export function trackVideoShared(platform, algorithmKey) {
   captureEvent(VIDEO_SHARED, { platform, algorithm_key: algorithmKey });
+}
+
+/**
+ * Capture a click on a locked Pro option in the export modal (fake door).
+ * @param {'race'|'codeTrack'|'branding'|'studio'} option
+ * @param {string} algorithmKey
+ */
+export function trackExportProOptionClicked(option, algorithmKey) {
+  captureEvent(EXPORT_PRO_OPTION_CLICKED, {
+    option,
+    algorithm_key: algorithmKey,
+  });
 }
 
 /**
