@@ -28,7 +28,12 @@ vi.mock('remotion', () => ({
   useCurrentFrame: () => useCurrentFrame(),
   useVideoConfig: () => ({ width: 1280, height: 720 }),
   staticFile: p => p,
-  Sequence: ({ children }) => <>{children}</>,
+  interpolate: () => 1,
+  Sequence: ({ children, from }) => (
+    <div data-testid="sequence" data-from={from}>
+      {children}
+    </div>
+  ),
 }));
 
 vi.mock('./ComplexityScene.jsx', () => ({
@@ -46,6 +51,10 @@ vi.mock('../registry/videoSceneRegistry.jsx', () => ({
     pathfinding: 'Pathfinding',
     searching: 'Searching',
   },
+}));
+
+vi.mock('../components/landing/landingCounts.js', () => ({
+  TOTAL_ALGORITHM_COUNT: 56,
 }));
 
 vi.mock('../registry/categoryConfig.js', () => ({
@@ -182,5 +191,66 @@ describe('AlgorithmVideo', () => {
         exportTheme: 'dark',
       })
     );
+  });
+  describe('hook card, counters and closing card', () => {
+    const steps = [{ description: 'a' }, { description: 'b' }];
+    const counters = [{ comparisons: 1 }, { comparisons: 2, swaps: 1 }];
+    // 2 steps × 6 frames after a 10-frame intro; complexity lasts 150 frames.
+    const props = {
+      steps,
+      counters,
+      algorithmType: 'sorting',
+      algorithmKey: 'bubbleSort',
+      algorithmName: 'Bubble Sort',
+      introFrames: 10,
+      endCardFrames: 60,
+      exportAudioSrc: 'blob:mix',
+    };
+
+    it('opens on the hook card', () => {
+      useCurrentFrame.mockReturnValue(0);
+      render(<AlgorithmVideo {...props} />);
+      expect(
+        screen.getByText('How many comparisons does it take to sort this?')
+      ).toBeInTheDocument();
+      expect(sortingRenderer).not.toHaveBeenCalled();
+    });
+
+    it('starts the steps and the sound track after the hook card', () => {
+      useCurrentFrame.mockReturnValue(16);
+      render(<AlgorithmVideo {...props} />);
+      expect(screen.getByText('Step 2 of 2')).toBeInTheDocument();
+      expect(screen.getByTestId('sorting-scene').parentElement).toHaveAttribute(
+        'data-from',
+        '10'
+      );
+      expect(screen.getByTestId('export-audio').parentElement).toHaveAttribute(
+        'data-from',
+        '10'
+      );
+      expect(screen.getByTestId('counter-comparisons')).toHaveTextContent(
+        'Comparisons2'
+      );
+      expect(screen.getByTestId('counter-swaps')).toHaveTextContent('Swaps1');
+    });
+
+    it('starts the complexity segment from its own first frame', () => {
+      useCurrentFrame.mockReturnValue(22);
+      render(<AlgorithmVideo {...props} />);
+      expect(
+        screen.getByTestId('complexity-scene').parentElement
+      ).toHaveAttribute('data-from', '22');
+    });
+
+    it('ends on the closing card with the final totals and no corner badge', () => {
+      useCurrentFrame.mockReturnValue(172);
+      render(<AlgorithmVideo {...props} />);
+      expect(screen.getByText('bayanflow.com/v')).toBeInTheDocument();
+      expect(screen.getByText('Final count')).toBeInTheDocument();
+      expect(screen.getByTestId('counter-swaps')).toHaveTextContent('Swaps1');
+      expect(screen.queryByTestId('complexity-scene')).not.toBeInTheDocument();
+      // The corner badge would repeat the brand the card already shows.
+      expect(screen.getAllByText('Bayan Flow')).toHaveLength(1);
+    });
   });
 });

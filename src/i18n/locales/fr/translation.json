@@ -452,7 +452,12 @@
     "settingsSheetTitle": "Paramètres de l'algorithme",
     "moreActions": "Plus d’actions",
     "exportNoSteps": "Il n'y a encore rien à exporter. Lancez d'abord la visualisation.",
-    "exportFailedRetry": "Une erreur s'est produite lors de la création de la vidéo. Veuillez réessayer."
+    "exportFailedRetry": "Une erreur s'est produite lors de la création de la vidéo. Veuillez réessayer.",
+    "exportProTitle": "Bientôt avec Pro",
+    "exportProRace": "Mode course",
+    "exportProCodeTrack": "Piste de code",
+    "exportProBranding": "Votre marque",
+    "exportProStudio": "Studio d'export"
   },
   "info": {
     "step": "Étape {{current}} sur {{total}}",
@@ -467,7 +472,29 @@
     "noSteps": "Aucune étape à afficher",
     "complexityUnavailable": "Données de complexité indisponibles",
     "performance": "Performance",
-    "operations": "Opérations"
+    "operations": "Opérations",
+    "hook": {
+      "sorting": "Combien de comparaisons pour trier ceci ?",
+      "searching": "En combien de temps trouve-t-il la cible ?",
+      "pathfinding": "Combien de cases explorera-t-il pour trouver le chemin ?",
+      "treeTraversal": "Dans quel ordre visitera-t-il chaque nœud ?",
+      "graphAlgorithm": "Comment parcourt-il ce graphe ?",
+      "dynamicProgramming": "Comment de petites réponses construisent-elles la grande ?",
+      "stringAlgorithms": "À quelle vitesse trouve-t-il le motif ?",
+      "default": "Regardez-le s'exécuter, étape par étape."
+    },
+    "counters": {
+      "comparisons": "Comparaisons",
+      "swaps": "Échanges",
+      "visited": "Visités",
+      "edgesChecked": "Arêtes examinées",
+      "cellsFilled": "Cases remplies",
+      "shifts": "Décalages",
+      "final": "Bilan"
+    },
+    "endCard": {
+      "tagline": "{{count}} algorithmes, visualisés étape par étape. Gratuit pour commencer."
+    }
   },
   "shareExport": {
     "title": "Partagez votre visualisation",

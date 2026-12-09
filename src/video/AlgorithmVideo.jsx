@@ -4,11 +4,21 @@
  * See LICENSE for details.
  */
 
-import { useCurrentFrame, useVideoConfig, AbsoluteFill } from 'remotion';
+import {
+  useCurrentFrame,
+  useVideoConfig,
+  AbsoluteFill,
+  Sequence,
+} from 'remotion';
 import { Audio } from '@remotion/media';
 import { ALGORITHM_TYPES } from '../constants/index.js';
 import ComplexityScene from './ComplexityScene.jsx';
-import { DEFAULT_VIDEO_WATERMARK } from './constants.js';
+import IntroScene from './IntroScene.jsx';
+import EndCardScene, { CounterPills } from './EndCardScene.jsx';
+import {
+  DEFAULT_VIDEO_WATERMARK,
+  COMPLEXITY_DURATION_FRAMES,
+} from './constants.js';
 import {
   VIDEO_SCENE_RENDERERS,
   VIDEO_TITLE_FALLBACK,
@@ -25,12 +35,16 @@ const RTL_FONT_STACK =
   "'IBM Plex Sans Arabic', 'Inter Variable', 'Inter', 'Segoe UI', Tahoma, sans-serif";
 
 /**
- * Root Remotion composition: title bar, step counter + description, then full-frame visualization.
- * Shows complexity analysis for the last 5 seconds.
+ * Root Remotion composition, in order: hook card (introFrames), the steps (title bar,
+ * step counter + description + counters, full-frame visualization), complexity
+ * analysis (5 seconds), closing card (endCardFrames). Each segment sits in a
+ * Sequence, so its scenes and the sound track count frames from their own start.
  * Receives inputProps: steps, algorithmType, algorithmName, algorithmKey, framesPerStep, gridSize,
  * watermark (partial), exportAudioSrc (pre-mixed WAV URL or null), exportTheme ('light' | 'dark'),
  * exportLanguage ('en' | 'fr' | 'ar') for step label and description keys,
- * arrayView ('bars' | 'boxes') for sorting / array-searching scenes.
+ * arrayView ('bars' | 'boxes') for sorting / array-searching scenes,
+ * counters (running totals per step from buildExportCounters, or null),
+ * introFrames / endCardFrames (0 leaves that card out).
  */
 function AlgorithmVideo({
   steps = [],
@@ -44,6 +58,9 @@ function AlgorithmVideo({
   exportTheme = 'dark',
   exportLanguage: exportLanguageInput = 'en',
   arrayView,
+  counters = null,
+  introFrames = 0,
+  endCardFrames = 0,
 }) {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
@@ -51,7 +68,14 @@ function AlgorithmVideo({
   const lng = normalizeExportLanguage(exportLanguageInput);
   const textDir = i18n.dir(lng);
   const mainDurationInFrames = steps.length * framesPerStep;
-  const isComplexitySegment = steps.length > 0 && frame >= mainDurationInFrames;
+  const mainEnd = introFrames + mainDurationInFrames;
+  const complexityEnd = mainEnd + COMPLEXITY_DURATION_FRAMES;
+  const titleFallback = VIDEO_TITLE_FALLBACK[algorithmType] ?? 'Algorithm';
+  const isIntro = steps.length > 0 && frame < introFrames;
+  const isEndCard =
+    steps.length > 0 && endCardFrames > 0 && frame >= complexityEnd;
+  const isComplexitySegment =
+    steps.length > 0 && !isEndCard && frame >= mainEnd;
 
   const complexityDataset =
     CATEGORY_CONFIG[algorithmType]?.complexityDataset ??
@@ -67,15 +91,36 @@ function AlgorithmVideo({
 
   let body;
 
-  if (isComplexitySegment) {
+  if (isIntro) {
     body = (
-      <ComplexityScene
-        algorithmKey={algorithmKey}
-        complexityDataset={complexityDataset}
-        algorithmName={algorithmName}
+      <IntroScene
+        algorithmName={algorithmName || titleFallback}
+        algorithmType={algorithmType}
         exportTheme={exportTheme}
         lng={lng}
       />
+    );
+  } else if (isEndCard) {
+    body = (
+      <Sequence from={complexityEnd}>
+        <EndCardScene
+          totals={counters?.[steps.length - 1]}
+          exportTheme={exportTheme}
+          lng={lng}
+        />
+      </Sequence>
+    );
+  } else if (isComplexitySegment) {
+    body = (
+      <Sequence from={mainEnd}>
+        <ComplexityScene
+          algorithmKey={algorithmKey}
+          complexityDataset={complexityDataset}
+          algorithmName={algorithmName}
+          exportTheme={exportTheme}
+          lng={lng}
+        />
+      </Sequence>
     );
   } else if (!steps.length) {
     body = (
@@ -94,7 +139,7 @@ function AlgorithmVideo({
     );
   } else {
     const stepIndex = Math.min(
-      Math.floor(frame / framesPerStep),
+      Math.floor(Math.max(0, frame - introFrames) / framesPerStep),
       Math.max(0, steps.length - 1)
     );
     const step = steps[stepIndex] ?? steps[0];
@@ -105,7 +150,6 @@ function AlgorithmVideo({
       total: steps.length,
     });
     const renderMainScene = VIDEO_SCENE_RENDERERS[algorithmType];
-    const titleFallback = VIDEO_TITLE_FALLBACK[algorithmType] ?? 'Algorithm';
 
     const minSide = Math.min(width, height);
     const titleFontSize = Math.max(26, Math.round(minSide * 0.034));
@@ -211,6 +255,12 @@ function AlgorithmVideo({
                 {description}
               </p>
             ) : null}
+            <CounterPills
+              totals={counters?.[stepIndex]}
+              fontSize={Math.round(descFontSize * 0.85)}
+              exportTheme={exportTheme}
+              lng={lng}
+            />
           </div>
         </div>
 
@@ -226,8 +276,9 @@ function AlgorithmVideo({
             direction: 'ltr',
           }}
         >
-          {renderMainScene
-            ? renderMainScene({
+          {renderMainScene ? (
+            <Sequence from={introFrames} layout="none">
+              {renderMainScene({
                 steps,
                 framesPerStep,
                 gridSize,
@@ -235,8 +286,9 @@ function AlgorithmVideo({
                 algorithmKey,
                 lng,
                 arrayView,
-              })
-            : null}
+              })}
+            </Sequence>
+          ) : null}
         </div>
       </AbsoluteFill>
     );
@@ -252,7 +304,7 @@ function AlgorithmVideo({
     >
       {body}
       <VideoWatermarkOverlay
-        enabled={watermark.enabled}
+        enabled={watermark.enabled && !isEndCard}
         text={watermark.text}
         imageUrl={watermark.imageUrl}
         cornerOpacity={watermark.cornerOpacity}
@@ -262,7 +314,12 @@ function AlgorithmVideo({
         position={watermark.position}
         exportTheme={exportTheme}
       />
-      {exportAudioSrc ? <Audio src={exportAudioSrc} /> : null}
+      {exportAudioSrc ? (
+        // The mixed track covers the steps only: start it with step 1.
+        <Sequence from={introFrames} layout="none">
+          <Audio src={exportAudioSrc} />
+        </Sequence>
+      ) : null}
     </AbsoluteFill>
   );
 }

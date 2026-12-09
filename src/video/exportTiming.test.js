@@ -10,13 +10,17 @@ import {
   MAX_EXPORT_SECONDS,
   MIN_EXPORT_FRAMES_PER_STEP,
   VIDEO_EXPORT_FRAMES_PER_STEP,
+  VIDEO_FPS,
+  INTRO_DURATION_FRAMES,
+  COMPLEXITY_DURATION_FRAMES,
+  END_CARD_DURATION_FRAMES,
 } from './constants';
 
 describe('getExportTiming', () => {
   it('keeps the comfortable pace for short runs', () => {
     expect(getExportTiming(20)).toEqual({
       framesPerStep: VIDEO_EXPORT_FRAMES_PER_STEP,
-      durationSec: 35,
+      durationSec: 38.5,
       exceedsLimit: false,
     });
   });
@@ -32,15 +36,16 @@ describe('getExportTiming', () => {
   });
 
   it('allows the longest run that fits at the fastest pace', () => {
-    expect(getExportTiming(2975)).toMatchObject({
+    const timing = getExportTiming(2957);
+    expect(timing).toMatchObject({
       framesPerStep: MIN_EXPORT_FRAMES_PER_STEP,
-      durationSec: MAX_EXPORT_SECONDS,
       exceedsLimit: false,
     });
+    expect(timing.durationSec).toBeLessThanOrEqual(MAX_EXPORT_SECONDS);
   });
 
   it('flags runs too long even at the fastest pace', () => {
-    expect(getExportTiming(2976).exceedsLimit).toBe(true);
+    expect(getExportTiming(2958).exceedsLimit).toBe(true);
     expect(getExportTiming(10001).exceedsLimit).toBe(true);
   });
 
@@ -49,5 +54,13 @@ describe('getExportTiming', () => {
       framesPerStep: VIDEO_EXPORT_FRAMES_PER_STEP,
       exceedsLimit: false,
     });
+  });
+
+  it('counts the intro, complexity and closing segments in the length', () => {
+    const fixed =
+      INTRO_DURATION_FRAMES +
+      COMPLEXITY_DURATION_FRAMES +
+      END_CARD_DURATION_FRAMES;
+    expect(getExportTiming(0).durationSec).toBe(fixed / VIDEO_FPS);
   });
 });

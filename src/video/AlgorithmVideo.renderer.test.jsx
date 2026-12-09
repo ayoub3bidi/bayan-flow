@@ -35,6 +35,10 @@ vi.mock('../registry/videoSceneRegistry.jsx', () => ({
   },
 }));
 
+vi.mock('../components/landing/landingCounts.js', () => ({
+  TOTAL_ALGORITHM_COUNT: 56,
+}));
+
 vi.mock('../registry/categoryConfig.js', () => ({
   CATEGORY_CONFIG: {
     sorting: { complexityDataset: 'sorting' },
