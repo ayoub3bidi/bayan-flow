@@ -113,6 +113,18 @@ describe('i18n Configuration', () => {
     }
   });
 
+  it('should isolate formulas in Arabic DP and string steps so they keep their order', () => {
+    const keyPattern =
+      /^(fibonacci|coinChange|lcs|editDistance|knapsack|lis|kmp|rabinKarp|boyerMoore|z[A-Z]|ahoCorasick)/;
+    // Outside ⁦…⁩ (LRI…PDI), brackets, quotes and "x =" style operators get reordered in RTL text.
+    const unisolated = /[[\]"']|[A-Za-z]\s*[=<>≤≥≠+−]/;
+    for (const [key, text] of Object.entries(ar.algorithmSteps)) {
+      if (!keyPattern.test(key)) continue;
+      const outside = text.replace(/⁦[^⁩]*⁩/g, '').replace(/\{\{\w+\}\}/g, 'x');
+      expect(outside, `algorithmSteps.${key} in ar`).not.toMatch(unisolated);
+    }
+  });
+
   it('should not duplicate the use-case string in the algorithm tip', () => {
     const algorithmKeys = Object.keys(ALGORITHM_KNOWLEDGE);
 
