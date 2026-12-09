@@ -12,11 +12,11 @@
 - Hosting: **Cloudflare Workers** (static SPA via `wrangler.jsonc`) — CI deploys through `.github/workflows/deploy-cloudflare.yml`
 - Tooling: React 19, Vite 7 (`rolldown-vite`), Tailwind 4, Vitest 3, Remotion 4, i18next `^25.7.1` (en/fr/ar RTL), Pyodide `0.27.5` in worker, Tone.js `^15.1.22`, DiceBear `^10.3.0`, Phosphor Icons, Monaco Editor, Framer Motion, Playwright (SFX generation only)
 - Engines: Node `>=24.11.1`, pnpm `>=8.15.9` · alias `@/` → `src/`
-- Version: `0.5.0` in `package.json` — **56 algorithms** across **7 categories** (14 sorting, 9 pathfinding, 9 searching, 6 tree traversal, 7 graph, 6 dynamic programming, 5 string); optional Google sign-in when Supabase env vars are set
+- Version: `0.6.0` in `package.json` — **56 algorithms** across **7 categories** (14 sorting, 9 pathfinding, 9 searching, 6 tree traversal, 7 graph, 6 dynamic programming, 5 string); optional Google sign-in when Supabase env vars are set
 - **PRs target `develop`**, not `main` (gated by `ensure-pr-source-develop.yml`)
-- **Tests**: 226 test files (~2,900 tests)
-- **Source**: 301 JS/JSX non-test files, 56 Python (one `.py` per algorithm), 1 `.css`
-- **Supabase**: `eu-central-1` region, Postgres 17; 17 migrations — public tables `profiles`, `favorite_algorithms`, `algorithm_notes`, `learning_progress`, `waitlist`, `keepalive` + abuse tables `banned_ips`, `trusted_ips`, `signup_events`, `signup_pending` (RLS on, no policies = service-role only); 6 edge functions (`before-signup`, `post-signup`, `platform-access`, `delete-account`, `waitlist-welcome`, `sync-contacts`); `keep-supabase-alive.yml` prevents free-tier pausing
+- **Tests**: 230 test files (~2,750 tests)
+- **Source**: 313 JS/JSX non-test files, 56 Python (one `.py` per algorithm), 1 `.css`
+- **Supabase**: `eu-central-1` region, Postgres 17; 17 migrations — public tables `profiles`, `favorite_algorithms`, `algorithm_notes`, `learning_progress`, `ideas`, `idea_votes`, `waitlist`, `keepalive` + abuse tables `banned_ips`, `trusted_ips`, `signup_events`, `signup_pending` (RLS on, no policies = service-role only); 6 edge functions (`before-signup`, `post-signup`, `platform-access`, `delete-account`, `waitlist-welcome`, `sync-contacts`); `keep-supabase-alive.yml` prevents free-tier pausing
 
 ## Routes
 
@@ -106,14 +106,14 @@ See reference doc for full checklists (JS, Python, pseudocode, sound, insight, t
 
 ## Auth contracts (non-negotiable)
 
-- **OIDC only** — Google sign-in via Supabase Auth; no email/password flows in v0.5.0
+- **OIDC only** — Google sign-in via Supabase Auth; no email/password flows through v0.6.0
 - **OAuth UX** — Google Identity Services (PKCE popup on `/auth/google/callback`); web uses `signInWithIdToken`, not `signInWithOAuth`; `googleIdentity.js` manages GIS script loading, nonce creation, and popup flow
 - **Service layer** — `src/services/authService.js`, `profileService.js`, `entitlementService.js`, `accessService.js`, `googleTokenExchange.js`; components use `AuthContext` / `useAuth`, never import Supabase directly
 - **Platform access** — signed-in users pass through `checkPlatformAccess()` → Supabase Edge Function `platform-access` (account ban gate); **fail-open** on transport/invoke errors, **fail-closed** only when `allowed: false` + `reason: account_banned`; signup path uses `before-signup` / `post-signup` hooks (ban logic fail-closed)
-- **Postgres-portable schema** — `profiles` keyed to `auth.users`; RLS on public tables; client-writable columns: `display_name`, `avatar_preference` only; `avatar_url` is OAuth/trigger-populated (not client-writable); `plan` is service role only. Through 0.5.0: **no** LemonSqueezy, subscriptions, referrals, or `user_sessions` tables in tree
-- **Pro through 0.5.0** — waitlist demand only (`/pro` + `waitlist`); no checkout or Pro entitlements beyond waitlist capture
+- **Postgres-portable schema** — `profiles` keyed to `auth.users`; RLS on public tables; client-writable columns: `display_name`, `avatar_preference` only; `avatar_url` is OAuth/trigger-populated (not client-writable); `plan` is service role only. Through 0.6.0: **no** LemonSqueezy, subscriptions, referrals, or `user_sessions` tables in tree
+- **Pro through 0.6.0** — waitlist demand only (`/pro` + `waitlist`); no checkout or Pro entitlements beyond waitlist capture
 - **Analytics (PostHog)** — `src/services/analytics.js` + `analyticsEvents.js`; SPA pageviews via `capture_pageview: 'history_change'`; `disable_surveys: true`; session replay sampled (`sampleRate: 0.2`). Consent: `cookieless_mode: 'on_reject'` + `opt_out_capturing_by_default` — undecided/declined visitors are counted cookieless (no replay, no identify), Accept opts in to cookies; DNT/GPC never loads PostHog (requires cookieless enabled in the PostHog project). Identity: never `resetUser()` on a same-user `SIGNED_IN` (Supabase re-emits it); `sign_in_completed` fires once per user-initiated sign-in (in `AuthProvider.signInWithGoogle`) with `is_new_user`. `visualization_started` fires from `consumeRunIfNeeded()` once per run for all users. Growth events: `waitlist_joined`, `upgrade_limit_hit` (plus existing `sign_in_completed`; `sign_in_failed` carries the failing `step` — google/supabase). Anonymous viz limit stays hardcoded at `12` (no feature-flag A/B)
-- **Email (Resend)** — `waitlist-welcome` (one styled transactional email per waitlist join); `sync-contacts` on `SIGNED_IN` upserts the contact **and** sends a one-time Free-account welcome (`profiles.welcome_email_sent_at`). No broadcasts, digests, referral, or Pro-nudge sends in 0.5.0. Stay under Resend free daily cap (100/day)
+- **Email (Resend)** — `waitlist-welcome` (one styled transactional email per waitlist join); `sync-contacts` on `SIGNED_IN` upserts the contact **and** sends a one-time Free-account welcome (`profiles.welcome_email_sent_at`). No broadcasts, digests, referral, or Pro-nudge sends in 0.6.0. Stay under Resend free daily cap (100/day)
 - **Profile settings** — private route `/settings/profile` (`RequireAuth`); `updateProfile()` in `profileService.js`; security boundary = RLS row scope + `REVOKE UPDATE` + `GRANT UPDATE (display_name, avatar_preference)`; tabbed UI (Profile tab only); DiceBear notionists avatar fallback
 - **Session** — `getSession()`, `onAuthStateChange()`; `AuthProvider` in `src/main.jsx`; request-dedup via `requestRef`
 - **Tiered access model** — Anonymous (no account) gets limited access to drive sign-in conversion; Free account (Google sign-in) unlocks the full platform

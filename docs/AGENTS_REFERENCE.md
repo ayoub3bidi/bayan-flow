@@ -8,7 +8,7 @@
 - Product: `Bayan Flow` (Bayan / بيان = clarity in Arabic)
 - Package name: `bayan-flow`
 - App type: client-side React SPA with routes `/`, `/app`, `/learn`, `/journey` (`/roadmap` redirects), `/v` (video short link → `/` with UTM tags), `/pro`, `/settings/profile`, `/privacy`, `/terms`
-- Version target in `package.json`: `0.5.0`
+- Version target in `package.json`: `0.6.0`
 - License: `Elastic-2.0 OR Commercial` (see `LICENSE`, `COMMERCIAL_LICENSE.md`, `TRADEMARK.md`, `NOTICE`)
 - Repository/homepage:
   - `https://github.com/ayoub3bidi/bayan-flow`
@@ -55,6 +55,7 @@
   - `treeTraversal`
   - `graphAlgorithm`
   - `dynamicProgramming`
+  - `stringAlgorithms`
 - Sorting algorithms (14):
   - `bubbleSort`, `quickSort`, `mergeSort`, `selectionSort`, `insertionSort`, `heapSort`, `shellSort`, `radixSort`, `countingSort`, `bucketSort`, `cycleSort`, `combSort`, `timSort`, `bogoSort`
 - Pathfinding algorithms (9):
@@ -110,7 +111,7 @@
   - `supabase/functions/sync-contacts/` — JWT-authenticated Resend contact upsert + one-time Free welcome email on sign-in (fail-open; identity from JWT only; atomic claim on `profiles.welcome_email_sent_at`; Resend segment via `RESEND_SEGMENT_ID` or legacy `RESEND_AUDIENCE_ID`)
   - `supabase/functions/delete-account/` — self-service account deletion
 - Shared email HTML: `supabase/functions/_shared/transactionalEmails.ts`
-- **Not in 0.5.0:** LemonSqueezy webhook, subscriptions / usage_events / referrals / user_sessions tables (dropped via `20260720180000_drop_premature_saas_scaffolding.sql`); no viz-limit email, weekly digest, Pro nudge, or referral invite sends (Pro nudge + referral templates may exist in Resend as parked drafts for later)
+- **Not in 0.6.0:** LemonSqueezy webhook, subscriptions / usage_events / referrals / user_sessions tables (dropped via `20260720180000_drop_premature_saas_scaffolding.sql`); no viz-limit email, weekly digest, Pro nudge, or referral invite sends (Pro nudge + referral templates may exist in Resend as parked drafts for later)
 - Analytics: `src/services/analytics.js`, `src/services/analyticsEvents.js` — PostHog SPA pageviews + growth events `waitlist_joined`, `upgrade_limit_hit`; surveys disabled in SDK. PostHog inits on mount via `PostHogProvider` (cookieless until consent, `setAnalyticsConsent()` on banner choice); `posthog-js` is a lazy `import()` after the DNT/GPC/env/localhost gates, and calls made before it loads are queued and flushed after consent is applied. Funnel events: `visualization_started` (once per run, `is_authenticated`), `upgrade_modal_viewed` (`trigger`), `sign_in_clicked` (`source`), `sign_in_completed` (`is_new_user`), `video_export_completed`, `video_shared` (`platform`), `export_pro_option_clicked` (`option`: `race` / `codeTrack` / `branding` / `studio`). Dev and prod share PostHog project 517091 — filter insights on `$host`
 - Context: `src/contexts/AuthProvider.jsx`, `src/hooks/useAuth.js`
 - Avatar resolution: `src/utils/resolveUserAvatar.js` (`resolveUserAvatar`, `resolveDisplayName`, DiceBear notionists style). DiceBear is lazy: `resolveUserAvatar` returns `src: ''` for generated avatars and `generateAvatarDataUri()` is async
@@ -132,7 +133,7 @@
 | `welcome_email_sent_at` | no              | Set atomically by `sync-contacts` when claiming the one-time welcome send      |
 | `is_admin`              | no              | Ideas board moderator; flipped by hand in the dashboard (never in a migration) |
 
-Future (post-0.5.0, not shipped): `username` (unique, set-once RLS), public `/u/:username` route; any referral/billing columns — new migrations then, not restore of dropped scaffolding. Through 0.5.0 Pro remains waitlist-only.
+Future (post-0.6.0, not shipped): `username` (unique, set-once RLS), public `/u/:username` route; any referral/billing columns — new migrations then, not restore of dropped scaffolding. Through 0.6.0 Pro remains waitlist-only.
 
 ### Personal learning tables
 
