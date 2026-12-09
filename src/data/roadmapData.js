@@ -126,7 +126,7 @@ export const roadmapData = [
       'Ideas board: suggest and vote on what Bayan Flow builds next',
       'Try before signing in: 12 fully interactive runs across 21 algorithms, no account needed',
       'Bar view with smooth swaps for sorting and searching, plus playback controls moved into the control bar',
-      'More reliable video export (sound always included, long videos paced to 10 minutes) and faster page loads',
+      'Sharper video export: an opening hook card, live operation counters and a closing card with a short link back to Bayan Flow, with sound always included, plus faster page loads',
     ],
     videoUrl: '',
     articleUrl: '',
