@@ -26,6 +26,7 @@
 | `/app`                  | VisualizerApp                 | Public                                                                                                              |
 | `/learn`                | LearnPage (learning path)     | Public — progress saved only when signed in                                                                         |
 | `/journey`              | Roadmap (Product Journey)     | Public — `/roadmap` redirects here                                                                                  |
+| `/v`                    | Redirect to `/` + UTM tags    | Public — short link on exported videos (`utm_source=video_export`)                                                  |
 | `/pro`                  | ProComingSoonPage             | Public                                                                                                              |
 | `/privacy`              | PrivacyPolicy (LegalDocument) | Public                                                                                                              |
 | `/terms`                | TermsOfUse (LegalDocument)    | Public                                                                                                              |
