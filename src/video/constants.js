@@ -88,7 +88,8 @@ export const DEFAULT_VIDEO_WATERMARK = {
   /** Large centred label: off — branding moved to the corner badge and the closing card */
   showDiagonal: false,
   showCornerBadge: true,
-  position: 'br',
+  // Top-right sits in the header bar, clear of bars and grids that reach the bottom edge.
+  position: 'tr',
 };
 
 /**
