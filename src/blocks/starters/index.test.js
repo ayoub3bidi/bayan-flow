@@ -22,6 +22,10 @@ import { generateProgram } from '../generators.js';
 import { compare } from './builders.js';
 import { getBlocksStarter, toolboxFor } from './index.js';
 
+// `blockly/msg/en` can resolve to the CommonJS en.js, whose own keys are only `default`
+// (setLocale copies own keys), so spread both shapes.
+const EN_MESSAGES = { ...En.default, ...En };
+
 // src/test/setup.js mocks constants with a partial algorithm list.
 vi.unmock('../../constants/index.js');
 
@@ -57,7 +61,8 @@ const kindOf = key => {
 
 describe('blocks starters', () => {
   beforeAll(() => {
-    Blockly.setLocale(En);
+    Blockly.setLocale(EN_MESSAGES);
+    expect(Blockly.Msg.VARIABLES_SET).toBeTruthy();
     registerBlocks();
   });
 

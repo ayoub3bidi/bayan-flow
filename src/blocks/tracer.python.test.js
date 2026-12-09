@@ -423,10 +423,10 @@ function judge(testCase, program, result) {
 
 describe.skipIf(!hasPython3)('Blocks tracer under python3', () => {
   beforeAll(async () => {
-    // Loaded here, not as a static import: with this file's larger import
-    // graph the static namespace was sometimes still empty at this point.
+    // `blockly/msg/en` can resolve to the CommonJS en.js, whose own keys are
+    // only `default` (setLocale copies own keys), so spread both shapes.
     const En = await import('blockly/msg/en');
-    Blockly.setLocale(En.VARIABLES_SET ? En : En.default);
+    Blockly.setLocale({ ...En.default, ...En });
     expect(Blockly.Msg.VARIABLES_SET).toBeTruthy();
     registerBlocks();
   });

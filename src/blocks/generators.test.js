@@ -12,6 +12,10 @@ import { registerBlocks } from './definitions.js';
 import { generateProgram, stripBlockMarkers } from './generators.js';
 import { getBlocksStarter } from './starters/index.js';
 
+// `blockly/msg/en` can resolve to the CommonJS en.js, whose own keys are only `default`
+// (setLocale copies own keys), so spread both shapes.
+const EN_MESSAGES = { ...En.default, ...En };
+
 const SOLUTION_CODE = `def bubble_sort(arr):
     n = len(arr)
     for i in range(n - 1):
@@ -33,7 +37,8 @@ function load(json) {
 
 describe('generateProgram', () => {
   beforeAll(() => {
-    Blockly.setLocale(En);
+    Blockly.setLocale(EN_MESSAGES);
+    expect(Blockly.Msg.VARIABLES_SET).toBeTruthy();
     registerBlocks();
   });
 
@@ -322,7 +327,8 @@ const ARRAY_PROGRAMS = {
 
 describe('array starters', () => {
   beforeAll(() => {
-    Blockly.setLocale(En);
+    Blockly.setLocale(EN_MESSAGES);
+    expect(Blockly.Msg.VARIABLES_SET).toBeTruthy();
     registerBlocks();
   });
 
@@ -365,7 +371,8 @@ describe('stripBlockMarkers', () => {
 
 describe('helpers and new array blocks', () => {
   beforeAll(() => {
-    Blockly.setLocale(En);
+    Blockly.setLocale(EN_MESSAGES);
+    expect(Blockly.Msg.VARIABLES_SET).toBeTruthy();
     registerBlocks();
   });
 

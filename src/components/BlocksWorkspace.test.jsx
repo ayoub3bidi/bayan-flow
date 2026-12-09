@@ -63,8 +63,9 @@ vi.mock('../blocks/generators', () => ({
   generateProgram: vi.fn(() => ({ kind: 'sort', functionName: 'f' })),
 }));
 
-// The first load awaits the component's async init; allow for a loaded CI box.
-const LOAD = { timeout: 5000 };
+// The first load awaits the component's async init; allow for a loaded CI box,
+// but stay under the 5s test timeout so a stall names the assertion it hit.
+const LOAD = { timeout: 4000 };
 const STARTER = { workspace: { starter: true }, toolbox: { contents: [] } };
 
 function renderWorkspace(props = {}) {
