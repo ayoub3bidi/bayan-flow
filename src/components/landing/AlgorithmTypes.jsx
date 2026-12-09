@@ -11,7 +11,7 @@ import { Lock } from '@phosphor-icons/react';
 import Container from '../ui/Container';
 import Section from '../ui/Section';
 import { ALGORITHM_TYPE_LIST } from '../../constants';
-import { CATEGORY_CONFIG } from '../../registry/categoryConfig';
+import { CATEGORY_META } from '../../registry/categoryMeta';
 import { getNodeAppLink } from '../../constants/learningPath';
 import { isAlgorithmFreeForAnonymous } from '../../constants/algorithmEntitlements';
 import { useAuth } from '../../hooks/useAuth';
@@ -32,9 +32,9 @@ function AlgorithmTypes() {
   const showLocks = !isLoading && !isAuthenticated;
 
   const categories = ALGORITHM_TYPE_LIST.filter(
-    type => CATEGORY_CONFIG[type]
+    type => CATEGORY_META[type]
   ).map(type => {
-    const cfg = CATEGORY_CONFIG[type];
+    const cfg = CATEGORY_META[type];
     return {
       type,
       Icon: cfg.icon,

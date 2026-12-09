@@ -4,7 +4,7 @@
  * See LICENSE for details.
  */
 
-import { CATEGORY_CONFIG } from '../registry/categoryConfig';
+import { CATEGORY_META } from '../registry/categoryMeta';
 
 /** Canonical production origin for SEO and social meta tags. */
 export const PRODUCTION_ORIGIN = 'https://bayanflow.com';
@@ -43,11 +43,11 @@ const CATEGORY_DISPLAY_NAMES = {
  * @returns {string}
  */
 export function buildMetaDescription() {
-  const total = Object.values(CATEGORY_CONFIG).reduce(
+  const total = Object.values(CATEGORY_META).reduce(
     (sum, cat) => sum + cat.algorithmKeys.length,
     0
   );
-  const categories = Object.keys(CATEGORY_CONFIG)
+  const categories = Object.keys(CATEGORY_META)
     .map(key => CATEGORY_DISPLAY_NAMES[key] || key)
     .join(', ');
   return `Learn ${total} algorithms with interactive step-by-step visualizations — ${categories}. Free educational app.`;

@@ -18,7 +18,7 @@ import {
   SORTING_ALGORITHMS,
   VISUALIZATION_MODES,
 } from '../../constants';
-import { CATEGORY_CONFIG } from '../../registry/categoryConfig';
+import { generateRandomArray } from '../../utils/arrayHelpers';
 import { getNodeAppLink } from '../../constants/learningPath';
 import {
   HERO_DEMO_SIZE,
@@ -33,8 +33,7 @@ const HERO_APP_LINK = getNodeAppLink({
   algorithmKey: HERO_ALGORITHM_KEY,
 });
 
-const generateHeroArray = size =>
-  CATEGORY_CONFIG[ALGORITHM_TYPES.SORTING].generateData(size);
+const generateHeroArray = size => generateRandomArray(size);
 
 /**
  * Landing hero demo. Lives outside VisualizerApp, so its runs never touch the
