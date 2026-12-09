@@ -11,7 +11,7 @@ import {
   VISUALIZATION_MODES,
 } from '../constants/index.js';
 import { useVisualization } from './useVisualization.js';
-import { CATEGORY_CONFIG } from '../registry/categoryConfig.js';
+import { algorithms } from '../algorithms';
 import { withElementIds } from '../utils/elementIds.js';
 
 /**
@@ -72,8 +72,7 @@ export function useSortingVisualization(
       engine.loadSteps([]);
       return;
     }
-    const fn =
-      CATEGORY_CONFIG[ALGORITHM_TYPES.SORTING].getAlgorithmFn(algorithmKey);
+    const fn = algorithms[algorithmKey];
     if (fn) {
       engine.loadSteps(withElementIds(fn(initialArray)));
       return;

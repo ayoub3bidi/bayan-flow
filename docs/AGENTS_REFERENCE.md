@@ -32,6 +32,7 @@
   - `src/constants/algorithmKnowledge.js` — insight metadata registry (translated copy lives in locales)
   - `src/constants/githubRepo.js` — GitHub owner/name/URL constants for the repo badge
   - `src/registry/categoryConfig.js` — per-category wiring (defaults, i18n, size controls, groups, features)
+  - `src/registry/categoryMeta.js` — data-only category fields (`i18nPrefix`, `i18nTabKey`, `icon`, `algorithmKeys`) spread into `CATEGORY_CONFIG`; landing, SEO and counts import this, never `categoryConfig` (keeps algorithm code out of the entry chunk; `categoryConfig.test.js` guards drift)
   - `src/registry/visualizerRegistry.js`
   - `src/registry/extraVisualizerProps.js`
   - `src/registry/videoSceneRegistry.jsx`
@@ -552,7 +553,7 @@ Migrations: `supabase/migrations/20261201120000_ideas_board.sql` (rollback SQL i
 ## Adding Or Changing A Category
 
 1. Add/update the category key in `src/constants/index.js` (`ALGORITHM_TYPES`, complexity map if needed).
-2. Add/update the `CATEGORY_CONFIG` entry in `src/registry/categoryConfig.js`.
+2. Add the data-only fields to `CATEGORY_META` in `src/registry/categoryMeta.js`, then the `CATEGORY_CONFIG` entry in `src/registry/categoryConfig.js`.
 3. Wire the hook unconditionally in `src/pages/VisualizerApp.jsx`.
 4. Add the hook result in `src/hooks/useCategoryVisualizations.js`.
 5. Register the visualizer in `src/registry/visualizerRegistry.js`.
@@ -574,7 +575,7 @@ Migrations: `supabase/migrations/20261201120000_ideas_board.sql` (rollback SQL i
 7. Add Python code in `src/algorithms/python/` and register it in `src/algorithms/python/index.js`.
 8. Add Python test cases in `src/algorithms/python/testCases.js`.
 9. Add/update semantic sound-event coverage in `src/utils/soundEvents.js` when the algorithm introduces new visual action states.
-10. Update `categoryConfig.js` `algorithmKeys` and `groupDefs` (and graph profile if applicable).
+10. Update `algorithmKeys` in `categoryMeta.js` and `groupDefs` in `categoryConfig.js` (and the graph profile if applicable).
 11. Add or extend tests for algorithm logic, registry wiring, hook behavior, visualizers, export scenes, Python index, complexity metadata, pseudocode, sound events, and insight metadata.
 12. `src/registry/generatorSmoke.test.jsx` must stay green: the algorithm terminates at min/default/max size (and every graph scenario) and its default-size run fits the export limit.
 

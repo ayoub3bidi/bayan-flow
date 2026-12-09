@@ -4,15 +4,6 @@
  * See LICENSE for details.
  */
 
-import {
-  ChartBar,
-  GitBranch,
-  GridFour,
-  Network,
-  MagnifyingGlass,
-  Table,
-  TextAa,
-} from '@phosphor-icons/react';
 import { algorithms } from '../algorithms';
 import { pathfindingAlgorithms } from '../algorithms/pathfinding';
 import { searchingAlgorithms } from '../algorithms/searching';
@@ -50,6 +41,7 @@ import {
   GRAPH_ALGORITHM_GROUPS,
   GRAPH_ALGORITHM_KEYS,
 } from './graphAlgorithmRegistry.js';
+import { CATEGORY_META } from './categoryMeta.js';
 
 /**
  * Per-category configuration registry.
@@ -82,7 +74,8 @@ import {
  *
  * Adding a new category (checklist):
  *   1. Add the type to ALGORITHM_TYPES and ALGORITHM_TYPE_LIST (constants/index.js).
- *   2. Add a full entry below (including features, complexityDataset, algorithmKeys, …).
+ *   2. Add its data-only fields (i18nPrefix, i18nTabKey, icon, algorithmKeys) to CATEGORY_META
+ *      (categoryMeta.js), then a full entry below that spreads them (features, complexityDataset, …).
  *   3. Register VISUALIZER_REGISTRY, VIDEO_SCENE_RENDERERS / VIDEO_TITLE_FALLBACK (if video export),
  *      getExtraVisualizerProps, and complexityDatasetRegistry if you add a new dataset key.
  *   4. In VisualizerApp.jsx: call the category hook unconditionally (Rules of Hooks), merge its
@@ -91,10 +84,8 @@ import {
  */
 export const CATEGORY_CONFIG = {
   [ALGORITHM_TYPES.SORTING]: {
+    ...CATEGORY_META[ALGORITHM_TYPES.SORTING],
     defaultAlgorithm: 'bubbleSort',
-    i18nPrefix: 'algorithms.sorting',
-    i18nTabKey: 'modes.sorting',
-    icon: ChartBar,
     sizeBinding: 'array',
     getAlgorithmFn: key => algorithms[key],
     generateData: (size = DEFAULT_ARRAY_SIZE) => generateRandomArray(size),
@@ -109,22 +100,6 @@ export const CATEGORY_CONFIG = {
       max: 100,
       step: 5,
     },
-    algorithmKeys: [
-      'bubbleSort',
-      'quickSort',
-      'mergeSort',
-      'selectionSort',
-      'insertionSort',
-      'heapSort',
-      'shellSort',
-      'radixSort',
-      'countingSort',
-      'bucketSort',
-      'cycleSort',
-      'combSort',
-      'timSort',
-      'bogoSort',
-    ],
     groupDefs: [
       {
         labelKey: 'algorithmGroups.comparisonBased',
@@ -156,10 +131,8 @@ export const CATEGORY_CONFIG = {
   },
 
   [ALGORITHM_TYPES.PATHFINDING]: {
+    ...CATEGORY_META[ALGORITHM_TYPES.PATHFINDING],
     defaultAlgorithm: 'bfs',
-    i18nPrefix: 'algorithms.pathfinding',
-    i18nTabKey: 'modes.pathfinding',
-    icon: GridFour,
     sizeBinding: 'grid',
     getAlgorithmFn: key => pathfindingAlgorithms[key],
     generateData: (size = DEFAULT_GRID_SIZE) => createEmptyGrid(size, size),
@@ -172,17 +145,6 @@ export const CATEGORY_CONFIG = {
       i18nKey: 'settings.gridSize',
       options: [GRID_SIZES.SMALL, GRID_SIZES.MEDIUM, GRID_SIZES.LARGE],
     },
-    algorithmKeys: [
-      'bfs',
-      'dijkstra',
-      'aStar',
-      'bidirectionalSearch',
-      'greedyBestFirstSearch',
-      'jumpPointSearch',
-      'bellmanFord',
-      'idaStar',
-      'dStarLite',
-    ],
     groupDefs: [
       {
         labelKey: 'algorithmGroups.unweighted',
@@ -204,10 +166,8 @@ export const CATEGORY_CONFIG = {
   },
 
   [ALGORITHM_TYPES.SEARCHING]: {
+    ...CATEGORY_META[ALGORITHM_TYPES.SEARCHING],
     defaultAlgorithm: 'binarySearch',
-    i18nPrefix: 'algorithms.searching',
-    i18nTabKey: 'modes.searching',
-    icon: MagnifyingGlass,
     sizeBinding: 'array',
     getAlgorithmFn: key => searchingAlgorithms[key],
     generateData: (size = DEFAULT_ARRAY_SIZE) =>
@@ -223,17 +183,6 @@ export const CATEGORY_CONFIG = {
       max: 100,
       step: 5,
     },
-    algorithmKeys: [
-      'linearSearch',
-      'binarySearch',
-      'ternarySearch',
-      'jumpSearch',
-      'interpolationSearch',
-      'exponentialSearch',
-      'fibonacciSearch',
-      'depthFirstSearch',
-      'breadthFirstSearchGraph',
-    ],
     groupDefs: [
       {
         labelKey: 'algorithmGroups.sequentialSearch',
@@ -264,10 +213,8 @@ export const CATEGORY_CONFIG = {
   },
 
   [ALGORITHM_TYPES.TREE_TRAVERSAL]: {
+    ...CATEGORY_META[ALGORITHM_TYPES.TREE_TRAVERSAL],
     defaultAlgorithm: 'inorderTraversal',
-    i18nPrefix: 'algorithms.treeTraversal',
-    i18nTabKey: 'modes.treeTraversal',
-    icon: GitBranch,
     sizeBinding: 'tree',
     getAlgorithmFn: key => treeTraversalAlgorithms[key],
     generateData: (size = DEFAULT_TREE_NODE_COUNT) =>
@@ -283,14 +230,6 @@ export const CATEGORY_CONFIG = {
       max: 31,
       step: 1,
     },
-    algorithmKeys: [
-      'inorderTraversal',
-      'preorderTraversal',
-      'postorderTraversal',
-      'levelOrderTraversal',
-      'zigzagLevelOrderTraversal',
-      'morrisTraversal',
-    ],
     groupDefs: [
       {
         labelKey: 'algorithmGroups.depthFirstTraversal',
@@ -312,10 +251,8 @@ export const CATEGORY_CONFIG = {
   },
 
   [ALGORITHM_TYPES.GRAPH_ALGORITHM]: {
+    ...CATEGORY_META[ALGORITHM_TYPES.GRAPH_ALGORITHM],
     defaultAlgorithm: 'topologicalSort',
-    i18nPrefix: 'algorithms.graphAlgorithm',
-    i18nTabKey: 'modes.graphAlgorithm',
-    icon: Network,
     sizeBinding: 'graph',
     getAlgorithmFn: key => graphAlgorithms[key],
     generateData: (size = DEFAULT_GRAPH_NODE_COUNT) =>
@@ -336,10 +273,8 @@ export const CATEGORY_CONFIG = {
   },
 
   [ALGORITHM_TYPES.DYNAMIC_PROGRAMMING]: {
+    ...CATEGORY_META[ALGORITHM_TYPES.DYNAMIC_PROGRAMMING],
     defaultAlgorithm: 'fibonacci',
-    i18nPrefix: 'algorithms.dynamicProgramming',
-    i18nTabKey: 'modes.dynamicProgramming',
-    icon: Table,
     sizeBinding: 'dp',
     getAlgorithmFn: key => dynamicProgrammingAlgorithms[key],
     generateData: (size = DEFAULT_DP_SIZE, key = 'fibonacci') =>
@@ -354,14 +289,6 @@ export const CATEGORY_CONFIG = {
       optionLabelPrefix: 'settings.sizePresets',
       options: [DP_SIZES.SMALL, DP_SIZES.MEDIUM, DP_SIZES.LARGE],
     },
-    algorithmKeys: [
-      'fibonacci',
-      'coinChange',
-      'lcs',
-      'editDistance',
-      'knapsack',
-      'lis',
-    ],
     groupDefs: [
       {
         labelKey: 'algorithmGroups.oneDimensionalDp',
@@ -374,10 +301,8 @@ export const CATEGORY_CONFIG = {
     ],
   },
   [ALGORITHM_TYPES.STRING_ALGORITHMS]: {
+    ...CATEGORY_META[ALGORITHM_TYPES.STRING_ALGORITHMS],
     defaultAlgorithm: 'kmp',
-    i18nPrefix: 'algorithms.stringAlgorithms',
-    i18nTabKey: 'modes.stringAlgorithms',
-    icon: TextAa,
     sizeBinding: 'string',
     getAlgorithmFn: key => stringAlgorithms[key],
     generateData: (size = DEFAULT_STRING_SIZE, key = 'kmp') =>
@@ -392,13 +317,6 @@ export const CATEGORY_CONFIG = {
       optionLabelPrefix: 'settings.sizePresets',
       options: [STRING_SIZES.SMALL, STRING_SIZES.MEDIUM, STRING_SIZES.LARGE],
     },
-    algorithmKeys: [
-      'kmp',
-      'rabinKarp',
-      'boyerMoore',
-      'zAlgorithm',
-      'ahoCorasick',
-    ],
     groupDefs: [
       {
         labelKey: 'algorithmGroups.singlePatternMatching',
