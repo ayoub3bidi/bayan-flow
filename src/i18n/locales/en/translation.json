@@ -4,7 +4,6 @@
     "backToHome": "Back to Home",
     "save": "Save",
     "close": "Close",
-    "coming_soon": "Coming soon…",
     "cancel": "Cancel"
   },
   "app": {
@@ -20,11 +19,9 @@
   "auth": {
     "sign_in_google": "Sign in with Google",
     "sign_out": "Sign out",
-    "signed_in_as": "Signed in as {{name}}",
     "account_menu_label": "Account menu for {{name}}",
     "completing_sign_in": "Completing sign-in…",
     "signing_in": "Signing in…",
-    "account_settings": "Account settings",
     "settings": "Settings"
   },
   "accessBan": {
@@ -430,10 +427,6 @@
     "exportPreview": "Video ready",
     "exportPreviewDesc": "Preview, download, or share your video.",
     "downloadVideo": "Download",
-    "shareVideo": "Share",
-    "shareOnX": "Share on X",
-    "copyLink": "Copy Link",
-    "linkCopied": "Copied!",
     "closePreview": "Close",
     "goFullScreen": "Go Full Screen (F)",
     "fullScreenUnavailableBlocks": "Full screen is unavailable while the Blocks tab is open",
@@ -450,7 +443,6 @@
     "openSettings": "Settings",
     "closeSettings": "Close settings",
     "settingsSheetTitle": "Algorithm settings",
-    "moreActions": "More actions",
     "exportNoSteps": "There is nothing to export yet. Run the visualization first.",
     "exportFailedRetry": "Something went wrong while creating the video. Please try again.",
     "exportProTitle": "Coming with Pro",
@@ -520,7 +512,6 @@
     "linearScale": "Linear",
     "logScale": "Log",
     "toggleScale": "Toggle logarithmic scale",
-    "close": "Close",
     "axisLabels": "X-axis: Input size • Y-axis: Operations ({{complexity}})",
     "inputSize": "Input Size (n)",
     "operations": "Operations ({{scale}})",
@@ -531,9 +522,6 @@
   },
   "swipe_tutorial": {
     "title": "Swipe to Navigate",
-    "subtitle": "Use swipe gestures to control the visualization",
-    "leftSwipe": "Swipe left for next step",
-    "rightSwipe": "Swipe right for previous step",
     "gotIt": "Got it!"
   },
   "python_code": {

@@ -4,7 +4,6 @@
     "backToHome": "العودة للرئيسية",
     "save": "حفظ",
     "close": "إغلاق",
-    "coming_soon": "قريباً…",
     "cancel": "إلغاء"
   },
   "app": {
@@ -20,11 +19,9 @@
   "auth": {
     "sign_in_google": "تسجيل الدخول عبر Google",
     "sign_out": "تسجيل الخروج",
-    "signed_in_as": "مسجّل الدخول باسم {{name}}",
     "account_menu_label": "قائمة الحساب لـ {{name}}",
     "completing_sign_in": "جارٍ إتمام تسجيل الدخول…",
     "signing_in": "جارٍ تسجيل الدخول…",
-    "account_settings": "إعدادات الحساب",
     "settings": "الإعدادات"
   },
   "accessBan": {
@@ -430,10 +427,6 @@
     "exportPreview": "الفيديو جاهز",
     "exportPreviewDesc": "معاينة الفيديو أو تنزيله أو مشاركته.",
     "downloadVideo": "تنزيل",
-    "shareVideo": "مشاركة",
-    "shareOnX": "مشاركة على X",
-    "copyLink": "نسخ الرابط",
-    "linkCopied": "تم النسخ!",
     "closePreview": "إغلاق",
     "goFullScreen": "ملء الشاشة (F)",
     "fullScreenUnavailableBlocks": "ملء الشاشة غير متاح أثناء فتح تبويب الكتل",
@@ -450,7 +443,6 @@
     "openSettings": "الإعدادات",
     "closeSettings": "إغلاق الإعدادات",
     "settingsSheetTitle": "إعدادات الخوارزمية",
-    "moreActions": "المزيد من الإجراءات",
     "exportNoSteps": "لا يوجد شيء لتصديره بعد. شغّل التصوّر أولًا.",
     "exportFailedRetry": "حدث خطأ أثناء إنشاء الفيديو. يرجى المحاولة مرة أخرى.",
     "exportProTitle": "قريبًا مع Pro",
@@ -520,7 +512,6 @@
     "linearScale": "خطي",
     "logScale": "لوغاريتمي",
     "toggleScale": "تبديل المقياس اللوغاريتمي",
-    "close": "إغلاق",
     "axisLabels": "المحور السيني: حجم الإدخال • المحور الصادي: العمليات ({{complexity}})",
     "inputSize": "حجم الإدخال (n)",
     "operations": "العمليات ({{scale}})",
@@ -531,9 +522,6 @@
   },
   "swipe_tutorial": {
     "title": "اسحب للتنقل",
-    "subtitle": "استخدم إيماءات السحب للتحكم في العرض المرئي",
-    "leftSwipe": "اسحب يساراً للخطوة السابقة",
-    "rightSwipe": "اسحب يميناً للخطوة التالية",
     "gotIt": "فهمت!"
   },
   "python_code": {

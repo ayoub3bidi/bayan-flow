@@ -4,7 +4,6 @@
     "backToHome": "Retour à l'accueil",
     "save": "Enregistrer",
     "close": "Fermer",
-    "coming_soon": "Bientôt disponible…",
     "cancel": "Annuler"
   },
   "app": {
@@ -20,11 +19,9 @@
   "auth": {
     "sign_in_google": "Se connecter avec Google",
     "sign_out": "Se déconnecter",
-    "signed_in_as": "Connecté en tant que {{name}}",
     "account_menu_label": "Menu du compte pour {{name}}",
     "completing_sign_in": "Finalisation de la connexion…",
     "signing_in": "Connexion en cours…",
-    "account_settings": "Paramètres du compte",
     "settings": "Paramètres"
   },
   "accessBan": {
@@ -430,10 +427,6 @@
     "exportPreview": "Vidéo prête",
     "exportPreviewDesc": "Prévisualisez, téléchargez ou partagez votre vidéo.",
     "downloadVideo": "Télécharger",
-    "shareVideo": "Partager",
-    "shareOnX": "Partager sur X",
-    "copyLink": "Copier le lien",
-    "linkCopied": "Copié !",
     "closePreview": "Fermer",
     "goFullScreen": "Plein Écran (F)",
     "fullScreenUnavailableBlocks": "Le plein écran est indisponible quand l’onglet Blocs est ouvert",
@@ -450,7 +443,6 @@
     "openSettings": "Paramètres",
     "closeSettings": "Fermer les paramètres",
     "settingsSheetTitle": "Paramètres de l'algorithme",
-    "moreActions": "Plus d’actions",
     "exportNoSteps": "Il n'y a encore rien à exporter. Lancez d'abord la visualisation.",
     "exportFailedRetry": "Une erreur s'est produite lors de la création de la vidéo. Veuillez réessayer.",
     "exportProTitle": "Bientôt avec Pro",
@@ -520,7 +512,6 @@
     "linearScale": "Linéaire",
     "logScale": "Log",
     "toggleScale": "Basculer l'échelle logarithmique",
-    "close": "Fermer",
     "axisLabels": "Axe X : Taille d'entrée • Axe Y : Opérations ({{complexity}})",
     "inputSize": "Taille d'Entrée (n)",
     "operations": "Opérations ({{scale}})",
@@ -531,9 +522,6 @@
   },
   "swipe_tutorial": {
     "title": "Glisser pour Naviguer",
-    "subtitle": "Utilisez les gestes de glissement pour contrôler la visualisation",
-    "leftSwipe": "Glissez à gauche pour l'étape suivante",
-    "rightSwipe": "Glissez à droite pour l'étape précédente",
     "gotIt": "Compris !"
   },
   "python_code": {
