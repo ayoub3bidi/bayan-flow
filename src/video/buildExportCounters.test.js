@@ -7,6 +7,8 @@
 import { describe, it, expect } from 'vitest';
 import { buildExportCounters } from './buildExportCounters.js';
 import { bubbleSort } from '../algorithms/sorting/bubbleSort.js';
+import { algorithms } from '../algorithms/index.js';
+import { SORTING_ALGORITHMS } from '../constants/index.js';
 import { ALGORITHM_TYPES, ELEMENT_STATES } from '../constants/index.js';
 
 describe('buildExportCounters', () => {
@@ -37,6 +39,23 @@ describe('buildExportCounters', () => {
       }
     });
     expect(Object.keys(counters.at(-1))[0]).toBe('comparisons');
+  });
+
+  it('counts comparisons that share a step with a pivot (quick sort, cycle sort)', () => {
+    const input = [5, 3, 8, 1, 9, 2, 7, 4, 6, 10];
+    for (const key of Object.values(SORTING_ALGORITHMS)) {
+      if (key === 'bogoSort') continue; // random, unbounded run
+      const steps = algorithms[key]([...input]);
+      const comparingSteps = steps.filter(s =>
+        s.states?.includes(ELEMENT_STATES.COMPARING)
+      ).length;
+      const totals = buildExportCounters({
+        algorithmType: ALGORITHM_TYPES.SORTING,
+        algorithmKey: key,
+        steps,
+      }).at(-1);
+      expect(totals.comparisons ?? 0, key).toBe(comparingSteps);
+    }
   });
 
   it('returns nothing for an empty run', () => {
