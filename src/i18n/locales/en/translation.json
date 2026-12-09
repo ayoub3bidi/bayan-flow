@@ -1680,6 +1680,7 @@
     "timRunDetected": "Detected run from position {{start}} to {{end}} (size: {{size}})",
     "timRunSorted": "Run sorted from position {{start}} to {{end}} using insertion sort",
     "timMergingRuns": "Merging runs: [{{start}}...{{mid}}] and [{{mid}}...{{end}}]",
+    "radixBucketPush": "Adding {{val}} to bucket {{bucket}} (digit: {{digit}})",
     "radixCollect": "Collecting {{val}} from bucket {{bucket}} to position {{position}}",
     "radixPassComplete": "Pass {{pass}} complete (processed digit position)",
     "countingFindMax": "Found maximum value: {{max}}. Creating counting array of size {{max}} + 1.",
