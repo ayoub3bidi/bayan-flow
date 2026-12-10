@@ -12,6 +12,7 @@ import {
   GITHUB_REPO_PACKAGE_VERSION,
   GITHUB_REPO_URL,
 } from './githubRepo.js';
+import packageJson from '../../package.json';
 
 describe('githubRepo constants', () => {
   it('derives repo URL and full name from owner and name', () => {
@@ -19,6 +20,6 @@ describe('githubRepo constants', () => {
     expect(GITHUB_REPO_NAME).toBe('bayan-flow');
     expect(GITHUB_REPO_FULL_NAME).toBe('ayoub3bidi/bayan-flow');
     expect(GITHUB_REPO_URL).toBe('https://github.com/ayoub3bidi/bayan-flow');
-    expect(GITHUB_REPO_PACKAGE_VERSION).toBe('0.5.0');
+    expect(GITHUB_REPO_PACKAGE_VERSION).toBe(packageJson.version);
   });
 });
