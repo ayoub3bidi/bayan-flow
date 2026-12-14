@@ -21,6 +21,8 @@ function applyReplacements(text, pairs) {
 
 /** French: textbook-style keywords + common phrases (algorithm names stay recognizable). */
 export const FR_PAIRS = [
+  ['in reverse adjacency order', 'dans l’ordre d’adjacence inverse'],
+  ['first element > target', 'premier élément > cible'],
   [
     'randomly shuffle all elements of array',
     'mélanger au hasard tous les éléments du tableau',
@@ -236,24 +238,6 @@ export const FR_PAIRS = [
     'BinarySearch on sortedArray[low..high] for target',
     'BinarySearch sur sortedArray[low..high] pour la cible',
   ],
-  [
-    'compare target with element at probe index using Fibonacci step sizes',
-    'comparer la cible à l’élément à l’index sonde avec des pas de Fibonacci',
-  ],
-  [
-    'narrow window using previous Fibonacci numbers',
-    'rétrécir la fenêtre avec les nombres de Fibonacci précédents',
-  ],
-  [
-    'use Fibonacci numbers to shrink a window [offset, offset + Fk] over the array',
-    'utiliser les nombres de Fibonacci pour rétrécir une fenêtre [offset, offset + Fk] sur le tableau',
-  ],
-  [
-    'compute smallest Fibonacci number Fk ≥ length of array',
-    'calculer le plus petit nombre de Fibonacci Fk ≥ longueur du tableau',
-  ],
-  ['there is a window to inspect', 'il reste une fenêtre à examiner'],
-  ['in adjacency order', 'dans l’ordre d’adjacence'],
   [
     'initialize goal-centric g and rhs values for all vertices',
     'initialiser g et rhs centrés sur l’objectif pour tous les sommets',
@@ -491,6 +475,8 @@ export const FR_PAIRS = [
 
 /** Arabic: keywords and frequent phrases; identifiers like array[i] stay Latin for readability. */
 export const AR_PAIRS = [
+  ['in reverse adjacency order', 'بترتيب الجوار المعكوس'],
+  ['first element > target', 'العنصر الأول > الهدف'],
   [
     'randomly shuffle all elements of array',
     'اخلط جميع عناصر المصفوفة عشوائياً',
@@ -623,24 +609,6 @@ export const AR_PAIRS = [
     'BinarySearch on sortedArray[low..high] for target',
     'BinarySearch على sortedArray[low..high] للهدف',
   ],
-  [
-    'compare target with element at probe index using Fibonacci step sizes',
-    'قارن الهدف مع العنصر عند فهرس المسبار بخطوات فيبوناتشي',
-  ],
-  [
-    'narrow window using previous Fibonacci numbers',
-    'ضيّق النافذة بأرقام فيبوناتشي السابقة',
-  ],
-  [
-    'use Fibonacci numbers to shrink a window [offset, offset + Fk] over the array',
-    'استخدم أرقام فيبوناتشي لتصغير نافذة [offset, offset + Fk] على المصفوفة',
-  ],
-  [
-    'compute smallest Fibonacci number Fk ≥ length of array',
-    'احسب أصغر رقم فيبوناتشي Fk ≥ طول المصفوفة',
-  ],
-  ['there is a window to inspect', 'توجد نافذة للفحص'],
-  ['in adjacency order', 'بترتيب الجوار'],
   [
     'initialize goal-centric g and rhs values for all vertices',
     'هيئ قيم g و rhs مركزة على الهدف لجميع الرؤوس',

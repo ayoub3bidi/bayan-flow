@@ -417,20 +417,23 @@ FUNCTION DepthLimitedSearch(node, goal, g, threshold, heuristic):
   n ← length of sortedArray
   step ← floor square root of n
   prev ← 0
-  WHILE prev < n AND sortedArray[min(prev + step, n) − 1] < target:
+  WHILE sortedArray[min(prev + step, n) − 1] < target:
     prev ← prev + step
-  IF prev ≥ n:
-    RETURN not found
-  FOR j FROM prev DOWNTO max(0, prev − step):
-    IF sortedArray[j] = target:
-      RETURN j
+    IF prev ≥ n:
+      RETURN not found
+  WHILE sortedArray[prev] < target:
+    prev ← prev + 1
+    IF prev ≥ n:
+      RETURN not found
+  IF sortedArray[prev] = target:
+    RETURN prev
   RETURN not found`,
 
   interpolationSearch: `FUNCTION InterpolationSearch(sortedArray, target):
   low ← 0
   high ← length of sortedArray − 1
   WHILE low ≤ high AND target ≥ sortedArray[low] AND target ≤ sortedArray[high]:
-    IF low = high:
+    IF low = high OR sortedArray[low] = sortedArray[high]:
       IF sortedArray[low] = target:
         RETURN low
       ELSE:
@@ -447,21 +450,42 @@ FUNCTION DepthLimitedSearch(node, goal, g, threshold, heuristic):
   exponentialSearch: `FUNCTION ExponentialSearch(sortedArray, target):
   IF first element = target:
     RETURN 0
+  IF first element > target:
+    RETURN not found
   bound ← 1
   WHILE bound < length of sortedArray AND sortedArray[bound] < target:
     bound ← bound × 2
+  IF bound < length of sortedArray AND sortedArray[bound] = target:
+    RETURN bound
   low ← floor(bound ÷ 2)
   high ← min(bound, length of sortedArray − 1)
   RETURN BinarySearch on sortedArray[low..high] for target`,
 
   fibonacciSearch: `FUNCTION FibonacciSearch(sortedArray, target):
-  compute smallest Fibonacci number Fk ≥ length of array
-  use Fibonacci numbers to shrink a window [offset, offset + Fk] over the array
-  WHILE there is a window to inspect:
-    compare target with element at probe index using Fibonacci step sizes
-    IF equal:
-      RETURN index
-    narrow window using previous Fibonacci numbers
+  n ← length of sortedArray
+  fibM2 ← 0
+  fibM1 ← 1
+  fibM ← 1
+  WHILE fibM < n + 1:
+    fibM2 ← fibM1
+    fibM1 ← fibM
+    fibM ← fibM2 + fibM1
+  offset ← 0
+  WHILE fibM > 1 AND offset < n:
+    i ← min(offset + fibM2, n − 1)
+    IF sortedArray[i] < target:
+      offset ← i + 1
+      fibM ← fibM1
+      fibM1 ← fibM2
+      fibM2 ← fibM − fibM1
+    ELSE IF sortedArray[i] > target:
+      fibM ← fibM2
+      fibM1 ← fibM1 − fibM2
+      fibM2 ← fibM − fibM1
+    ELSE:
+      RETURN i
+  IF offset < n AND sortedArray[offset] = target:
+    RETURN offset
   RETURN not found`,
 
   depthFirstSearch: `FUNCTION DepthFirstSearch(graph, start, goal):
@@ -472,7 +496,7 @@ FUNCTION DepthLimitedSearch(node, goal, g, threshold, heuristic):
     current ← pop stack
     IF current = goal:
       RETURN path from parent pointers
-    FOR each neighbor of current in adjacency order:
+    FOR each neighbor of current in reverse adjacency order:
       IF neighbor not visited:
         mark neighbor visited
         parent[neighbor] ← current
