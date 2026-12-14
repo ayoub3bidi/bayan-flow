@@ -21,30 +21,53 @@ function applyReplacements(text, pairs) {
 
 /** French: textbook-style keywords + common phrases (algorithm names stay recognizable). */
 export const FR_PAIRS = [
+  [', ties by vertex names', ', égalités départagées par nom de sommet'],
+  [
+    'insert neighbor into queue, keeping it sorted',
+    'insérer le voisin dans queue en la gardant triée',
+  ],
+  [
+    'Vertices and neighbors are taken in sorted order.',
+    'Les sommets et les voisins sont pris dans l’ordre trié.',
+  ],
+  ['first vertex in sorted order', 'premier sommet dans l’ordre trié'],
+  ['in reverse adjacency order', 'dans l’ordre d’adjacence inverse'],
+  ['first element > target', 'premier élément > cible'],
   [
     'randomly shuffle all elements of array',
     'mélanger au hasard tous les éléments du tableau',
   ],
   ['array is not sorted', 'le tableau n’est pas trié'],
-  ['there is more than one run', 'il reste plus d’une séquence fusionnable'],
+  ['copy output into array', 'copier output dans le tableau'],
   [
-    'merge adjacent runs pairwise in stable order using merge from merge sort',
-    'fusionner deux à deux les séquences adjacentes de façon stable (fusion du tri fusion)',
+    'dequeue from frontierFromStart and frontierFromGoal in turn',
+    'défiler tour à tour de frontierFromStart et de frontierFromGoal',
   ],
   [
-    'sort each short run with insertion sort',
-    'trier chaque courte séquence par tri par insertion',
+    'neighbor was visited by the other search',
+    'le voisin a été visité par l’autre recherche',
   ],
   [
-    'split array into consecutive runs of at least minRun elements (natural runs if already ordered)',
-    'découper le tableau en séquences consécutives d’au moins minRun éléments (séquences naturelles si déjà ordonnées)',
+    ', not on the current path, smallest f first',
+    ', absent du chemin courant, plus petit f d’abord',
   ],
   [
-    'compute minimum run length from length of array',
-    'calculer la longueur minimale de séquence à partir de la longueur du tableau',
+    "is in the goal's row or column",
+    'est dans la ligne ou la colonne de l’objectif',
+  ],
+  ['up, down, left and right', 'haut, bas, gauche et droite'],
+  [
+    'only the direction current was reached from',
+    'seulement la direction par laquelle current a été atteint',
+  ],
+  ['each direction in directions', 'chaque direction de directions'],
+  [
+    "JUMP in that direction until wall or forced neighbor or goal or the goal's row or column",
+    'SAUT dans cette direction jusqu’à un mur, un voisin forcé, l’objectif ou la ligne ou la colonne de l’objectif',
   ],
   ['length of sortedArray', 'longueur de sortedArray'],
   ['array of size n + 1', 'tableau de taille n + 1'],
+  ['array of size n', 'tableau de taille n'],
   [
     'array of size amount + 1 filled with ∞',
     'tableau de taille amount + 1 rempli de ∞',
@@ -127,10 +150,6 @@ export const FR_PAIRS = [
   ],
   ['path from parent pointers', 'chemin via les pointeurs parent'],
   ['shortest path', 'plus court chemin'],
-  [
-    'shortest path tree from parent pointers',
-    'arbre de plus courts chemins via les parents',
-  ],
   ['negative cycle', 'cycle négatif'],
   ['no path', 'aucun chemin'],
   ['not found', 'introuvable'],
@@ -153,7 +172,6 @@ export const FR_PAIRS = [
     'each child of node with step cost c',
     'chaque enfant du nœud avec coût d’étape c',
   ],
-  ['each direction from current', 'chaque direction depuis le courant'],
   [
     'all nodes with tentative distance infinity except start',
     'tous les nœuds à distance provisoire infinie sauf le départ',
@@ -171,14 +189,6 @@ export const FR_PAIRS = [
   [
     'parents from start and from goal tables initialized',
     'tables parent depuis départ et depuis objectif initialisées',
-  ],
-  [
-    'expand one step from the smaller frontier',
-    'étendre d’un pas depuis la frontière la plus petite',
-  ],
-  [
-    'any node appears in both visited sets',
-    'un nœud apparaît dans les deux ensembles visités',
   ],
   [
     'RETURN path by joining parent chains from meeting point',
@@ -203,14 +213,6 @@ export const FR_PAIRS = [
   ['best jump point', 'meilleur saut'],
   ['add start as a jump point', 'ajouter le départ comme point de saut'],
   [
-    'JUMP in that direction until wall or forced neighbor or goal',
-    'SAUT dans cette direction jusqu’à un mur, un voisin forcé ou l’objectif',
-  ],
-  [
-    'current can see goal along straight or diagonal line without obstacles',
-    'le courant voit l’objectif en ligne droite ou diagonale sans obstacle',
-  ],
-  [
     'record parent and enqueue jump point with updated g and h',
     'enregistrer le parent et enfiler le saut avec g et h mis à jour',
   ],
@@ -219,7 +221,7 @@ export const FR_PAIRS = [
   ['filled with zeros', 'rempli de zéros'],
   ['minimum of array', 'minimum du tableau'],
   ['maximum value in array', 'valeur maximale du tableau'],
-  ['sort bucket with a simple sort', 'trier le seau avec un tri simple'],
+  ['sort bucket with insertion sort', 'trier le seau par tri par insertion'],
   [
     'concatenate buckets in order into array',
     'concaténer les seaux dans l’ordre dans le tableau',
@@ -247,24 +249,6 @@ export const FR_PAIRS = [
     'BinarySearch sur sortedArray[low..high] pour la cible',
   ],
   [
-    'compare target with element at probe index using Fibonacci step sizes',
-    'comparer la cible à l’élément à l’index sonde avec des pas de Fibonacci',
-  ],
-  [
-    'narrow window using previous Fibonacci numbers',
-    'rétrécir la fenêtre avec les nombres de Fibonacci précédents',
-  ],
-  [
-    'use Fibonacci numbers to shrink a window [offset, offset + Fk] over the array',
-    'utiliser les nombres de Fibonacci pour rétrécir une fenêtre [offset, offset + Fk] sur le tableau',
-  ],
-  [
-    'compute smallest Fibonacci number Fk ≥ length of array',
-    'calculer le plus petit nombre de Fibonacci Fk ≥ longueur du tableau',
-  ],
-  ['there is a window to inspect', 'il reste une fenêtre à examiner'],
-  ['in adjacency order', 'dans l’ordre d’adjacence'],
-  [
     'initialize goal-centric g and rhs values for all vertices',
     'initialiser g et rhs centrés sur l’objectif pour tous les sommets',
   ],
@@ -280,15 +264,6 @@ export const FR_PAIRS = [
     'extract path toward goal following decreasing g along edges',
     'extraire le chemin vers l’objectif en suivant g décroissant le long des arêtes',
   ],
-  [
-    'update affected rhs values and fix queue keys',
-    'mettre à jour rhs affectés et corriger les clés de file',
-  ],
-  [
-    'repeat compute shortest path prefix until start is consistent again',
-    'répéter le préfixe de plus court chemin jusqu’à cohérence du départ',
-  ],
-  ['current best path', 'meilleur chemin courant'],
   ['result is a path', 'le résultat est un chemin'],
   ['result is infinity', 'le résultat est infini'],
   ['path found', 'chemin trouvé'],
@@ -350,8 +325,6 @@ export const FR_PAIRS = [
     'queue not empty and start not locally consistent',
     'la file n’est pas vide et le départ n’est pas localement cohérent',
   ],
-  ['robot moves along plan', 'le robot suit le plan'],
-  ['edge costs change', 'les coûts des arêtes changent'],
   ['first element = target', 'premier élément = cible'],
   ['stack is not empty', 'la pile n’est pas vide'],
   ['neighbor not visited', 'le voisin n’est pas visité'],
@@ -512,27 +485,43 @@ export const FR_PAIRS = [
 
 /** Arabic: keywords and frequent phrases; identifiers like array[i] stay Latin for readability. */
 export const AR_PAIRS = [
+  [', ties by vertex names', ' مع حسم التعادل بأسماء الرؤوس'],
+  [
+    'insert neighbor into queue, keeping it sorted',
+    'أدرج الجار في queue مع إبقائها مرتبة',
+  ],
+  [
+    'Vertices and neighbors are taken in sorted order.',
+    'تؤخذ الرؤوس والجيران مرتبةً تصاعدياً.',
+  ],
+  ['first vertex in sorted order', 'أول رأس في الترتيب التصاعدي'],
+  ['in reverse adjacency order', 'بترتيب الجوار المعكوس'],
+  ['first element > target', 'العنصر الأول > الهدف'],
   [
     'randomly shuffle all elements of array',
     'اخلط جميع عناصر المصفوفة عشوائياً',
   ],
   ['array is not sorted', 'المصفوفة غير مرتبة'],
-  ['there is more than one run', 'ما زال هناك أكثر من دفعة واحدة'],
+  ['copy output into array', 'انسخ output إلى المصفوفة'],
   [
-    'merge adjacent runs pairwise in stable order using merge from merge sort',
-    'ادمج الدفعات المجاورة زوجياً بشكل ثابت (دمج من دمج ترتيب الدمج)',
+    'dequeue from frontierFromStart and frontierFromGoal in turn',
+    'أخرج بالتناوب من frontierFromStart ثم من frontierFromGoal',
   ],
+  ['neighbor was visited by the other search', 'زار البحث الآخر الجار'],
   [
-    'sort each short run with insertion sort',
-    'رتب كل دفعة قصيرة بترتيب الإدراج',
+    ', not on the current path, smallest f first',
+    ' ليس على المسار الحالي والأصغر f أولاً',
   ],
+  ["is in the goal's row or column", 'في صف الهدف أو عموده'],
+  ['up, down, left and right', 'أعلى وأسفل ويسار ويمين'],
   [
-    'split array into consecutive runs of at least minRun elements (natural runs if already ordered)',
-    'اقسم المصفوفة إلى دفعات متتالية من minRun عناصر على الأقل (دفعات طبيعية إن كانت مرتبة مسبقاً)',
+    'only the direction current was reached from',
+    'فقط الاتجاه الذي وصلت منه current',
   ],
+  ['each direction in directions', 'كل اتجاه في directions'],
   [
-    'compute minimum run length from length of array',
-    'احسب الحد الأدنى لطول الدفعة من طول المصفوفة',
+    "JUMP in that direction until wall or forced neighbor or goal or the goal's row or column",
+    'اقفز في ذلك الاتجاه حتى جدار أو جار إجباري أو هدف أو صف الهدف أو عموده',
   ],
   ['length of sortedArray', 'طول sortedArray'],
   ['length of array', 'طول المصفوفة'],
@@ -554,10 +543,6 @@ export const AR_PAIRS = [
   ['reconstructed from parent pointers', 'مُعاد بناؤه من مؤشرات الأب'],
   ['path from parent pointers', 'المسار من مؤشرات الأب'],
   ['shortest path', 'أقصر مسار'],
-  [
-    'shortest path tree from parent pointers',
-    'شجرة أقصر مسارات من مؤشرات الأب',
-  ],
   ['negative cycle', 'دورة سالبة'],
   ['no path', 'لا يوجد مسار'],
   ['not found', 'غير موجود'],
@@ -574,7 +559,6 @@ export const AR_PAIRS = [
   ['each bucket', 'كل دلو'],
   ['each edge (u, v) with weight w', 'كل حافة (u, v) بوزن w'],
   ['each child of node with step cost c', 'كل ابن للعقدة بتكلفة خطوة c'],
-  ['each direction from current', 'كل اتجاه من الحالية'],
   [
     'all nodes with tentative distance infinity except start',
     'كل العقد بمسافة مؤقتة لانهائية ما عدا البداية',
@@ -590,8 +574,6 @@ export const AR_PAIRS = [
     'parents from start and from goal tables initialized',
     'جداول الأب من البداية والهدف مهيأة',
   ],
-  ['expand one step from the smaller frontier', 'وسّع خطوة من الحدّ الأصغر'],
-  ['any node appears in both visited sets', 'ظهور عقدة في مجموعتي الزيارة'],
   [
     'RETURN path by joining parent chains from meeting point',
     'أرجع المسار بربط سلاسل الأب من نقطة اللقاء',
@@ -612,14 +594,6 @@ export const AR_PAIRS = [
   ['best jump point', 'أفضل نقطة قفز'],
   ['add start as a jump point', 'أضف البداية كنقطة قفز'],
   [
-    'JUMP in that direction until wall or forced neighbor or goal',
-    'اقفز في ذلك الاتجاه حتى جدار أو جار إجباري أو هدف',
-  ],
-  [
-    'current can see goal along straight or diagonal line without obstacles',
-    'الحالية ترى الهدف بخط مستقيم أو قطري بلا عوائق',
-  ],
-  [
     'record parent and enqueue jump point with updated g and h',
     'سجّل الأب وأدرج نقطة القفز ب g و h محدثين',
   ],
@@ -628,7 +602,7 @@ export const AR_PAIRS = [
   ['filled with zeros', 'معبأ بالأصفار'],
   ['minimum of array', 'أدنى قيمة في المصفوفة'],
   ['maximum value in array', 'أقصى قيمة في المصفوفة'],
-  ['sort bucket with a simple sort', 'رتب الدلو بترتيب بسيط'],
+  ['sort bucket with insertion sort', 'رتب الدلو بترتيب الإدراج'],
   [
     'concatenate buckets in order into array',
     'اربط الدلاء بالترتيب في المصفوفة',
@@ -656,24 +630,6 @@ export const AR_PAIRS = [
     'BinarySearch على sortedArray[low..high] للهدف',
   ],
   [
-    'compare target with element at probe index using Fibonacci step sizes',
-    'قارن الهدف مع العنصر عند فهرس المسبار بخطوات فيبوناتشي',
-  ],
-  [
-    'narrow window using previous Fibonacci numbers',
-    'ضيّق النافذة بأرقام فيبوناتشي السابقة',
-  ],
-  [
-    'use Fibonacci numbers to shrink a window [offset, offset + Fk] over the array',
-    'استخدم أرقام فيبوناتشي لتصغير نافذة [offset, offset + Fk] على المصفوفة',
-  ],
-  [
-    'compute smallest Fibonacci number Fk ≥ length of array',
-    'احسب أصغر رقم فيبوناتشي Fk ≥ طول المصفوفة',
-  ],
-  ['there is a window to inspect', 'توجد نافذة للفحص'],
-  ['in adjacency order', 'بترتيب الجوار'],
-  [
     'initialize goal-centric g and rhs values for all vertices',
     'هيئ قيم g و rhs مركزة على الهدف لجميع الرؤوس',
   ],
@@ -689,15 +645,6 @@ export const AR_PAIRS = [
     'extract path toward goal following decreasing g along edges',
     'استخرج المسار نحو الهدف باتباع g تنازلياً على الحواف',
   ],
-  [
-    'update affected rhs values and fix queue keys',
-    'حدّث قيم rhs المتأثرة وأصلح مفاتيح الطابور',
-  ],
-  [
-    'repeat compute shortest path prefix until start is consistent again',
-    'كرر حساب بادئة أقصر مسار حتى تصبح البداية متسقة مجدداً',
-  ],
-  ['current best path', 'أفضل مسار حالي'],
   ['result is a path', 'النتيجة مسار'],
   ['result is infinity', 'النتيجة لانهاية'],
   ['path found', 'مسار موجود'],
@@ -750,8 +697,6 @@ export const AR_PAIRS = [
     'queue not empty and start not locally consistent',
     'الطابور غير فارغ والبداية غير متسقة محلياً',
   ],
-  ['robot moves along plan', 'الروبوت يتحرك على الخطة'],
-  ['edge costs change', 'تغيّرت تكاليف الحواف'],
   ['first element = target', 'العنصر الأول = الهدف'],
   ['stack is not empty', 'المكدس غير فارغ'],
   ['neighbor not visited', 'الجار غير مُزار'],
@@ -873,6 +818,7 @@ export const AR_PAIRS = [
   ['matrix filled with ∞', 'مصفوفة معبأة بـ ∞'],
   ['matrix filled with null', 'مصفوفة معبأة بـ null'],
   ['array of size n + 1', 'مصفوفة بحجم n + 1'],
+  ['array of size n', 'مصفوفة بحجم n'],
   [
     'array of size amount + 1 filled with ∞',
     'مصفوفة بحجم amount + 1 معبأة بـ ∞',

@@ -11,10 +11,14 @@
 export const pseudocodeStringsEn = {
   bubbleSort: `FUNCTION BubbleSort(array):
   n ← length of array
-  REPEAT n − 1 times:
-    FOR i FROM 0 TO n − 2:
+  FOR pass FROM 0 TO n − 2:
+    swapped ← false
+    FOR i FROM 0 TO n − pass − 2:
       IF array[i] > array[i + 1]:
         SWAP array[i] AND array[i + 1]
+        swapped ← true
+    IF swapped = false:
+      RETURN array
   RETURN array`,
 
   quickSort: `FUNCTION QuickSort(array, low, high):
@@ -25,10 +29,18 @@ export const pseudocodeStringsEn = {
   RETURN array
 
 FUNCTION Partition(array, low, high):
+  mid ← floor((low + high) ÷ 2)
+  IF array[low] > array[mid]:
+    SWAP array[low] AND array[mid]
+  IF array[low] > array[high]:
+    SWAP array[low] AND array[high]
+  IF array[mid] > array[high]:
+    SWAP array[mid] AND array[high]
+  SWAP array[mid] AND array[high]
   pivot ← array[high]
   i ← low − 1
   FOR j FROM low TO high − 1:
-    IF array[j] ≤ pivot:
+    IF array[j] < pivot:
       i ← i + 1
       SWAP array[i] AND array[j]
   SWAP array[i + 1] AND array[high]
@@ -96,7 +108,9 @@ FUNCTION Heapify(array, heapSize, rootIndex):
 
   shellSort: `FUNCTION ShellSort(array):
   n ← length of array
-  gap ← floor(n ÷ 2)
+  gap ← 1
+  WHILE gap < floor(n ÷ 3):
+    gap ← 3 × gap + 1
   WHILE gap > 0:
     FOR i FROM gap TO n − 1:
       temp ← array[i]
@@ -105,13 +119,13 @@ FUNCTION Heapify(array, heapSize, rootIndex):
         array[j] ← array[j − gap]
         j ← j − gap
       array[j] ← temp
-    gap ← floor(gap ÷ 2)
+    gap ← floor((gap − 1) ÷ 3)
   RETURN array`,
 
   radixSort: `FUNCTION RadixSort(array):
   maxValue ← maximum value in array
   digitPlace ← 1
-  WHILE maxValue ÷ digitPlace > 0:
+  WHILE floor(maxValue ÷ digitPlace) > 0:
     CountingSortByDigit(array, digitPlace)
     digitPlace ← digitPlace × 10
   RETURN array
@@ -123,28 +137,35 @@ FUNCTION CountingSortByDigit(array, digitPlace):
     append value to buckets[digit]
   rewrite array in order from buckets 0 through 9`,
 
-  countingSort: `FUNCTION CountingSort(array, maxValue):
+  countingSort: `FUNCTION CountingSort(array):
+  n ← length of array
+  maxValue ← maximum value in array
   counts ← array of length maxValue + 1 filled with zeros
   FOR each x in array:
     counts[x] ← counts[x] + 1
-  index ← 0
-  FOR v FROM 0 TO maxValue:
-    WHILE counts[v] > 0:
-      array[index] ← v
-      index ← index + 1
-      counts[v] ← counts[v] − 1
+  FOR v FROM 1 TO maxValue:
+    counts[v] ← counts[v] + counts[v − 1]
+  output ← array of size n
+  FOR i FROM n − 1 DOWNTO 0:
+    output[counts[array[i]] − 1] ← array[i]
+    counts[array[i]] ← counts[array[i]] − 1
+  copy output into array
   RETURN array`,
 
-  bucketSort: `FUNCTION BucketSort(array, bucketCount):
-  buckets ← bucketCount empty lists
+  bucketSort: `FUNCTION BucketSort(array):
+  n ← length of array
   minValue ← minimum of array
   maxValue ← maximum of array
   range ← maxValue − minValue
+  IF n ≤ 1 OR range = 0:
+    RETURN array
+  bucketCount ← floor(√n)
+  buckets ← bucketCount empty lists
   FOR each x in array:
-    bucketIndex ← floor((x − minValue) ÷ range × (bucketCount − 1))
+    bucketIndex ← min(bucketCount − 1, floor((x − minValue) ÷ range × bucketCount))
     append x to buckets[bucketIndex]
   FOR each bucket:
-    sort bucket with a simple sort
+    sort bucket with insertion sort
   concatenate buckets in order into array
   RETURN array`,
 
@@ -185,16 +206,29 @@ FUNCTION CountingSortByDigit(array, digitPlace):
   RETURN array`,
 
   timSort: `FUNCTION TimSort(array):
-  minRun ← compute minimum run length from length of array
-  split array into consecutive runs of at least minRun elements (natural runs if already ordered)
-  sort each short run with insertion sort
-  WHILE there is more than one run:
-    merge adjacent runs pairwise in stable order using merge from merge sort
+  n ← length of array
+  run ← min(32, n)
+  start ← 0
+  WHILE start < n:
+    InsertionSort(array, start, min(start + run − 1, n − 1))
+    start ← start + run
+  size ← run
+  WHILE size < n:
+    left ← 0
+    WHILE left < n:
+      mid ← left + size − 1
+      right ← min(left + 2 × size − 1, n − 1)
+      IF mid < right:
+        Merge(array, left, mid, right)
+      left ← left + 2 × size
+    size ← 2 × size
   RETURN array`,
 
   bogoSort: `FUNCTION BogoSort(array):
-  WHILE array is not sorted:
+  shuffles ← 0
+  WHILE array is not sorted AND shuffles < 1000:
     randomly shuffle all elements of array
+    shuffles ← shuffles + 1
   RETURN array`,
 
   bfs: `FUNCTION BreadthFirstSearch(grid, start, goal):
@@ -253,9 +287,13 @@ FUNCTION CountingSortByDigit(array, digitPlace):
   visitedFromGoal ← { goal }
   parents from start and from goal tables initialized
   WHILE both frontiers are not empty:
-    expand one step from the smaller frontier
-    IF any node appears in both visited sets:
-      RETURN path by joining parent chains from meeting point
+    current ← dequeue from frontierFromStart and frontierFromGoal in turn
+    FOR each neighbor of current that is inside grid and walkable and not visited:
+      IF neighbor was visited by the other search:
+        RETURN path by joining parent chains from meeting point
+      mark neighbor as visited
+      record parent of neighbor as current
+      enqueue neighbor
   RETURN no path`,
 
   greedyBestFirstSearch: `FUNCTION GreedyBestFirstSearch(grid, start, goal, heuristic):
@@ -275,26 +313,32 @@ FUNCTION CountingSortByDigit(array, digitPlace):
   add start as a jump point
   WHILE openSet is not empty:
     current ← best jump point
-    IF current can see goal along straight or diagonal line without obstacles:
+    IF current = goal:
       RETURN path via jump points and parents
-    FOR each direction from current:
-      jump ← JUMP in that direction until wall or forced neighbor or goal
+    IF current = start OR current is in the goal's row or column:
+      directions ← up, down, left and right
+    ELSE:
+      directions ← only the direction current was reached from
+    FOR each direction in directions:
+      jump ← JUMP in that direction until wall or forced neighbor or goal or the goal's row or column
       IF jump is valid:
         record parent and enqueue jump point with updated g and h
   RETURN no path`,
 
-  bellmanFord: `FUNCTION BellmanFord(graph, source):
+  bellmanFord: `FUNCTION BellmanFord(grid, start, goal):
   distance[all nodes] ← infinity
-  distance[source] ← 0
-  REPEAT (number of nodes − 1) times:
+  distance[start] ← 0
+  round ← 1
+  updated ← true
+  WHILE updated = true AND round ≤ number of nodes − 1:
+    updated ← false
     FOR each edge (u, v) with weight w:
       IF distance[u] + w < distance[v]:
         distance[v] ← distance[u] + w
         parent[v] ← u
-  FOR each edge (u, v) with weight w:
-    IF distance[u] + w < distance[v]:
-      REPORT negative cycle
-  RETURN shortest path tree from parent pointers`,
+        updated ← true
+    round ← round + 1
+  RETURN path from parent pointers`,
 
   idaStar: `FUNCTION IDAStar(start, goal, heuristic):
   threshold ← heuristic(start, goal)
@@ -314,7 +358,7 @@ FUNCTION DepthLimitedSearch(node, goal, g, threshold, heuristic):
   IF node = goal:
     RETURN path found
   minNext ← infinity
-  FOR each child of node with step cost c:
+  FOR each child of node with step cost c, not on the current path, smallest f first:
     childResult ← DepthLimitedSearch(child, goal, g + c, threshold, heuristic)
     IF childResult is a path:
       RETURN childResult
@@ -328,11 +372,7 @@ FUNCTION DepthLimitedSearch(node, goal, g, threshold, heuristic):
   WHILE queue not empty and start not locally consistent:
     process vertex with smallest key and update neighbors' rhs from predecessors
   plan ← extract path toward goal following decreasing g along edges
-  WHILE robot moves along plan:
-    IF edge costs change:
-      update affected rhs values and fix queue keys
-      repeat compute shortest path prefix until start is consistent again
-  RETURN current best path`,
+  RETURN plan`,
 
   linearSearch: `FUNCTION LinearSearch(array, target):
   FOR i FROM 0 TO length of array − 1:
@@ -377,20 +417,23 @@ FUNCTION DepthLimitedSearch(node, goal, g, threshold, heuristic):
   n ← length of sortedArray
   step ← floor square root of n
   prev ← 0
-  WHILE prev < n AND sortedArray[min(prev + step, n) − 1] < target:
+  WHILE sortedArray[min(prev + step, n) − 1] < target:
     prev ← prev + step
-  IF prev ≥ n:
-    RETURN not found
-  FOR j FROM prev DOWNTO max(0, prev − step):
-    IF sortedArray[j] = target:
-      RETURN j
+    IF prev ≥ n:
+      RETURN not found
+  WHILE sortedArray[prev] < target:
+    prev ← prev + 1
+    IF prev ≥ n:
+      RETURN not found
+  IF sortedArray[prev] = target:
+    RETURN prev
   RETURN not found`,
 
   interpolationSearch: `FUNCTION InterpolationSearch(sortedArray, target):
   low ← 0
   high ← length of sortedArray − 1
   WHILE low ≤ high AND target ≥ sortedArray[low] AND target ≤ sortedArray[high]:
-    IF low = high:
+    IF low = high OR sortedArray[low] = sortedArray[high]:
       IF sortedArray[low] = target:
         RETURN low
       ELSE:
@@ -407,21 +450,42 @@ FUNCTION DepthLimitedSearch(node, goal, g, threshold, heuristic):
   exponentialSearch: `FUNCTION ExponentialSearch(sortedArray, target):
   IF first element = target:
     RETURN 0
+  IF first element > target:
+    RETURN not found
   bound ← 1
   WHILE bound < length of sortedArray AND sortedArray[bound] < target:
     bound ← bound × 2
+  IF bound < length of sortedArray AND sortedArray[bound] = target:
+    RETURN bound
   low ← floor(bound ÷ 2)
   high ← min(bound, length of sortedArray − 1)
   RETURN BinarySearch on sortedArray[low..high] for target`,
 
   fibonacciSearch: `FUNCTION FibonacciSearch(sortedArray, target):
-  compute smallest Fibonacci number Fk ≥ length of array
-  use Fibonacci numbers to shrink a window [offset, offset + Fk] over the array
-  WHILE there is a window to inspect:
-    compare target with element at probe index using Fibonacci step sizes
-    IF equal:
-      RETURN index
-    narrow window using previous Fibonacci numbers
+  n ← length of sortedArray
+  fibM2 ← 0
+  fibM1 ← 1
+  fibM ← 1
+  WHILE fibM < n + 1:
+    fibM2 ← fibM1
+    fibM1 ← fibM
+    fibM ← fibM2 + fibM1
+  offset ← 0
+  WHILE fibM > 1 AND offset < n:
+    i ← min(offset + fibM2, n − 1)
+    IF sortedArray[i] < target:
+      offset ← i + 1
+      fibM ← fibM1
+      fibM1 ← fibM2
+      fibM2 ← fibM − fibM1
+    ELSE IF sortedArray[i] > target:
+      fibM ← fibM2
+      fibM1 ← fibM1 − fibM2
+      fibM2 ← fibM − fibM1
+    ELSE:
+      RETURN i
+  IF offset < n AND sortedArray[offset] = target:
+    RETURN offset
   RETURN not found`,
 
   depthFirstSearch: `FUNCTION DepthFirstSearch(graph, start, goal):
@@ -432,7 +496,7 @@ FUNCTION DepthLimitedSearch(node, goal, g, threshold, heuristic):
     current ← pop stack
     IF current = goal:
       RETURN path from parent pointers
-    FOR each neighbor of current in adjacency order:
+    FOR each neighbor of current in reverse adjacency order:
       IF neighbor not visited:
         mark neighbor visited
         parent[neighbor] ← current
@@ -562,7 +626,9 @@ Uses only O(1) extra space; restores original tree links after the walk.`,
     IF vertex is not in permanent:
       Visit(vertex)
 
-  RETURN reverse(finishStack)`,
+  RETURN reverse(finishStack)
+
+Vertices and neighbors are taken in sorted order.`,
 
   kahnAlgorithm: `FUNCTION KahnsAlgorithm(graph):
   inDegree ← map with 0 for every vertex
@@ -579,16 +645,18 @@ Uses only O(1) extra space; restores original tree links after the walk.`,
     FOR each neighbor in adjacency[vertex]:
       inDegree[neighbor] ← inDegree[neighbor] - 1
       IF inDegree[neighbor] = 0:
-        enqueue neighbor
+        insert neighbor into queue, keeping it sorted
 
   IF length(order) ≠ number of vertices:
     REPORT cycle
 
-  RETURN order`,
+  RETURN order
+
+Vertices and neighbors are taken in sorted order.`,
 
   kruskalAlgorithm: `FUNCTION KruskalAlgorithm(vertices, edges):
   make each vertex its own component
-  sort edges by ascending weight
+  sort edges by ascending weight, ties by vertex names
   selectedEdges ← empty list
 
   FOR each edge (u, v, w) in sorted edges:
@@ -600,13 +668,14 @@ Uses only O(1) extra space; restores original tree links after the walk.`,
 
   RETURN selectedEdges`,
 
-  primAlgorithm: `FUNCTION PrimAlgorithm(vertices, edges, start):
+  primAlgorithm: `FUNCTION PrimAlgorithm(vertices, edges):
+  start ← first vertex in sorted order
   visited ← {start}
   frontier ← priority queue of edges leaving start
   selectedEdges ← empty list
 
   WHILE frontier is not empty AND not all vertices are visited:
-    edge ← extract minimum-weight edge from frontier
+    edge ← extract minimum-weight edge from frontier, ties by vertex names
     IF edge.to is already visited:
       CONTINUE
     add edge to selectedEdges
@@ -650,7 +719,9 @@ Uses only O(1) extra space; restores original tree links after the walk.`,
     IF vertex is not in indices:
       StrongConnect(vertex)
 
-  RETURN components`,
+  RETURN components
+
+Vertices and neighbors are taken in sorted order.`,
 
   kosarajuAlgorithm: `FUNCTION KosarajuAlgorithm(graph):
   visited ← empty set
@@ -684,7 +755,9 @@ Uses only O(1) extra space; restores original tree links after the walk.`,
       DfsTranspose(vertex, component)
       append component to components
 
-  RETURN components`,
+  RETURN components
+
+Vertices and neighbors are taken in sorted order.`,
 
   floydWarshallAlgorithm: `FUNCTION FloydWarshall(vertices, edges):
   dist ← matrix filled with ∞

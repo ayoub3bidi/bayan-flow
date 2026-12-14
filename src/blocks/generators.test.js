@@ -384,13 +384,13 @@ describe('helpers and new array blocks', () => {
     );
     expect(defs).toEqual(['quick_sort_range', 'partition', 'quick_sort']);
     expect(program.displayCode).toContain('p = partition(arr, low, high)');
-    expect(program.displayCode).toContain('if arr[j] <= arr[high]:');
+    expect(program.displayCode).toContain('if arr[j] < arr[high]:');
     expect(program.displayCode).toContain('    return i + 1\n');
     const lines = program.displayCode.split('\n');
     expect(
       program.lineBlockIds[lines.indexOf('def partition(arr, low, high):')]
     ).toBe('bf_helper_partition');
-    expect(program.execCode).toMatch(/__bf\.le\(arr, j, high, '[^']+'\)/);
+    expect(program.execCode).toMatch(/__bf\.lt\(arr, j, high, '[^']+'\)/);
   });
 
   it('traces reads and writes on arr but not helper lists', () => {
