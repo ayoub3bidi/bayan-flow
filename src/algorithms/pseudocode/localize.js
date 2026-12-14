@@ -21,6 +21,16 @@ function applyReplacements(text, pairs) {
 
 /** French: textbook-style keywords + common phrases (algorithm names stay recognizable). */
 export const FR_PAIRS = [
+  [', ties by vertex names', ', égalités départagées par nom de sommet'],
+  [
+    'insert neighbor into queue, keeping it sorted',
+    'insérer le voisin dans queue en la gardant triée',
+  ],
+  [
+    'Vertices and neighbors are taken in sorted order.',
+    'Les sommets et les voisins sont pris dans l’ordre trié.',
+  ],
+  ['first vertex in sorted order', 'premier sommet dans l’ordre trié'],
   ['in reverse adjacency order', 'dans l’ordre d’adjacence inverse'],
   ['first element > target', 'premier élément > cible'],
   [
@@ -475,6 +485,16 @@ export const FR_PAIRS = [
 
 /** Arabic: keywords and frequent phrases; identifiers like array[i] stay Latin for readability. */
 export const AR_PAIRS = [
+  [', ties by vertex names', ' مع حسم التعادل بأسماء الرؤوس'],
+  [
+    'insert neighbor into queue, keeping it sorted',
+    'أدرج الجار في queue مع إبقائها مرتبة',
+  ],
+  [
+    'Vertices and neighbors are taken in sorted order.',
+    'تؤخذ الرؤوس والجيران مرتبةً تصاعدياً.',
+  ],
+  ['first vertex in sorted order', 'أول رأس في الترتيب التصاعدي'],
   ['in reverse adjacency order', 'بترتيب الجوار المعكوس'],
   ['first element > target', 'العنصر الأول > الهدف'],
   [

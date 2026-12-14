@@ -626,7 +626,9 @@ Uses only O(1) extra space; restores original tree links after the walk.`,
     IF vertex is not in permanent:
       Visit(vertex)
 
-  RETURN reverse(finishStack)`,
+  RETURN reverse(finishStack)
+
+Vertices and neighbors are taken in sorted order.`,
 
   kahnAlgorithm: `FUNCTION KahnsAlgorithm(graph):
   inDegree ← map with 0 for every vertex
@@ -643,16 +645,18 @@ Uses only O(1) extra space; restores original tree links after the walk.`,
     FOR each neighbor in adjacency[vertex]:
       inDegree[neighbor] ← inDegree[neighbor] - 1
       IF inDegree[neighbor] = 0:
-        enqueue neighbor
+        insert neighbor into queue, keeping it sorted
 
   IF length(order) ≠ number of vertices:
     REPORT cycle
 
-  RETURN order`,
+  RETURN order
+
+Vertices and neighbors are taken in sorted order.`,
 
   kruskalAlgorithm: `FUNCTION KruskalAlgorithm(vertices, edges):
   make each vertex its own component
-  sort edges by ascending weight
+  sort edges by ascending weight, ties by vertex names
   selectedEdges ← empty list
 
   FOR each edge (u, v, w) in sorted edges:
@@ -664,13 +668,14 @@ Uses only O(1) extra space; restores original tree links after the walk.`,
 
   RETURN selectedEdges`,
 
-  primAlgorithm: `FUNCTION PrimAlgorithm(vertices, edges, start):
+  primAlgorithm: `FUNCTION PrimAlgorithm(vertices, edges):
+  start ← first vertex in sorted order
   visited ← {start}
   frontier ← priority queue of edges leaving start
   selectedEdges ← empty list
 
   WHILE frontier is not empty AND not all vertices are visited:
-    edge ← extract minimum-weight edge from frontier
+    edge ← extract minimum-weight edge from frontier, ties by vertex names
     IF edge.to is already visited:
       CONTINUE
     add edge to selectedEdges
@@ -714,7 +719,9 @@ Uses only O(1) extra space; restores original tree links after the walk.`,
     IF vertex is not in indices:
       StrongConnect(vertex)
 
-  RETURN components`,
+  RETURN components
+
+Vertices and neighbors are taken in sorted order.`,
 
   kosarajuAlgorithm: `FUNCTION KosarajuAlgorithm(graph):
   visited ← empty set
@@ -748,7 +755,9 @@ Uses only O(1) extra space; restores original tree links after the walk.`,
       DfsTranspose(vertex, component)
       append component to components
 
-  RETURN components`,
+  RETURN components
+
+Vertices and neighbors are taken in sorted order.`,
 
   floydWarshallAlgorithm: `FUNCTION FloydWarshall(vertices, edges):
   dist ← matrix filled with ∞
