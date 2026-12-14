@@ -287,9 +287,13 @@ FUNCTION CountingSortByDigit(array, digitPlace):
   visitedFromGoal ← { goal }
   parents from start and from goal tables initialized
   WHILE both frontiers are not empty:
-    expand one step from the smaller frontier
-    IF any node appears in both visited sets:
-      RETURN path by joining parent chains from meeting point
+    current ← dequeue from frontierFromStart and frontierFromGoal in turn
+    FOR each neighbor of current that is inside grid and walkable and not visited:
+      IF neighbor was visited by the other search:
+        RETURN path by joining parent chains from meeting point
+      mark neighbor as visited
+      record parent of neighbor as current
+      enqueue neighbor
   RETURN no path`,
 
   greedyBestFirstSearch: `FUNCTION GreedyBestFirstSearch(grid, start, goal, heuristic):
@@ -309,26 +313,32 @@ FUNCTION CountingSortByDigit(array, digitPlace):
   add start as a jump point
   WHILE openSet is not empty:
     current ← best jump point
-    IF current can see goal along straight or diagonal line without obstacles:
+    IF current = goal:
       RETURN path via jump points and parents
-    FOR each direction from current:
-      jump ← JUMP in that direction until wall or forced neighbor or goal
+    IF current = start OR current is in the goal's row or column:
+      directions ← up, down, left and right
+    ELSE:
+      directions ← only the direction current was reached from
+    FOR each direction in directions:
+      jump ← JUMP in that direction until wall or forced neighbor or goal or the goal's row or column
       IF jump is valid:
         record parent and enqueue jump point with updated g and h
   RETURN no path`,
 
-  bellmanFord: `FUNCTION BellmanFord(graph, source):
+  bellmanFord: `FUNCTION BellmanFord(grid, start, goal):
   distance[all nodes] ← infinity
-  distance[source] ← 0
-  REPEAT (number of nodes − 1) times:
+  distance[start] ← 0
+  round ← 1
+  updated ← true
+  WHILE updated = true AND round ≤ number of nodes − 1:
+    updated ← false
     FOR each edge (u, v) with weight w:
       IF distance[u] + w < distance[v]:
         distance[v] ← distance[u] + w
         parent[v] ← u
-  FOR each edge (u, v) with weight w:
-    IF distance[u] + w < distance[v]:
-      REPORT negative cycle
-  RETURN shortest path tree from parent pointers`,
+        updated ← true
+    round ← round + 1
+  RETURN path from parent pointers`,
 
   idaStar: `FUNCTION IDAStar(start, goal, heuristic):
   threshold ← heuristic(start, goal)
@@ -348,7 +358,7 @@ FUNCTION DepthLimitedSearch(node, goal, g, threshold, heuristic):
   IF node = goal:
     RETURN path found
   minNext ← infinity
-  FOR each child of node with step cost c:
+  FOR each child of node with step cost c, not on the current path, smallest f first:
     childResult ← DepthLimitedSearch(child, goal, g + c, threshold, heuristic)
     IF childResult is a path:
       RETURN childResult
@@ -362,11 +372,7 @@ FUNCTION DepthLimitedSearch(node, goal, g, threshold, heuristic):
   WHILE queue not empty and start not locally consistent:
     process vertex with smallest key and update neighbors' rhs from predecessors
   plan ← extract path toward goal following decreasing g along edges
-  WHILE robot moves along plan:
-    IF edge costs change:
-      update affected rhs values and fix queue keys
-      repeat compute shortest path prefix until start is consistent again
-  RETURN current best path`,
+  RETURN plan`,
 
   linearSearch: `FUNCTION LinearSearch(array, target):
   FOR i FROM 0 TO length of array − 1:

@@ -27,6 +27,32 @@ export const FR_PAIRS = [
   ],
   ['array is not sorted', 'le tableau n’est pas trié'],
   ['copy output into array', 'copier output dans le tableau'],
+  [
+    'dequeue from frontierFromStart and frontierFromGoal in turn',
+    'défiler tour à tour de frontierFromStart et de frontierFromGoal',
+  ],
+  [
+    'neighbor was visited by the other search',
+    'le voisin a été visité par l’autre recherche',
+  ],
+  [
+    ', not on the current path, smallest f first',
+    ', absent du chemin courant, plus petit f d’abord',
+  ],
+  [
+    "is in the goal's row or column",
+    'est dans la ligne ou la colonne de l’objectif',
+  ],
+  ['up, down, left and right', 'haut, bas, gauche et droite'],
+  [
+    'only the direction current was reached from',
+    'seulement la direction par laquelle current a été atteint',
+  ],
+  ['each direction in directions', 'chaque direction de directions'],
+  [
+    "JUMP in that direction until wall or forced neighbor or goal or the goal's row or column",
+    'SAUT dans cette direction jusqu’à un mur, un voisin forcé, l’objectif ou la ligne ou la colonne de l’objectif',
+  ],
   ['length of sortedArray', 'longueur de sortedArray'],
   ['array of size n + 1', 'tableau de taille n + 1'],
   ['array of size n', 'tableau de taille n'],
@@ -112,10 +138,6 @@ export const FR_PAIRS = [
   ],
   ['path from parent pointers', 'chemin via les pointeurs parent'],
   ['shortest path', 'plus court chemin'],
-  [
-    'shortest path tree from parent pointers',
-    'arbre de plus courts chemins via les parents',
-  ],
   ['negative cycle', 'cycle négatif'],
   ['no path', 'aucun chemin'],
   ['not found', 'introuvable'],
@@ -138,7 +160,6 @@ export const FR_PAIRS = [
     'each child of node with step cost c',
     'chaque enfant du nœud avec coût d’étape c',
   ],
-  ['each direction from current', 'chaque direction depuis le courant'],
   [
     'all nodes with tentative distance infinity except start',
     'tous les nœuds à distance provisoire infinie sauf le départ',
@@ -156,14 +177,6 @@ export const FR_PAIRS = [
   [
     'parents from start and from goal tables initialized',
     'tables parent depuis départ et depuis objectif initialisées',
-  ],
-  [
-    'expand one step from the smaller frontier',
-    'étendre d’un pas depuis la frontière la plus petite',
-  ],
-  [
-    'any node appears in both visited sets',
-    'un nœud apparaît dans les deux ensembles visités',
   ],
   [
     'RETURN path by joining parent chains from meeting point',
@@ -187,14 +200,6 @@ export const FR_PAIRS = [
   ['dequeue smallest h', 'défiler le plus petit h'],
   ['best jump point', 'meilleur saut'],
   ['add start as a jump point', 'ajouter le départ comme point de saut'],
-  [
-    'JUMP in that direction until wall or forced neighbor or goal',
-    'SAUT dans cette direction jusqu’à un mur, un voisin forcé ou l’objectif',
-  ],
-  [
-    'current can see goal along straight or diagonal line without obstacles',
-    'le courant voit l’objectif en ligne droite ou diagonale sans obstacle',
-  ],
   [
     'record parent and enqueue jump point with updated g and h',
     'enregistrer le parent et enfiler le saut avec g et h mis à jour',
@@ -265,15 +270,6 @@ export const FR_PAIRS = [
     'extract path toward goal following decreasing g along edges',
     'extraire le chemin vers l’objectif en suivant g décroissant le long des arêtes',
   ],
-  [
-    'update affected rhs values and fix queue keys',
-    'mettre à jour rhs affectés et corriger les clés de file',
-  ],
-  [
-    'repeat compute shortest path prefix until start is consistent again',
-    'répéter le préfixe de plus court chemin jusqu’à cohérence du départ',
-  ],
-  ['current best path', 'meilleur chemin courant'],
   ['result is a path', 'le résultat est un chemin'],
   ['result is infinity', 'le résultat est infini'],
   ['path found', 'chemin trouvé'],
@@ -335,8 +331,6 @@ export const FR_PAIRS = [
     'queue not empty and start not locally consistent',
     'la file n’est pas vide et le départ n’est pas localement cohérent',
   ],
-  ['robot moves along plan', 'le robot suit le plan'],
-  ['edge costs change', 'les coûts des arêtes changent'],
   ['first element = target', 'premier élément = cible'],
   ['stack is not empty', 'la pile n’est pas vide'],
   ['neighbor not visited', 'le voisin n’est pas visité'],
@@ -503,6 +497,26 @@ export const AR_PAIRS = [
   ],
   ['array is not sorted', 'المصفوفة غير مرتبة'],
   ['copy output into array', 'انسخ output إلى المصفوفة'],
+  [
+    'dequeue from frontierFromStart and frontierFromGoal in turn',
+    'أخرج بالتناوب من frontierFromStart ثم من frontierFromGoal',
+  ],
+  ['neighbor was visited by the other search', 'زار البحث الآخر الجار'],
+  [
+    ', not on the current path, smallest f first',
+    ' ليس على المسار الحالي والأصغر f أولاً',
+  ],
+  ["is in the goal's row or column", 'في صف الهدف أو عموده'],
+  ['up, down, left and right', 'أعلى وأسفل ويسار ويمين'],
+  [
+    'only the direction current was reached from',
+    'فقط الاتجاه الذي وصلت منه current',
+  ],
+  ['each direction in directions', 'كل اتجاه في directions'],
+  [
+    "JUMP in that direction until wall or forced neighbor or goal or the goal's row or column",
+    'اقفز في ذلك الاتجاه حتى جدار أو جار إجباري أو هدف أو صف الهدف أو عموده',
+  ],
   ['length of sortedArray', 'طول sortedArray'],
   ['length of array', 'طول المصفوفة'],
   [
@@ -523,10 +537,6 @@ export const AR_PAIRS = [
   ['reconstructed from parent pointers', 'مُعاد بناؤه من مؤشرات الأب'],
   ['path from parent pointers', 'المسار من مؤشرات الأب'],
   ['shortest path', 'أقصر مسار'],
-  [
-    'shortest path tree from parent pointers',
-    'شجرة أقصر مسارات من مؤشرات الأب',
-  ],
   ['negative cycle', 'دورة سالبة'],
   ['no path', 'لا يوجد مسار'],
   ['not found', 'غير موجود'],
@@ -543,7 +553,6 @@ export const AR_PAIRS = [
   ['each bucket', 'كل دلو'],
   ['each edge (u, v) with weight w', 'كل حافة (u, v) بوزن w'],
   ['each child of node with step cost c', 'كل ابن للعقدة بتكلفة خطوة c'],
-  ['each direction from current', 'كل اتجاه من الحالية'],
   [
     'all nodes with tentative distance infinity except start',
     'كل العقد بمسافة مؤقتة لانهائية ما عدا البداية',
@@ -559,8 +568,6 @@ export const AR_PAIRS = [
     'parents from start and from goal tables initialized',
     'جداول الأب من البداية والهدف مهيأة',
   ],
-  ['expand one step from the smaller frontier', 'وسّع خطوة من الحدّ الأصغر'],
-  ['any node appears in both visited sets', 'ظهور عقدة في مجموعتي الزيارة'],
   [
     'RETURN path by joining parent chains from meeting point',
     'أرجع المسار بربط سلاسل الأب من نقطة اللقاء',
@@ -580,14 +587,6 @@ export const AR_PAIRS = [
   ['dequeue smallest h', 'أزل أصغر h'],
   ['best jump point', 'أفضل نقطة قفز'],
   ['add start as a jump point', 'أضف البداية كنقطة قفز'],
-  [
-    'JUMP in that direction until wall or forced neighbor or goal',
-    'اقفز في ذلك الاتجاه حتى جدار أو جار إجباري أو هدف',
-  ],
-  [
-    'current can see goal along straight or diagonal line without obstacles',
-    'الحالية ترى الهدف بخط مستقيم أو قطري بلا عوائق',
-  ],
   [
     'record parent and enqueue jump point with updated g and h',
     'سجّل الأب وأدرج نقطة القفز ب g و h محدثين',
@@ -658,15 +657,6 @@ export const AR_PAIRS = [
     'extract path toward goal following decreasing g along edges',
     'استخرج المسار نحو الهدف باتباع g تنازلياً على الحواف',
   ],
-  [
-    'update affected rhs values and fix queue keys',
-    'حدّث قيم rhs المتأثرة وأصلح مفاتيح الطابور',
-  ],
-  [
-    'repeat compute shortest path prefix until start is consistent again',
-    'كرر حساب بادئة أقصر مسار حتى تصبح البداية متسقة مجدداً',
-  ],
-  ['current best path', 'أفضل مسار حالي'],
   ['result is a path', 'النتيجة مسار'],
   ['result is infinity', 'النتيجة لانهاية'],
   ['path found', 'مسار موجود'],
@@ -719,8 +709,6 @@ export const AR_PAIRS = [
     'queue not empty and start not locally consistent',
     'الطابور غير فارغ والبداية غير متسقة محلياً',
   ],
-  ['robot moves along plan', 'الروبوت يتحرك على الخطة'],
-  ['edge costs change', 'تغيّرت تكاليف الحواف'],
   ['first element = target', 'العنصر الأول = الهدف'],
   ['stack is not empty', 'المكدس غير فارغ'],
   ['neighbor not visited', 'الجار غير مُزار'],
