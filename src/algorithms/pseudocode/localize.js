@@ -26,25 +26,10 @@ export const FR_PAIRS = [
     'mélanger au hasard tous les éléments du tableau',
   ],
   ['array is not sorted', 'le tableau n’est pas trié'],
-  ['there is more than one run', 'il reste plus d’une séquence fusionnable'],
-  [
-    'merge adjacent runs pairwise in stable order using merge from merge sort',
-    'fusionner deux à deux les séquences adjacentes de façon stable (fusion du tri fusion)',
-  ],
-  [
-    'sort each short run with insertion sort',
-    'trier chaque courte séquence par tri par insertion',
-  ],
-  [
-    'split array into consecutive runs of at least minRun elements (natural runs if already ordered)',
-    'découper le tableau en séquences consécutives d’au moins minRun éléments (séquences naturelles si déjà ordonnées)',
-  ],
-  [
-    'compute minimum run length from length of array',
-    'calculer la longueur minimale de séquence à partir de la longueur du tableau',
-  ],
+  ['copy output into array', 'copier output dans le tableau'],
   ['length of sortedArray', 'longueur de sortedArray'],
   ['array of size n + 1', 'tableau de taille n + 1'],
+  ['array of size n', 'tableau de taille n'],
   [
     'array of size amount + 1 filled with ∞',
     'tableau de taille amount + 1 rempli de ∞',
@@ -219,7 +204,7 @@ export const FR_PAIRS = [
   ['filled with zeros', 'rempli de zéros'],
   ['minimum of array', 'minimum du tableau'],
   ['maximum value in array', 'valeur maximale du tableau'],
-  ['sort bucket with a simple sort', 'trier le seau avec un tri simple'],
+  ['sort bucket with insertion sort', 'trier le seau par tri par insertion'],
   [
     'concatenate buckets in order into array',
     'concaténer les seaux dans l’ordre dans le tableau',
@@ -517,23 +502,7 @@ export const AR_PAIRS = [
     'اخلط جميع عناصر المصفوفة عشوائياً',
   ],
   ['array is not sorted', 'المصفوفة غير مرتبة'],
-  ['there is more than one run', 'ما زال هناك أكثر من دفعة واحدة'],
-  [
-    'merge adjacent runs pairwise in stable order using merge from merge sort',
-    'ادمج الدفعات المجاورة زوجياً بشكل ثابت (دمج من دمج ترتيب الدمج)',
-  ],
-  [
-    'sort each short run with insertion sort',
-    'رتب كل دفعة قصيرة بترتيب الإدراج',
-  ],
-  [
-    'split array into consecutive runs of at least minRun elements (natural runs if already ordered)',
-    'اقسم المصفوفة إلى دفعات متتالية من minRun عناصر على الأقل (دفعات طبيعية إن كانت مرتبة مسبقاً)',
-  ],
-  [
-    'compute minimum run length from length of array',
-    'احسب الحد الأدنى لطول الدفعة من طول المصفوفة',
-  ],
+  ['copy output into array', 'انسخ output إلى المصفوفة'],
   ['length of sortedArray', 'طول sortedArray'],
   ['length of array', 'طول المصفوفة'],
   [
@@ -628,7 +597,7 @@ export const AR_PAIRS = [
   ['filled with zeros', 'معبأ بالأصفار'],
   ['minimum of array', 'أدنى قيمة في المصفوفة'],
   ['maximum value in array', 'أقصى قيمة في المصفوفة'],
-  ['sort bucket with a simple sort', 'رتب الدلو بترتيب بسيط'],
+  ['sort bucket with insertion sort', 'رتب الدلو بترتيب الإدراج'],
   [
     'concatenate buckets in order into array',
     'اربط الدلاء بالترتيب في المصفوفة',
@@ -873,6 +842,7 @@ export const AR_PAIRS = [
   ['matrix filled with ∞', 'مصفوفة معبأة بـ ∞'],
   ['matrix filled with null', 'مصفوفة معبأة بـ null'],
   ['array of size n + 1', 'مصفوفة بحجم n + 1'],
+  ['array of size n', 'مصفوفة بحجم n'],
   [
     'array of size amount + 1 filled with ∞',
     'مصفوفة بحجم amount + 1 معبأة بـ ∞',

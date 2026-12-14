@@ -11,10 +11,14 @@
 export const pseudocodeStringsEn = {
   bubbleSort: `FUNCTION BubbleSort(array):
   n ← length of array
-  REPEAT n − 1 times:
-    FOR i FROM 0 TO n − 2:
+  FOR pass FROM 0 TO n − 2:
+    swapped ← false
+    FOR i FROM 0 TO n − pass − 2:
       IF array[i] > array[i + 1]:
         SWAP array[i] AND array[i + 1]
+        swapped ← true
+    IF swapped = false:
+      RETURN array
   RETURN array`,
 
   quickSort: `FUNCTION QuickSort(array, low, high):
@@ -25,10 +29,18 @@ export const pseudocodeStringsEn = {
   RETURN array
 
 FUNCTION Partition(array, low, high):
+  mid ← floor((low + high) ÷ 2)
+  IF array[low] > array[mid]:
+    SWAP array[low] AND array[mid]
+  IF array[low] > array[high]:
+    SWAP array[low] AND array[high]
+  IF array[mid] > array[high]:
+    SWAP array[mid] AND array[high]
+  SWAP array[mid] AND array[high]
   pivot ← array[high]
   i ← low − 1
   FOR j FROM low TO high − 1:
-    IF array[j] ≤ pivot:
+    IF array[j] < pivot:
       i ← i + 1
       SWAP array[i] AND array[j]
   SWAP array[i + 1] AND array[high]
@@ -96,7 +108,9 @@ FUNCTION Heapify(array, heapSize, rootIndex):
 
   shellSort: `FUNCTION ShellSort(array):
   n ← length of array
-  gap ← floor(n ÷ 2)
+  gap ← 1
+  WHILE gap < floor(n ÷ 3):
+    gap ← 3 × gap + 1
   WHILE gap > 0:
     FOR i FROM gap TO n − 1:
       temp ← array[i]
@@ -105,13 +119,13 @@ FUNCTION Heapify(array, heapSize, rootIndex):
         array[j] ← array[j − gap]
         j ← j − gap
       array[j] ← temp
-    gap ← floor(gap ÷ 2)
+    gap ← floor((gap − 1) ÷ 3)
   RETURN array`,
 
   radixSort: `FUNCTION RadixSort(array):
   maxValue ← maximum value in array
   digitPlace ← 1
-  WHILE maxValue ÷ digitPlace > 0:
+  WHILE floor(maxValue ÷ digitPlace) > 0:
     CountingSortByDigit(array, digitPlace)
     digitPlace ← digitPlace × 10
   RETURN array
@@ -123,28 +137,35 @@ FUNCTION CountingSortByDigit(array, digitPlace):
     append value to buckets[digit]
   rewrite array in order from buckets 0 through 9`,
 
-  countingSort: `FUNCTION CountingSort(array, maxValue):
+  countingSort: `FUNCTION CountingSort(array):
+  n ← length of array
+  maxValue ← maximum value in array
   counts ← array of length maxValue + 1 filled with zeros
   FOR each x in array:
     counts[x] ← counts[x] + 1
-  index ← 0
-  FOR v FROM 0 TO maxValue:
-    WHILE counts[v] > 0:
-      array[index] ← v
-      index ← index + 1
-      counts[v] ← counts[v] − 1
+  FOR v FROM 1 TO maxValue:
+    counts[v] ← counts[v] + counts[v − 1]
+  output ← array of size n
+  FOR i FROM n − 1 DOWNTO 0:
+    output[counts[array[i]] − 1] ← array[i]
+    counts[array[i]] ← counts[array[i]] − 1
+  copy output into array
   RETURN array`,
 
-  bucketSort: `FUNCTION BucketSort(array, bucketCount):
-  buckets ← bucketCount empty lists
+  bucketSort: `FUNCTION BucketSort(array):
+  n ← length of array
   minValue ← minimum of array
   maxValue ← maximum of array
   range ← maxValue − minValue
+  IF n ≤ 1 OR range = 0:
+    RETURN array
+  bucketCount ← floor(√n)
+  buckets ← bucketCount empty lists
   FOR each x in array:
-    bucketIndex ← floor((x − minValue) ÷ range × (bucketCount − 1))
+    bucketIndex ← min(bucketCount − 1, floor((x − minValue) ÷ range × bucketCount))
     append x to buckets[bucketIndex]
   FOR each bucket:
-    sort bucket with a simple sort
+    sort bucket with insertion sort
   concatenate buckets in order into array
   RETURN array`,
 
@@ -185,16 +206,29 @@ FUNCTION CountingSortByDigit(array, digitPlace):
   RETURN array`,
 
   timSort: `FUNCTION TimSort(array):
-  minRun ← compute minimum run length from length of array
-  split array into consecutive runs of at least minRun elements (natural runs if already ordered)
-  sort each short run with insertion sort
-  WHILE there is more than one run:
-    merge adjacent runs pairwise in stable order using merge from merge sort
+  n ← length of array
+  run ← min(32, n)
+  start ← 0
+  WHILE start < n:
+    InsertionSort(array, start, min(start + run − 1, n − 1))
+    start ← start + run
+  size ← run
+  WHILE size < n:
+    left ← 0
+    WHILE left < n:
+      mid ← left + size − 1
+      right ← min(left + 2 × size − 1, n − 1)
+      IF mid < right:
+        Merge(array, left, mid, right)
+      left ← left + 2 × size
+    size ← 2 × size
   RETURN array`,
 
   bogoSort: `FUNCTION BogoSort(array):
-  WHILE array is not sorted:
+  shuffles ← 0
+  WHILE array is not sorted AND shuffles < 1000:
     randomly shuffle all elements of array
+    shuffles ← shuffles + 1
   RETURN array`,
 
   bfs: `FUNCTION BreadthFirstSearch(grid, start, goal):
