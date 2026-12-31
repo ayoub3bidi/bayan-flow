@@ -5,7 +5,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, useLocation } from 'react-router-dom';
 import {
   renderWithI18n,
   screen,
@@ -625,6 +625,28 @@ describe('VisualizerApp', () => {
     it('opens the linked algorithm', async () => {
       await renderApp('/app?category=sorting&algo=mergeSort');
       await waitFor(() => expect(arrayAlgorithm()).toBe('mergeSort'));
+    });
+
+    it('strips the deep link but keeps UTM params', async () => {
+      let search = null;
+      const SearchProbe = () => {
+        search = useLocation().search;
+        return null;
+      };
+      renderWithI18n(
+        <MemoryRouter
+          initialEntries={[
+            '/app?category=sorting&algo=mergeSort&utm_source=youtube&utm_campaign=mergeSort',
+          ]}
+        >
+          <ThemeProvider>
+            <VisualizerApp />
+            <SearchProbe />
+          </ThemeProvider>
+        </MemoryRouter>
+      );
+      await waitFor(() => expect(arrayAlgorithm()).toBe('mergeSort'));
+      expect(search).toBe('?utm_source=youtube&utm_campaign=mergeSort');
     });
 
     it('switches category for a cross-category link', async () => {

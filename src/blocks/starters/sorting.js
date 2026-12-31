@@ -226,7 +226,7 @@ const heapSort = program({
 });
 
 const quickSort = program({
-  variables: ['low', 'high', 'p', 'i', 'j'],
+  variables: ['low', 'high', 'p', 'mid', 'i', 'j'],
   kind: 'sort',
   signature: 'quick_sort(arr)',
   main: [call('quick_sort_range', 0, op(len(), '-', 1))],
@@ -242,12 +242,17 @@ const quickSort = program({
       ],
     },
     {
-      // Lomuto: the last element is the pivot.
+      // Lomuto with a median-of-three pivot, moved to the end, like the visualization.
       signature: 'partition(arr, low, high)',
       body: [
+        set('mid', floordiv(op('low', '+', 'high'), 2)),
+        ifThen(compare('low', '>', 'mid'), [swap('low', 'mid')]),
+        ifThen(compare('low', '>', 'high'), [swap('low', 'high')]),
+        ifThen(compare('mid', '>', 'high'), [swap('mid', 'high')]),
+        swap('mid', 'high'),
         set('i', op('low', '-', 1)),
         forRange('j', 'low', 'high', [
-          ifThen(compare('j', '<=', 'high'), [
+          ifThen(compare('j', '<', 'high'), [
             set('i', op('i', '+', 1)),
             swap('i', 'j'),
           ]),

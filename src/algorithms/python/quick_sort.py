@@ -31,15 +31,23 @@ def quick_sort(arr):
         Partition function using Lomuto partition scheme
         Places the pivot element at its correct position in sorted array
         """
-        # Choose the rightmost element as pivot
+        # Median-of-three: order low, mid and high, then move the median to high
+        mid = (low + high) // 2
+        if array[low] > array[mid]:
+            array[low], array[mid] = array[mid], array[low]
+        if array[low] > array[high]:
+            array[low], array[high] = array[high], array[low]
+        if array[mid] > array[high]:
+            array[mid], array[high] = array[high], array[mid]
+        array[mid], array[high] = array[high], array[mid]
         pivot = array[high]
-        
+
         # Index of smaller element (indicates right position of pivot)
         i = low - 1
-        
+
         for j in range(low, high):
-            # If current element is smaller than or equal to pivot
-            if array[j] <= pivot:
+            # If current element is smaller than pivot
+            if array[j] < pivot:
                 i += 1
                 array[i], array[j] = array[j], array[i]
         

@@ -864,12 +864,16 @@ function App() {
 
   // Deep link from /learn: /app?category=<cat>&algo=<key>. Applied once auth has
   // settled so a signed-in user is not gated as anonymous, then stripped.
+  // Other params (utm_*) stay so analytics still sees where the visit came from.
   useEffect(() => {
     if (isAuthLoading) return;
     const category = searchParams.get('category');
     const algorithmKey = searchParams.get('algo');
     if (!category && !algorithmKey) return;
-    setSearchParams({}, { replace: true });
+    const remainingParams = new URLSearchParams(searchParams);
+    remainingParams.delete('category');
+    remainingParams.delete('algo');
+    setSearchParams(remainingParams, { replace: true });
     if (!isAlgorithmInRegistry(category, algorithmKey)) return;
     if (canAccessAlgorithm(algorithmKey, category, user)) {
       handleFavoriteNavigate(category, algorithmKey);

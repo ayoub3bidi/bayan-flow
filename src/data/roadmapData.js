@@ -128,7 +128,7 @@ export const roadmapData = [
       'Bar view with smooth swaps for sorting and searching, plus playback controls moved into the control bar',
       'Sharper video export: an opening hook card, live operation counters and a closing card with a short link back to Bayan Flow, with sound always included, plus faster page loads',
     ],
-    videoUrl: '',
+    videoUrl: 'https://www.youtube.com/embed/_IlTDI7T268',
     articleUrl:
       'https://dev.to/ayoub3bidi/bayan-flow-060-stop-watching-algorithms-start-building-them-3lfm',
     status: 'completed',
